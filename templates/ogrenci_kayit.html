@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Öğrenci Kayıt</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/exam_score.css') }}" />
+</head>
+<body>
+  <header class="test-header">
+    <div class="header-content">
+      <h1>Öğrenci Kayıt Ekranı</h1>
+    </div>
+    <a href="/exam_score" class="back-link">Deneme Girişine Geç →</a>
+  </header>
+
+  <main class="page-wrap">
+    <section class="panel-card">
+      <h3>Yeni Öğrenci Ekle</h3>
+      {% if mesaj %}
+        <div class="msg-box">{{ mesaj }}</div>
+      {% endif %}
+
+      <form method="POST" action="/ogrenci-kayit">
+        <div class="grid-2">
+          <div class="field-group">
+            <label for="ad">Ad</label>
+            <input id="ad" name="ad" type="text" placeholder="Örn: Ahmet" required />
+          </div>
+          <div class="field-group">
+            <label for="soyad">Soyad</label>
+            <input id="soyad" name="soyad" type="text" placeholder="Örn: Yılmaz" required />
+          </div>
+        </div>
+        <button type="submit" class="btn-indigo">Öğrenciyi Kaydet</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
