@@ -1,10 +1,137 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 <head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OBP ile Lise Seçimi (250–400 Bandı)</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/obp_liseler.css') }}" />
 </head>
 <body>
-$END$
+  <header class="test-header">
+    <div class="header-content">
+      <h1>Kariyer &amp; Sınav Planlama Platformu</h1>
+      <span class="badge-pill">Öğrenci ID: {{ ogrenci_id or 1 }}</span>
+    </div>
+    <a href="/exam_score?ogrenci_id={{ ogrenci_id or 1 }}" class="back-link">← Deneme Sonuçlarına Dön</a>
+  </header>
+
+  <main class="page-wrap">
+    <section class="hero-box">
+      <h2>OBP ile Lise Yerleştirme &amp; Seçenek Analizi</h2>
+      <p>
+        250–400 LGS puan bandındaki adaylar için Ortaöğretim Başarı Puanı (OBP) ve kayıt alanı (adres/okul türü)
+        temelli lise seçenekleri.
+      </p>
+    </section>
+
+    <section class="panel-card">
+      <h3>Mevcut LGS &amp; OBP Durumu</h3>
+      <div class="ozet-serit">
+        <span>
+          LGS Puanı:
+          <strong>
+            {% if projeksiyon and projeksiyon.lgs_puan is not none %}
+              {{ projeksiyon.lgs_puan }}
+            {% elif son_deneme is mapping and son_deneme.lgs_puan is not none %}
+              {{ son_deneme.lgs_puan }}
+            {% else %}
+              342.18
+            {% endif %}
+          </strong>
+        </span>
+        <span>Band: <strong>250 – 400 (OBP / Yerel Yerleştirme Uygun)</strong></span>
+        <span id="obp_tahmin_ozet">Tahmini OBP Yerleştirme Skoru: <strong>85.00</strong></span>
+      </div>
+
+      <form class="grid-2" oninput="obpHesapla()">
+        <div class="field-group">
+          <label for="obp_input">6–7–8. Sınıf OBP Ortalaması (50 - 100)</label>
+          <input id="obp_input" type="number" step="0.01" min="50" max="100" value="85.00" />
+        </div>
+        <div class="field-group">
+          <label for="okul_turu_filtre">Tercih Edilen Okul Türü</label>
+          <select id="okul_turu_filtre" onchange="obpHesapla()">
+            <option value="TUMU">Tüm Liseler (Anadolu / Mesleki / İmam Hatip)</option>
+            <option value="ANADOLU">Anadolu Liseleri (OBP / Kayıt Alanı)</option>
+            <option value="MESLEKI">Mesleki ve Teknik Anadolu Liseleri (MTAL)</option>
+            <option value="IMAM_HATIP">Anadolu İmam Hatip Liseleri</option>
+          </select>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel-card">
+      <h3>250–400 Bandı İçin Önerilen Lise Kategorileri</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Okul Türü</th>
+              <th>Yerleştirme Kriteri</th>
+              <th>Öne Çıkan Avantaj</th>
+              <th>Hedef Profil</th>
+            </tr>
+          </thead>
+          <tbody id="obp_lise_tablosu">
+            <tr data-tur="ANADOLU">
+              <td><strong>Anadolu Lisesi (Kayıt Alanı / OBP)</strong></td>
+              <td>Kayıt alanı yakınlığı, devamsızlık ve OBP önceliği</td>
+              <td>YKS sayısal/eşit ağırlık/sözel için dengeli akademik temel</td>
+              <td>250–400 puan aralığında düzenli çalışma isteyen öğrenciler</td>
+            </tr>
+            <tr data-tur="MESLEKI">
+              <td><strong>Mesleki ve Teknik Anadolu Lisesi (MTAL)</strong></td>
+              <td>OBP sıralaması ve alan/dal kontenjanı</td>
+              <td>Bilişim, endüstri, sağlık ve teknik atölye uygulamaları + M.T.O.K. avantajı</td>
+              <td>Uygulamalı eğitim ve erken mesleki beceri hedefleyenler</td>
+            </tr>
+            <tr data-tur="IMAM_HATIP">
+              <td><strong>Anadolu İmam Hatip Lisesi</strong></td>
+              <td>OBP ve kayıt alanı / proje kontenjanı</td>
+              <td>Akademik müfredat ile dil/sosyal ve proje programları</td>
+              <td>Sosyal bilimler, dil ve proje odaklı lise arayanlar</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel-card">
+      <div class="nav-actions">
+        <a href="/exam_score?ogrenci_id={{ ogrenci_id or 1 }}" class="btn-nav-primary">← Deneme Sonuçlarına Dön</a>
+        <a href="/lise-secimi?ogrenci_id={{ ogrenci_id or 1 }}" class="btn-nav-secondary">Lise Seçimi Ekranına Git</a>
+        <a href="/skill-gaps?ogrenci_id={{ ogrenci_id or 1 }}" class="btn-nav-secondary">AI Eksik Tamamlama &amp; Skill Gaps</a>
+        <a href="/ders_programi?ogrenci_id={{ ogrenci_id or 1 }}" class="btn-nav-secondary">Ders Programı</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="test-footer">
+    Kariyer &amp; Sınav Planlama Platformu • OBP &amp; Yerel Yerleştirme Rehberi
+  </footer>
+
+  <script>
+    function obpHesapla() {
+      const obpVal = parseFloat(document.getElementById('obp_input')?.value || 85) || 85;
+      const clampedObp = Math.max(50, Math.min(100, obpVal));
+      const seciliTur = document.getElementById('okul_turu_filtre')?.value || 'TUMU';
+
+      const ozetEl = document.getElementById('obp_tahmin_ozet');
+      if (ozetEl) {
+        let seviye = 'Orta';
+        if (clampedObp >= 90) seviye = 'Çok Yüksek';
+        else if (clampedObp >= 80) seviye = 'Yüksek';
+        ozetEl.innerHTML = 'Tahmini OBP Skoru: <strong>' + clampedObp.toFixed(2) + ' (' + seviye + ')</strong>';
+      }
+
+      const satirlar = document.querySelectorAll('#obp_lise_tablosu tr');
+      satirlar.forEach(tr => {
+        const tur = tr.getAttribute('data-tur');
+        tr.style.display = (seciliTur === 'TUMU' || seciliTur === tur) ? '' : 'none';
+      });
+    }
+
+    obpHesapla();
+  </script>
 </body>
 </html>

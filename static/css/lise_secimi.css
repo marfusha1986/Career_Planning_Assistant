@@ -1,0 +1,342 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: linear-gradient(135deg, #F8FAFC 0%, #EEF2FF 100%);
+  color: #1E293B;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.test-header {
+  background: #FFFFFF;
+  padding: 1.25rem 2.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #E2E8F0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.header-content h1 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #312E81;
+}
+
+.badge-pill {
+  background: #EEF2FF;
+  color: #4F46E5;
+  padding: 0.35rem 0.85rem;
+  border-radius: 2rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.back-link {
+  color: #4F46E5;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.back-link:hover {
+  color: #3730A3;
+}
+
+.page-wrap {
+  max-width: 72rem;
+  margin: 2.25rem auto;
+  padding: 0 1.5rem;
+  width: 100%;
+}
+
+.hero-box {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.hero-box h2 {
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: #1E293B;
+  margin-bottom: 0.45rem;
+}
+
+.hero-box p {
+  color: #64748B;
+  font-size: 0.98rem;
+  max-width: 48rem;
+  margin: 0 auto;
+}
+
+.panel-card {
+  background: #FFFFFF;
+  padding: 2rem;
+  border-radius: 1.25rem;
+  box-shadow: 0 4px 20px -2px rgba(79, 70, 229, 0.06);
+  border: 1px solid #E2E8F0;
+  margin-bottom: 1.75rem;
+}
+
+.panel-card h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #0F172A;
+  margin-bottom: 1rem;
+}
+
+.ozet-serit {
+  background: #EEF2FF;
+  border: 1px solid #C7D2FE;
+  border-radius: 0.85rem;
+  padding: 0.95rem 1.2rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #312E81;
+}
+
+.rota-uyari {
+  margin-top: 1rem;
+  padding: 0.95rem 1.15rem;
+  border-radius: 0.85rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  background: #ECFDF5;
+  border: 1px solid #A7F3D0;
+  color: #065F46;
+}
+
+.rota-uyari.alternatif {
+  background: #FFFBEB;
+  border: 1px solid #FDE68A;
+  color: #92400E;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  align-items: end;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 1rem;
+}
+
+.field-group {
+  margin-top: 0.9rem;
+}
+
+.field-group label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 0.4rem;
+}
+
+.field-group input {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  background: #F8FAFC;
+  border: 2px solid #E2E8F0;
+  border-radius: 0.75rem;
+  font-size: 0.95rem;
+  color: #1E293B;
+  transition: all 0.2s ease;
+}
+
+.field-group input:focus {
+  outline: none;
+  background: #FFFFFF;
+  border-color: #4F46E5;
+}
+
+.btn-indigo {
+  width: 100%;
+  background: linear-gradient(135deg, #4F46E5 0%, #6366F1 100%);
+  color: #FFFFFF;
+  font-weight: 600;
+  padding: 0.85rem 1.5rem;
+  border-radius: 0.8rem;
+  border: none;
+  cursor: pointer;
+  font-size: 0.95rem;
+  box-shadow: 0 10px 25px -5px rgba(79, 70, 229, 0.3);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-indigo:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px -5px rgba(79, 70, 229, 0.4);
+}
+
+.lise-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
+  gap: 1rem;
+}
+
+.lise-kutu {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 0.95rem;
+  padding: 1.05rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.55rem;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.lise-kutu:hover {
+  transform: translateY(-2px);
+  border-color: #A5B4FC;
+  background: #FFFFFF;
+  box-shadow: 0 8px 20px -6px rgba(79, 70, 229, 0.12);
+}
+
+.lise-ust {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.lise-link {
+  color: #312E81;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+.lise-link:hover {
+  color: #4F46E5;
+  text-decoration: underline;
+}
+
+.puan-rozet {
+  background: #EEF2FF;
+  color: #4F46E5;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.lise-meta {
+  font-size: 0.83rem;
+  color: #475569;
+}
+
+.lise-brans {
+  font-size: 0.82rem;
+  color: #334155;
+}
+
+.lise-durum {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #4F46E5;
+  padding-top: 0.35rem;
+  border-top: 1px dashed #CBD5E1;
+}
+
+.section-subhead {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #312E81;
+  margin-top: 1.35rem;
+  margin-bottom: 0.55rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.detay-kutu {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 0.85rem;
+  padding: 1rem;
+}
+
+.detay-etiket {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #64748B;
+  margin-bottom: 0.35rem;
+}
+
+.detay-deger {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #312E81;
+}
+
+.nav-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  justify-content: center;
+}
+
+.btn-nav-primary {
+  background: #4F46E5;
+  color: #FFFFFF;
+  padding: 0.8rem 1.4rem;
+  border-radius: 0.75rem;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.92rem;
+  transition: background 0.2s;
+}
+
+.btn-nav-primary:hover {
+  background: #4338CA;
+}
+
+.btn-nav-secondary {
+  background: #EEF2FF;
+  color: #4338CA;
+  padding: 0.8rem 1.4rem;
+  border-radius: 0.75rem;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.92rem;
+  border: 1px solid #C7D2FE;
+  transition: all 0.2s;
+}
+
+.btn-nav-secondary:hover {
+  background: #E0E7FF;
+}
+
+.test-footer {
+  background: #FFFFFF;
+  border-top: 1px solid #E2E8F0;
+  padding: 1.25rem;
+  text-align: center;
+  font-size: 0.8rem;
+  color: #94A3B8;
+}

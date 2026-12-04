@@ -1,10 +1,78 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 <head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ lise.ad }} — Lise Detayı</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/lise_secimi.css') }}" />
 </head>
 <body>
-$END$
+  <header class="test-header">
+    <div class="header-content">
+      <h1>{{ lise.ad }}</h1>
+      <span class="badge-pill">{{ lise.il }} / {{ lise.ilce }} • #{{ lise.id }}</span>
+    </div>
+    <a href="/lise-secimi?ogrenci_id={{ ogrenci_id }}" class="back-link">← Lise Listesine Dön</a>
+  </header>
+
+  <main class="page-wrap">
+    <section class="hero-box">
+      <h2>{{ lise.ad }}</h2>
+      <p>{{ lise.tur }} • Mevcut Süreç Projeksiyonu: <strong>{{ lise.durum_etiketi }}</strong></p>
+    </section>
+
+    <section class="panel-card">
+      <h3>Okul &amp; Yerleşim Profili</h3>
+      <div class="grid-3">
+        <div class="detay-kutu">
+          <div class="detay-etiket">Ortalama / Taban Puan</div>
+          <div class="detay-deger">{{ lise.ortalama_puan }}</div>
+        </div>
+        <div class="detay-kutu">
+          <div class="detay-etiket">Yerleşim Dilimi</div>
+          <div class="detay-deger">%{{ lise.yerlesim_dilimi }}</div>
+        </div>
+        <div class="detay-kutu">
+          <div class="detay-etiket">Öğrenci Sayısı</div>
+          <div class="detay-deger">{{ lise.ogrenci_sayisi }} Öğrenci</div>
+        </div>
+      </div>
+
+      <div class="section-subhead">Hangi Branş Ağırlıklı?</div>
+      <p style="font-size: 0.95rem; color: #1E293B; line-height: 1.6;">
+        {{ lise.agirlikli_brans }}
+        {% if lise.hazirlik_dili %} — <strong>Dil / Hazırlık:</strong> {{ lise.hazirlik_dili }}{% endif %}
+      </p>
+
+      <div class="section-subhead">Bir Günü Nasıl Geçiyor?</div>
+      <p style="font-size: 0.95rem; color: #1E293B; line-height: 1.6;">{{ lise.gun_akisi }}</p>
+
+      {% if lise.kulup_proje %}
+      <div class="section-subhead">Kulüpler, Projeler &amp; Akademik Ortam</div>
+      <p style="font-size: 0.95rem; color: #1E293B; line-height: 1.6;">{{ lise.kulup_proje }}</p>
+      {% endif %}
+
+      {% if lise.kimler_icin_uygun %}
+      <div class="section-subhead">Hangi Öğrenci Profili İçin Uygun?</div>
+      <p style="font-size: 0.95rem; color: #1E293B; line-height: 1.6;">{{ lise.kimler_icin_uygun }}</p>
+      {% endif %}
+
+      <div class="rota-uyari {{ 'alternatif' if projeksiyon.alternatif_rota.aktif else '' }}" style="margin-top: 1.25rem;">
+        <strong>Gelişim &amp; Eksik Tamamlama Projeksiyonu:</strong> {{ lise.projeksiyon_notu }}
+      </div>
+    </section>
+
+    <section class="panel-card">
+      <div class="nav-actions">
+        <a href="/lise-secimi?ogrenci_id={{ ogrenci_id }}" class="btn-nav-primary">← Tüm Nitelikli Liseler</a>
+        <a href="/skill-gaps?ogrenci_id={{ ogrenci_id }}" class="btn-nav-secondary">AI Eksik Tamamlama &amp; Skill Gaps</a>
+        <a href="/ders_programi?ogrenci_id={{ ogrenci_id }}" class="btn-nav-secondary">Ders Programı</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="test-footer">
+    Kariyer &amp; Sınav Planlama Platformu • İstanbul Lise Detay &amp; Hedef Projeksiyonu
+  </footer>
 </body>
 </html>

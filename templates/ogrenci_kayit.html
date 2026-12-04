@@ -5,36 +5,102 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Öğrenci Kayıt</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/exam_score.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/ogrenci_kayit.css') }}" />
 </head>
-<body>
+<body class="kampus-bg">
   <header class="test-header">
     <div class="header-content">
       <h1>Öğrenci Kayıt Ekranı</h1>
     </div>
-    <a href="/exam_score" class="back-link">Deneme Girişine Geç →</a>
+    <a href="/exam_score" class="to_back-link">Deneme Girişine Geç →</a>
   </header>
 
   <main class="page-wrap">
     <section class="panel-card">
-      <h3>Yeni Öğrenci Ekle</h3>
+      <h3>Yeni Öğrenci Ekle / Kayıtlı Öğrenci Girişi</h3>
+
       {% if mesaj %}
         <div class="msg-box">{{ mesaj }}</div>
       {% endif %}
 
-      <form method="POST" action="/ogrenci-kayit">
+      <form id="ogrenci_formu" method="POST" action="/ogrenci_kayit">
+        <input type="hidden" id="islem_modu" name="islem_modu" value="kayit" />
+
         <div class="grid-2">
           <div class="field-group">
             <label for="ad">Ad</label>
-            <input id="ad" name="ad" type="text" placeholder="Örn: Ahmet" required />
+            <input id="ad" name="ad" type="text" placeholder="Örn: Ahmet" />
           </div>
+
           <div class="field-group">
             <label for="soyad">Soyad</label>
-            <input id="soyad" name="soyad" type="text" placeholder="Örn: Yılmaz" required />
+            <input id="soyad" name="soyad" type="text" placeholder="Örn: Yılmaz" />
           </div>
         </div>
-        <button type="submit" class="btn-indigo">Öğrenciyi Kaydet</button>
+
+        <div class="field-group">
+          <label for="tc_kimlik">TC Kimlik No</label>
+          <input
+            id="tc_kimlik"
+            name="tc_kimlik"
+            type="text"
+            inputmode="numeric"
+            maxlength="11"
+            pattern="[0-9]{11}"
+            placeholder="11 haneli TC Kimlik No"
+            required
+          />
+        </div>
+
+        <button
+          type="submit"
+          id="btn_kaydet"
+          class="btn-indigo"
+          onclick="document.getElementById('islem_modu').value='kayit'"
+        >
+          Öğrenciyi Kaydet
+        </button>
+
+        <button
+          type="submit"
+          id="btn_giris"
+          class="btn-nav-secondary"
+          style="margin-top: 10px; width: 100%;"
+          onclick="document.getElementById('islem_modu').value='giris'"
+        >
+          Kayıtlı Öğrenci Girişi
+        </button>
       </form>
     </section>
   </main>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const form = document.getElementById("ogrenci_formu");
+      const moduInput = document.getElementById("islem_modu");
+      const tcInput = document.getElementById("tc_kimlik");
+      const adInput = document.getElementById("ad");
+      const soyadInput = document.getElementById("soyad");
+
+      if (!form || !moduInput || !tcInput) return;
+
+      form.addEventListener("submit", (e) => {
+        const tc = tcInput.value.trim();
+        if (!/^\d{11}$/.test(tc)) {
+          e.preventDefault();
+          alert("Lütfen 11 haneli geçerli bir TC Kimlik No girin.");
+          tcInput.focus();
+          return;
+        }
+
+        if (moduInput.value === "kayit") {
+          if (!adInput.value.trim() || !soyadInput.value.trim()) {
+            e.preventDefault();
+            alert("Yeni kayıt için Ad ve Soyad alanlarını doldurun.");
+          }
+        }
+      });
+    });
+  </script>
 </body>
 </html>

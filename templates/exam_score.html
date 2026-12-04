@@ -3,136 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Deneme Sonuçları (YKS & LGS)</title>
-  {% set css_yolu = 'css/exam_scores.css' %}
-  <link rel="stylesheet" href="{{ url_for('static', filename=css_yolu) }}" />
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      background: linear-gradient(135deg, #F8FAFC 0%, #EEF2FF 100%);
-      color: #1E293B;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .test-header {
-      background: #FFFFFF;
-      padding: 1.25rem 2.5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #E2E8F0;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
-    }
-    .header-content { display: flex; align-items: center; gap: 1rem; }
-    .header-content h1 { font-size: 1.15rem; font-weight: 700; color: #312E81; }
-    .badge-pill {
-      background: #EEF2FF;
-      color: #4F46E5;
-      padding: 0.35rem 0.85rem;
-      border-radius: 2rem;
-      font-size: 0.8rem;
-      font-weight: 600;
-    }
-    .back-link { color: #4F46E5; text-decoration: none; font-weight: 600; font-size: 0.9rem; }
-    .back-link:hover { color: #3730A3; }
-    .page-wrap { max-width: 60rem; margin: 2.25rem auto; padding: 0 1.5rem; width: 100%; }
-    .hero-box { text-align: center; margin-bottom: 2rem; }
-    .hero-box h2 { font-size: 1.85rem; font-weight: 800; color: #1E293B; margin-bottom: 0.4rem; }
-    .hero-box p { color: #64748B; font-size: 0.98rem; }
-    .panel-card {
-      background: #FFFFFF;
-      padding: 2rem;
-      border-radius: 1.25rem;
-      box-shadow: 0 4px 20px -2px rgba(79, 70, 229, 0.06);
-      border: 1px solid #E2E8F0;
-      margin-bottom: 1.75rem;
-    }
-    .panel-card h3 { font-size: 1.15rem; font-weight: 700; color: #0F172A; margin-bottom: 1.1rem; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1rem; }
-    .field-group { margin-top: 0.9rem; }
-    .field-group label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: #334155;
-      margin-bottom: 0.4rem;
-    }
-    .field-group input,
-    .field-group select {
-      width: 100%;
-      padding: 0.8rem 1rem;
-      background: #F8FAFC;
-      border: 2px solid #E2E8F0;
-      border-radius: 0.75rem;
-      font-size: 0.95rem;
-      color: #1E293B;
-      transition: all 0.2s ease;
-    }
-    .field-group input:focus,
-    .field-group select:focus {
-      outline: none;
-      background: #FFFFFF;
-      border-color: #4F46E5;
-    }
-    .btn-indigo {
-      margin-top: 1.4rem;
-      width: 100%;
-      background: linear-gradient(135deg, #4F46E5 0%, #6366F1 100%);
-      color: #FFFFFF;
-      font-weight: 600;
-      padding: 0.95rem 1.75rem;
-      border-radius: 0.85rem;
-      border: none;
-      cursor: pointer;
-      font-size: 1rem;
-      box-shadow: 0 10px 25px -5px rgba(79, 70, 229, 0.35);
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-    .btn-indigo:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 15px 30px -5px rgba(79, 70, 229, 0.45);
-    }
-    .msg-box {
-      background: #ECFDF5;
-      border: 1px solid #A7F3D0;
-      color: #065F46;
-      padding: 0.85rem 1.1rem;
-      border-radius: 0.75rem;
-      font-weight: 600;
-      font-size: 0.9rem;
-      margin-bottom: 1rem;
-    }
-    table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; }
-    th, td { padding: 0.85rem 0.75rem; text-align: left; border-bottom: 1px solid #E2E8F0; font-size: 0.9rem; }
-    th { color: #475569; font-weight: 700; background: #F8FAFC; }
-    .tag-yks { background: #EEF2FF; color: #4F46E5; padding: 0.25rem 0.65rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
-    .tag-lgs { background: #FEF3C7; color: #92400E; padding: 0.25rem 0.65rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
-    .nav-actions { display: flex; flex-wrap: wrap; gap: 0.85rem; justify-content: center; margin-top: 0.5rem; }
-    .btn-nav-primary {
-      background: #4F46E5; color: #FFFFFF; padding: 0.8rem 1.4rem; border-radius: 0.75rem;
-      text-decoration: none; font-weight: 600; font-size: 0.92rem; transition: background 0.2s;
-    }
-    .btn-nav-primary:hover { background: #4338CA; }
-    .btn-nav-secondary {
-      background: #EEF2FF; color: #4338CA; padding: 0.8rem 1.4rem; border-radius: 0.75rem;
-      text-decoration: none; font-weight: 600; font-size: 0.92rem; border: 1px solid #C7D2FE; transition: all 0.2s;
-    }
-    .btn-nav-secondary:hover { background: #E0E7FF; }
-    .test-footer {
-      background: #FFFFFF; border-top: 1px solid #E2E8F0; padding: 1.25rem;
-      text-align: center; font-size: 0.8rem; color: #94A3B8;
-    }
-  </style>
+  <title>Deneme Sonuçları (YKS &amp; LGS)</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/exam_score.css') }}" />
 </head>
 <body>
   <header class="test-header">
     <div class="header-content">
       <h1>Kariyer &amp; Sınav Planlama Platformu</h1>
-      <span class="badge-pill">Öğrenci ID: {{ ogrenci_id or 1 }}</span>
     </div>
     <a href="/" class="back-link">Ana Sayfa →</a>
   </header>
@@ -140,7 +17,7 @@
   <main class="page-wrap">
     <section class="hero-box">
       <h2>Deneme Sonucu Girişi (YKS &amp; LGS)</h2>
-      <p>Deneme puanını, netlerini ve zorlandığın dersleri kaydet; potansiyel ve eksik analizine temel oluştur.</p>
+      <p>Ders bazlı Doğru ve Yanlış sayılarını gir; ders netleri, puan ve Total Net otomatik hesaplansın.</p>
     </section>
 
     <section class="panel-card">
@@ -148,16 +25,47 @@
       {% if mesaj %}
         <div class="msg-box">{{ mesaj }}</div>
       {% endif %}
-      <form method="POST" action="/exam-scores">
-        <input type="hidden" name="ogrenci_id" value="{{ ogrenci_id or 1 }}" />
+
+      <form id="deneme_formu" method="POST" action="/exam_score?ogrenci_id={{ ogrenci_id or 1 }}">
+        <input type="hidden" id="lgs_net" name="lgs_net" value="" />
+        <input type="hidden" id="ogrenci_id" name="ogrenci_id" value="{{ ogrenci_id }}"/>
 
         <div class="grid-2">
           <div class="field-group">
+            <label for="ogrenci_ad_soyad">Öğrenci Ad Soyad</label>
+            <input
+              id="ogrenci_ad_soyad"
+              name="ogrenci_ad_soyad"
+              type="text"
+              list="kayitli_ogrenciler"
+              value="{{ secili_ad_soyad or '' }}"
+              placeholder="Örn: Ahmet Yılmaz"
+              required
+            />
+            {% if ogrenciler %}
+              <datalist id="kayitli_ogrenciler">
+                {% for ogr in ogrenciler %}
+                  <option value="{{ ((ogr.ad or '') ~ ' ' ~ (ogr.soyad or ''))|trim }}"></option>
+                {% endfor %}
+              </datalist>
+            {% endif %}
+          </div>
+
+          <div class="field-group">
             <label for="sinav_turu">Sınav Türü</label>
-            <select id="sinav_turu" name="sinav_turu" onchange="alanlariGuncelle()">
-              <option value="YKS">YKS (TYT / AYT)</option>
-              <option value="LGS">LGS (8. Sınıf)</option>
+            <select id="sinav_turu" name="sinav_turu">
+              <option value="TYT">TYT (1. Oturum)</option>
+                <option value="AYT">AYT (2. Oturum)</option>
+                <option value="YKS" selected>YKS (TYT + AYT Birlikte)</option>
+                <option value="LGS">LGS (8. Sınıf)</option>
             </select>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field-group">
+            <label for="deneme_adi">Deneme Adı</label>
+            <input id="deneme_adi" name="deneme_adi" type="text" placeholder="Örn: Türkiye Geneli Deneme - 1" required />
           </div>
           <div class="field-group">
             <label for="exam_year">Sınav Yılı</label>
@@ -165,39 +73,104 @@
           </div>
         </div>
 
-        <div class="field-group">
-          <label for="deneme_adi">Deneme Adı</label>
-          <input id="deneme_adi" name="deneme_adi" type="text" placeholder="Örn: Türkiye Geneli Deneme - 1" required />
-        </div>
-
         <div id="yks_bolumu">
-          <div class="grid-3">
-            <div class="field-group">
-              <label for="tyt_net">TYT Neti</label>
-              <input id="tyt_net" name="tyt_net" type="number" step="0.25" placeholder="Örn: 72.5" />
+          <div class="oturum-baslik">1. Oturum — TYT Dersleri (4 Yanlış 1 Doğruyu Götürür)</div>
+          <div id="tyt_dersler_grid" class="ders-grid">
+            {% for ders_adi, prefix in [
+              ('Türkçe', 'tyt_turkce'),
+              ('Matematik', 'tyt_mat'),
+              ('Tarih', 'tyt_tarih'),
+              ('Coğrafya', 'tyt_cografya'),
+              ('Felsefe', 'tyt_felsefe'),
+              ('Din Kültürü', 'tyt_din'),
+              ('Fizik', 'tyt_fizik'),
+              ('Kimya', 'tyt_kimya'),
+              ('Biyoloji', 'tyt_biyoloji')
+            ] %}
+            <div class="ders-kutu">
+              <div class="ders-baslik">
+                <span>{{ ders_adi }}</span>
+                <span class="ders-net-badge" id="net_{{ prefix }}">Net: 0.00</span>
+              </div>
+              <div class="dy-row">
+                <div class="dy-field">
+                  <label for="{{ prefix }}_d">Doğru</label>
+                  <input id="{{ prefix }}_d" name="{{ prefix }}_d" type="number" step="0.5" min="0" placeholder="0" />
+                </div>
+                <div class="dy-field">
+                  <label for="{{ prefix }}_y">Yanlış</label>
+                  <input id="{{ prefix }}_y" name="{{ prefix }}_y" type="number" step="0.5" min="0" placeholder="0" />
+                </div>
+              </div>
             </div>
+            {% endfor %}
+          </div>
+
+          <div class="grid-2" style="margin-top: 16px;">
             <div class="field-group">
-              <label for="ayt_net">AYT Neti</label>
-              <input id="ayt_net" name="ayt_net" type="number" step="0.25" placeholder="Örn: 48.0" />
+              <label for="ayt_alan">2. Oturum — AYT Alanı</label>
+              <select id="ayt_alan" name="ayt_alan">
+                <option value="SAY">Sayısal (SAY)</option>
+                <option value="EA">Eşit Ağırlık (EA)</option>
+                <option value="SÖZ">Sözel (SÖZ)</option>
+              </select>
             </div>
             <div class="field-group">
               <label for="obp_puani">OBP Puanı (50-100)</label>
               <input id="obp_puani" name="obp_puani" type="number" step="0.01" placeholder="Örn: 88.50" />
             </div>
           </div>
+
+          <div class="oturum-baslik">2. Oturum — AYT Dersleri (4 Yanlış 1 Doğruyu Götürür)</div>
+          <div id="ayt_dersler_grid" class="ders-grid"></div>
         </div>
 
-        <div id="lgs_bolumu" style="display: none;">
+        <div id="lgs_bolumu" class="hidden-block">
+          <div class="section-subhead">LGS Dersleri (Doğru / Yanlış — 3 Yanlış 1 Doğruyu Götürür)</div>
+          <div class="ders-grid">
+            {% for ders_adi, prefix in [
+              ('Türkçe', 'lgs_turkce'),
+              ('Matematik', 'lgs_mat'),
+              ('Fen Bilimleri', 'lgs_fen'),
+              ('T.C. İnkılap Tarihi', 'lgs_inkilap'),
+              ('Din Kültürü', 'lgs_din'),
+              ('Yabancı Dil', 'lgs_yabanci')
+            ] %}
+            <div class="ders-kutu">
+              <div class="ders-baslik">
+                <span>{{ ders_adi }}</span>
+                <span class="ders-net-badge" id="net_{{ prefix }}">Net: 0.00</span>
+              </div>
+              <div class="dy-row">
+                <div class="dy-field">
+                  <label for="{{ prefix }}_d">Doğru</label>
+                  <input id="{{ prefix }}_d" name="{{ prefix }}_d" type="number" step="0.5" min="0" placeholder="0" />
+                </div>
+                <div class="dy-field">
+                  <label for="{{ prefix }}_y">Yanlış</label>
+                  <input id="{{ prefix }}_y" name="{{ prefix }}_y" type="number" step="0.5" min="0" placeholder="0" />
+                </div>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+
           <div class="grid-2">
             <div class="field-group">
-              <label for="lgs_puani">LGS Puanı (100 - 500)</label>
-              <input id="lgs_puani" name="lgs_puani" type="number" step="0.01" placeholder="Örn: 425.60" />
+              <label for="lgs_puani">LGS Puanı (Boş Bırakılırsa Netten Hesaplanır)</label>
+              <input id="lgs_puani" name="lgs_puani" type="number" step="0.01" placeholder="Otomatik Puan" />
             </div>
             <div class="field-group">
               <label for="yuzdelik_dilim">Yüzdelik Dilim (%)</label>
               <input id="yuzdelik_dilim" name="yuzdelik_dilim" type="number" step="0.01" placeholder="Örn: 4.85" />
             </div>
           </div>
+        </div>
+
+        <div class="ozet-serit">
+          <span id="ozet_bolum_1">TYT Net: 0.00</span>
+          <span id="ozet_bolum_2">AYT Net: 0.00</span>
+          <span id="ozet_total">Total Net: 0.00</span>
         </div>
 
         <div class="field-group">
@@ -211,55 +184,452 @@
 
     <section class="panel-card">
       <h3>Kayıtlı Deneme Geçmişi</h3>
-      <table>
-        <thead>
-          <tr>
-            <th>Tür</th>
-            <th>Deneme Adı</th>
-            <th>Sonuç Detayı</th>
-            <th>Eksik Dersler</th>
-          </tr>
-        </thead>
-        <tbody>
-          {% for d in denemeler %}
-          <tr>
-            <td><span class="{{ 'tag-yks' if d[0] == 'YKS' else 'tag-lgs' }}">{{ d[0] }}</span></td>
-            <td>{{ d[1] }}</td>
-            <td>
-              {% if d[0] == 'YKS' %}
-                TYT: <strong>{{ d[2] or 0 }}</strong> | AYT: <strong>{{ d[3] or 0 }}</strong> | Yerleştirme: <strong>{{ d[4] or '-' }}</strong>
-              {% else %}
-                Puan: <strong>{{ d[5] or 0 }}</strong> | Dilim: <strong>%{{ d[6] or '-' }}</strong>
-              {% endif %}
-            </td>
-            <td>{{ d[7] or '-' }}</td>
-          </tr>
-          {% else %}
-          <tr><td colspan="4">Henüz deneme kaydı eklenmemiş.</td></tr>
-          {% endfor %}
-        </tbody>
-      </table>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tür</th>
+              <th>Deneme Adı</th>
+              <th>Sonuç Detayı</th>
+              <th>Total Net</th>
+              <th>Eksik Dersler</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for d in denemeler %}
+            <tr>
+              <td><span class="{{ 'tag-yks' if d[0] == 'YKS' else 'tag-lgs' }}">{{ d[0] }}</span></td>
+              <td>{{ d[1] }}</td>
+              <td>
+                {% if d[0] == 'YKS' %}
+                  TYT: <strong>{{ d[2] if d[2] is not none else 0 }}</strong> |
+                  AYT: <strong>{{ d[3] if d[3] is not none else 0 }}</strong> |
+                  Yerleştirme: <strong>{{ d[4] or '-' }}</strong>
+                {% else %}
+                  Net: <strong>{{ d[5] if d[5] is not none else 0 }}</strong> |
+                  Puan: <strong>{{ d[4] if d[4] is not none else '-' }}</strong> |
+                  Dilim: <strong>%{{ d[6] or '-' }}</strong>
+                {% endif %}
+              </td>
+              <td><strong>{{ d[8] if d|length > 8 and d[8] is not none else '-' }}</strong></td>
+              <td>{{ d[7] or '-' }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5">Henüz deneme kaydı eklenmemiş.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <section class="panel-card">
       <div class="nav-actions">
-        <a href="/test?ogrenci_id={{ ogrenci_id or 1 }}" class="btn-nav-primary">Teste Geç →</a>
-        <a href="/" class="btn-nav-secondary">Ana Sayfa</a>
+        <a id="btn_yks_test" href="/test?ogrenci_id={{ ogrenci_id or 1 }}" class="btn-nav-primary">YKS: Meslek Testine Geç →</a>
+        <a id="btn_lgs_lise" href="/lise-secimi?ogrenci_id={{ ogrenci_id or 1 }}" class="btn-nav-primary btn-disabled">LGS: Lise Seçimine Geç →</a>
+
+        {% set ns = namespace(puan=none) %}
+        {% if projeksiyon is mapping and projeksiyon.lgs_puan is not none and projeksiyon.lgs_puan != '' %}
+          {% set ns.puan = projeksiyon.lgs_puan %}
+        {% elif son_deneme is mapping and (son_deneme.lgs_puan is not none or son_deneme.calculated_placement_score is not none) %}
+          {% set ns.puan = son_deneme.lgs_puan if son_deneme.lgs_puan is not none else son_deneme.calculated_placement_score %}
+        {% elif denemeler %}
+          {% for item in denemeler %}
+            {% if ns.puan is none and item is sequence and item is not string and item|length > 4 and item[0] == 'LGS' and item[4] is not none and item[4] != '' %}
+              {% set ns.puan = item[4] %}
+            {% endif %}
+          {% endfor %}
+        {% endif %}
+
+        {% if ns.puan is not none and ns.puan != '' and (ns.puan | float) >= 250 and (ns.puan | float) <= 400 %}
+          <a href="/obp-liseler?ogrenci_id={{ ogrenci_id or 1 }}" class="btn-nav-primary">
+            Puanın 250–400 Bandında ({{ ns.puan }}) • OBP'ye Yönlendir →
+          </a>
+        {% endif %}
+
+        <a href="/skill-gaps?ogrenci_id={{ ogrenci_id or 1 }}" class="btn-nav-secondary">AI Eksik Tamamlama &amp; Skill Gaps</a>
         <a href="/ders_programi?ogrenci_id={{ ogrenci_id or 1 }}" class="btn-nav-secondary">Ders Programı</a>
       </div>
     </section>
   </main>
 
   <footer class="test-footer">
-    Kariyer &amp; Sınav Planlama Platformu • YKS &amp; LGS Deneme Takibi
+    Kariyer &amp; Sınav Planlama Platformu • Ders Bazlı D/Y ve Total Net Takibi
   </footer>
 
   <script>
-    function alanlariGuncelle() {
-      const tur = document.getElementById('sinav_turu').value;
-      document.getElementById('yks_bolumu').style.display = (tur === 'YKS') ? 'block' : 'none';
-      document.getElementById('lgs_bolumu').style.display = (tur === 'LGS') ? 'block' : 'none';
+    const YKS_TYT_PREFIX = [
+      'tyt_turkce', 'tyt_mat', 'tyt_tarih', 'tyt_cografya', 'tyt_felsefe',
+      'tyt_din', 'tyt_sec_felsefe', 'tyt_fizik', 'tyt_kimya', 'tyt_biyoloji'
+    ];
+
+    const AYT_ALAN_DERSLERI = {
+      "SAY": [
+        { baslik: 'AYT Matematik', prefix: 'ayt_mat' },
+        { baslik: 'AYT Fizik', prefix: 'ayt_fizik' },
+        { baslik: 'AYT Kimya', prefix: 'ayt_kimya' },
+        { baslik: 'AYT Biyoloji', prefix: 'ayt_biyoloji' }
+      ],
+      "EA": [
+        { baslik: 'AYT Matematik', prefix: 'ayt_mat' },
+        { baslik: 'Türk Dili ve Edebiyatı', prefix: 'ayt_edebiyat' },
+        { baslik: 'Tarih', prefix: 'ayt_tarih' },
+        { baslik: 'Coğrafya', prefix: 'ayt_cografya' }
+      ],
+      "SÖZ": [
+        { baslik: 'Türk Dili ve Edebiyatı', prefix: 'ayt_edebiyat' },
+        { baslik: 'Tarih', prefix: 'ayt_tarih' },
+        { baslik: 'Coğrafya', prefix: 'ayt_cografya' },
+        { baslik: 'Felsefe', prefix: 'ayt_felsefe' },
+        { baslik: 'Din Kültürü ve Ahlak Bilgisi', prefix: 'ayt_din' }
+      ]
+    };
+
+    const AYT_ALAN_KATSAYILARI = {
+      SAY: {
+        ayt_mat: 3.10,
+        ayt_fizik: 2.85,
+        ayt_kimya: 2.80,
+        ayt_biyoloji: 2.80
+      },
+      EA: {
+        ayt_mat: 3.00,
+        ayt_edebiyat: 3.00,
+        ayt_tarih1: 2.60,
+        ayt_cografya1: 2.50
+      },
+      SOZ: {
+        ayt_edebiyat: 3.00,
+        ayt_tarih1: 2.65,
+        ayt_cografya1: 2.55,
+        ayt_tarih2: 2.75,
+        ayt_cografya2: 2.65,
+        ayt_felsefe: 2.60,
+        ayt_din: 2.50
+      }
+    };
+
+    let aktifAytPrefix = AYT_ALAN_DERSLERI.SAY.map(d => d.prefix);
+
+    const LGS_PREFIX = ['lgs_turkce', 'lgs_mat', 'lgs_fen', 'lgs_inkilap', 'lgs_din', 'lgs_yabanci'];
+
+    const LGS_DERS_KATSAYILARI = {
+      lgs_mat: 4.7494,
+      lgs_fen: 3.9793,
+      lgs_turkce: 4.212,
+      lgs_inkilap: 1.7737,
+      lgs_din: 2.1308,
+      lgs_yabanci: 1.5377
+    };
+
+    const LGS_DERS_SORU_SAYILARI = {
+      lgs_mat: 20,
+      lgs_fen: 20,
+      lgs_turkce: 20,
+      lgs_inkilap: 10,
+      lgs_din: 10,
+      lgs_yabanci: 10
+    };
+
+    function aytAlanDersleriniOlustur() {
+      const alanEl = document.getElementById('ayt_alan');
+      const gridEl = document.getElementById('ayt_dersler_grid');
+      if (!gridEl) return;
+
+      const alan = alanEl ? alanEl.value : 'SAY';
+      const dersler = AYT_ALAN_DERSLERI[alan] || AYT_ALAN_DERSLERI.SAY;
+      aktifAytPrefix = dersler.map(d => d.prefix);
+
+      gridEl.innerHTML = dersler.map(d => `
+        <div class="ders-kutu">
+          <div class="ders-baslik">
+            <span>${d.baslik}</span>
+            <span class="ders-net-badge" id="net_${d.prefix}">Net: 0.00</span>
+          </div>
+          <div class="dy-row">
+            <div class="dy-field">
+              <label for="${d.prefix}_d">Doğru</label>
+              <input id="${d.prefix}_d" name="${d.prefix}_d" type="number" step="0.5" min="0" placeholder="0" />
+            </div>
+            <div class="dy-field">
+              <label for="${d.prefix}_y">Yanlış</label>
+              <input id="${d.prefix}_y" name="${d.prefix}_y" type="number" step="0.5" min="0" placeholder="0" />
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      netleriHesapla();
     }
+
+    function alanlariGuncelle() {
+  const selectEl = document.getElementById('sinav_turu');
+  const tur = ((selectEl ? selectEl.value : 'YKS') || 'YKS').trim().toUpperCase();
+  const yksBolum = document.getElementById('yks_bolumu');
+  const tytGrid = document.getElementById('tyt_dersler_grid');
+  const tytBaslik = tytGrid ? tytGrid.previousElementSibling : null;
+  const aytGrid = document.getElementById('ayt_dersler_grid');
+  const aytBaslik = aytGrid ? aytGrid.previousElementSibling : null;
+  const aytAlanSatiri = aytBaslik ? aytBaslik.previousElementSibling : null;
+  const lgsBolum = document.getElementById('lgs_bolumu');
+  const btnYks = document.getElementById('btn_yks_test');
+  const btnLgs = document.getElementById('btn_lgs_lise');
+
+  if (tur === 'LGS') {
+    if (yksBolum) {
+      yksBolum.classList.add('hidden-block');
+      yksBolum.style.display = 'none';
+    }
+    if (lgsBolum) {
+      lgsBolum.classList.remove('hidden-block');
+      lgsBolum.style.display = 'block';
+    }
+    if (btnLgs) btnLgs.classList.remove('btn-disabled');
+    if (btnYks) btnYks.classList.add('btn-disabled');
+  } else {
+    if (yksBolum) {
+      yksBolum.classList.remove('hidden-block');
+      yksBolum.style.display = 'block';
+    }
+    if (lgsBolum) {
+      lgsBolum.classList.add('hidden-block');
+      lgsBolum.style.display = 'none';
+    }
+    if (btnYks) btnYks.classList.remove('btn-disabled');
+    if (btnLgs) btnLgs.classList.add('btn-disabled');
+
+    const tytGoster = (tur === 'TYT' || tur === 'YKS');
+    const aytGoster = (tur === 'AYT' || tur === 'YKS');
+
+    if (tytGrid) tytGrid.style.display = tytGoster ? '' : 'none';
+    if (tytBaslik) tytBaslik.style.display = tytGoster ? '' : 'none';
+
+    if (aytAlanSatiri) aytAlanSatiri.style.display = aytGoster ? '' : 'none';
+    if (aytBaslik) aytBaslik.style.display = aytGoster ? '' : 'none';
+    if (aytGrid) aytGrid.style.display = aytGoster ? '' : 'none';
+
+    if (aytGoster && typeof aytAlanDersleriniOlustur === 'function') {
+      aytAlanDersleriniOlustur();
+    }
+  }
+
+  netleriHesapla();
+}
+
+    function tekDersNet(prefix, bolen) {
+      const d = parseFloat(document.getElementById(prefix + '_d')?.value || 0) || 0;
+      const y = parseFloat(document.getElementById(prefix + '_y')?.value || 0) || 0;
+      const net = Number((d - (y / bolen)).toFixed(2));
+      const badge = document.getElementById('net_' + prefix);
+      if (badge) {
+        badge.textContent = 'Net: ' + net.toFixed(2);
+      }
+      return net;
+    }
+
+    function lgsDersBazliHesapla(dersNetleri, katsayilar = {}, soruSayilari = {}, options = {}) {
+      const bazPuan = Number(options.bazPuan ?? 100.0);
+      const puanCarpan = Number(options.puanCarpan ?? 400.0);
+      const kalibrasyonUssu = Number(options.kalibrasyonUssu ?? 0.77);
+
+      let maxAgirlik = 0.0;
+      let agirlikliNet = 0.0;
+
+      Object.keys(katsayilar).forEach(kod => {
+        const katsayi = Number(katsayilar[kod] || 0);
+        const soru = Number(soruSayilari[kod] || 0);
+        const net = Math.max(0, parseFloat((dersNetleri && dersNetleri[kod]) || 0) || 0);
+
+        agirlikliNet += net * katsayi;
+      });
+      katsayi_top += katsayi
+
+      const oran = katsayiTop > 0 ? Math.max(0.0, Math.min(1, agirlikliNet / katsayi_top)) : 0.0;
+
+      const kalibreOran = Math.pow(oran, kalibrasyonUssu);
+      const puan = Number(Math.max(100.0,Math.min(500.0,bazPuan + kalibreOran * puanCarpan)).toFixed(2));
+      const dilim = Number((Math.max(0.1, Math.min(99.0, 100.0 - kalibreOran * 99.5))).toFixed(2));
+
+      return { puan, dilim };
+    }
+
+    function netleriHesapla() {
+  const selectEl = document.getElementById('sinav_turu');
+  const tur = ((selectEl ? selectEl.value : 'YKS') || 'YKS').trim().toUpperCase();
+  const bolen = (tur === 'LGS') ? 3.0 : 4.0;
+
+  const lgsNetHidden = document.getElementById('lgs_net');
+  const puanInput = document.getElementById('lgs_puani') || document.querySelector('[name="lgs_puani"]');
+  const dilimInput = document.getElementById('yuzdelik_dilim') || document.querySelector('[name="yuzdelik_dilim"]');
+  const ozetBar = document.getElementById('ozet_bar') || document.querySelector('.ozet-bar, .summary-bar');
+
+  if (tur === 'LGS') {
+    const lgsDersNetleri = {};
+    let lgsToplamNet = 0;
+
+    LGS_PREFIX.forEach(prefix => {
+      const net = Number(tekDersNet(prefix, bolen) || 0);
+      lgsDersNetleri[prefix] = net;
+      lgsToplamNet += net;
+    });
+
+    lgsToplamNet = Number(lgsToplamNet.toFixed(2));
+    if (lgsNetHidden) {
+      lgsNetHidden.value = lgsToplamNet;
+    }
+
+    const { puan, dilim } = lgsDersBazliHesapla(
+      lgsDersNetleri,
+      LGS_DERS_KATSAYILARI,
+      LGS_DERS_SORU_SAYILARI
+    );
+
+    const puanStr = lgsToplamNet > 0 ? Number(puan).toFixed(2) : '';
+    const dilimStr = lgsToplamNet > 0 ? Number(dilim).toFixed(2) : '';
+
+    if (puanInput && puanInput.dataset.manualEdited !== '1') {
+      puanInput.value = puanStr;
+    }
+    if (dilimInput && dilimInput.dataset.manualEdited !== '1') {
+      dilimInput.value = dilimStr;
+    }
+
+    if (ozetBar) {
+      ozetBar.innerHTML = `
+        <span><strong>LGS Toplam Net:</strong> ${lgsToplamNet.toFixed(2)}</span>
+        <span><strong>Tahmini LGS Puanı:</strong> ${lgsToplamNet > 0 ? Number(puan).toFixed(2) : '0.00'}</span>
+        <span><strong>Yüzdelik Dilim:</strong> %${lgsToplamNet > 0 ? Number(dilim).toFixed(2) : '0.00'}</span>
+      `;
+    }
+
+    const b1 = document.getElementById('ozet_bolum_1');
+    const b2 = document.getElementById('ozet_bolum_2');
+    const tot = document.getElementById('ozet_total');
+    if (b1) b1.textContent = 'LGS Net: ' + lgsToplamNet.toFixed(2);
+    if (b2) {
+      b2.textContent =
+        'Tahmini LGS Puanı: ' + (lgsToplamNet > 0 ? Number(puan).toFixed(2) : '0.00') +
+        ' | Yüzdelik Dilim: %' + (lgsToplamNet > 0 ? Number(dilim).toFixed(2) : '0.00');
+    }
+    if (tot) tot.textContent = 'Total Net: ' + lgsToplamNet.toFixed(2);
+    return;
+  }
+
+  const tytDahil = (tur === 'TYT' || tur === 'YKS');
+  const aytDahil = (tur === 'AYT' || tur === 'YKS');
+  const aytAlan = document.getElementById('ayt_alan')?.value || 'SAY';
+  const alanKatsayilari = AYT_ALAN_KATSAYILARI[aytAlan] || AYT_ALAN_KATSAYILARI.SAY;
+
+  let tytNet = 0;
+  let aytNet = 0;
+  let aytAgirlikliPuan = 0;
+
+  if (tytDahil) {
+    YKS_TYT_PREFIX.forEach(p => {
+      tytNet += tekDersNet(p, bolen);
+    });
+  }
+
+  if (aytDahil) {
+    aktifAytPrefix.forEach(p => {
+      const net = tekDersNet(p, bolen);
+      aytNet += net;
+      const katsayi = alanKatsayilari[p] || 2.75;
+      aytAgirlikliPuan += Math.max(0, net) * katsayi;
+    });
+  }
+
+  tytNet = Number(tytNet.toFixed(2));
+  aytNet = Number(aytNet.toFixed(2));
+  const totalNet = Number((tytNet + aytNet).toFixed(2));
+
+  const obp = parseFloat(document.getElementById('obp_puani')?.value || 0) || 0;
+  const obpKatki = obp * 0.6;
+  const tahminiYerlestirme = Number(
+    (100 + (tytDahil ? tytNet * 1.33 : 0) + (aytDahil ? aytAgirlikliPuan : 0) + obpKatki).toFixed(2)
+  );
+
+  const b1 = document.getElementById('ozet_bolum_1');
+  const b2 = document.getElementById('ozet_bolum_2');
+  const tot = document.getElementById('ozet_total');
+  if (b1) b1.textContent = 'TYT Net: ' + tytNet.toFixed(2);
+  if (b2) {
+    b2.textContent = `AYT (${aytAlan}) Net: ` + aytNet.toFixed(2) + ' | Tahmini Yerleştirme: ' + tahminiYerlestirme.toFixed(2);
+  }
+  if (tot) tot.textContent = 'Total Net: ' + totalNet.toFixed(2);
+}
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const formEl = document.getElementById('deneme_formu');
+      const selectEl = document.getElementById('sinav_turu');
+      const aytAlanEl = document.getElementById('ayt_alan');
+      const sinavTuru = ((selectEl && selectEl.value) || 'YKS').trim().toUpperCase();
+
+      if (formEl) {
+        formEl.addEventListener('input', netleriHesapla);
+      }
+      if (selectEl) {
+        const turDegisti = () => {
+          const aktifTur = (selectEl.value || 'YKS').trim().toUpperCase();
+          alanlariGuncelle();
+          if (aktifTur !== 'LGS' && typeof aytAlanDersleriniOlustur === 'function') {
+            aytAlanDersleriniOlustur();
+          }
+          netleriHesapla();
+        };
+        selectEl.addEventListener('change', turDegisti);
+        selectEl.addEventListener('input', turDegisti);
+      }
+      if (aytAlanEl) {
+        aytAlanEl.addEventListener('change', () => {
+          const aktifTur = ((selectEl && selectEl.value) || 'YKS').trim().toUpperCase();
+          if (aktifTur !== 'LGS' && typeof aytAlanDersleriniOlustur === 'function') {
+            aytAlanDersleriniOlustur();
+          }
+          netleriHesapla();
+        });
+      }
+
+      ['lgs_puani', 'yuzdelik_dilim'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener('input', () => {
+            el.dataset.manualEdited = el.value.trim() !== '' ? '1' : '';
+            if (el.value.trim() === '') netleriHesapla();
+          });
+        }
+      });
+
+      if (sinavTuru !== 'LGS' && typeof aytAlanDersleriniOlustur === 'function') {
+        aytAlanDersleriniOlustur();
+      }
+      alanlariGuncelle();
+      netleriHesapla();
+    });
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const adSoyad = {{ (secili_ad_soyad or '') | tojson }};
+      if (!adSoyad) return;
+
+      const inputs = Array.from(document.querySelectorAll('input[type="text"]'));
+      const hedef = inputs.find((el) => {
+        const p = (el.getAttribute("placeholder") || "").toLowerCase();
+        const n = (el.getAttribute("name") || "").toLowerCase();
+        const id = (el.getAttribute("id") || "").toLowerCase();
+        return (
+          p.includes("ahmet") ||
+          p.includes("ad soyad") ||
+          n.includes("ad_soyad") ||
+          n.includes("ogrenci") ||
+          id.includes("ad_soyad") ||
+          id.includes("ogrenci")
+        );
+      });
+
+      if (hedef && !hedef.value) {
+        hedef.value = adSoyad;
+      }
+      console.log("DEBUG secili_ad_soyad:", adSoyad, "input val:", hedef ? hedef.value : null);
+    });
   </script>
 </body>
 </html>

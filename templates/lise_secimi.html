@@ -1,10 +1,102 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 <head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>İstanbul Nitelikli Lise Seçimi &amp; Projeksiyon</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/lise_secimi.css') }}" />
 </head>
 <body>
-$END$
+  <header class="test-header">
+    <div class="header-content">
+      <h1>Kariyer &amp; Sınav Planlama Platformu</h1>
+      <span class="badge-pill">İstanbul LGS Lise Seçimi • Öğrenci ID: {{ ogrenci_id }}</span>
+    </div>
+    <a href="/exam_score?ogrenci_id={{ ogrenci_id }}" class="back-link">← Denemelere Dön</a>
+  </header>
+
+  <main class="page-wrap">
+    <section class="hero-box">
+      <h2>İstanbul 400–500 Puan Bandı Nitelikli Liseler</h2>
+      <p>Sınav süreci devam ederken mevcut deneme performansını ve eksiklerini tamamladığında ulaşabileceğin lise bantlarını incele.</p>
+    </section>
+
+    <section class="panel-card">
+      <h3>Mevcut LGS Projeksiyonu &amp; OBP / Yerel Anadolu Durumu</h3>
+      <div class="ozet-serit">
+        <span>Son LGS Neti: {{ son_deneme.lgs_net if son_deneme and son_deneme.lgs_net is not none else '-' }}</span>
+        <span>Tahmini Puan: {{ projeksiyon.lgs_puan if projeksiyon.lgs_puan is not none else '-' }}</span>
+        <span>Yüzdelik Dilim: {{ '%' ~ projeksiyon.yuzdelik_dilim if projeksiyon.yuzdelik_dilim is not none else '-' }}</span>
+        <span>OBP: {{ projeksiyon.obp if projeksiyon.obp is not none else '-' }}</span>
+      </div>
+
+      <div class="rota-uyari {{ 'alternatif' if projeksiyon.alternatif_rota.aktif else '' }}">
+        <strong>{{ projeksiyon.alternatif_rota.baslik }}:</strong>
+        {{ projeksiyon.alternatif_rota.aciklama }}
+      </div>
+
+      <form method="POST" action="/lise-secimi?ogrenci_id={{ ogrenci_id }}" class="grid-2">
+        <div class="field-group">
+          <label for="obp_puani">OBP Puanını Güncelle / Test Et (50–100)</label>
+          <input id="obp_puani" name="obp_puani" type="number" step="0.01" min="50" max="100"
+                 value="{{ projeksiyon.obp if projeksiyon.obp is not none else '' }}"
+                 placeholder="Örn: 91.40" />
+        </div>
+        <div class="field-group">
+          <button type="submit" class="btn-indigo">OBP ile Projeksiyonu Yenile</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel-card">
+      <h3>İstanbul Nitelikli Liseler (40 Okul)</h3>
+      <div class="lise-grid">
+        {% for lise in projeksiyon.liseler %}
+        <article class="lise-kutu">
+          <div>
+            <div class="lise-ust">
+              <span class="lise-sira">#{{ loop.index }}</span>
+              <span class="puan-rozet">{{ lise.ortalama_puan }} Puan • %{{ lise.yerlesim_dilimi }}</span>
+            </div>
+            <h4 class="lise-baslik">
+              <a href="/lise-secimi/{{ lise.slug }}?ogrenci_id={{ ogrenci_id }}" class="lise-link">
+                {{ lise.ad }}
+              </a>
+            </h4>
+            <p class="lise-meta">{{ lise.il }} / {{ lise.ilce }} • {{ lise.tur }}</p>
+            <p class="lise-brans"><strong>Ağırlık:</strong> {{ lise.agirlikli_brans }}</p>
+          </div>
+            <div class="section-subhead">Okul Yönelimi &amp; Branş Ağırlığı</div>
+      <p style="font-size: 0.95rem; color: #1E293B; line-height: 1.6;">
+        <strong>Alan Türü:</strong> {{ lise.alan_turu or lise.tur }} •
+        <strong>Ağırlıklı Branşlar:</strong> {{ lise.agirlikli_brans }}
+        {% if lise.hazirlik_dili %} • <strong>Dil / Hazırlık:</strong> {{ lise.hazirlik_dili }}{% endif %}
+      </p>
+
+          <div>
+            <p class="lise-durum">
+              <strong>{{ lise.durum_etiketi }}:</strong> {{ lise.projeksiyon_notu }}
+            </p>
+            <a href="/lise-secimi/{{ lise.slug }}?ogrenci_id={{ ogrenci_id }}" class="lise-kart-btn">
+              Okul Detayını Gör →
+            </a>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="panel-card">
+      <div class="nav-actions">
+        <a href="/skill-gaps?ogrenci_id={{ ogrenci_id }}" class="btn-nav-primary">AI Eksik Tamamlama &amp; Skill Gaps →</a>
+        <a href="/ders_programi?ogrenci_id={{ ogrenci_id }}" class="btn-nav-secondary">Ders Programı</a>
+        <a href="/exam_scores?ogrenci_id={{ ogrenci_id }}" class="btn-nav-secondary">Deneme Girişi</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="test-footer">
+    Kariyer &amp; Sınav Planlama Platformu • İstanbul LGS Nitelikli Lise &amp; Gelişim Projeksiyonu
+  </footer>
 </body>
 </html>
