@@ -3,44 +3,38 @@ from ogrenci_coz import ogrenci_kimligini_coz
 import traceback
 
 
-YKS_TYT_DERSLERI = {
-    "turkce", "türkçe", "tyt turkce", "tyt türkçe",
-    "matematik", "tyt matematik", "geometri", "tyt geometri",
-    "tarih", "tyt tarih",
-    "cografya", "coğrafya", "tyt cografya", "tyt coğrafya",
-    "felsefe", "tyt felsefe",
-    "din kulturu", "din kültürü", "din kulturu ve ahlak bilgisi", "din kültürü ve ahlak bilgisi",
-    "sec. felsefe", "seç. felsefe", "secmeli felsefe", "seçmeli felsefe",
-    "fizik", "tyt fizik",
-    "kimya", "tyt kimya",
-    "biyoloji", "tyt biyoloji",
-    "fen bilimleri", "tyt fen", "sosyal bilimler", "tyt sosyal",
-}
+YKS_TYT_FORM_DERSLERI = [
+    ("TYT", "Türkçe", "tyt_turkce"),
+    ("TYT", "Matematik", "tyt_mat"),
+    ("TYT", "Tarih", "tyt_tarih"),
+    ("TYT", "Coğrafya", "tyt_cografya"),
+    ("TYT", "Felsefe", "tyt_felsefe"),
+    ("TYT", "Din Kültürü", "tyt_din"),
+    ("TYT", "Fizik", "tyt_fizik"),
+    ("TYT", "Kimya", "tyt_kimya"),
+    ("TYT", "Biyoloji", "tyt_biyoloji"),
+]
 
-YKS_AYT_ALAN_DERSLERI = {
+YKS_AYT_FORM_DERSLERI = {
     "SAY": [
-    "AYT Matematik",
-    "AYT Geometri",
-    "AYT Fizik",
-    "AYT Kimya",
-    "AYT Biyoloji"
+        ("AYT", "AYT Matematik", "ayt_mat"),
+        ("AYT", "AYT Fizik", "ayt_fizik"),
+        ("AYT", "AYT Kimya", "ayt_kimya"),
+        ("AYT", "AYT Biyoloji", "ayt_biyoloji"),
     ],
     "EA": [
-    "AYT Matematik",
-    "AYT Geometri",
-    "Türk Dili ve Edebiyatı",
-    "Tarih-1",
-    "Coğrafya-1"
+        ("AYT", "AYT Matematik", "ayt_mat"),
+        ("AYT", "Türk Dili ve Edebiyatı", "ayt_edebiyat"),
+        ("AYT", "Tarih", "ayt_tarih"),
+        ("AYT", "Coğrafya", "ayt_cografya"),
     ],
     "SÖZ": [
-    "Türk Dili ve Edebiyatı",
-    "Tarih-1",
-    "Coğrafya-1",
-    "Tarih-2",
-    "Coğrafya-2",
-    "Felsefe Grubu",
-    "Din Kültürü ve Ahlak Bilgisi"
-    ]
+        ("AYT", "Türk Dili ve Edebiyatı", "ayt_edebiyat"),
+        ("AYT", "Tarih", "ayt_tarih"),
+        ("AYT", "Coğrafya", "ayt_cografya"),
+        ("AYT", "Felsefe", "ayt_felsefe"),
+        ("AYT", "Din Kültürü ve Ahlak Bilgisi", "ayt_din"),
+    ],
 }
 
 LGS_DERSLER = [
@@ -64,19 +58,24 @@ DERS_AGIRLIKLARI = {
             "ayt matematik": 3.00,
             "türk dili ve edebiyatı": 3.00,
             "turk dili ve edebiyati": 3.00,
+            "tarih": 2.80,
             "tarih-1": 2.80,
+            "coğrafya": 3.30,
+            "cografya": 3.30,
             "coğrafya-1": 3.30,
             "cografya-1": 3.30,
         },
         "SÖZ": {
             "türk dili ve edebiyatı": 3.00,
             "turk dili ve edebiyati": 3.00,
+            "tarih": 2.80,
             "tarih-1": 2.80,
-            "coğrafya-1": 3.30,
-            "cografya-1": 2.55,
+            "coğrafya": 2.55,
+            "cografya": 2.55,
             "tarih-2": 2.90,
             "coğrafya-2": 2.90,
             "cografya-2": 2.90,
+            "felsefe": 3.00,
             "felsefe grubu": 3.00,
             "din kültürü ve ahlak bilgisi": 3.30,
             "din kulturu ve ahlak bilgisi": 3.30,
@@ -131,6 +130,15 @@ LGS_DERS_KATSAYILARI = {
     "yabanci dil": 1.5377,
 }
 
+LGS_SORU_SAYILARI = {
+        "lgs_turkce": 20, "turkce": 20, "türkçe": 20,
+        "lgs_mat": 20, "mat": 20, "matematik": 20,
+        "lgs_fen": 20, "fen": 20, "fen bilimleri": 20,
+        "lgs_inkilap": 10, "inkilap": 10, "t.c. inkılap tarihi": 10,
+        "lgs_din": 10, "din": 10, "din kültürü": 10,
+        "lgs_yabanci": 10, "yabanci": 10, "yabancı dil": 10,
+    }
+
 def _float_veya_none(val):
     if val is None or str(val).strip() == "":
         return None
@@ -139,20 +147,23 @@ def _float_veya_none(val):
     except ValueError:
         return None
 
-def _ders_dy_formdan_topla(form, sinav_turu, ayt_alan="SAY"):
+def _ders_dy_formdan_topla(form, sinav_turu, ayt_alan=None):
     """Formdan {prefix}_d ve {prefix}_y alanlarını okuyup [(oturum, ders_adi, d, y), ...] döndürür."""
     tur = (sinav_turu or "YKS").strip().upper()
     alan = (ayt_alan or (form.get("ayt_alan") if form else None) or "SAY").strip().upper()
-    prefix = ""
+    if alan not in YKS_AYT_FORM_DERSLERI:
+        alan = "SAY"
 
     if tur == "LGS":
         ders_listesi = list(LGS_DERSLER)
-    else:
-        tyt_kaynak = YKS_TYT_DERSLERI if "YKS_TYT_DERSLERI" in globals() else YKS_TYT_DERSLERI
-        ayt_kaynak = YKS_AYT_ALAN_DERSLERI.get(alan, YKS_AYT_ALAN_DERSLERI["SAY"])
-        ders_listesi = list(tyt_kaynak) + list(ayt_kaynak)
+    elif tur == "TYT":
+        ders_listesi = list(YKS_TYT_FORM_DERSLERI)
+    elif tur == "AYT":
+        ders_listesi = list(YKS_AYT_FORM_DERSLERI[alan])
+    else:  # YKS veya bilinmeyen tur: TYT + AYT birlikte
+        ders_listesi = list(YKS_TYT_FORM_DERSLERI) + list(YKS_AYT_FORM_DERSLERI[alan])
 
-    print("DEBUG ders_listesi sample:", tur, type(ders_listesi),ders_listesi[:2])
+    print("DEBUG ders_listesi sample:", tur, type(ders_listesi), ders_listesi[:2])
 
     kayitlar = []
     girilen_var_mi = False
@@ -187,85 +198,58 @@ def _ders_agirligi_bul(oturum, ders_adi):
     ot = (oturum or "").strip().upper()
     d_norm = " ".join(str(ders_adi or "").strip().lower().split())
 
-    # LGS ders adı -> form prefix eşleşmesi
-    lgs_ad_to_prefix = {
-        "türkçe": "lgs_turkce",
-        "turkce": "lgs_turkce",
-        "matematik": "lgs_mat",
-        "fen bilimleri": "lgs_fen",
-        "t.c. inkılap tarihi": "lgs_inkilap",
-        "inkılap tarihi": "lgs_inkilap",
-        "din kültürü": "lgs_din",
-        "din kulturu": "lgs_din",
-        "yabancı dil": "lgs_yabanci",
-        "yabanci dil": "lgs_yabanci",
-    }
-
-    # YKS ders adı -> form prefix eşleşmesi
-    yks_ad_to_prefix = {
-        "türkçe": "tyt_turkce",
-        "turkce": "tyt_turkce",
-        "tyt türkçe": "tyt_turkce",
-        "matematik": "tyt_mat",
-        "tyt matematik": "tyt_mat",
-        "tarih": "tyt_tarih",
-        "coğrafya": "tyt_cografya",
-        "cografya": "tyt_cografya",
-        "felsefe": "tyt_felsefe",
-        "din kültürü": "tyt_din",
-        "din kulturu": "tyt_din",
-        "fizik": "tyt_fizik",
-        "kimya": "tyt_kimya",
-        "biyoloji": "tyt_biyoloji",
-        "ayt matematik": "ayt_mat",
-        "ayt fizik": "ayt_fizik",
-        "ayt kimya": "ayt_kimya",
-        "ayt biyoloji": "ayt_biyoloji",
-        "türk dili ve edebiyatı": "ayt_edebiyat",
-        "turk dili ve edebiyati": "ayt_edebiyat",
-        "tarih-1": "ayt_tarih1",
-        "coğrafya-1": "ayt_cografya1",
-        "cografya-1": "ayt_cografya1",
-        "felsefe grubu": "ayt_felsefe",
-        "din kültürü ve ahlak bilgisi": "ayt_din",
-        "din kulturu ve ahlak bilgisi": "ayt_din",
-    }
-
-    aday_kodlar = {d_norm} if d_norm else set()
-    secili_map = lgs_ad_to_prefix if ot == "LGS" else yks_ad_to_prefix
-    eslesen = secili_map.get(d_norm)
-
-    if isinstance(eslesen, (list, tuple, set)):
-        for item in eslesen:
-            if item:
-                aday_kodlar.add(str(item).strip().lower())
-    elif eslesen:
-        aday_kodlar.add(str(eslesen).strip().lower())
-
-    for key, agirlik in DERS_AGIRLIKLARI.items():
-        if not isinstance(key, tuple) or len(key) != 2:
-            continue
-        k_ot, k_ad = key
-        if str(k_ot).strip().upper() == ot and str(k_ad).strip().lower() in aday_kodlar:
-            return float(agirlik)
-
+    tablo = DERS_AGIRLIKLARI.get(ot) or {}
+    if ot == "AYT":
+        # AYT katsayıları alana göre değişir; burada yalnızca tüm alanlarda ortak olanlar aranır
+        for alan_tablosu in tablo.values():
+            if isinstance(alan_tablosu, dict) and d_norm in alan_tablosu:
+                return float(alan_tablosu[d_norm])
+        return 2.5
+    if d_norm in tablo:
+        return float(tablo[d_norm])
     return 1.0 if ot == "LGS" else 2.5
+
+def zayif_dersleri_bul(ders_kayitlari, esik=0.5, maks_adet=3):
+    """
+    Denenmiş dersler arasından zayıf olanları döndürür (en zayıf önde).
+    Başarı oranı = doğru / (doğru + yanlış). Oranı eşiğin altında olanlar
+    (en düşükten başlayarak, en fazla maks_adet) zayıf sayılır; hiçbiri
+    eşiğin altında değilse en düşük oranlı tek ders döner.
+    """
+    oranlar = []
+    for item in ders_kayitlari or []:
+        if len(item) < 4:
+            continue
+        ders_adi = str(item[1] or "").strip()
+        d = float(item[2] or 0.0)
+        y = float(item[3] or 0.0)
+        if not ders_adi or (d + y) <= 0:
+            continue
+        oranlar.append((ders_adi, d / (d + y)))
+    if not oranlar:
+        return []
+    oranlar.sort(key=lambda x: x[1])
+    zayiflar = [ad for ad, oran in oranlar if oran < esik][:maks_adet]
+    if not zayiflar:
+        zayiflar = [oranlar[0][0]]
+    return zayiflar
+
 
 def ders_netlerini_ve_ozeti_hesapla(sinav_turu, ders_kayitlari, ayt_alan="SAY"):
     """
-   sinav_turu:
-      - "TYT": Sadece TYT oturumunu hesaplar
-      - "AYT": Sadece seçili AYT alan oturumunu hesaplar
-      - "YKS": TYT + AYT birlikte hesaplar
-      - "LGS": LGS oturumunu hesaplar (mevcut mantık korunur)
+    sinav_turu:
+    - "TYT": Sadece TYT oturumunu hesaplar
+    - "AYT": Sadece seçili AYT alan oturumunu hesaplar
+    - "YKS": TYT + AYT birlikte hesaplar
+    - "LGS": LGS oturumunu hesaplar (mevcut mantık korunur)
     """
     ham_tur = (sinav_turu or "YKS").strip().upper()
-    tur = "YKS" if ham_tur in ("YKS","TYT+AYT","KARMA") else ham_tur
+    tur = "YKS" if ham_tur in ("YKS", "TYT+AYT", "KARMA") else ham_tur
     alan = (ayt_alan or "SAY").strip().upper()
     bolen = 3.0 if tur == "LGS" else 4.0
 
-    ayt_kategorileri = DERS_AGIRLIKLARI.get("AYT",{})
-    alan_katsayilari = ayt_kategorileri.get(alan) or ayt_kategorileri("SAY") or {}
+    ayt_kategorileri = DERS_AGIRLIKLARI.get("AYT", {})
+    alan_katsayilari = ayt_kategorileri.get(alan) or ayt_kategorileri.get("SAY") or {}
 
     detaylar = []
     ders_net_map = {}
@@ -279,8 +263,9 @@ def ders_netlerini_ve_ozeti_hesapla(sinav_turu, ders_kayitlari, ayt_alan="SAY"):
     ayt_agirlikli_top = 0.0
     lgs_agirlikli_top = 0.0
 
-    lgs_agirlikli_net_top =  0.0
+    lgs_agirlikli_net_top = 0.0
     lgs_katsayi_top = 0.0
+    lgs_max_agirlik = 0.0
 
     for oturum, ders_adi, dogru, yanlis in ders_kayitlari or []:
         ham_ot = str(oturum or "").strip().upper()
@@ -291,24 +276,24 @@ def ders_netlerini_ve_ozeti_hesapla(sinav_turu, ders_kayitlari, ayt_alan="SAY"):
         elif tur == "TYT":
             if ham_ot == "AYT" or ham_ad.startswith("ayt_") or ham_ad.startswith("ayt "):
                 continue
-            ot = ("TYT")
+            ot = "TYT"
         elif tur == "AYT":
             if ham_ot == "TYT" or ham_ad.startswith("tyt_") or ham_ad.startswith("tyt "):
                 continue
             ot = "AYT"
-        else: #tur == "YKS
-            if ham_ot in ("TYT","AYT"):
+        else:  # tur == "YKS"
+            if ham_ot in ("TYT", "AYT"):
                 ot = ham_ot
             elif ham_ad.startswith("ayt_") or ham_ad.startswith("ayt "):
                 ot = "AYT"
             else:
-                ot="TYT"
+                ot = "TYT"
 
         d = max(0.0, float(dogru or 0.0))
         y = max(0.0, float(yanlis or 0.0))
         ders_neti = round(d - (y / bolen), 2)
 
-        ders_key = ham_ad.replace("tyt_","").replace("ayt_","").strip()
+        ders_key = ham_ad.replace("tyt_", "").replace("ayt_", "").strip()
         if ot == "AYT" and ders_key in alan_katsayilari:
             agirlik = alan_katsayilari[ders_key]
         else:
@@ -329,27 +314,55 @@ def ders_netlerini_ve_ozeti_hesapla(sinav_turu, ders_kayitlari, ayt_alan="SAY"):
         elif ot == "LGS":
             lgs_net_top += ders_neti
             lgs_agirlikli_top += agirlikli_katki
-            katsayi = LGS_DERS_KATSAYILARI.get(ders_key,1.0)
-            lgs_agirlikli_net_top += ders_neti * katsayi
-            lgs_katsayi_top += katsayi
+            katsayi_eslesme = {
+                "lgs_turkce": 4.0, "turkce": 4.0, "türkçe": 4.0,
+                "lgs_mat": 4.0, "mat": 4.0, "matematik": 4.0,
+                "lgs_fen": 4.0, "fen": 4.0, "fen bilimleri": 4.0,
+                "lgs_inkilap": 1.0, "inkilap": 1.0, "t.c. inkılap tarihi": 1.0,
+                "lgs_din": 1.0, "din": 1.0, "din kültürü": 1.0,
+                "lgs_yabanci": 1.0, "yabanci": 1.0, "yabancı dil": 1.0,
+            }
+            soru_eslesme = {
+                "lgs_turkce": 20, "turkce": 20, "türkçe": 20,
+                "lgs_mat": 20, "mat": 20, "matematik": 20,
+                "lgs_fen": 20, "fen": 20, "fen bilimleri": 20,
+                "lgs_inkilap": 10, "inkilap": 10, "t.c. inkılap tarihi": 10,
+                "lgs_din": 10, "din": 10, "din kültürü": 10,
+                "lgs_yabanci": 10, "yabanci": 10, "yabancı dil": 10,
+            }
+            katsayi = katsayi_eslesme.get(ders_key, LGS_DERS_KATSAYILARI.get(ders_key, 1.0))
+            soru_sayisi = soru_eslesme.get(ders_key, 10)
+            lgs_agirlikli_net_top += max(0.0, ders_neti) * katsayi
+            lgs_max_agirlik += soru_sayisi * katsayi
 
     lgs_puan = None
     lgs_dilim = None
-
-
+    tyt_puan = None
+    ayt_puan = None
+    yks_puan = None
 
     if tur == "LGS":
         LGS_TABAN_PUAN = 100.0
         LGS_PUAN_CARPAN = 400.0
         LGS_KALIBRASYON_USSU = 0.77
-        if lgs_katsayi_top > 0:
-            oran = max(0.0, min(1.0,lgs_agirlikli_net_top / lgs_katsayi_top))
+
+        if lgs_max_agirlik > 0:
+            oran = max(0.0, min(1.0, lgs_agirlikli_net_top / lgs_max_agirlik))
         else:
-            oran = max(0.0, min(1.0, lgs_agirlikli_net_top / 90.0))
+            oran = max(0.0, min(1.0, lgs_net_top / 90.0))
 
         kalibre_oran = oran ** LGS_KALIBRASYON_USSU
-        lgs_puan = round(max(100.0,min(500.0,LGS_TABAN_PUAN + (kalibre_oran * LGS_PUAN_CARPAN))),2)
-        lgs_dilim = round(max(0.1,min(99.0,100.0*(1.0 - 99.0))),2)
+        lgs_puan = round(max(100.0, min(500.0, LGS_TABAN_PUAN + (kalibre_oran * LGS_PUAN_CARPAN))), 2)
+        lgs_dilim = round(max(0.1, min(99.0, 100.0 - (kalibre_oran * 99.5))), 2)
+
+    elif tur == "TYT":
+        tyt_puan = round(min(500.0, 100.0 + (max(0.0, tyt_net_top) * 3.33)), 2)
+
+    elif tur == "AYT":
+        ayt_puan = round(min(500.0, 100.0 + (max(0.0, ayt_agirlikli_top) * 1.65)), 2)
+
+    elif tur == "YKS":
+        yks_puan = round(min(500.0, 100.0 + (max(0.0, tyt_net_top) * 1.33) + max(0.0, ayt_agirlikli_top)), 2)
 
     ozet = {
         "tyt_net": round(tyt_net_top, 2),
@@ -359,10 +372,15 @@ def ders_netlerini_ve_ozeti_hesapla(sinav_turu, ders_kayitlari, ayt_alan="SAY"):
         "tyt_agirlikli": round(tyt_agirlikli_top, 2),
         "ayt_agirlikli": round(ayt_agirlikli_top, 2),
         "lgs_agirlikli": round(lgs_agirlikli_top, 2),
+        "lgs_puan": lgs_puan,
+        "yuzdelik_dilim": lgs_dilim,
+        "tyt_puan": tyt_puan,
+        "ayt_puan": ayt_puan,
+        "yks_puan": yks_puan,
         "ders_netleri": ders_net_map,
+        "zayif_dersler": zayif_dersleri_bul(detaylar),
     }
     return detaylar, ozet
-
 
 def yks_yerlestirme_puani_hesapla(
     tyt_net: float,
@@ -382,8 +400,8 @@ def yks_yerlestirme_puani_hesapla(
     efektif_ayt = max(0.0,float(ayt_net or 0.0)) if secili_mod in ("YKS","AYT") else 0.0
 
     if secili_mod == "TYT":
-        puan = 100.0 + (efektif_tyt * 1.33) + obp_katkisi
-        return round(puan, 2)
+        puan = 100.0 + (efektif_tyt * 3.33) + obp_katkisi
+        return round(min(560.0, puan), 2)
 
     if ayt_ders_kayitlari:
         ayt_katki = 0.0
@@ -425,7 +443,7 @@ def exam_score_kaydet(
     exam_year=2026,
     calculated_placement_score=None,
     ders_kayitlari=None,
-        ayt_alan="SAY"
+    ayt_alan="SAY",
 ):
     connection = None
     cursor = None
@@ -444,14 +462,16 @@ def exam_score_kaydet(
         ozet = {}
 
         if ders_kayitlari:
-            detaylar, ozet = ders_netlerini_ve_ozeti_hesapla(tur, ders_kayitlari,ayt_alan=ayt_alan)
-            if any(ot == "TYT" for ot, *_ in detaylar) or (ozet.get("tyt_net",0) != 0):
+            detaylar, ozet = ders_netlerini_ve_ozeti_hesapla(tur, ders_kayitlari, ayt_alan=ayt_alan)
+            if any(ot == "TYT" for ot, *_ in detaylar) or (ozet.get("tyt_net", 0) != 0):
                 h_tyt = ozet["tyt_net"]
-            if any(ot == "AYT" for ot, *_ in detaylar) or (ozet.get("ayt_net",0) != 0):
+            if any(ot == "AYT" for ot, *_ in detaylar) or (ozet.get("ayt_net", 0) != 0):
                 h_ayt = ozet["ayt_net"]
-            if any(ot == "LGS" for ot, *_ in detaylar) or (ozet.get("lgs_net",0) != 0):
+            if any(ot == "LGS" for ot, *_ in detaylar) or (ozet.get("lgs_net", 0) != 0):
                 h_lgs = ozet["lgs_net"]
             total_net = ozet["total_net"]
+            if not zayif_dersler and ozet.get("zayif_dersler"):
+                zayif_dersler = ", ".join(ozet["zayif_dersler"])
         else:
             parcalar = [x for x in (h_tyt, h_ayt, h_lgs) if x is not None]
             if parcalar:
@@ -460,20 +480,44 @@ def exam_score_kaydet(
         calc_score = None
         h_dilim = float(yuzdelik_dilim) if yuzdelik_dilim is not None else None
         h_obp = float(obp_puani) if obp_puani is not None else None
+        obp_katkisi = (h_obp or 0.0) * 0.6
 
-        if tur == "YKS":
+        if tur in ("YKS", "TYT", "AYT"):
             if calculated_placement_score is not None:
                 calc_score = round(float(calculated_placement_score), 3)
             else:
-                calc_score = yks_yerlestirme_puani_hesapla(
-                    tyt_net = h_tyt or 0.0,
-                    ayt_net = h_ayt or 0.0,
-                    obp_puani=h_obp,
-                    ayt_alan=ayt_alan,
-                    ayt_ders_kayitlari=detaylar
-                )
+                temel_puan = None
+                if tur == "TYT":
+                    temel_puan = ozet.get("tyt_puan")
+                    if temel_puan is None and h_tyt is not None:
+                        temel_puan = round(min(500.0, 100.0 + (max(0.0, h_tyt) * 3.33)), 2)
+                elif tur == "AYT":
+                    temel_puan = ozet.get("ayt_puan")
+                    if temel_puan is None and h_ayt is not None:
+                        temel_puan = round(min(500.0, 100.0 + (max(0.0, h_ayt) * 1.65)), 2)
+                elif tur == "YKS":
+                    temel_puan = ozet.get("yks_puan")
+
+                if temel_puan is not None:
+                    # Yerleştirme puanı: temel puana OBP katkısı eklenir (tavan 560)
+                    calc_score = round(min(560.0, temel_puan + obp_katkisi), 2)
+                else:
+                    calc_score = yks_yerlestirme_puani_hesapla(
+                        tyt_net=h_tyt or 0.0,
+                        ayt_net=h_ayt or 0.0,
+                        obp_puani=h_obp,
+                        ayt_alan=ayt_alan,
+                        ayt_ders_kayitlari=detaylar,
+                        mod=tur,
+                    )
+                    calc_score = round(min(560.0, calc_score), 2)
+            if h_dilim is None and calc_score is not None:
+                h_dilim = _yks_puan_ten_dilim(calc_score)
         elif tur == "LGS":
-            calc_score = ozet.get("lgs_puan")
+            if calculated_placement_score is not None:
+                calc_score = round(float(calculated_placement_score), 3)
+            else:
+                calc_score = ozet.get("lgs_puan")
             if h_dilim is None and ozet.get("yuzdelik_dilim") is not None:
                 h_dilim = ozet.get("yuzdelik_dilim")
 
@@ -481,15 +525,15 @@ def exam_score_kaydet(
             if calc_score is None and net_yedek is not None:
                 oran_yedek = max(0.0, min(1.0, float(net_yedek) / 90.0))
                 kalibre_yedek = oran_yedek ** 0.77
-                calc_score = round(max(100.0,min(500.0, 100.0 + (kalibre_yedek * 400.0))), 2)
+                calc_score = round(max(100.0, min(500.0, 100.0 + (kalibre_yedek * 400.0))), 2)
                 if h_dilim is None:
-                    h_dilim = round(max(0.1, min(99.0, 100.0 * ((1.0-oran_yedek) ** 0.77))), 2)
+                    h_dilim = round(max(0.1, min(99.0, 100.0 - (kalibre_yedek * 99.5))), 2)
 
         # Güvenlik: total_net boş kaldıysa mevcut netlerden doldur
         if total_net is None:
             if tur == "LGS" and h_lgs is not None:
                 total_net = round(h_lgs, 2)
-            elif tur == "YKS":
+            elif tur in ("YKS", "TYT", "AYT"):
                 total_net = round((h_tyt or 0.0) + (h_ayt or 0.0), 2)
 
         cozulmus_ogr_id = int(ogrenci_kimligini_coz(ogrenci_id, cursor=cursor))
@@ -575,7 +619,6 @@ def exam_score_kaydet(
         except Exception as ogr_err:
             print(f"⚠️ ogrenci_user kontrol/ekleme atlandı/hata verdi: {ogr_err}")
 
-
         connection.commit()
         return score_id
 
@@ -612,6 +655,34 @@ def _denemeleri_getir(ogrenci_id):
     connection.close()
     return rows
 
+def _son_zayif_dersler_getir(ogrenci_id):
+    """Öğrencinin son denemesinde otomatik türetilmiş/manuel girilmiş zayıf dersler metnini döndürür."""
+    if not ogrenci_id:
+        return None
+    try:
+        connection = get_db_connection()
+        cursor = connection.cursor()
+        cursor.execute(
+            """
+            SELECT zayif_dersler
+            FROM "C##CAREER_PLANNING_ASSISTANT".exam_scores
+            WHERE ogrenci_id = :1 AND zayif_dersler IS NOT NULL
+            ORDER BY score_id DESC
+            FETCH FIRST 1 ROWS ONLY
+            """,
+            (int(ogrenci_id),),
+        )
+        row = cursor.fetchone()
+        cursor.close()
+        connection.close()
+        if not row:
+            return None
+        return (row[0] or "").strip() or None
+    except Exception as e:
+        print(f"⚠️ Zayıf dersler okunamadı: {e}")
+        return None
+
+
 def _son_test_puani_getir(ogrenci_id):
     if not ogrenci_id:
         return None
@@ -637,6 +708,19 @@ def _son_test_puani_getir(ogrenci_id):
         return None
 
 
+def _yks_puan_ten_dilim(puan):
+    """YKS yerleştirme puanından tahmini yüzdelik dilim üretir (100 puan ~ %99, 500 puan ~ %0.1)."""
+    if puan is None:
+        return None
+    try:
+        puan_val = float(puan)
+    except (TypeError, ValueError):
+        return None
+    oran = max(0.0, min(1.0, (puan_val - 100.0) / 400.0))
+    dilim = 100.0 * ((1.0 - oran) ** 2)
+    return round(max(0.1, min(99.0, dilim)), 2)
+
+
 def _lgs_net_ten_puan_ve_dilim(lgs_net):
     if lgs_net is None:
         return None, None
@@ -646,8 +730,9 @@ def _lgs_net_ten_puan_ve_dilim(lgs_net):
         return None, None
     # 0 - 90 net aralığını yaklaşık 100 - 500 LGS puanına ve tahmini yüzdelik dilime çevirir
     oran = max(0.0, min(1.0, net_val / 90.0))
-    lgs_puan = round(146.0 + (oran * 400.0), 2)
-    dilim = round(max(0.1, min(99.0, 100.0 - (oran * 99.5))), 2)
+    kalibre_oran = oran ** 0.77
+    lgs_puan = round(max(100.0, min(500.0, 100.0 + (kalibre_oran * 400.0))), 2)
+    dilim = round(max(0.1, min(99.0, 100.0 - (kalibre_oran * 99.5))), 2)
     return lgs_puan, dilim
 
 

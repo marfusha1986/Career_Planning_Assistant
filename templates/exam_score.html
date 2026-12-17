@@ -21,7 +21,15 @@
     </section>
 
     <section class="panel-card">
-      <h3>Yeni Deneme Kaydı</h3>
+      <h3>Yeni Deneme Kaydı
+        {% if ogrenci_turu == 'LGS' %}
+        <span style="margin-left: 8px; background: #FEF3C7; color: #92400E; padding: 0.25rem 0.65rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700; vertical-align: middle;">LGS Öğrencisi</span>
+        {% elif ogrenci_turu == 'YKS' %}
+        <span style="margin-left: 8px; background: #EEF2FF; color: #4F46E5; padding: 0.25rem 0.65rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700; vertical-align: middle;">YKS Öğrencisi</span>
+        {% elif ogrenci_turu == 'ARA' %}
+        <span style="margin-left: 8px; background: #ECFDF5; color: #047857; padding: 0.25rem 0.65rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700; vertical-align: middle;">Ara Sınıf (9-12) • Hedef Geliştirme</span>
+        {% endif %}
+      </h3>
       {% if mesaj %}
         <div class="msg-box">{{ mesaj }}</div>
       {% endif %}
@@ -54,11 +62,20 @@
           <div class="field-group">
             <label for="sinav_turu">Sınav Türü</label>
             <select id="sinav_turu" name="sinav_turu">
+              {% if ogrenci_turu != 'LGS' %}
               <option value="TYT">TYT (1. Oturum)</option>
-                <option value="AYT">AYT (2. Oturum)</option>
-                <option value="YKS" selected>YKS (TYT + AYT Birlikte)</option>
-                <option value="LGS">LGS (8. Sınıf)</option>
+              <option value="AYT">AYT (2. Oturum)</option>
+              <option value="YKS" selected>YKS (TYT + AYT Birlikte)</option>
+              {% endif %}
+              {% if ogrenci_turu == 'LGS' or not ogrenci_turu %}
+              <option value="LGS"{% if ogrenci_turu == 'LGS' %} selected{% endif %}>LGS (8. Sınıf)</option>
+              {% endif %}
             </select>
+            {% if ogrenci_turu == 'LGS' %}
+            <small style="color: #64748B;">LGS kayıtlı öğrenciler yalnızca LGS denemesi girebilir.</small>
+            {% elif ogrenci_turu == 'ARA' %}
+            <small style="color: #64748B;">Ara sınıf öğrencileri LGS'ye giremez; TYT/AYT/YKS denemesi girebilir.</small>
+            {% endif %}
           </div>
         </div>
 
@@ -174,7 +191,7 @@
         </div>
 
         <div class="field-group">
-          <label for="zayif_dersler">Eksik / Zorlandığın Dersler ve Konular</label>
+          <label for="zayif_dersler">Eksik / Zayıf Dersler (deneme sonucundan otomatik doldurulur, düzenleyebilirsin)</label>
           <input id="zayif_dersler" name="zayif_dersler" type="text" placeholder="Örn: Matematik Problemler, Fen Basınç, Paragraf" />
         </div>
 
@@ -204,7 +221,16 @@
                 {% if d[0] == 'YKS' %}
                   TYT: <strong>{{ d[2] if d[2] is not none else 0 }}</strong> |
                   AYT: <strong>{{ d[3] if d[3] is not none else 0 }}</strong> |
-                  Yerleştirme: <strong>{{ d[4] or '-' }}</strong>
+                  Yerleştirme: <strong>{{ d[4] or '-' }}</strong> |
+                  Dilim: <strong>%{{ d[6] or '-' }}</strong>
+                {% elif d[0] == 'TYT' %}
+                  TYT Net: <strong>{{ d[2] if d[2] is not none else 0 }}</strong> |
+                  TYT Puanı: <strong>{{ d[4] or '-' }}</strong> |
+                  Dilim: <strong>%{{ d[6] or '-' }}</strong>
+                {% elif d[0] == 'AYT' %}
+                  AYT Net: <strong>{{ d[3] if d[3] is not none else 0 }}</strong> |
+                  AYT Puanı: <strong>{{ d[4] or '-' }}</strong> |
+                  Dilim: <strong>%{{ d[6] or '-' }}</strong>
                 {% else %}
                   Net: <strong>{{ d[5] if d[5] is not none else 0 }}</strong> |
                   Puan: <strong>{{ d[4] if d[4] is not none else '-' }}</strong> |
@@ -224,8 +250,17 @@
 
     <section class="panel-card">
       <div class="nav-actions">
+        {% if ogrenci_turu == 'LGS' %}
+        <a id="btn_lgs_lise" href="/lise-secimi?ogrenci_id={{ ogrenci_id or 1 }}" class="btn-nav-primary">LGS: Lise Seçimine Geç →</a>
+        {% elif ogrenci_turu == 'YKS' %}
+        <a id="btn_yks_test" href="/test?ogrenci_id={{ ogrenci_id or 1 }}" class="btn-nav-primary">YKS: Meslek Testine Geç →</a>
+        {% elif ogrenci_turu == 'ARA' %}
+        <a id="btn_hedef_test" href="/test?ogrenci_id={{ ogrenci_id or 1 }}" class="btn-nav-primary">🎯 Hedef Belirleme Testine Geç →</a>
+        <span class="btn-nav-secondary" style="cursor: default;">Denemelerindeki eksik ve güçlü derslerine göre hedefin şekillenecek</span>
+        {% else %}
         <a id="btn_yks_test" href="/test?ogrenci_id={{ ogrenci_id or 1 }}" class="btn-nav-primary">YKS: Meslek Testine Geç →</a>
         <a id="btn_lgs_lise" href="/lise-secimi?ogrenci_id={{ ogrenci_id or 1 }}" class="btn-nav-primary btn-disabled">LGS: Lise Seçimine Geç →</a>
+        {% endif %}
 
         {% set ns = namespace(puan=none) %}
         {% if projeksiyon is mapping and projeksiyon.lgs_puan is not none and projeksiyon.lgs_puan != '' %}
@@ -255,6 +290,7 @@
   <footer class="test-footer">
     Kariyer &amp; Sınav Planlama Platformu • Ders Bazlı D/Y ve Total Net Takibi
   </footer>
+
 
   <script>
     const YKS_TYT_PREFIX = [
@@ -286,25 +322,23 @@
 
     const AYT_ALAN_KATSAYILARI = {
       SAY: {
-        ayt_mat: 3.10,
+        ayt_mat: 3.00,
         ayt_fizik: 2.85,
-        ayt_kimya: 2.80,
-        ayt_biyoloji: 2.80
+        ayt_kimya: 3.07,
+        ayt_biyoloji: 3.07
       },
       EA: {
         ayt_mat: 3.00,
         ayt_edebiyat: 3.00,
-        ayt_tarih1: 2.60,
-        ayt_cografya1: 2.50
+        ayt_tarih: 2.80,
+        ayt_cografya: 3.30
       },
-      SOZ: {
+      "SÖZ": {
         ayt_edebiyat: 3.00,
-        ayt_tarih1: 2.65,
-        ayt_cografya1: 2.55,
-        ayt_tarih2: 2.75,
-        ayt_cografya2: 2.65,
-        ayt_felsefe: 2.60,
-        ayt_din: 2.50
+        ayt_tarih: 2.80,
+        ayt_cografya: 2.55,
+        ayt_felsefe: 3.00,
+        ayt_din: 3.30
       }
     };
 
@@ -361,6 +395,24 @@
       netleriHesapla();
     }
 
+    // Öğrencinin kayıtlı takip türü: 'LGS', 'YKS' veya '' (belirsiz).
+    // Kayıt türü biliniyorsa gezinme butonları her zaman türe göre etkinleşir;
+    // bilinmiyorsa seçili sınav türüne göre davranır (eski mantık).
+    const OGRENCI_TURU = {{ (ogrenci_turu or '') | tojson }};
+
+    function navButonlariniAyarla(seciliTur) {
+      const btnYks = document.getElementById('btn_yks_test');
+      const btnLgs = document.getElementById('btn_lgs_lise');
+      let lgsAktif;
+      if (OGRENCI_TURU === 'LGS' || OGRENCI_TURU === 'YKS') {
+        lgsAktif = (OGRENCI_TURU === 'LGS');
+      } else {
+        lgsAktif = (seciliTur === 'LGS');
+      }
+      if (btnYks) btnYks.classList.toggle('btn-disabled', lgsAktif);
+      if (btnLgs) btnLgs.classList.toggle('btn-disabled', !lgsAktif);
+    }
+
     function alanlariGuncelle() {
   const selectEl = document.getElementById('sinav_turu');
   const tur = ((selectEl ? selectEl.value : 'YKS') || 'YKS').trim().toUpperCase();
@@ -371,8 +423,6 @@
   const aytBaslik = aytGrid ? aytGrid.previousElementSibling : null;
   const aytAlanSatiri = aytBaslik ? aytBaslik.previousElementSibling : null;
   const lgsBolum = document.getElementById('lgs_bolumu');
-  const btnYks = document.getElementById('btn_yks_test');
-  const btnLgs = document.getElementById('btn_lgs_lise');
 
   if (tur === 'LGS') {
     if (yksBolum) {
@@ -383,8 +433,6 @@
       lgsBolum.classList.remove('hidden-block');
       lgsBolum.style.display = 'block';
     }
-    if (btnLgs) btnLgs.classList.remove('btn-disabled');
-    if (btnYks) btnYks.classList.add('btn-disabled');
   } else {
     if (yksBolum) {
       yksBolum.classList.remove('hidden-block');
@@ -394,8 +442,6 @@
       lgsBolum.classList.add('hidden-block');
       lgsBolum.style.display = 'none';
     }
-    if (btnYks) btnYks.classList.remove('btn-disabled');
-    if (btnLgs) btnLgs.classList.add('btn-disabled');
 
     const tytGoster = (tur === 'TYT' || tur === 'YKS');
     const aytGoster = (tur === 'AYT' || tur === 'YKS');
@@ -412,6 +458,7 @@
     }
   }
 
+  navButonlariniAyarla(tur);
   netleriHesapla();
 }
 
@@ -426,30 +473,54 @@
       return net;
     }
 
-    function lgsDersBazliHesapla(dersNetleri, katsayilar = {}, soruSayilari = {}, options = {}) {
-      const bazPuan = Number(options.bazPuan ?? 100.0);
-      const puanCarpan = Number(options.puanCarpan ?? 400.0);
-      const kalibrasyonUssu = Number(options.kalibrasyonUssu ?? 0.77);
+    const TYT_DERS_ADLARI = {
+      tyt_turkce: 'Türkçe', tyt_mat: 'Matematik', tyt_tarih: 'Tarih',
+      tyt_cografya: 'Coğrafya', tyt_felsefe: 'Felsefe', tyt_din: 'Din Kültürü',
+      tyt_fizik: 'Fizik', tyt_kimya: 'Kimya', tyt_biyoloji: 'Biyoloji'
+    };
 
-      let maxAgirlik = 0.0;
-      let agirlikliNet = 0.0;
+    const LGS_DERS_ADLARI = {
+      lgs_turkce: 'Türkçe', lgs_mat: 'Matematik', lgs_fen: 'Fen Bilimleri',
+      lgs_inkilap: 'T.C. İnkılap Tarihi', lgs_din: 'Din Kültürü', lgs_yabanci: 'Yabancı Dil'
+    };
 
-      Object.keys(katsayilar).forEach(kod => {
-        const katsayi = Number(katsayilar[kod] || 0);
-        const soru = Number(soruSayilari[kod] || 0);
-        const net = Math.max(0, parseFloat((dersNetleri && dersNetleri[kod]) || 0) || 0);
+    function zayifDersleriBul(dersler, esik = 0.5, maksAdet = 3) {
+      const oranlar = dersler
+        .map(([ad, d, y]) => [ad, (d + y) > 0 ? d / (d + y) : null])
+        .filter(x => x[1] !== null)
+        .sort((a, b) => a[1] - b[1]);
+      if (!oranlar.length) return [];
+      const zayiflar = oranlar.filter(x => x[1] < esik).slice(0, maksAdet);
+      return (zayiflar.length ? zayiflar : oranlar.slice(0, 1)).map(x => x[0]);
+    }
 
-        agirlikliNet += net * katsayi;
+    function zayifInputunuDoldur(dersler) {
+      const input = document.getElementById('zayif_dersler');
+      if (!input || input.dataset.manualEdited === '1') return;
+      input.value = zayifDersleriBul(dersler).join(', ');
+    }
+
+    function adAdaylari(prefixAdMap) {
+      return Object.entries(prefixAdMap).map(([prefix, ad]) => {
+        const d = parseFloat(document.getElementById(prefix + '_d')?.value || 0) || 0;
+        const y = parseFloat(document.getElementById(prefix + '_y')?.value || 0) || 0;
+        return [ad, d, y];
       });
-      katsayi_top += katsayi
+    }
 
-      const oran = katsayiTop > 0 ? Math.max(0.0, Math.min(1, agirlikliNet / katsayi_top)) : 0.0;
+    function aktifAytAdaylari(aytAlan) {
+      const dersler = AYT_ALAN_DERSLERI[aytAlan] || AYT_ALAN_DERSLERI.SAY;
+      return dersler.map(d => {
+        const dd = parseFloat(document.getElementById(d.prefix + '_d')?.value || 0) || 0;
+        const yy = parseFloat(document.getElementById(d.prefix + '_y')?.value || 0) || 0;
+        return [d.baslik, dd, yy];
+      });
+    }
 
-      const kalibreOran = Math.pow(oran, kalibrasyonUssu);
-      const puan = Number(Math.max(100.0,Math.min(500.0,bazPuan + kalibreOran * puanCarpan)).toFixed(2));
-      const dilim = Number((Math.max(0.1, Math.min(99.0, 100.0 - kalibreOran * 99.5))).toFixed(2));
-
-      return { puan, dilim };
+    // Sunucudaki _yks_puan_ten_dilim ile ayni formül: 100 puan ~ %99, 500 puan ~ %0.1
+    function yksDilimHesapla(puan) {
+      const oran = Math.max(0.0, Math.min(1.0, (puan - 100.0) / 400.0));
+      return Math.max(0.1, Math.min(99.0, 100.0 * ((1.0 - oran) ** 2)));
     }
 
     function netleriHesapla() {
@@ -460,13 +531,19 @@
   const lgsNetHidden = document.getElementById('lgs_net');
   const puanInput = document.getElementById('lgs_puani') || document.querySelector('[name="lgs_puani"]');
   const dilimInput = document.getElementById('yuzdelik_dilim') || document.querySelector('[name="yuzdelik_dilim"]');
-  const ozetBar = document.getElementById('ozet_bar') || document.querySelector('.ozet-bar, .summary-bar');
 
+  const b1 = document.getElementById('ozet_bolum_1');
+  const b2 = document.getElementById('ozet_bolum_2');
+  const tot = document.getElementById('ozet_total');
+
+  // 1. LGS DALI
   if (tur === 'LGS') {
     const lgsDersNetleri = {};
     let lgsToplamNet = 0;
 
-    LGS_PREFIX.forEach(prefix => {
+    const lgsPrefixes = ['lgs_turkce', 'lgs_mat', 'lgs_fen', 'lgs_inkilap', 'lgs_din', 'lgs_yabanci'];
+
+    lgsPrefixes.forEach(prefix => {
       const net = Number(tekDersNet(prefix, bolen) || 0);
       lgsDersNetleri[prefix] = net;
       lgsToplamNet += net;
@@ -477,85 +554,151 @@
       lgsNetHidden.value = lgsToplamNet;
     }
 
-    const { puan, dilim } = lgsDersBazliHesapla(
-      lgsDersNetleri,
-      LGS_DERS_KATSAYILARI,
-      LGS_DERS_SORU_SAYILARI
-    );
+    const katsayilar = {
+      lgs_turkce: 4.0,
+      lgs_mat: 4.0,
+      lgs_fen: 4.0,
+      lgs_inkilap: 1.0,
+      lgs_din: 1.0,
+      lgs_yabanci: 1.0
+    };
 
-    const puanStr = lgsToplamNet > 0 ? Number(puan).toFixed(2) : '';
-    const dilimStr = lgsToplamNet > 0 ? Number(dilim).toFixed(2) : '';
+    const sorular = {
+      lgs_turkce: 20,
+      lgs_mat: 20,
+      lgs_fen: 20,
+      lgs_inkilap: 10,
+      lgs_din: 10,
+      lgs_yabanci: 10
+    };
+
+    let agirlikliNet = 0;
+    let maxAgirlik = 0;
+
+    lgsPrefixes.forEach(kod => {
+      const net = Math.max(0, Number(lgsDersNetleri[kod] || 0));
+      const kat = katsayilar[kod];
+      const soru = sorular[kod];
+      agirlikliNet += net * kat;
+      maxAgirlik += soru * kat;
+    });
+
+    const oran = maxAgirlik > 0 ? Math.max(0.0, Math.min(1.0, agirlikliNet / maxAgirlik)) : 0.0;
+    const kalibreOran = Math.pow(oran, 0.77);
+
+    const puan = lgsToplamNet > 0
+      ? Number(Math.max(100.0, Math.min(500.0, 100.0 + kalibreOran * 400.0)).toFixed(2))
+      : 0;
+
+    const dilim = lgsToplamNet > 0
+      ? Number(Math.max(0.1, Math.min(99.0, 100.0 - kalibreOran * 99.5)).toFixed(2))
+      : 0;
 
     if (puanInput && puanInput.dataset.manualEdited !== '1') {
-      puanInput.value = puanStr;
+      puanInput.value = lgsToplamNet > 0 ? puan.toFixed(2) : '';
     }
     if (dilimInput && dilimInput.dataset.manualEdited !== '1') {
-      dilimInput.value = dilimStr;
+      dilimInput.value = lgsToplamNet > 0 ? dilim.toFixed(2) : '';
     }
 
-    if (ozetBar) {
-      ozetBar.innerHTML = `
-        <span><strong>LGS Toplam Net:</strong> ${lgsToplamNet.toFixed(2)}</span>
-        <span><strong>Tahmini LGS Puanı:</strong> ${lgsToplamNet > 0 ? Number(puan).toFixed(2) : '0.00'}</span>
-        <span><strong>Yüzdelik Dilim:</strong> %${lgsToplamNet > 0 ? Number(dilim).toFixed(2) : '0.00'}</span>
-      `;
-    }
-
-    const b1 = document.getElementById('ozet_bolum_1');
-    const b2 = document.getElementById('ozet_bolum_2');
-    const tot = document.getElementById('ozet_total');
     if (b1) b1.textContent = 'LGS Net: ' + lgsToplamNet.toFixed(2);
     if (b2) {
       b2.textContent =
-        'Tahmini LGS Puanı: ' + (lgsToplamNet > 0 ? Number(puan).toFixed(2) : '0.00') +
-        ' | Yüzdelik Dilim: %' + (lgsToplamNet > 0 ? Number(dilim).toFixed(2) : '0.00');
+        'Tahmini LGS Puanı: ' + (lgsToplamNet > 0 ? puan.toFixed(2) : '0.00') +
+        ' | Yüzdelik Dilim: %' + (lgsToplamNet > 0 ? dilim.toFixed(2) : '0.00');
     }
     if (tot) tot.textContent = 'Total Net: ' + lgsToplamNet.toFixed(2);
+    zayifInputunuDoldur(adAdaylari(LGS_DERS_ADLARI));
     return;
   }
 
-  const tytDahil = (tur === 'TYT' || tur === 'YKS');
-  const aytDahil = (tur === 'AYT' || tur === 'YKS');
+  const obp = parseFloat(document.getElementById('obp_puani')?.value || 0) || 0;
+  const obpKatki = obp * 0.6;
   const aytAlan = document.getElementById('ayt_alan')?.value || 'SAY';
   const alanKatsayilari = AYT_ALAN_KATSAYILARI[aytAlan] || AYT_ALAN_KATSAYILARI.SAY;
 
+  // 2. SADECE TYT DALI
+  if (tur === 'TYT') {
+    let tytNet = 0;
+
+    YKS_TYT_PREFIX.forEach(p => {
+      tytNet += tekDersNet(p, bolen);
+    });
+
+    tytNet = Number(tytNet.toFixed(2));
+    const tytHamPuan = Number(Math.min(500.0, 100.0 + (Math.max(0, tytNet) * 3.33)).toFixed(2));
+    const tytYerlestirme = Number(Math.min(560.0, tytHamPuan + obpKatki).toFixed(2));
+
+    if (b1) b1.textContent = 'TYT Net: ' + tytNet.toFixed(2);
+    if (b2) {
+      b2.textContent =
+        'TYT Ham Puan: ' + tytHamPuan.toFixed(2) +
+        (obp > 0 ? ' | Tahmini Yerleştirme: ' + tytYerlestirme.toFixed(2) : '') +
+        (tytNet > 0 ? ' | Tahmini Dilim: %' + yksDilimHesapla(tytYerlestirme).toFixed(2) : '');
+    }
+    if (tot) tot.textContent = 'Total Net: ' + tytNet.toFixed(2);
+    zayifInputunuDoldur(adAdaylari(TYT_DERS_ADLARI));
+    return;
+  }
+
+  // 3. SADECE AYT DALI
+  if (tur === 'AYT') {
+    let aytNet = 0;
+    let aytKatki = 0;
+
+    aktifAytPrefix.forEach(p => {
+      const net = tekDersNet(p, bolen);
+      aytNet += net;
+      const katsayi = alanKatsayilari[p] || 3.0;
+      aytKatki += Math.max(0, net) * (katsayi * 1.65);
+    });
+
+    aytNet = Number(aytNet.toFixed(2));
+    const aytPuan = Number(Math.min(500.0, 100.0 + aytKatki).toFixed(2));
+    const aytYerlestirme = Number(Math.min(560.0, aytPuan + obpKatki).toFixed(2));
+
+    if (b1) b1.textContent = `AYT (${aytAlan}) Net: ` + aytNet.toFixed(2);
+    if (b2) {
+      b2.textContent = `AYT (${aytAlan}) Puanı: ` + aytPuan.toFixed(2) +
+        (obp > 0 ? ' | Tahmini Yerleştirme: ' + aytYerlestirme.toFixed(2) : '') +
+        (aytNet > 0 ? ' | Tahmini Dilim: %' + yksDilimHesapla(aytYerlestirme).toFixed(2) : '');
+    }
+    if (tot) tot.textContent = 'Total Net: ' + aytNet.toFixed(2);
+    zayifInputunuDoldur(aktifAytAdaylari(aytAlan));
+    return;
+  }
+
+  // 4. YKS (TYT + AYT BİRLİKTE) DALI
   let tytNet = 0;
   let aytNet = 0;
   let aytAgirlikliPuan = 0;
 
-  if (tytDahil) {
-    YKS_TYT_PREFIX.forEach(p => {
-      tytNet += tekDersNet(p, bolen);
-    });
-  }
+  YKS_TYT_PREFIX.forEach(p => {
+    tytNet += tekDersNet(p, bolen);
+  });
 
-  if (aytDahil) {
-    aktifAytPrefix.forEach(p => {
-      const net = tekDersNet(p, bolen);
-      aytNet += net;
-      const katsayi = alanKatsayilari[p] || 2.75;
-      aytAgirlikliPuan += Math.max(0, net) * katsayi;
-    });
-  }
+  aktifAytPrefix.forEach(p => {
+    const net = tekDersNet(p, bolen);
+    aytNet += net;
+    const katsayi = alanKatsayilari[p] || 2.75;
+    aytAgirlikliPuan += Math.max(0, net) * katsayi;
+  });
 
   tytNet = Number(tytNet.toFixed(2));
   aytNet = Number(aytNet.toFixed(2));
   const totalNet = Number((tytNet + aytNet).toFixed(2));
-
-  const obp = parseFloat(document.getElementById('obp_puani')?.value || 0) || 0;
-  const obpKatki = obp * 0.6;
-  const tahminiYerlestirme = Number(
-    (100 + (tytDahil ? tytNet * 1.33 : 0) + (aytDahil ? aytAgirlikliPuan : 0) + obpKatki).toFixed(2)
+  const yksHamPuan = Number(
+    Math.min(500.0, 100 + (Math.max(0, tytNet) * 1.33) + aytAgirlikliPuan).toFixed(2)
   );
+  const tahminiYerlestirme = Number(Math.min(560.0, yksHamPuan + obpKatki).toFixed(2));
 
-  const b1 = document.getElementById('ozet_bolum_1');
-  const b2 = document.getElementById('ozet_bolum_2');
-  const tot = document.getElementById('ozet_total');
   if (b1) b1.textContent = 'TYT Net: ' + tytNet.toFixed(2);
   if (b2) {
-    b2.textContent = `AYT (${aytAlan}) Net: ` + aytNet.toFixed(2) + ' | Tahmini Yerleştirme: ' + tahminiYerlestirme.toFixed(2);
+    b2.textContent = `AYT (${aytAlan}) Net: ` + aytNet.toFixed(2) + ' | Tahmini Yerleştirme: ' + tahminiYerlestirme.toFixed(2) +
+      (totalNet > 0 ? ' | Tahmini Dilim: %' + yksDilimHesapla(tahminiYerlestirme).toFixed(2) : '');
   }
   if (tot) tot.textContent = 'Total Net: ' + totalNet.toFixed(2);
+  zayifInputunuDoldur(adAdaylari(TYT_DERS_ADLARI).concat(aktifAytAdaylari(aytAlan)));
 }
 
     document.addEventListener('DOMContentLoaded', () => {
@@ -589,7 +732,7 @@
         });
       }
 
-      ['lgs_puani', 'yuzdelik_dilim'].forEach(id => {
+      ['lgs_puani', 'yuzdelik_dilim', 'zayif_dersler'].forEach(id => {
         const el = document.getElementById(id);
         if (el) {
           el.addEventListener('input', () => {
@@ -599,6 +742,9 @@
         }
       });
 
+      if ((OGRENCI_TURU === 'LGS' || OGRENCI_TURU === 'YKS') && selectEl && selectEl.value !== OGRENCI_TURU) {
+        selectEl.value = OGRENCI_TURU;
+      }
       if (sinavTuru !== 'LGS' && typeof aytAlanDersleriniOlustur === 'function') {
         aytAlanDersleriniOlustur();
       }

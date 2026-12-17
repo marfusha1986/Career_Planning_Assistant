@@ -472,3 +472,12 @@ ORDER BY column_id;
 
 
 
+
+--- Öğrenci takip türü (LGS / YKS / ARA) için kolon ekleme ---
+-- Gezinme butonlarının öğrenci türüne göre gösterilmesi için.
+-- Değerler: 'LGS' (8. sınıf), 'YKS' (lise) veya 'ARA' (ara sınıf / hedef geliştirme).
+-- NULL ise deneme geçmişinden tahmin edilir. Liselide LGS butonu, LGS kayıtlıda YKS butonu hiç görünmez.
+ALTER TABLE "C##CAREER_PLANNING_ASSISTANT".ogrenci_user_db
+ADD (ogrenci_turu VARCHAR2(10));
+
+COMMIT;

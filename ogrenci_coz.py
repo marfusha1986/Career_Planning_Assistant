@@ -15,25 +15,20 @@ def ogrenci_kaydet(ad: str, soyad: str) -> int:
         connection = get_db_connection()
         cursor = connection.cursor()
 
-        cursor.execute(
-            """
-            SELECT NVL(MAX(ogrenci_id), 0) + 1
-            FROM "C##CAREER_PLANNING_ASSISTANT".ogrenci_user_db
-            """
-        )
-        yeni_id = int(cursor.fetchone()[0])
-
+        id_var = cursor.var(int)
         cursor.execute(
             """
             INSERT INTO "C##CAREER_PLANNING_ASSISTANT".ogrenci_user_db
-                (ogrenci_id, ad, soyad, created_at)
+                (ad, soyad, created_at)
             VALUES
-                (:1, :2, :3, SYSTIMESTAMP)
+                (:1, :2, SYSTIMESTAMP)
+            RETURNING ogrenci_id INTO :3
             """,
-            (yeni_id, ad_temiz, soyad_temiz),
+            (ad_temiz, soyad_temiz, id_var),
         )
         connection.commit()
-        return yeni_id
+        raw_id = id_var.getvalue()
+        return int(raw_id[0] if isinstance(raw_id, list) else raw_id)
     except Exception:
         if connection:
             connection.rollback()
@@ -43,6 +38,62 @@ def ogrenci_kaydet(ad: str, soyad: str) -> int:
             cursor.close()
         if connection:
             connection.close()
+
+def ogrenci_turunu_getir(ogrenci_id):
+    """
+    Öğrencinin takip türünü döndürür: 'LGS', 'YKS' veya None (belirsiz).
+    ogrenci_user_db.ogrenci_turu doluysa onu kullanır; boşsa deneme geçmişinden
+    (son denemenin sınav türünden) tahmin eder.
+    """
+    if not ogrenci_id:
+        return None
+    try:
+        connection = get_db_connection()
+        cursor = connection.cursor()
+        cursor.execute(
+            """
+            SELECT ogrenci_turu
+            FROM "C##CAREER_PLANNING_ASSISTANT".ogrenci_user_db
+            WHERE ogrenci_id = :1
+            """,
+            (int(ogrenci_id),),
+        )
+        row = cursor.fetchone()
+        kayitli_tur = (row[0] or "").strip().upper() if row else ""
+        if kayitli_tur in ("LGS", "YKS", "ARA"):
+            return kayitli_tur
+
+        cursor.execute(
+            """
+            SELECT
+                SUM(CASE WHEN sinav_turu = 'LGS' THEN 1 ELSE 0 END) AS lgs_sayisi,
+                SUM(CASE WHEN sinav_turu IN ('YKS', 'TYT', 'AYT') THEN 1 ELSE 0 END) AS yks_sayisi
+            FROM "C##CAREER_PLANNING_ASSISTANT".exam_scores
+            WHERE ogrenci_id = :1
+            """,
+            (int(ogrenci_id),),
+        )
+        satir = cursor.fetchone()
+        lgs_sayisi = int(satir[0] or 0) if satir else 0
+        yks_sayisi = int(satir[1] or 0) if satir else 0
+        # Tek seferlik deneme girişleri (deneme/deneme amaçlı) türü değiştirmesin:
+        # LGS kayıtları, YKS ailesi kadar çoksa (veya daha çoksa) öğrenci LGS kabul edilir.
+        if lgs_sayisi > 0 and lgs_sayisi >= yks_sayisi:
+            return "LGS"
+        if yks_sayisi > 0:
+            return "YKS"
+        if lgs_sayisi > 0:
+            return "LGS"
+        return None
+    except Exception as e:
+        print(f"⚠️ ogrenci_turunu_getir hatası: {e}")
+        return None
+    finally:
+        if cursor:
+            cursor.close()
+        if connection:
+            connection.close()
+
 
 def ogrencileri_getir():
     """ogrenci_user_db tablosundan kayıtlı öğrencileri listeler."""
@@ -107,25 +158,20 @@ def ogrenci_id_ad_soyaddan_coz_veya_olustur(ad_soyad: str) -> int:
         if row:
             return int(row[0])
 
-        cursor.execute(
-            """
-            SELECT NVL(MAX(ogrenci_id), 0) + 1
-            FROM "C##CAREER_PLANNING_ASSISTANT".ogrenci_user_db
-            """
-        )
-        yeni_id = int(cursor.fetchone()[0])
-
+        id_var = cursor.var(int)
         cursor.execute(
             """
             INSERT INTO "C##CAREER_PLANNING_ASSISTANT".ogrenci_user_db
-                (ogrenci_id, ad, soyad, created_at)
+                (ad, soyad, created_at)
             VALUES
-                (:1, :2, :3, SYSTIMESTAMP)
+                (:1, :2, SYSTIMESTAMP)
+            RETURNING ogrenci_id INTO :3
             """,
-            (yeni_id, ad, soyad),
+            (ad, soyad, id_var),
         )
         connection.commit()
-        return yeni_id
+        raw_id = id_var.getvalue()
+        return int(raw_id[0] if isinstance(raw_id, list) else raw_id)
     except Exception:
         if connection:
             connection.rollback()

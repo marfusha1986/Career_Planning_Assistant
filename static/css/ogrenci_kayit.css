@@ -455,3 +455,45 @@ body.kampus-bg {
       border: 1px solid rgba(255, 255, 255, 0.3);
       margin-bottom: 14px;
     }
+.tur-secim {
+  display: flex;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.tur-secenek {
+  display: flex !important;
+  align-items: center;
+  gap: 0.55rem;
+  flex: 1;
+  min-width: 170px;
+  margin-bottom: 0 !important;
+  padding: 0.75rem 1.1rem;
+  border-radius: 0.75rem;
+  border: 2px solid #E2E8F0;
+  background: #F8FAFC;
+  color: #1E293B;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-shadow: none !important;
+}
+
+body.kampus-bg .tur-secenek {
+  background: rgba(15, 23, 42, 0.5);
+  border-color: rgba(255, 255, 255, 0.42);
+  color: #ffffff !important;
+}
+
+.tur-secenek:hover {
+  border-color: #818cf8;
+}
+
+.field-group .tur-secenek input[type="radio"] {
+  width: auto;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  accent-color: #6366F1;
+}

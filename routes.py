@@ -16,12 +16,13 @@ from fonk import (
     _ders_agirligi_bul,
     _ders_dy_formdan_topla,
     _float_veya_none,
+    _son_zayif_dersler_getir,
                   exam_score_kaydet,
     test_sonucu_kaydet,
     ders_netlerini_ve_ozeti_hesapla,
                   yks_yerlestirme_puani_hesapla)
 from gelecek_katalogu import GELECEK_TRENDLERI
-from ogrenci_coz import ogrencileri_getir
+from ogrenci_coz import ogrencileri_getir, ogrenci_turunu_getir
 from nitelikli_liseler import son_lgs_denemesi_getir,nitelikli_lise_projeksiyon_hesapla
 from ders_programi import program_getir
 
@@ -52,9 +53,12 @@ def ogrenci_kayit_sayfasi():
         tc_kimlik = (request.form.get("tc_kimlik") or "").strip()
         ad = request.form.get("ad", "").strip()
         soyad = request.form.get("soyad", "").strip()
+        ogrenci_turu = (request.form.get("ogrenci_turu") or "").strip().upper()
 
         if not (tc_kimlik.isdigit() and len(tc_kimlik) == 11):
             mesaj = "Lütfen 11 haneli geçerli bir TC Kimlik No girin."
+        elif mod != "giris" and ogrenci_turu not in ("LGS", "YKS", "ARA"):
+            mesaj = "Lütfen öğrenci türünü seçin: LGS (8. Sınıf), YKS (Lise) veya Ara Sınıf (Hedef Geliştirme)."
         else:
             try:
                 connection = get_db_connection()
@@ -88,11 +92,11 @@ def ogrenci_kayit_sayfasi():
                         cursor.execute(
                             """
                             INSERT INTO "C##CAREER_PLANNING_ASSISTANT".ogrenci_user_db
-                                (ad, soyad, tc_kimlik, created_at)
-                            VALUES (:1, :2, :3, SYSTIMESTAMP) RETURNING ogrenci_id
-                            INTO :4
+                                (ad, soyad, tc_kimlik, ogrenci_turu, created_at)
+                            VALUES (:1, :2, :3, :4, SYSTIMESTAMP) RETURNING ogrenci_id
+                            INTO :5
                             """,
-                            (ad, soyad, tc_kimlik, new_id_var),
+                            (ad, soyad, tc_kimlik, ogrenci_turu, new_id_var),
                         )
                         raw_id = new_id_var.getvalue()
                         ogr_id = int(raw_id[0] if isinstance(raw_id, list) else raw_id)
@@ -384,6 +388,7 @@ def ders_programi():
     ogrenci_id = request.args.get("ogrenci_id")
 
     puan = _son_test_puani_getir(ogrenci_id) if not seviye_param else None
+    zayif_dersler = _son_zayif_dersler_getir(ogrenci_id) if ogrenci_id else None
     aktif_seviye, program_adi, gunler = program_getir(
         alan=alan, seviye_param=seviye_param, puan=puan
     )
@@ -394,6 +399,7 @@ def ders_programi():
         gunler=gunler,
         alan=alan,
         meslek=meslek,
+        zayif_dersler=zayif_dersler,
     )
 
 
@@ -607,11 +613,22 @@ def exam_scores_sayfasi():
         exam_year = request.form.get("exam_year") or 2026
         zayif_dersler = request.form.get("zayif_dersler", "").strip() or None
 
+        kayitli_tur = (ogrenci_turunu_getir(ogrenci_id) or "").upper()
+        sinav_tur_u = (sinav_turu or "YKS").strip().upper()
+        if kayitli_tur == "LGS" and sinav_tur_u in ("YKS", "TYT", "AYT"):
+            mesaj = "LGS kayıtlı öğrenciler yalnızca LGS denemesi girebilir."
+            deneme_adi = ""
+        elif kayitli_tur in ("YKS", "ARA") and sinav_tur_u == "LGS":
+            mesaj = "YKS ve Ara Sınıf kayıtlı öğrenciler LGS denemesi giremez."
+            deneme_adi = ""
+
         ders_kayitlari = _ders_dy_formdan_topla(request.form, sinav_turu)
         tyt_net = _float_veya_none(request.form.get("tyt_net"))
         ayt_net = _float_veya_none(request.form.get("ayt_net"))
         obp_puani = _float_veya_none(request.form.get("obp_puani"))
         lgs_net = _float_veya_none(request.form.get("lgs_net"))
+        lgs_puani = _float_veya_none(request.form.get("lgs_puani"))
+        ayt_alan = (request.form.get("ayt_alan") or "SAY").strip().upper()
         yuzdelik_dilim = _float_veya_none(request.form.get("yuzdelik_dilim"))
 
         if sinav_turu.upper() == "LGS" and lgs_net is not None and yuzdelik_dilim is None:
@@ -630,7 +647,9 @@ def exam_scores_sayfasi():
                     yuzdelik_dilim=yuzdelik_dilim,
                     zayif_dersler=zayif_dersler,
                     exam_year=int(exam_year),
+                    calculated_placement_score=lgs_puani if sinav_turu.upper() == "LGS" else None,
                     ders_kayitlari=ders_kayitlari,
+                    ayt_alan=ayt_alan,
                 )
                 mesaj = f"✅ {sinav_turu} deneme sonucu başarıyla kaydedildi!"
 
@@ -680,6 +699,7 @@ def exam_scores_sayfasi():
         pass
 
     print("DEBUG GET exam_score:", dict(request.args), "secili_ad_soyad:", repr(secili_ad_soyad))
+    ogrenci_turu = ogrenci_turunu_getir(ogrenci_id)
     return render_template(
         "exam_score.html",
         ogrenci_id=ogrenci_id,
@@ -688,5 +708,6 @@ def exam_scores_sayfasi():
         mesaj=mesaj,
         son_deneme=son_lgs,
         projeksiyon=lgs_projeksiyon,
+        ogrenci_turu=ogrenci_turu,
     )
 

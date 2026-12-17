@@ -80,6 +80,20 @@
                 </p>
             </div>
 
+            <!-- Son Denemeden Zayıf Dersler -->
+            {% if zayif_dersler %}
+            <div class="schedule-card" style="border-left-color: #DC2626;">
+                <div class="day-header">
+                    <h3 class="day-name">🎯 Son Denemeden Zayıf Derslerin</h3>
+                    <span class="day-focus" style="background: #FEF2F2; color: #DC2626;">Öncelikli Çalışma</span>
+                </div>
+                <p class="day-desc">
+                    {% for d in zayif_dersler.split(', ') %}<b>{{ d }}</b>{{ ", " if not loop.last }}{% endfor %}
+                    — Programı uygularken bu derslere ekstra zaman ayır; Cuma günkü "Eksik Kapatma" oturumunu bu derslerden başlayarak planla.
+                </p>
+            </div>
+            {% endif %}
+
             <!-- Günlük Ders Programı Listesi -->
             <div class="schedule-container">
                 {% for item in gunler %}

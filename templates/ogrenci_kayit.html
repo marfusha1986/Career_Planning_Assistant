@@ -52,6 +52,25 @@
           />
         </div>
 
+        <div class="field-group">
+          <label>Öğrenci Türü</label>
+          <div class="tur-secim">
+            <label class="tur-secenek">
+              <input type="radio" name="ogrenci_turu" value="LGS" required />
+              LGS (8. Sınıf)
+            </label>
+            <label class="tur-secenek">
+              <input type="radio" name="ogrenci_turu" value="YKS" required />
+              YKS (Lise)
+            </label>
+            <label class="tur-secenek">
+              <input type="radio" name="ogrenci_turu" value="ARA" required />
+              Ara Sınıf (9-12. Sınıf • Hedef Geliştirme)
+            </label>
+          </div>
+          <small style="color: #64748B;">LGS kayıtlıda YKS butonu, YKS kayıtlıda LGS butonu hiç görünmez; ara sınıflar hedef testine yönlendirilir.</small>
+        </div>
+
         <button
           type="submit"
           id="btn_kaydet"
