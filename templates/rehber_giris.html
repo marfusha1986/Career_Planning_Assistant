@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rehber Öğretmen Girişi</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/exam_score.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/ogrenci_kayit.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/rehber_giris.css') }}" />
+</head>
+<body class="kampus-bg kampus-sayfa">
+  <header class="test-header">
+    <div class="header-content">
+      <h1>Rehber Öğretmen Portalı</h1>
+      <span class="badge-pill">Dershane Öğrenci Takip Sistemi</span>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <section class="panel-card">
+      <h3>Rehber Girişi veya Yeni Rehber Kaydı</h3>
+
+      {% with flashes = get_flashed_messages() %}
+        {% if flashes %}
+          {% for f_msg in flashes %}
+            <div class="msg-box">{{ f_msg }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      {% if mesaj %}
+        <div class="msg-box">{{ mesaj }}</div>
+      {% endif %}
+
+      <div class="tab-bar">
+        <button type="button" id="tab_giris" class="tab-btn {% if aktif_tab != 'kayit' %}active{% endif %}" onclick="sekmeSec('giris')">
+          Rehber Girişi
+        </button>
+        <button type="button" id="tab_kayit" class="tab-btn {% if aktif_tab == 'kayit' %}active{% endif %}" onclick="sekmeSec('kayit')">
+          Yeni Rehber Kaydı
+        </button>
+      </div>
+
+      <form id="rehber_giris_formu" method="POST" action="/rehber-giris" style="{% if aktif_tab == 'kayit' %}display:none;{% endif %}">
+        <input type="hidden" name="islem_modu" value="giris" />
+        <div class="field-group">
+          <label for="giris_email">E-posta</label>
+          <input id="giris_email" name="email" type="email" placeholder="Örn: lgs@dersane.com" required />
+        </div>
+        <div class="field-group">
+          <label for="giris_password">Şifre</label>
+          <input id="giris_password" name="password" type="password" placeholder="Şifrenizi girin" required />
+        </div>
+        <button type="submit" class="btn-indigo">Rehber Olarak Giriş Yap</button>
+
+        <div class="demo-kutu">
+          <strong>Hazır Örnek Rehber Hesapları (Test için):</strong>
+          <div class="demo-satirlar">
+            <button type="button" class="demo-btn" onclick="demoDoldur('lgs@dersane.com', 'lgs123')">
+              LGS Rehberi (lgs@dersane.com / lgs123)
+            </button>
+            <button type="button" class="demo-btn" onclick="demoDoldur('yks@dersane.com', 'yks123')">
+              YKS &amp; Ara Sınıf Rehberi (yks@dersane.com / yks123)
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <form id="rehber_kayit_formu" method="POST" action="/rehber-giris" style="{% if aktif_tab != 'kayit' %}display:none;{% endif %}">
+        <input type="hidden" name="islem_modu" value="kayit" />
+        <div class="grid-2">
+          <div class="field-group">
+            <label for="kayit_ad">Ad</label>
+            <input id="kayit_ad" name="first_name" type="text" placeholder="Örn: Zeynep" required />
+          </div>
+          <div class="field-group">
+            <label for="kayit_soyad">Soyad</label>
+            <input id="kayit_soyad" name="last_name" type="text" placeholder="Örn: Aydın" required />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field-group">
+            <label for="kayit_email">E-posta</label>
+            <input id="kayit_email" name="email" type="email" placeholder="ornek@dersane.com" required />
+          </div>
+          <div class="field-group">
+            <label for="kayit_password">Şifre</label>
+            <input id="kayit_password" name="password" type="password" minlength="4" placeholder="En az 4 karakter" required />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field-group">
+            <label for="rehber_unvani">Rehber Unvanı</label>
+            <input id="rehber_unvani" name="rehber_unvani" type="text" placeholder="Örn: LGS Rehber Öğretmeni" />
+          </div>
+          <div class="field-group">
+            <label for="rehber_contact">İletişim</label>
+            <input id="rehber_contact" name="rehber_contact" type="text" placeholder="Telefon veya e-posta" />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>İlgileneceği Öğrenci Türü (Yalnızca seçili türdeki öğrencileri görür)</label>
+          <div class="tur-secim">
+            <label class="tur-secenek">
+              <input type="checkbox" name="sorumlu_turler" value="LGS" />
+              LGS (8. Sınıf)
+            </label>
+            <label class="tur-secenek">
+              <input type="checkbox" name="sorumlu_turler" value="YKS" />
+              YKS (Lise)
+            </label>
+            <label class="tur-secenek">
+              <input type="checkbox" name="sorumlu_turler" value="ARA" />
+              Ara Sınıf (9-12)
+            </label>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-indigo">Rehber Kaydını Oluştur ve Giriş Yap</button>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    function sekmeSec(mod) {
+      const girisForm = document.getElementById("rehber_giris_formu");
+      const kayitForm = document.getElementById("rehber_kayit_formu");
+      const tabGiris = document.getElementById("tab_giris");
+      const tabKayit = document.getElementById("tab_kayit");
+
+      if (mod === "kayit") {
+        girisForm.style.display = "none";
+        kayitForm.style.display = "block";
+        tabGiris.classList.remove("active");
+        tabKayit.classList.add("active");
+      } else {
+        girisForm.style.display = "block";
+        kayitForm.style.display = "none";
+        tabGiris.classList.add("active");
+        tabKayit.classList.remove("active");
+      }
+    }
+
+    function demoDoldur(email, sifre) {
+      sekmeSec("giris");
+      document.getElementById("giris_email").value = email;
+      document.getElementById("giris_password").value = sifre;
+    }
+  </script>
+</body>
+</html>

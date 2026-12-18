@@ -1,0 +1,149 @@
+.yonelim-banner {
+  background: linear-gradient(135deg, #EEF2FF 0%, #ECFDF5 100%);
+  border: 2px solid #C7D2FE;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.split-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.15rem;
+  margin-bottom: 1.5rem;
+}
+
+.guclu-card {
+  background: #ECFDF5;
+  border: 1px solid #A7F3D0;
+  border-left: 5px solid #10B981;
+  border-radius: 0.9rem;
+  padding: 1.15rem 1.25rem;
+}
+
+.eksik-card {
+  background: #FEF2F2;
+  border: 1px solid #FECACA;
+  border-left: 5px solid #EF4444;
+  border-radius: 0.9rem;
+  padding: 1.15rem 1.25rem;
+}
+
+.ders-satir {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 0.65rem;
+  padding: 0.6rem 0.85rem;
+  margin-top: 0.6rem;
+}
+
+.ders-satir-ust {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #1E293B;
+  margin-bottom: 0.35rem;
+}
+
+.oran-bar {
+  width: 100%;
+  height: 7px;
+  background: #E2E8F0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.oran-dolu-yesil {
+  height: 100%;
+  background: linear-gradient(90deg, #10B981, #059669);
+}
+
+.oran-dolu-kirmizi {
+  height: 100%;
+  background: linear-gradient(90deg, #F59E0B, #EF4444);
+}
+
+.meslek-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.meslek-kart {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-top: 4px solid #4F46E5;
+  border-radius: 0.95rem;
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.meslek-ust {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.meslek-ikon {
+  font-size: 1.65rem;
+  background: #EEF2FF;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.65rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.alan-chip {
+  display: inline-block;
+  background: #EEF2FF;
+  color: #312E81;
+  border: 1px solid #C7D2FE;
+  border-radius: 999px;
+  padding: 0.18rem 0.6rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.uyum-chip {
+  display: inline-block;
+  background: #ECFDF5;
+  color: #065F46;
+  border: 1px solid #A7F3D0;
+  border-radius: 999px;
+  padding: 0.18rem 0.6rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.sim-ders-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.85rem 0 1rem;
+}
+
+.sim-ders-sec {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: #F8FAFC;
+  border: 1.5px solid #CBD5E1;
+  border-radius: 999px;
+  padding: 0.4rem 0.85rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #1E293B;
+  cursor: pointer;
+}
+
+.sim-ders-sec input:checked + span {
+  color: #4F46E5;
+}

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Öğretmen Çalışma Kâğıdı — {{ secili_ad_soyad }}</title>
+  <link rel="stylesheet" href="{{ css_href or url_for('static', filename='css/konu_calisma_yazdir.css') }}" />
+</head>
+<body>
+  {% if not pdf_modu %}
+  <div class="print-bar">
+    <div>
+      <strong>Öğretmen Yazdırma / PDF Görünümü</strong> — Yazdır penceresinde hedef olarak <em>"PDF olarak kaydet"</em> seçebilirsiniz.
+    </div>
+    <div style="display:flex; gap:8px;">
+      <button class="print-btn" onclick="window.print()">🖨️ Yazdır / PDF Kaydet</button>
+      <a class="print-btn" style="background:#DC2626;" href="/konu-calisma/pdf?ogrenci_id={{ ogrenci_id }}{% if score_id %}&score_id={{ score_id }}{% endif %}{% if secili_ders %}&ders={{ secili_ders|urlencode }}{% endif %}{% if secili_konu %}&konu={{ secili_konu|urlencode }}{% endif %}&cevap_anahtari={{ '1' if cevap_anahtari else '0' }}">⬇ .PDF İndir</a>
+      <a class="print-btn" style="background:#475569;" href="/konu-calisma?ogrenci_id={{ ogrenci_id }}">← Geri Dön</a>
+    </div>
+  </div>
+  {% endif %}
+
+  <div class="header-box">
+    <h1>Kişiselleştirilmiş Konu Tekrarı ve Pekiştirme Testi</h1>
+    <div class="meta-row">
+      <span><strong>Öğrenci:</strong> {{ secili_ad_soyad }} (ID: {{ ogrenci_id }})</span>
+      <span><strong>Sınav Türü:</strong> {{ aktif_tur }}</span>
+      <span><strong>Deneme:</strong> {{ secili_deneme_adi or 'Konu Çalışması' }}</span>
+      <span><strong>Tarih:</strong> {{ tarih }}</span>
+    </div>
+  </div>
+
+  {% if paketler %}
+    {% for paket in paketler %}
+    <section class="konu-section">
+      <div class="konu-title">
+        {{ loop.index }}. {{ paket.ders_adi }} — {{ paket.konu_adi }}
+        {% if paket.yanlis is defined %}
+          <span style="font-size:9.5pt; font-weight:400; color:#334155;">
+            (Deneme: D:{{ paket.dogru | int }} / Y:{{ paket.yanlis | int }} / B:{{ paket.bos | int }})
+          </span>
+        {% endif %}
+      </div>
+
+      <div class="ozet-box">
+        <h3>Konu Tekrarı Özeti</h3>
+        <ul>
+          {% for m in paket.ozet_maddeleri %}
+            <li>{{ m }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="ornek-box">
+        <strong>Çözümlü Örnek:</strong> {{ paket.ornek_soru }}<br/>
+        <strong>Çözüm:</strong> {{ paket.ornek_cozum }}<br/>
+        <strong>İpucu:</strong> {{ paket.ipucu }}
+      </div>
+
+      {% for s in paket.sorular %}
+      <div class="soru-item">
+        <div class="soru-baslik">Soru {{ loop.index }}: {{ s.soru }}</div>
+        <div class="siklar">
+          {% for harf, metin in s.siklar.items() %}
+            <div><strong>{{ harf }})</strong> {{ metin }}</div>
+          {% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+    </section>
+    {% endfor %}
+
+    {% if cevap_anahtari %}
+    <section class="cevap-sayfasi">
+      <div class="konu-title">Öğretmen Cevap Anahtarı ve Kısa Çözümler</div>
+      <table class="cevap-tablo">
+        <thead>
+          <tr>
+            <th>Ders / Konu</th>
+            <th>Soru</th>
+            <th>Doğru Şık</th>
+            <th>Açıklama</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for paket in paketler %}
+            {% for s in paket.sorular %}
+            <tr>
+              <td>{{ paket.ders_adi }} — {{ paket.konu_adi }}</td>
+              <td>Soru {{ loop.index }}</td>
+              <td><strong>{{ s.dogru }}</strong></td>
+              <td>{{ s.aciklama }}</td>
+            </tr>
+            {% endfor %}
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+    {% endif %}
+  {% else %}
+    <p>Seçilen kriterlere uygun konu bulunamadı.</p>
+  {% endif %}
+
+  {% if autoprint and not pdf_modu %}
+  <script>
+    window.addEventListener('DOMContentLoaded', () => window.print());
+  </script>
+  {% endif %}
+</body>
+</html>

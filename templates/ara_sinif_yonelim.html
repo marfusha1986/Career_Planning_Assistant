@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ara Sınıf Hedef Alan, Meslek &amp; Simülasyon Yönlendirmesi</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/skill_gaps.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/ara_sinif_yonelim.css') }}" />
+</head>
+<body>
+  <header class="test-header">
+    <div class="header-content">
+      <h1>Kariyer &amp; Sınav Planlama Platformu</h1>
+      {% include '_ogrenci_header_badge.html' %}
+    </div>
+    <a href="/exam_score?ogrenci_id={{ ogrenci_id }}" class="back-link">← Deneme Girişine Dön</a>
+  </header>
+
+  <main class="page-wrap">
+    <section class="hero-box">
+      <h2>Deneme Derslerine Göre Alan, Meslek ve Simülasyon Yönlendirmesi</h2>
+      <p>Denemelerindeki güçlü ve eksik derslerine göre yönelmen gereken alan, sana uygun meslekler ve birebir rol simülasyonu.</p>
+    </section>
+
+    <section class="panel-card">
+      <div class="yonelim-banner">
+        <div class="summary-top">
+          <div>
+            <span class="potansiyel-tag">🎯 {{ onerilen_yks_turu }}</span>
+            <span class="alan-etiketi">{{ onerilen_alan }}</span>
+            {% if simulasyon_modu %}
+              <span class="uyum-chip" style="margin-left:0.5rem;">Anlık Ders Simülasyonu</span>
+            {% endif %}
+          </div>
+          {% if onerilen_meslekler %}
+            <a href="/rol-simulasyonu?ogrenci_id={{ ogrenci_id }}&alan={{ onerilen_meslekler[0].alan | urlencode }}&meslek={{ onerilen_meslekler[0].ad | urlencode }}&kaynak=ara_sinif" class="btn-nav-primary">
+              🚀 Önerilen Simülasyonu Başlat →
+            </a>
+          {% endif %}
+        </div>
+        <p style="color:#1E293B; font-size:0.96rem; line-height:1.6;">
+          {{ aciklama }}
+        </p>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <div class="kpi-title">Önerilen YKS Puan Türü</div>
+          <div class="kpi-val kpi-val-indigo">{{ onerilen_yks_turu }}</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-title">Öncelikli Kariyer Alanı</div>
+          <div class="kpi-val">{{ onerilen_alan }}</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-title">Alternatif / Destek Alan</div>
+          <div class="kpi-val">{{ ikinci_alan or 'Dengeli Gelişim' }}</div>
+        </div>
+      </div>
+
+      <div class="split-grid" style="margin-top:1.25rem;">
+        <div class="guclu-card">
+          <h3 style="color:#065F46; font-size:1.02rem; margin-bottom:0.35rem;">💪 Güçlü Olduğun Dersler</h3>
+          <p style="font-size:0.82rem; color:#047857;">Meslek ve alan yönelimin bu derslerdeki başarın üzerinden şekillendi.</p>
+          {% if guclu_dersler %}
+            {% for d in guclu_dersler %}
+              <div class="ders-satir">
+                <div class="ders-satir-ust">
+                  <span>{{ d.ders_adi }}</span>
+                  <span>%{{ d.basari_orani | int }}{% if d.dogru is not none %} (D:{{ d.dogru | int }} / Y:{{ d.yanlis | int }}){% endif %}</span>
+                </div>
+                <div class="oran-bar">
+                  <div class="oran-dolu-yesil" style="width: {{ [100, d.basari_orani] | min }}%;"></div>
+                </div>
+              </div>
+            {% endfor %}
+          {% else %}
+            <p style="margin-top:0.65rem; font-size:0.86rem; color:#065F46;">
+              Henüz kayıtlı deneme dersi bulunmuyor. Aşağıdaki simülatörden güçlü derslerini seçebilir veya deneme girebilirsin.
+            </p>
+          {% endif %}
+        </div>
+
+        <div class="eksik-card">
+          <h3 style="color:#991B1B; font-size:1.02rem; margin-bottom:0.35rem;">🎯 Eksik / Güçlendirilmesi Gerekenler</h3>
+          <p style="font-size:0.82rem; color:#B91C1C;">Hedefine giderken dengeyi korumak için desteklemen gereken ders ve konular.</p>
+          {% if eksik_dersler %}
+            {% for d in eksik_dersler %}
+              <div class="ders-satir">
+                <div class="ders-satir-ust">
+                  <span>{{ d.ders_adi }}</span>
+                  <span>%{{ d.basari_orani | int }} (D:{{ d.dogru | int }} / Y:{{ d.yanlis | int }})</span>
+                </div>
+                <div class="oran-bar">
+                  <div class="oran-dolu-kirmizi" style="width: {{ [100, d.basari_orani] | min }}%;"></div>
+                </div>
+              </div>
+            {% endfor %}
+          {% elif konu_eksikleri %}
+            {% for k in konu_eksikleri[:4] %}
+              <div class="ders-satir">
+                <div class="ders-satir-ust">
+                  <span>{{ k.ders_adi }} — {{ k.konu_adi }}</span>
+                  <span>Y: {{ k.yanlis | int }}</span>
+                </div>
+              </div>
+            {% endfor %}
+          {% else %}
+            <p style="margin-top:0.65rem; font-size:0.86rem; color:#991B1B;">
+              Belirgin eksik ders kaydı görünmüyor. Tüm derslerde düzenli deneme takibini sürdür.
+            </p>
+          {% endif %}
+
+          {% if konu_eksikleri or eksik_dersler %}
+            <div style="margin-top:0.85rem;">
+              <a href="/konu-calisma?ogrenci_id={{ ogrenci_id }}" class="btn-nav-secondary" style="display:inline-block; padding:0.5rem 0.9rem; font-size:0.82rem;">
+                📚 Eksik Konular İçin Tekrar, Test &amp; PDF →
+              </a>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </section>
+
+    <section class="panel-card">
+      <h3 class="panel-card-title">🧪 Güçlü Derslere Göre Anlık Yönelim &amp; Simülasyon Test Et</h3>
+      <p style="color:#64748B; font-size:0.88rem;">
+        Örneğin <strong>Fizik</strong> ve <strong>Biyoloji</strong> derslerin iyiyse ikisini işaretleyip hangi mesleklere yönlendirildiğini ve rol simülasyonunu anında görebilirsin:
+      </p>
+      <form method="POST" action="/ara-sinif-yonelim?ogrenci_id={{ ogrenci_id }}">
+        <div class="sim-ders-list">
+          {% for ders in tum_ders_secenekleri %}
+            {% set kok = ders.lower() %}
+            <label class="sim-ders-sec">
+              <input type="checkbox" name="guclu_ders" value="{{ ders }}"
+                     {% if kok in secili_guclu_kokler %}checked{% endif %} />
+              <span>{{ ders }}</span>
+            </label>
+          {% endfor %}
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
+          <button type="submit" class="btn-nav-primary" style="border:none; cursor:pointer;">
+            Seçili Derslere Göre Hedef &amp; Meslek Belirle →
+          </button>
+          <a href="/ara-sinif-yonelim?ogrenci_id={{ ogrenci_id }}" class="btn-nav-secondary">
+            Deneme Verilerine Sıfırla
+          </a>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel-card">
+      <h3 class="panel-card-title">💼 Güçlü Derslerine Göre Önerilen Meslekler ve Rol Simülasyonu</h3>
+      <p style="color:#64748B; font-size:0.88rem;">
+        Aşağıdaki mesleklerden birini seçerek o mesleğin eğitim zorlukları ve günlük iş temposu simülasyonunu başlatabilirsin.
+      </p>
+
+      <div class="meslek-grid">
+        {% for m in onerilen_meslekler %}
+        <article class="meslek-kart">
+          <div>
+            <div class="meslek-ust">
+              <div class="meslek-ikon">{{ m.ikon if m.ikon else '💼' }}</div>
+              <div>
+                <h4 style="font-size:1.02rem; color:#0F172A; margin-bottom:0.2rem;">{{ m.ad }}</h4>
+                <span class="alan-chip">{{ m.alan }}</span>
+              </div>
+            </div>
+            <div style="margin-top:0.6rem;">
+              <span class="uyum-chip">✓ {{ m.eslesme_nedeni }}</span>
+            </div>
+            <p style="font-size:0.84rem; color:#334155; margin-top:0.6rem; line-height:1.5;">
+              <strong>Eğitim:</strong> {{ m.egitim_zorluklari }}
+            </p>
+            <p style="font-size:0.84rem; color:#475569; margin-top:0.35rem; line-height:1.5;">
+              <strong>Tempo:</strong> {{ m.is_temposu }}
+            </p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:0.25rem;">
+            <a href="/rol-simulasyonu?ogrenci_id={{ ogrenci_id }}&alan={{ m.alan | urlencode }}&meslek={{ m.ad | urlencode }}&kaynak=ara_sinif"
+               class="btn-nav-primary" style="padding:0.55rem 0.9rem; font-size:0.82rem; flex:1; text-align:center;">
+              ⚡ Mesleği Simüle Et →
+            </a>
+            <a href="/yol-haritasi?meslek={{ m.ad | urlencode }}&alan={{ m.alan | urlencode }}"
+               class="btn-nav-secondary" style="padding:0.55rem 0.85rem; font-size:0.82rem;">
+              Yol Haritası
+            </a>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="panel-card">
+      <div class="nav-actions">
+        <a href="/exam_score?ogrenci_id={{ ogrenci_id }}" class="btn-nav-primary">← Deneme Girişine Dön</a>
+        <a href="/konu-calisma?ogrenci_id={{ ogrenci_id }}" class="btn-nav-secondary">📚 Konu Tekrarı, Test &amp; PDF</a>
+        <a href="/ders_programi?ogrenci_id={{ ogrenci_id }}&alan={{ onerilen_alan | urlencode }}" class="btn-nav-secondary">📅 Önerilen Alana Göre Ders Programı</a>
+        <a href="/test?ogrenci_id={{ ogrenci_id }}" class="btn-nav-secondary">🎯 İlgi &amp; Meslek Testine Git</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="test-footer">
+    Kariyer &amp; Sınav Planlama Platformu • Ara Sınıf Deneme Bazlı Hedef &amp; Meslek Simülasyonu
+  </footer>
+</body>
+</html>

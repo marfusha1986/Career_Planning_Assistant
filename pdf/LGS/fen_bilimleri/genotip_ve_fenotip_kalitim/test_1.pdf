@@ -1,0 +1,820 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [5 0 R 7 0 R 9 0 R 11 0 R 13 0 R 15 0 R 17 0 R 19 0 R 21 0 R] /Count 9 >> endobj
+3 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
+4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >> endobj
+5 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >> endobj
+6 0 obj << /Length 6700 >> stream
+0.192 0.180 0.506 rg 36.0 756.0 523.0 56.0 re f
+0.851 0.467 0.024 rg 36 756 523 4 re f
+1 1 1 rg BT /F2 13 Tf 50 790 Td (LGS | Fen Bilimleri - Genotip ve Fenotip \(Kalitim\)) Tj ET
+0.93 0.95 1.0 rg BT /F2 9.2 Tf 50 770 Td (Test 1 - Temel Kavramlar ve Kazanim  *  50 SORU  *  ODAK CALISMA KAGIDI) Tj ET
+1.000 0.973 0.878 rg 36.0 695.0 523.0 49.0 re f
+0.988 0.827 0.302 RG 0.75 w 36.0 695.0 523.0 49.0 re S
+0.961 0.620 0.043 rg 36.0 695.0 4.0 49.0 re f
+0.573 0.251 0.055 rg BT /F2 9.5 Tf 48 730.0 Td (ODAK NOKTASI & SINAV IPUCU) Tj ET
+0.471 0.208 0.059 rg BT /F1 8.8 Tf 48 716.0 Td (Sorularda 'melez/heterozigot' ifadesini gordugunde Aa, 'saf dol baskin' icin AA,) Tj ET
+0.471 0.208 0.059 rg BT /F1 8.8 Tf 48 703.5 Td ('cekinik fenotipli' birey icin kesinlikle aa yazarak basla.) Tj ET
+0.973 0.980 0.988 rg 36.0 543.0 523.0 144.0 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 543.0 523.0 144.0 re S
+0.192 0.180 0.506 rg 36.0 543.0 4.0 144.0 re f
+0.192 0.180 0.506 rg BT /F2 9.5 Tf 48 673.0 Td (KONU TEKRARI OZETI) Tj ET
+0.15 0.20 0.28 rg BT /F1 8.6 Tf 48 659.0 Td (* Genotip: Canlinin sahip oldugu genlerin \(alel ciftlerinin\) genetik yapisidir \(or.) Tj ET
+0.15 0.20 0.28 rg BT /F1 8.6 Tf 48 647.0 Td (AA, Aa, aa\).) Tj ET
+0.15 0.20 0.28 rg BT /F1 8.6 Tf 48 635.0 Td (* Fenotip: Genotip ve cevre etkisiyle ortaya cikan dis gorunus veya gozlemlenebilir) Tj ET
+0.15 0.20 0.28 rg BT /F1 8.6 Tf 48 623.0 Td (ozelliktir \(or. uzun boy, sari tohum\).) Tj ET
+0.15 0.20 0.28 rg BT /F1 8.6 Tf 48 611.0 Td (* Baskin \(Dominant\) Gen: Buyuk harfle gosterilir \(A\). Hem homozigot \(AA\) hem) Tj ET
+0.15 0.20 0.28 rg BT /F1 8.6 Tf 48 599.0 Td (heterozigot \(Aa\) durumda etkisini fenotipte gosterir.) Tj ET
+0.15 0.20 0.28 rg BT /F1 8.6 Tf 48 587.0 Td (* Cekinik \(Resesif\) Gen: Kucuk harfle gosterilir \(a\). Fenotipte etkisini yalnizca) Tj ET
+0.15 0.20 0.28 rg BT /F1 8.6 Tf 48 575.0 Td (homozigot \(aa\) durumda gosterebilir.) Tj ET
+0.15 0.20 0.28 rg BT /F1 8.6 Tf 48 563.0 Td (* Homozigot \(Saf Dol\): Aleller aynidir \(AA veya aa\). Heterozigot \(Melez Dol\):) Tj ET
+0.15 0.20 0.28 rg BT /F1 8.6 Tf 48 551.0 Td (Aleller farklidir \(Aa\).) Tj ET
+0.925 0.992 0.961 rg 36.0 463.0 523.0 72.0 re f
+0.655 0.953 0.816 RG 0.75 w 36.0 463.0 523.0 72.0 re S
+0.063 0.725 0.506 rg 36.0 463.0 4.0 72.0 re f
+0.024 0.373 0.275 rg BT /F2 9.5 Tf 48 521.0 Td (COZUMLU ORNEK) Tj ET
+0.024 0.306 0.231 rg BT /F1 8.6 Tf 48 507.0 Td (Soru: Melez \(heterozigot\) mor cicekli iki bezelye \(Mm x Mm\) caprazlandiginda beyaz) Tj ET
+0.024 0.306 0.231 rg BT /F1 8.6 Tf 48 495.0 Td (cicekli \(mm\) bezelye olusma olasiligi yuzde kactir?) Tj ET
+0.024 0.306 0.231 rg BT /F1 8.6 Tf 48 483.0 Td (Cozum: Mm x Mm caprazlamasi sonucu olasi genotipler: MM, Mm, Mm, mm'dir. Cekinik) Tj ET
+0.024 0.306 0.231 rg BT /F1 8.6 Tf 48 471.0 Td (ozellik olan beyaz cicek sadece 'mm' genotipinde ortaya cikar \(1/4 = %25\).) Tj ET
+0.933 0.949 1.000 rg 36.0 429.0 523.0 22.0 re f
+0.851 0.467 0.024 rg 36.0 429.0 4.0 22.0 re f
+0.192 0.180 0.506 rg BT /F2 10 Tf 48 436.0 Td (PEKISTIRME TESTI - 50 SORU | SIKLARI ISARETLEYEREK COZUN) Tj ET
+0.980 0.985 0.996 rg 36.0 334.4 523.0 86.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 334.4 523.0 86.6 re S
+0.192 0.180 0.506 rg 36.0 334.4 4.0 86.6 re f
+0.933 0.949 1.000 rg 44.0 403.0 42.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 8 Tf 48 406.5 Td (SORU 1) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 406.5 Td (Bezelyelerde uzun boyluluk \(U\) kisa boyluluga \(u\) baskindir. Heterozigot uzun) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 394.3 Td (boylu iki bezelyenin caprazlanmasi sonucu olusacak yavru bezelyelerin genotip) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 382.1 Td (dagilimi asagidakilerden hangisidir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 367.9 Td ([ ] A\) %100 Uu) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 367.9 Td ([ ] B\) %50 UU, %50 uu) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 355.9 Td ([ ] C\) %25 UU, %50 Uu, %25 uu) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 355.9 Td ([ ] D\) %75 Uu, %25 uu) Tj ET
+1.000 1.000 1.000 rg 36.0 254.0 523.0 74.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 254.0 523.0 74.4 re S
+0.851 0.467 0.024 rg 36.0 254.0 4.0 74.4 re f
+0.933 0.949 1.000 rg 44.0 310.4 42.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 8 Tf 48 313.9 Td (SORU 2) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 313.9 Td (Asagidaki genotiplerden hangisine sahip bir bireyin fenotipinde cekinik) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 301.7 Td (ozellik gozlenir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 287.5 Td ([ ] A\) AA) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 287.5 Td ([ ] B\) Aa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 275.5 Td ([ ] C\) Bb) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 275.5 Td ([ ] D\) aa) Tj ET
+0.980 0.985 0.996 rg 36.0 149.6 523.0 98.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 149.6 523.0 98.4 re S
+0.192 0.180 0.506 rg 36.0 149.6 4.0 98.4 re f
+0.933 0.949 1.000 rg 44.0 230.0 42.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 8 Tf 48 233.5 Td (SORU 3) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 233.5 Td (Saf dol sari tohumlu \(SS\) bir bezelye ile yesil tohumlu \(ss\) bir bezelye) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 221.3 Td (caprazlaniyor. Olusacak F1 dolu ile ilgili asagidakilerden hangisi dogrudur?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 207.1 Td ([ ] A\) Tamami heterozigot \(Ss\) ve sari tohumlu olur.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 195.1 Td ([ ] B\) Yarisi sari, yarisi yesil tohumlu olur.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 183.1 Td ([ ] C\) Tamami saf dol sari \(SS\) olur.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 171.1 Td ([ ] D\) %25 oraninda yesil tohumlu bezelye olusur.) Tj ET
+1.000 1.000 1.000 rg 36.0 69.2 523.0 74.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 69.2 523.0 74.4 re S
+0.851 0.467 0.024 rg 36.0 69.2 4.0 74.4 re f
+0.933 0.949 1.000 rg 44.0 125.6 42.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 8 Tf 48 129.1 Td (SORU 4) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 129.1 Td (Bir ailede dogacak ilk cocugun kiz, ikinci cocugun erkek olma olasiliklari) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 116.9 Td (sirasiyla hangi secenekte dogru verilmistir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 102.7 Td ([ ] A\) %25 ve %75) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 102.7 Td ([ ] B\) %50 ve %50) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 90.7 Td ([ ] C\) %50 ve %25) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 90.7 Td ([ ] D\) %100 ve %50) Tj ET
+0.851 0.467 0.024 RG 0.8 w 36 38 m 559 38 l S
+0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 1 / 9) Tj ET
+endstream
+endobj
+7 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >> endobj
+8 0 obj << /Length 7038 >> stream
+0.192 0.180 0.506 rg 36 812 523 3 re f
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 36 820 Td (LGS | Fen Bilimleri - Genotip ve Fenotip \(Kalitim\)) Tj ET
+0.851 0.467 0.024 rg BT /F2 8.5 Tf 460 820 Td (TEST 1 - 50 SORU) Tj ET
+0.980 0.985 0.996 rg 36.0 659.6 523.0 134.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 659.6 523.0 134.4 re S
+0.192 0.180 0.506 rg 36.0 659.6 4.0 134.4 re f
+0.933 0.949 1.000 rg 44.0 776.0 42.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 8 Tf 48 779.5 Td (SORU 5) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 779.5 Td (Genotip ve fenotip kavramlariyla ilgili asagidaki ifadelerden hangisi) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 767.3 Td (yanlistir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 753.1 Td ([ ] A\) Farkli genotiplere \(AA ve Aa\) sahip bireyler ayni fenotipte olabilir.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 741.1 Td ([ ] B\) Ayni genotipe sahip iki canlinin cevre etkisiyle fenotipleri) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 729.1 Td (      farklilasabilir.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 717.1 Td ([ ] C\) Heterozigot bireyde cekinik alel bulundugu icin fenotipte cekinik) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 705.1 Td (      ozellik gorulur.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 693.1 Td ([ ] D\) Genotip, bireyin anne ve babasindan aldigi alel genlerin toplam) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 681.1 Td (      yapisini ifade eder.) Tj ET
+1.000 1.000 1.000 rg 36.0 579.2 523.0 74.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 579.2 523.0 74.4 re S
+0.851 0.467 0.024 rg 36.0 579.2 4.0 74.4 re f
+0.933 0.949 1.000 rg 44.0 635.6 42.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 8 Tf 48 639.1 Td (SORU 6) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 639.1 Td ([Test 1 * #1] MM x mm caprazlamasindan elde edilen 80 bezelyeden yaklasik kac) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 626.9 Td (tanesinin '%100 Melez \(Mm\)' oranindaki beklenen sonucu vermesi beklenir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 612.7 Td ([ ] A\) 20) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 612.7 Td ([ ] B\) 80) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 600.7 Td ([ ] C\) 0) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 600.7 Td ([ ] D\) 100) Tj ET
+0.980 0.985 0.996 rg 36.0 498.8 523.0 74.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 498.8 523.0 74.4 re S
+0.192 0.180 0.506 rg 36.0 498.8 4.0 74.4 re f
+0.933 0.949 1.000 rg 44.0 555.2 42.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 8 Tf 48 558.7 Td (SORU 7) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 558.7 Td ([Test 1 * #2] Bezelyelerde MM x Mm caprazlamasi yapildiginda Saf baskin \(MM\)) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 546.5 Td (genotip orani % kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 532.3 Td ([ ] A\) %25) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 532.3 Td ([ ] B\) %75) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 520.3 Td ([ ] C\) %50) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 520.3 Td ([ ] D\) %100) Tj ET
+1.000 1.000 1.000 rg 36.0 418.4 523.0 74.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 418.4 523.0 74.4 re S
+0.851 0.467 0.024 rg 36.0 418.4 4.0 74.4 re f
+0.933 0.949 1.000 rg 44.0 474.8 42.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 8 Tf 48 478.3 Td (SORU 8) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 478.3 Td ([Test 1 * #3] Mm x Mm caprazlamasindan elde edilen 160 bezelyeden yaklasik kac) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 466.1 Td (tanesinin '%75' oranindaki beklenen sonucu vermesi beklenir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 451.9 Td ([ ] A\) 40) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 451.9 Td ([ ] B\) 140) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 439.9 Td ([ ] C\) 160) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 439.9 Td ([ ] D\) 120) Tj ET
+0.980 0.985 0.996 rg 36.0 338.0 523.0 74.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 338.0 523.0 74.4 re S
+0.192 0.180 0.506 rg 36.0 338.0 4.0 74.4 re f
+0.933 0.949 1.000 rg 44.0 394.4 42.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 8 Tf 48 397.9 Td (SORU 9) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 397.9 Td ([Test 1 * #4] Bezelyelerde Mm x mm caprazlamasi yapildiginda Cekinik fenotip) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 385.7 Td (\(mm\) olusma olasiligi % kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 371.5 Td ([ ] A\) %50) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 371.5 Td ([ ] B\) %25) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 359.5 Td ([ ] C\) %75) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 359.5 Td ([ ] D\) %100) Tj ET
+1.000 1.000 1.000 rg 36.0 257.6 523.0 74.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 257.6 523.0 74.4 re S
+0.851 0.467 0.024 rg 36.0 257.6 4.0 74.4 re f
+0.933 0.949 1.000 rg 44.0 314.0 42.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 8 Tf 48 317.5 Td (SORU 10) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 317.5 Td ([Test 1 * #5] MM x mm caprazlamasindan elde edilen 240 bezelyeden yaklasik kac) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 305.3 Td (tanesinin '%100 Melez \(Mm\)' oranindaki beklenen sonucu vermesi beklenir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 291.1 Td ([ ] A\) 60) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 291.1 Td ([ ] B\) 240) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 279.1 Td ([ ] C\) 0) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 279.1 Td ([ ] D\) 260) Tj ET
+0.980 0.985 0.996 rg 36.0 177.2 523.0 74.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 177.2 523.0 74.4 re S
+0.192 0.180 0.506 rg 36.0 177.2 4.0 74.4 re f
+0.933 0.949 1.000 rg 44.0 233.6 42.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 8 Tf 48 237.1 Td (SORU 11) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 237.1 Td ([Test 1 * #6] Bezelyelerde MM x Mm caprazlamasi yapildiginda Saf baskin \(MM\)) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 224.9 Td (genotip orani % kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 210.7 Td ([ ] A\) %25) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 210.7 Td ([ ] B\) %75) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 198.7 Td ([ ] C\) %50) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 198.7 Td ([ ] D\) %100) Tj ET
+1.000 1.000 1.000 rg 36.0 96.8 523.0 74.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 96.8 523.0 74.4 re S
+0.851 0.467 0.024 rg 36.0 96.8 4.0 74.4 re f
+0.933 0.949 1.000 rg 44.0 153.2 42.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 8 Tf 48 156.7 Td (SORU 12) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 156.7 Td ([Test 1 * #7] Mm x Mm caprazlamasindan elde edilen 80 bezelyeden yaklasik kac) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 144.5 Td (tanesinin '%75' oranindaki beklenen sonucu vermesi beklenir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 130.3 Td ([ ] A\) 20) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 130.3 Td ([ ] B\) 80) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 118.3 Td ([ ] C\) Alternatif deger \(1\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 118.3 Td ([ ] D\) 60) Tj ET
+0.851 0.467 0.024 RG 0.8 w 36 38 m 559 38 l S
+0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 2 / 9) Tj ET
+endstream
+endobj
+9 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >> endobj
+10 0 obj << /Length 7329 >> stream
+0.192 0.180 0.506 rg 36 812 523 3 re f
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 36 820 Td (LGS | Fen Bilimleri - Genotip ve Fenotip \(Kalitim\)) Tj ET
+0.851 0.467 0.024 rg BT /F2 8.5 Tf 460 820 Td (TEST 1 - 50 SORU) Tj ET
+0.980 0.985 0.996 rg 36.0 719.6 523.0 74.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 719.6 523.0 74.4 re S
+0.192 0.180 0.506 rg 36.0 719.6 4.0 74.4 re f
+0.933 0.949 1.000 rg 44.0 776.0 42.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 8 Tf 48 779.5 Td (SORU 13) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 779.5 Td ([Test 1 * #8] Bezelyelerde Mm x mm caprazlamasi yapildiginda Cekinik fenotip) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 767.3 Td (\(mm\) olusma olasiligi % kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 753.1 Td ([ ] A\) %50) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 753.1 Td ([ ] B\) %25) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 741.1 Td ([ ] C\) %75) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 741.1 Td ([ ] D\) %100) Tj ET
+1.000 1.000 1.000 rg 36.0 639.2 523.0 74.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 639.2 523.0 74.4 re S
+0.851 0.467 0.024 rg 36.0 639.2 4.0 74.4 re f
+0.933 0.949 1.000 rg 44.0 695.6 42.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 8 Tf 48 699.1 Td (SORU 14) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 699.1 Td ([Test 1 * #9] MM x mm caprazlamasindan elde edilen 160 bezelyeden yaklasik kac) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 686.9 Td (tanesinin '%100 Melez \(Mm\)' oranindaki beklenen sonucu vermesi beklenir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 672.7 Td ([ ] A\) 40) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 672.7 Td ([ ] B\) 160) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 660.7 Td ([ ] C\) 0) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 660.7 Td ([ ] D\) 180) Tj ET
+0.980 0.985 0.996 rg 36.0 558.8 523.0 74.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 558.8 523.0 74.4 re S
+0.192 0.180 0.506 rg 36.0 558.8 4.0 74.4 re f
+0.933 0.949 1.000 rg 44.0 615.2 42.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 8 Tf 48 618.7 Td (SORU 15) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 618.7 Td ([Test 1 * #10] Bezelyelerde MM x Mm caprazlamasi yapildiginda Saf baskin \(MM\)) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 606.5 Td (genotip orani % kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 592.3 Td ([ ] A\) %25) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 592.3 Td ([ ] B\) %75) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 580.3 Td ([ ] C\) %50) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 580.3 Td ([ ] D\) %100) Tj ET
+1.000 1.000 1.000 rg 36.0 478.4 523.0 74.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 478.4 523.0 74.4 re S
+0.851 0.467 0.024 rg 36.0 478.4 4.0 74.4 re f
+0.933 0.949 1.000 rg 44.0 534.8 42.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 8 Tf 48 538.3 Td (SORU 16) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 538.3 Td ([Test 1 * #11] Mm x Mm caprazlamasindan elde edilen 240 bezelyeden yaklasik) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 526.1 Td (kac tanesinin '%75' oranindaki beklenen sonucu vermesi beklenir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 511.9 Td ([ ] A\) 60) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 511.9 Td ([ ] B\) 200) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 499.9 Td ([ ] C\) 240) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 499.9 Td ([ ] D\) 180) Tj ET
+0.980 0.985 0.996 rg 36.0 398.0 523.0 74.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 398.0 523.0 74.4 re S
+0.192 0.180 0.506 rg 36.0 398.0 4.0 74.4 re f
+0.933 0.949 1.000 rg 44.0 454.4 42.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 8 Tf 48 457.9 Td (SORU 17) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 457.9 Td ([Test 1 * #12] Bezelyelerde Mm x mm caprazlamasi yapildiginda Cekinik fenotip) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 445.7 Td (\(mm\) olusma olasiligi % kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 431.5 Td ([ ] A\) %50) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 431.5 Td ([ ] B\) %25) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 419.5 Td ([ ] C\) %75) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 419.5 Td ([ ] D\) %100) Tj ET
+1.000 1.000 1.000 rg 36.0 317.6 523.0 74.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 317.6 523.0 74.4 re S
+0.851 0.467 0.024 rg 36.0 317.6 4.0 74.4 re f
+0.933 0.949 1.000 rg 44.0 374.0 42.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 8 Tf 48 377.5 Td (SORU 18) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 377.5 Td ([Test 1 * #13] MM x mm caprazlamasindan elde edilen 80 bezelyeden yaklasik kac) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 365.3 Td (tanesinin '%100 Melez \(Mm\)' oranindaki beklenen sonucu vermesi beklenir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 351.1 Td ([ ] A\) 20) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 351.1 Td ([ ] B\) 80) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 339.1 Td ([ ] C\) 0) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 339.1 Td ([ ] D\) 100) Tj ET
+0.980 0.985 0.996 rg 36.0 237.2 523.0 74.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 237.2 523.0 74.4 re S
+0.192 0.180 0.506 rg 36.0 237.2 4.0 74.4 re f
+0.933 0.949 1.000 rg 44.0 293.6 42.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 8 Tf 48 297.1 Td (SORU 19) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 297.1 Td ([Test 1 * #14] Bezelyelerde MM x Mm caprazlamasi yapildiginda Saf baskin \(MM\)) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 284.9 Td (genotip orani % kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 270.7 Td ([ ] A\) %25) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 270.7 Td ([ ] B\) %75) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 258.7 Td ([ ] C\) %50) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 258.7 Td ([ ] D\) %100) Tj ET
+1.000 1.000 1.000 rg 36.0 156.8 523.0 74.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 156.8 523.0 74.4 re S
+0.851 0.467 0.024 rg 36.0 156.8 4.0 74.4 re f
+0.933 0.949 1.000 rg 44.0 213.2 42.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 8 Tf 48 216.7 Td (SORU 20) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 216.7 Td ([Test 1 * #15] Mm x Mm caprazlamasindan elde edilen 160 bezelyeden yaklasik) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 204.5 Td (kac tanesinin '%75' oranindaki beklenen sonucu vermesi beklenir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 190.3 Td ([ ] A\) 40) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 190.3 Td ([ ] B\) 140) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 178.3 Td ([ ] C\) 160) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 178.3 Td ([ ] D\) 120) Tj ET
+0.980 0.985 0.996 rg 36.0 76.4 523.0 74.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 76.4 523.0 74.4 re S
+0.192 0.180 0.506 rg 36.0 76.4 4.0 74.4 re f
+0.933 0.949 1.000 rg 44.0 132.8 42.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 8 Tf 48 136.3 Td (SORU 21) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 136.3 Td ([Test 1 * #16] Bezelyelerde Mm x mm caprazlamasi yapildiginda Cekinik fenotip) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 124.1 Td (\(mm\) olusma olasiligi % kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 109.9 Td ([ ] A\) %50) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 109.9 Td ([ ] B\) %25) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 97.9 Td ([ ] C\) %75) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 97.9 Td ([ ] D\) %100) Tj ET
+0.851 0.467 0.024 RG 0.8 w 36 38 m 559 38 l S
+0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 3 / 9) Tj ET
+endstream
+endobj
+11 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 12 0 R >> endobj
+12 0 obj << /Length 7386 >> stream
+0.192 0.180 0.506 rg 36 812 523 3 re f
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 36 820 Td (LGS | Fen Bilimleri - Genotip ve Fenotip \(Kalitim\)) Tj ET
+0.851 0.467 0.024 rg BT /F2 8.5 Tf 460 820 Td (TEST 1 - 50 SORU) Tj ET
+1.000 1.000 1.000 rg 36.0 719.6 523.0 74.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 719.6 523.0 74.4 re S
+0.851 0.467 0.024 rg 36.0 719.6 4.0 74.4 re f
+0.933 0.949 1.000 rg 44.0 776.0 42.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 8 Tf 48 779.5 Td (SORU 22) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 779.5 Td ([Test 1 * #17] MM x mm caprazlamasindan elde edilen 240 bezelyeden yaklasik) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 767.3 Td (kac tanesinin '%100 Melez \(Mm\)' oranindaki beklenen sonucu vermesi beklenir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 753.1 Td ([ ] A\) 60) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 753.1 Td ([ ] B\) 240) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 741.1 Td ([ ] C\) 0) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 741.1 Td ([ ] D\) 260) Tj ET
+0.980 0.985 0.996 rg 36.0 639.2 523.0 74.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 639.2 523.0 74.4 re S
+0.192 0.180 0.506 rg 36.0 639.2 4.0 74.4 re f
+0.933 0.949 1.000 rg 44.0 695.6 42.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 8 Tf 48 699.1 Td (SORU 23) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 699.1 Td ([Test 1 * #18] Bezelyelerde MM x Mm caprazlamasi yapildiginda Saf baskin \(MM\)) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 686.9 Td (genotip orani % kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 672.7 Td ([ ] A\) %25) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 672.7 Td ([ ] B\) %75) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 660.7 Td ([ ] C\) %50) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 660.7 Td ([ ] D\) %100) Tj ET
+1.000 1.000 1.000 rg 36.0 558.8 523.0 74.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 558.8 523.0 74.4 re S
+0.851 0.467 0.024 rg 36.0 558.8 4.0 74.4 re f
+0.933 0.949 1.000 rg 44.0 615.2 42.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 8 Tf 48 618.7 Td (SORU 24) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 618.7 Td ([Test 1 * #19] Mm x Mm caprazlamasindan elde edilen 80 bezelyeden yaklasik kac) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 606.5 Td (tanesinin '%75' oranindaki beklenen sonucu vermesi beklenir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 592.3 Td ([ ] A\) 20) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 592.3 Td ([ ] B\) 80) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 580.3 Td ([ ] C\) Alternatif deger \(1\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 580.3 Td ([ ] D\) 60) Tj ET
+0.980 0.985 0.996 rg 36.0 478.4 523.0 74.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 478.4 523.0 74.4 re S
+0.192 0.180 0.506 rg 36.0 478.4 4.0 74.4 re f
+0.933 0.949 1.000 rg 44.0 534.8 42.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 8 Tf 48 538.3 Td (SORU 25) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 538.3 Td ([Test 1 * #20] Bezelyelerde Mm x mm caprazlamasi yapildiginda Cekinik fenotip) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 526.1 Td (\(mm\) olusma olasiligi % kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 511.9 Td ([ ] A\) %50) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 511.9 Td ([ ] B\) %25) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 499.9 Td ([ ] C\) %75) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 499.9 Td ([ ] D\) %100) Tj ET
+1.000 1.000 1.000 rg 36.0 398.0 523.0 74.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 398.0 523.0 74.4 re S
+0.851 0.467 0.024 rg 36.0 398.0 4.0 74.4 re f
+0.933 0.949 1.000 rg 44.0 454.4 42.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 8 Tf 48 457.9 Td (SORU 26) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 457.9 Td ([Test 1 * #21] MM x mm caprazlamasindan elde edilen 160 bezelyeden yaklasik) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 445.7 Td (kac tanesinin '%100 Melez \(Mm\)' oranindaki beklenen sonucu vermesi beklenir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 431.5 Td ([ ] A\) 40) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 431.5 Td ([ ] B\) 160) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 419.5 Td ([ ] C\) 0) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 419.5 Td ([ ] D\) 180) Tj ET
+0.980 0.985 0.996 rg 36.0 317.6 523.0 74.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 317.6 523.0 74.4 re S
+0.192 0.180 0.506 rg 36.0 317.6 4.0 74.4 re f
+0.933 0.949 1.000 rg 44.0 374.0 42.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 8 Tf 48 377.5 Td (SORU 27) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 377.5 Td ([Test 1 * #22] Bezelyelerde MM x Mm caprazlamasi yapildiginda Saf baskin \(MM\)) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 365.3 Td (genotip orani % kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 351.1 Td ([ ] A\) %25) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 351.1 Td ([ ] B\) %75) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 339.1 Td ([ ] C\) %50) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 339.1 Td ([ ] D\) %100) Tj ET
+1.000 1.000 1.000 rg 36.0 237.2 523.0 74.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 237.2 523.0 74.4 re S
+0.851 0.467 0.024 rg 36.0 237.2 4.0 74.4 re f
+0.933 0.949 1.000 rg 44.0 293.6 42.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 8 Tf 48 297.1 Td (SORU 28) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 297.1 Td ([Test 1 * #23] Mm x Mm caprazlamasindan elde edilen 240 bezelyeden yaklasik) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 284.9 Td (kac tanesinin '%75' oranindaki beklenen sonucu vermesi beklenir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 270.7 Td ([ ] A\) 60) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 270.7 Td ([ ] B\) 200) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 258.7 Td ([ ] C\) 240) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 258.7 Td ([ ] D\) 180) Tj ET
+0.980 0.985 0.996 rg 36.0 156.8 523.0 74.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 156.8 523.0 74.4 re S
+0.192 0.180 0.506 rg 36.0 156.8 4.0 74.4 re f
+0.933 0.949 1.000 rg 44.0 213.2 42.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 8 Tf 48 216.7 Td (SORU 29) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 216.7 Td ([Test 1 * #24] Bezelyelerde Mm x mm caprazlamasi yapildiginda Cekinik fenotip) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 204.5 Td (\(mm\) olusma olasiligi % kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 190.3 Td ([ ] A\) %50) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 190.3 Td ([ ] B\) %25) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 178.3 Td ([ ] C\) %75) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 178.3 Td ([ ] D\) %100) Tj ET
+1.000 1.000 1.000 rg 36.0 76.4 523.0 74.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 76.4 523.0 74.4 re S
+0.851 0.467 0.024 rg 36.0 76.4 4.0 74.4 re f
+0.933 0.949 1.000 rg 44.0 132.8 42.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 8 Tf 48 136.3 Td (SORU 30) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 136.3 Td ([Test 1 * #25] MM x mm caprazlamasindan elde edilen 80 bezelyeden yaklasik kac) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 124.1 Td (tanesinin '%100 Melez \(Mm\)' oranindaki beklenen sonucu vermesi beklenir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 109.9 Td ([ ] A\) 20) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 109.9 Td ([ ] B\) 80) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 97.9 Td ([ ] C\) 0) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 97.9 Td ([ ] D\) 100) Tj ET
+0.851 0.467 0.024 RG 0.8 w 36 38 m 559 38 l S
+0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 4 / 9) Tj ET
+endstream
+endobj
+13 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 14 0 R >> endobj
+14 0 obj << /Length 7341 >> stream
+0.192 0.180 0.506 rg 36 812 523 3 re f
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 36 820 Td (LGS | Fen Bilimleri - Genotip ve Fenotip \(Kalitim\)) Tj ET
+0.851 0.467 0.024 rg BT /F2 8.5 Tf 460 820 Td (TEST 1 - 50 SORU) Tj ET
+0.980 0.985 0.996 rg 36.0 719.6 523.0 74.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 719.6 523.0 74.4 re S
+0.192 0.180 0.506 rg 36.0 719.6 4.0 74.4 re f
+0.933 0.949 1.000 rg 44.0 776.0 42.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 8 Tf 48 779.5 Td (SORU 31) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 779.5 Td ([Test 1 * #26] Bezelyelerde MM x Mm caprazlamasi yapildiginda Saf baskin \(MM\)) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 767.3 Td (genotip orani % kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 753.1 Td ([ ] A\) %25) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 753.1 Td ([ ] B\) %75) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 741.1 Td ([ ] C\) %50) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 741.1 Td ([ ] D\) %100) Tj ET
+1.000 1.000 1.000 rg 36.0 639.2 523.0 74.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 639.2 523.0 74.4 re S
+0.851 0.467 0.024 rg 36.0 639.2 4.0 74.4 re f
+0.933 0.949 1.000 rg 44.0 695.6 42.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 8 Tf 48 699.1 Td (SORU 32) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 699.1 Td ([Test 1 * #27] Mm x Mm caprazlamasindan elde edilen 160 bezelyeden yaklasik) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 686.9 Td (kac tanesinin '%75' oranindaki beklenen sonucu vermesi beklenir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 672.7 Td ([ ] A\) 40) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 672.7 Td ([ ] B\) 140) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 660.7 Td ([ ] C\) 160) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 660.7 Td ([ ] D\) 120) Tj ET
+0.980 0.985 0.996 rg 36.0 558.8 523.0 74.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 558.8 523.0 74.4 re S
+0.192 0.180 0.506 rg 36.0 558.8 4.0 74.4 re f
+0.933 0.949 1.000 rg 44.0 615.2 42.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 8 Tf 48 618.7 Td (SORU 33) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 618.7 Td ([Test 1 * #28] Bezelyelerde Mm x mm caprazlamasi yapildiginda Cekinik fenotip) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 606.5 Td (\(mm\) olusma olasiligi % kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 592.3 Td ([ ] A\) %50) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 592.3 Td ([ ] B\) %25) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 580.3 Td ([ ] C\) %75) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 580.3 Td ([ ] D\) %100) Tj ET
+1.000 1.000 1.000 rg 36.0 478.4 523.0 74.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 478.4 523.0 74.4 re S
+0.851 0.467 0.024 rg 36.0 478.4 4.0 74.4 re f
+0.933 0.949 1.000 rg 44.0 534.8 42.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 8 Tf 48 538.3 Td (SORU 34) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 538.3 Td ([Test 1 * #29] MM x mm caprazlamasindan elde edilen 240 bezelyeden yaklasik) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 526.1 Td (kac tanesinin '%100 Melez \(Mm\)' oranindaki beklenen sonucu vermesi beklenir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 511.9 Td ([ ] A\) 60) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 511.9 Td ([ ] B\) 240) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 499.9 Td ([ ] C\) 0) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 499.9 Td ([ ] D\) 260) Tj ET
+0.980 0.985 0.996 rg 36.0 398.0 523.0 74.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 398.0 523.0 74.4 re S
+0.192 0.180 0.506 rg 36.0 398.0 4.0 74.4 re f
+0.933 0.949 1.000 rg 44.0 454.4 42.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 8 Tf 48 457.9 Td (SORU 35) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 457.9 Td ([Test 1 * #30] Bezelyelerde MM x Mm caprazlamasi yapildiginda Saf baskin \(MM\)) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 445.7 Td (genotip orani % kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 431.5 Td ([ ] A\) %25) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 431.5 Td ([ ] B\) %75) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 419.5 Td ([ ] C\) %50) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 419.5 Td ([ ] D\) %100) Tj ET
+1.000 1.000 1.000 rg 36.0 317.6 523.0 74.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 317.6 523.0 74.4 re S
+0.851 0.467 0.024 rg 36.0 317.6 4.0 74.4 re f
+0.933 0.949 1.000 rg 44.0 374.0 42.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 8 Tf 48 377.5 Td (SORU 36) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 377.5 Td ([Test 1 * #31] Mm x Mm caprazlamasindan elde edilen 80 bezelyeden yaklasik kac) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 365.3 Td (tanesinin '%75' oranindaki beklenen sonucu vermesi beklenir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 351.1 Td ([ ] A\) 20) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 351.1 Td ([ ] B\) 80) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 339.1 Td ([ ] C\) Alternatif deger \(1\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 339.1 Td ([ ] D\) 60) Tj ET
+0.980 0.985 0.996 rg 36.0 237.2 523.0 74.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 237.2 523.0 74.4 re S
+0.192 0.180 0.506 rg 36.0 237.2 4.0 74.4 re f
+0.933 0.949 1.000 rg 44.0 293.6 42.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 8 Tf 48 297.1 Td (SORU 37) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 297.1 Td ([Test 1 * #32] Bezelyelerde Mm x mm caprazlamasi yapildiginda Cekinik fenotip) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 284.9 Td (\(mm\) olusma olasiligi % kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 270.7 Td ([ ] A\) %50) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 270.7 Td ([ ] B\) %25) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 258.7 Td ([ ] C\) %75) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 258.7 Td ([ ] D\) %100) Tj ET
+1.000 1.000 1.000 rg 36.0 156.8 523.0 74.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 156.8 523.0 74.4 re S
+0.851 0.467 0.024 rg 36.0 156.8 4.0 74.4 re f
+0.933 0.949 1.000 rg 44.0 213.2 42.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 8 Tf 48 216.7 Td (SORU 38) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 216.7 Td ([Test 1 * #33] MM x mm caprazlamasindan elde edilen 160 bezelyeden yaklasik) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 204.5 Td (kac tanesinin '%100 Melez \(Mm\)' oranindaki beklenen sonucu vermesi beklenir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 190.3 Td ([ ] A\) 40) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 190.3 Td ([ ] B\) 160) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 178.3 Td ([ ] C\) 0) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 178.3 Td ([ ] D\) 180) Tj ET
+0.980 0.985 0.996 rg 36.0 76.4 523.0 74.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 76.4 523.0 74.4 re S
+0.192 0.180 0.506 rg 36.0 76.4 4.0 74.4 re f
+0.933 0.949 1.000 rg 44.0 132.8 42.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 8 Tf 48 136.3 Td (SORU 39) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 136.3 Td ([Test 1 * #34] Bezelyelerde MM x Mm caprazlamasi yapildiginda Saf baskin \(MM\)) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 124.1 Td (genotip orani % kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 109.9 Td ([ ] A\) %25) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 109.9 Td ([ ] B\) %75) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 97.9 Td ([ ] C\) %50) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 97.9 Td ([ ] D\) %100) Tj ET
+0.851 0.467 0.024 RG 0.8 w 36 38 m 559 38 l S
+0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 5 / 9) Tj ET
+endstream
+endobj
+15 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 16 0 R >> endobj
+16 0 obj << /Length 7374 >> stream
+0.192 0.180 0.506 rg 36 812 523 3 re f
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 36 820 Td (LGS | Fen Bilimleri - Genotip ve Fenotip \(Kalitim\)) Tj ET
+0.851 0.467 0.024 rg BT /F2 8.5 Tf 460 820 Td (TEST 1 - 50 SORU) Tj ET
+1.000 1.000 1.000 rg 36.0 719.6 523.0 74.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 719.6 523.0 74.4 re S
+0.851 0.467 0.024 rg 36.0 719.6 4.0 74.4 re f
+0.933 0.949 1.000 rg 44.0 776.0 42.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 8 Tf 48 779.5 Td (SORU 40) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 779.5 Td ([Test 1 * #35] Mm x Mm caprazlamasindan elde edilen 240 bezelyeden yaklasik) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 767.3 Td (kac tanesinin '%75' oranindaki beklenen sonucu vermesi beklenir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 753.1 Td ([ ] A\) 60) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 753.1 Td ([ ] B\) 200) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 741.1 Td ([ ] C\) 240) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 741.1 Td ([ ] D\) 180) Tj ET
+0.980 0.985 0.996 rg 36.0 639.2 523.0 74.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 639.2 523.0 74.4 re S
+0.192 0.180 0.506 rg 36.0 639.2 4.0 74.4 re f
+0.933 0.949 1.000 rg 44.0 695.6 42.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 8 Tf 48 699.1 Td (SORU 41) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 699.1 Td ([Test 1 * #36] Bezelyelerde Mm x mm caprazlamasi yapildiginda Cekinik fenotip) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 686.9 Td (\(mm\) olusma olasiligi % kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 672.7 Td ([ ] A\) %50) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 672.7 Td ([ ] B\) %25) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 660.7 Td ([ ] C\) %75) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 660.7 Td ([ ] D\) %100) Tj ET
+1.000 1.000 1.000 rg 36.0 558.8 523.0 74.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 558.8 523.0 74.4 re S
+0.851 0.467 0.024 rg 36.0 558.8 4.0 74.4 re f
+0.933 0.949 1.000 rg 44.0 615.2 42.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 8 Tf 48 618.7 Td (SORU 42) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 618.7 Td ([Test 1 * #37] MM x mm caprazlamasindan elde edilen 80 bezelyeden yaklasik kac) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 606.5 Td (tanesinin '%100 Melez \(Mm\)' oranindaki beklenen sonucu vermesi beklenir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 592.3 Td ([ ] A\) 20) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 592.3 Td ([ ] B\) 80) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 580.3 Td ([ ] C\) 0) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 580.3 Td ([ ] D\) 100) Tj ET
+0.980 0.985 0.996 rg 36.0 478.4 523.0 74.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 478.4 523.0 74.4 re S
+0.192 0.180 0.506 rg 36.0 478.4 4.0 74.4 re f
+0.933 0.949 1.000 rg 44.0 534.8 42.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 8 Tf 48 538.3 Td (SORU 43) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 538.3 Td ([Test 1 * #38] Bezelyelerde MM x Mm caprazlamasi yapildiginda Saf baskin \(MM\)) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 526.1 Td (genotip orani % kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 511.9 Td ([ ] A\) %25) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 511.9 Td ([ ] B\) %75) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 499.9 Td ([ ] C\) %50) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 499.9 Td ([ ] D\) %100) Tj ET
+1.000 1.000 1.000 rg 36.0 398.0 523.0 74.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 398.0 523.0 74.4 re S
+0.851 0.467 0.024 rg 36.0 398.0 4.0 74.4 re f
+0.933 0.949 1.000 rg 44.0 454.4 42.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 8 Tf 48 457.9 Td (SORU 44) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 457.9 Td ([Test 1 * #39] Mm x Mm caprazlamasindan elde edilen 160 bezelyeden yaklasik) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 445.7 Td (kac tanesinin '%75' oranindaki beklenen sonucu vermesi beklenir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 431.5 Td ([ ] A\) 40) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 431.5 Td ([ ] B\) 140) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 419.5 Td ([ ] C\) 160) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 419.5 Td ([ ] D\) 120) Tj ET
+0.980 0.985 0.996 rg 36.0 317.6 523.0 74.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 317.6 523.0 74.4 re S
+0.192 0.180 0.506 rg 36.0 317.6 4.0 74.4 re f
+0.933 0.949 1.000 rg 44.0 374.0 42.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 8 Tf 48 377.5 Td (SORU 45) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 377.5 Td ([Test 1 * #40] Bezelyelerde Mm x mm caprazlamasi yapildiginda Cekinik fenotip) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 365.3 Td (\(mm\) olusma olasiligi % kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 351.1 Td ([ ] A\) %50) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 351.1 Td ([ ] B\) %25) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 339.1 Td ([ ] C\) %75) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 339.1 Td ([ ] D\) %100) Tj ET
+1.000 1.000 1.000 rg 36.0 237.2 523.0 74.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 237.2 523.0 74.4 re S
+0.851 0.467 0.024 rg 36.0 237.2 4.0 74.4 re f
+0.933 0.949 1.000 rg 44.0 293.6 42.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 8 Tf 48 297.1 Td (SORU 46) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 297.1 Td ([Test 1 * #41] MM x mm caprazlamasindan elde edilen 240 bezelyeden yaklasik) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 284.9 Td (kac tanesinin '%100 Melez \(Mm\)' oranindaki beklenen sonucu vermesi beklenir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 270.7 Td ([ ] A\) 60) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 270.7 Td ([ ] B\) 240) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 258.7 Td ([ ] C\) 0) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 258.7 Td ([ ] D\) 260) Tj ET
+0.980 0.985 0.996 rg 36.0 156.8 523.0 74.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 156.8 523.0 74.4 re S
+0.192 0.180 0.506 rg 36.0 156.8 4.0 74.4 re f
+0.933 0.949 1.000 rg 44.0 213.2 42.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 8 Tf 48 216.7 Td (SORU 47) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 216.7 Td ([Test 1 * #42] Bezelyelerde MM x Mm caprazlamasi yapildiginda Saf baskin \(MM\)) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 204.5 Td (genotip orani % kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 190.3 Td ([ ] A\) %25) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 190.3 Td ([ ] B\) %75) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 178.3 Td ([ ] C\) %50) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 178.3 Td ([ ] D\) %100) Tj ET
+1.000 1.000 1.000 rg 36.0 76.4 523.0 74.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 76.4 523.0 74.4 re S
+0.851 0.467 0.024 rg 36.0 76.4 4.0 74.4 re f
+0.933 0.949 1.000 rg 44.0 132.8 42.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 8 Tf 48 136.3 Td (SORU 48) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 136.3 Td ([Test 1 * #43] Mm x Mm caprazlamasindan elde edilen 80 bezelyeden yaklasik kac) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 124.1 Td (tanesinin '%75' oranindaki beklenen sonucu vermesi beklenir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 109.9 Td ([ ] A\) 20) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 109.9 Td ([ ] B\) 80) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 97.9 Td ([ ] C\) Alternatif deger \(1\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 97.9 Td ([ ] D\) 60) Tj ET
+0.851 0.467 0.024 RG 0.8 w 36 38 m 559 38 l S
+0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 6 / 9) Tj ET
+endstream
+endobj
+17 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 18 0 R >> endobj
+18 0 obj << /Length 2011 >> stream
+0.192 0.180 0.506 rg 36 812 523 3 re f
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 36 820 Td (LGS | Fen Bilimleri - Genotip ve Fenotip \(Kalitim\)) Tj ET
+0.851 0.467 0.024 rg BT /F2 8.5 Tf 460 820 Td (TEST 1 - 50 SORU) Tj ET
+0.980 0.985 0.996 rg 36.0 719.6 523.0 74.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 719.6 523.0 74.4 re S
+0.192 0.180 0.506 rg 36.0 719.6 4.0 74.4 re f
+0.933 0.949 1.000 rg 44.0 776.0 42.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 8 Tf 48 779.5 Td (SORU 49) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 779.5 Td ([Test 1 * #44] Bezelyelerde Mm x mm caprazlamasi yapildiginda Cekinik fenotip) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 767.3 Td (\(mm\) olusma olasiligi % kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 753.1 Td ([ ] A\) %50) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 753.1 Td ([ ] B\) %25) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 741.1 Td ([ ] C\) %75) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 741.1 Td ([ ] D\) %100) Tj ET
+1.000 1.000 1.000 rg 36.0 639.2 523.0 74.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 639.2 523.0 74.4 re S
+0.851 0.467 0.024 rg 36.0 639.2 4.0 74.4 re f
+0.933 0.949 1.000 rg 44.0 695.6 42.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 8 Tf 48 699.1 Td (SORU 50) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 699.1 Td ([Test 1 * #45] MM x mm caprazlamasindan elde edilen 160 bezelyeden yaklasik) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 686.9 Td (kac tanesinin '%100 Melez \(Mm\)' oranindaki beklenen sonucu vermesi beklenir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 672.7 Td ([ ] A\) 40) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 672.7 Td ([ ] B\) 160) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 660.7 Td ([ ] C\) 0) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 660.7 Td ([ ] D\) 180) Tj ET
+0.851 0.467 0.024 RG 0.8 w 36 38 m 559 38 l S
+0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 7 / 9) Tj ET
+endstream
+endobj
+19 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 20 0 R >> endobj
+20 0 obj << /Length 8177 >> stream
+0.192 0.180 0.506 rg 36 812 523 3 re f
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 36 820 Td (LGS | Fen Bilimleri - Genotip ve Fenotip \(Kalitim\)) Tj ET
+0.851 0.467 0.024 rg BT /F2 8.5 Tf 460 820 Td (TEST 1 - 50 SORU) Tj ET
+0.192 0.180 0.506 rg 36.0 766.0 523.0 28.0 re f
+1 1 1 rg BT /F2 11 Tf 48 776.0 Td (CEVAP ANAHTARI & KISA COZUM REHBERI - TEST 1) Tj ET
+0.933 0.949 1.000 rg 36.0 607.0 523.0 151.0 re f
+0.780 0.820 0.990 RG 0.75 w 36.0 607.0 523.0 151.0 re S
+0.851 0.467 0.024 rg 36.0 607.0 4.0 151.0 re f
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 50.0 744.0 Td (S1: C) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 152.0 744.0 Td (S11: C) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 254.0 744.0 Td (S21: A) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 356.0 744.0 Td (S31: C) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 458.0 744.0 Td (S41: A) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 50.0 730.5 Td (S2: D) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 152.0 730.5 Td (S12: D) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 254.0 730.5 Td (S22: B) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 356.0 730.5 Td (S32: D) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 458.0 730.5 Td (S42: B) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 50.0 717.0 Td (S3: A) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 152.0 717.0 Td (S13: A) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 254.0 717.0 Td (S23: C) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 356.0 717.0 Td (S33: A) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 458.0 717.0 Td (S43: C) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 50.0 703.5 Td (S4: B) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 152.0 703.5 Td (S14: B) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 254.0 703.5 Td (S24: D) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 356.0 703.5 Td (S34: B) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 458.0 703.5 Td (S44: D) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 50.0 690.0 Td (S5: C) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 152.0 690.0 Td (S15: C) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 254.0 690.0 Td (S25: A) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 356.0 690.0 Td (S35: C) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 458.0 690.0 Td (S45: A) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 50.0 676.5 Td (S6: B) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 152.0 676.5 Td (S16: D) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 254.0 676.5 Td (S26: B) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 356.0 676.5 Td (S36: D) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 458.0 676.5 Td (S46: B) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 50.0 663.0 Td (S7: C) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 152.0 663.0 Td (S17: A) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 254.0 663.0 Td (S27: C) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 356.0 663.0 Td (S37: A) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 458.0 663.0 Td (S47: C) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 50.0 649.5 Td (S8: D) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 152.0 649.5 Td (S18: B) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 254.0 649.5 Td (S28: D) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 356.0 649.5 Td (S38: B) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 458.0 649.5 Td (S48: D) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 50.0 636.0 Td (S9: A) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 152.0 636.0 Td (S19: C) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 254.0 636.0 Td (S29: A) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 356.0 636.0 Td (S39: C) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 458.0 636.0 Td (S49: A) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 50.0 622.5 Td (S10: B) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 152.0 622.5 Td (S20: D) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 254.0 622.5 Td (S30: B) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 356.0 622.5 Td (S40: D) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 458.0 622.5 Td (S50: B) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 595.0 Td (S1 [C]: Uu x Uu caprazlamasindan 1 UU, 2 Uu ve 1 uu olusur. Bu da %25 UU, %50 Uu, %25) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 583.5 Td (uu demektir.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 569.5 Td (S2 [D]: Cekinik ozellik yalnizca iki cekinik alelin bir araya geldigi homozigot) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 558.0 Td (cekinik \(aa\) genotipte fenotipe yansir.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 544.0 Td (S3 [A]: SS x ss caprazlamasinda her yavru birinden S, digerinden s alir; tamami Ss) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 532.5 Td (\(heterozigot\) genotipli ve baskin ozellik geregi sari tohumlu olur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 518.5 Td (S4 [B]: Her dogum birbirinden bagimsizdir. Anneden X, babadan X veya Y gelme ihtimali) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 507.0 Td (esit oldugundan her cocukta olasilik %50'dir.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 493.0 Td (S5 [C]: Heterozigot \(Aa\) bireyde baskin alel \(A\) cekinik alelin \(a\) etkisini orter;) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 481.5 Td (dolayisiyla fenotipte baskin ozellik gorulur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 467.5 Td (S6 [B]: 80 * %100 = 80 birey beklenir.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 453.5 Td (S7 [C]: MM x Mm caprazlamasindan %50 MM, %50 Mm elde edilir.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 439.5 Td (S8 [D]: 160 * %75 = 120 birey beklenir.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 425.5 Td (S9 [A]: Caprazlamada %50 Mm \(baskin\), %50 mm \(cekinik\) olusur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 411.5 Td (S10 [B]: 240 * %100 = 240 birey beklenir.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 397.5 Td (S11 [C]: MM x Mm caprazlamasindan %50 MM, %50 Mm elde edilir.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 383.5 Td (S12 [D]: 80 * %75 = 60 birey beklenir.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 369.5 Td (S13 [A]: Caprazlamada %50 Mm \(baskin\), %50 mm \(cekinik\) olusur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 355.5 Td (S14 [B]: 160 * %100 = 160 birey beklenir.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 341.5 Td (S15 [C]: MM x Mm caprazlamasindan %50 MM, %50 Mm elde edilir.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 327.5 Td (S16 [D]: 240 * %75 = 180 birey beklenir.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 313.5 Td (S17 [A]: Caprazlamada %50 Mm \(baskin\), %50 mm \(cekinik\) olusur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 299.5 Td (S18 [B]: 80 * %100 = 80 birey beklenir.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 285.5 Td (S19 [C]: MM x Mm caprazlamasindan %50 MM, %50 Mm elde edilir.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 271.5 Td (S20 [D]: 160 * %75 = 120 birey beklenir.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 257.5 Td (S21 [A]: Caprazlamada %50 Mm \(baskin\), %50 mm \(cekinik\) olusur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 243.5 Td (S22 [B]: 240 * %100 = 240 birey beklenir.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 229.5 Td (S23 [C]: MM x Mm caprazlamasindan %50 MM, %50 Mm elde edilir.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 215.5 Td (S24 [D]: 80 * %75 = 60 birey beklenir.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 201.5 Td (S25 [A]: Caprazlamada %50 Mm \(baskin\), %50 mm \(cekinik\) olusur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 187.5 Td (S26 [B]: 160 * %100 = 160 birey beklenir.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 173.5 Td (S27 [C]: MM x Mm caprazlamasindan %50 MM, %50 Mm elde edilir.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 159.5 Td (S28 [D]: 240 * %75 = 180 birey beklenir.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 145.5 Td (S29 [A]: Caprazlamada %50 Mm \(baskin\), %50 mm \(cekinik\) olusur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 131.5 Td (S30 [B]: 80 * %100 = 80 birey beklenir.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 117.5 Td (S31 [C]: MM x Mm caprazlamasindan %50 MM, %50 Mm elde edilir.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 103.5 Td (S32 [D]: 160 * %75 = 120 birey beklenir.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 89.5 Td (S33 [A]: Caprazlamada %50 Mm \(baskin\), %50 mm \(cekinik\) olusur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 75.5 Td (S34 [B]: 240 * %100 = 240 birey beklenir.) Tj ET
+0.851 0.467 0.024 RG 0.8 w 36 38 m 559 38 l S
+0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 8 / 9) Tj ET
+endstream
+endobj
+21 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 22 0 R >> endobj
+22 0 obj << /Length 2150 >> stream
+0.192 0.180 0.506 rg 36 812 523 3 re f
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 36 820 Td (LGS | Fen Bilimleri - Genotip ve Fenotip \(Kalitim\)) Tj ET
+0.851 0.467 0.024 rg BT /F2 8.5 Tf 460 820 Td (TEST 1 - 50 SORU) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 794.0 Td (S35 [C]: MM x Mm caprazlamasindan %50 MM, %50 Mm elde edilir.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 780.0 Td (S36 [D]: 80 * %75 = 60 birey beklenir.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 766.0 Td (S37 [A]: Caprazlamada %50 Mm \(baskin\), %50 mm \(cekinik\) olusur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 752.0 Td (S38 [B]: 160 * %100 = 160 birey beklenir.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 738.0 Td (S39 [C]: MM x Mm caprazlamasindan %50 MM, %50 Mm elde edilir.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 724.0 Td (S40 [D]: 240 * %75 = 180 birey beklenir.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 710.0 Td (S41 [A]: Caprazlamada %50 Mm \(baskin\), %50 mm \(cekinik\) olusur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 696.0 Td (S42 [B]: 80 * %100 = 80 birey beklenir.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 682.0 Td (S43 [C]: MM x Mm caprazlamasindan %50 MM, %50 Mm elde edilir.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 668.0 Td (S44 [D]: 160 * %75 = 120 birey beklenir.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 654.0 Td (S45 [A]: Caprazlamada %50 Mm \(baskin\), %50 mm \(cekinik\) olusur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 640.0 Td (S46 [B]: 240 * %100 = 240 birey beklenir.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 626.0 Td (S47 [C]: MM x Mm caprazlamasindan %50 MM, %50 Mm elde edilir.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 612.0 Td (S48 [D]: 80 * %75 = 60 birey beklenir.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 598.0 Td (S49 [A]: Caprazlamada %50 Mm \(baskin\), %50 mm \(cekinik\) olusur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 584.0 Td (S50 [B]: 160 * %100 = 160 birey beklenir.) Tj ET
+0.851 0.467 0.024 RG 0.8 w 36 38 m 559 38 l S
+0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 9 / 9) Tj ET
+endstream
+endobj
+xref
+0 23
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000169 00000 n 
+0000000239 00000 n 
+0000000314 00000 n 
+0000000450 00000 n 
+0000007202 00000 n 
+0000007338 00000 n 
+0000014428 00000 n 
+0000014565 00000 n 
+0000021947 00000 n 
+0000022085 00000 n 
+0000029524 00000 n 
+0000029662 00000 n 
+0000037056 00000 n 
+0000037194 00000 n 
+0000044621 00000 n 
+0000044759 00000 n 
+0000046823 00000 n 
+0000046961 00000 n 
+0000055191 00000 n 
+0000055329 00000 n 
+trailer << /Size 23 /Root 1 0 R >>
+startxref
+57532
+%%EOF

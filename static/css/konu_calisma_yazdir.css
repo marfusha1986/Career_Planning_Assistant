@@ -1,0 +1,163 @@
+@page {
+  size: A4;
+  margin: 14mm 15mm;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "DejaVu Sans", Arial, Helvetica, sans-serif;
+  color: #0F172A;
+  background: #FFFFFF;
+  font-size: 11pt;
+  line-height: 1.45;
+  padding: 18px 24px;
+}
+
+.print-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #EEF2FF;
+  border: 1px solid #C7D2FE;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+}
+
+.print-btn {
+  background: #4F46E5;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 10pt;
+}
+
+.header-box {
+  border: 2px solid #1E293B;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+}
+
+.header-box h1 {
+  font-size: 15pt;
+  color: #1E293B;
+  margin-bottom: 4px;
+}
+
+.meta-row {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 9.5pt;
+  color: #334155;
+  margin-top: 6px;
+}
+
+.konu-section {
+  margin-bottom: 18px;
+}
+
+.konu-title {
+  background: #E2E8F0;
+  padding: 7px 12px;
+  border-left: 5px solid #312E81;
+  font-size: 12pt;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.ozet-box {
+  border: 1px solid #CBD5E1;
+  border-radius: 6px;
+  padding: 10px 14px;
+  margin-bottom: 10px;
+  background: #F8FAFC;
+}
+
+.ozet-box h3 {
+  font-size: 10.5pt;
+  margin-bottom: 6px;
+  color: #312E81;
+}
+
+.ozet-box ul {
+  padding-left: 18px;
+  font-size: 9.8pt;
+}
+
+.ozet-box li {
+  margin-bottom: 3px;
+}
+
+.ornek-box {
+  border: 1px dashed #64748B;
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  font-size: 9.5pt;
+}
+
+.soru-item {
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #E2E8F0;
+  page-break-inside: avoid;
+}
+
+.soru-baslik {
+  font-weight: 700;
+  font-size: 10pt;
+  margin-bottom: 5px;
+}
+
+.siklar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 14px;
+  font-size: 9.5pt;
+  padding-left: 12px;
+}
+
+.cevap-sayfasi {
+  page-break-before: always;
+  margin-top: 20px;
+}
+
+.cevap-tablo {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  font-size: 9.5pt;
+}
+
+.cevap-tablo th,
+.cevap-tablo td {
+  border: 1px solid #CBD5E1;
+  padding: 6px 8px;
+  text-align: left;
+}
+
+.cevap-tablo th {
+  background: #F1F5F9;
+}
+
+@media print {
+  body {
+    padding: 0;
+  }
+
+  .print-bar {
+    display: none !important;
+  }
+}

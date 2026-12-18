@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Konu Tekrarı, Konu Testi &amp; Öğretmen PDF Çıktısı</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/exam_score.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/konu_calisma.css') }}" />
+</head>
+<body>
+  <header class="test-header">
+    <div class="header-content">
+      <h1>Kariyer &amp; Sınav Planlama Platformu</h1>
+      {% include '_ogrenci_header_badge.html' %}
+    </div>
+    <a href="/exam_score?ogrenci_id={{ ogrenci_id }}" class="back-link">← Deneme Girişine Dön</a>
+  </header>
+
+  <main class="page-wrap">
+    <section class="hero-box">
+      <h2>Konu Tekrarı, Konu Pekiştirme Testi &amp; Öğretmen PDF Çıktısı</h2>
+      <p>Denemede eksik tespit edilen ders ve konulara göre hazırlanmış çalışma özeti, test soruları ve yazdırılabilir PDF çalışma kâğıdı.</p>
+    </section>
+
+    {% if mesaj %}
+      <div class="msg-box">{{ mesaj }}</div>
+    {% endif %}
+
+    {% set pdf_query = 'ogrenci_id=' ~ ogrenci_id ~ (('&score_id=' ~ score_id) if score_id else '') ~ (('&ders=' ~ (secili_ders|urlencode)) if secili_ders else '') ~ (('&konu=' ~ (secili_konu|urlencode)) if secili_konu else '') ~ (('&sinav_turu=' ~ aktif_tur) if aktif_tur else '') %}
+
+    <section class="pdf-toolbar">
+      <div>
+        <div style="font-weight:800; color:#1E293B; font-size:1rem;">
+          🖨️ Öğretmen Çıktısı / PDF Alternatifleri
+        </div>
+        <div style="color:#475569; font-size:0.85rem; margin-top:0.2rem;">
+          Öğrenciye çıktı alıp verebilmek için konu tekrarı + test + cevap anahtarını PDF olarak indirebilir veya yazdırabilirsiniz.
+        </div>
+        <label style="display:inline-flex; align-items:center; gap:0.4rem; margin-top:0.55rem; font-size:0.84rem; color:#312E81; font-weight:600; cursor:pointer;">
+          <input type="checkbox" id="chk_cevap_pdf" checked onchange="pdfLinkleriniGuncelle()" />
+          PDF / Yazdırma çıktısının son sayfasına Öğretmen Cevap Anahtarını ekle
+        </label>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
+        <a id="link_pdf_indir" href="/konu-calisma/pdf?{{ pdf_query }}&cevap_anahtari=1" class="btn-pdf">
+          ⬇ PDF İndir (.pdf)
+        </a>
+        <a id="link_yazdir" href="/konu-calisma/yazdir?{{ pdf_query }}&cevap_anahtari=1" target="_blank" class="btn-nav-primary">
+          🖨️ Yazdır / PDF Kaydet
+        </a>
+      </div>
+    </section>
+
+    <section class="panel-card">
+      <h3>Konu Seç / Yeni Konu Tekrarı &amp; Test Üret</h3>
+      <form method="POST" action="/konu-calisma?ogrenci_id={{ ogrenci_id }}{% if score_id %}&score_id={{ score_id }}{% endif %}">
+        <div class="grid-3">
+          <div class="field-group" style="margin-top:0;">
+            <label for="oturum_sec">Oturum / Sınav</label>
+            <select id="oturum_sec" name="oturum" onchange="hizliDersleriDoldur()">
+              {% if ogrenci_turu == 'LGS' or not ogrenci_turu %}
+              <option value="LGS" {% if aktif_tur == 'LGS' %}selected{% endif %}>LGS (8. Sınıf)</option>
+              {% endif %}
+              {% if ogrenci_turu in ('YKS', 'ARA') or not ogrenci_turu %}
+              <option value="TYT" {% if aktif_tur == 'TYT' %}selected{% endif %}>TYT (9–12 / Temel Yeterlilik)</option>
+              <option value="AYT" {% if aktif_tur == 'AYT' %}selected{% endif %}>AYT (Alan Yeterlilik)</option>
+              {% endif %}
+            </select>
+          </div>
+          <div class="field-group" style="margin-top:0;">
+            <label for="ders_sec">Ders</label>
+            <select id="ders_sec" name="ders_adi" onchange="hizliKonulariDoldur()"></select>
+          </div>
+          <div class="field-group" style="margin-top:0;">
+            <label for="konu_gir">Konu (Listeden seç veya yaz)</label>
+            <input id="konu_gir" name="konu_adi" type="text" list="hizli_konu_list" placeholder="Örn: Genotip" required />
+            <datalist id="hizli_konu_list"></datalist>
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-top:0.85rem; align-items:end;">
+          <div class="dy-row">
+            <div class="dy-field">
+              <label for="dogru_sayisi">Doğru</label>
+              <input id="dogru_sayisi" name="dogru_sayisi" type="number" min="0" value="0" />
+            </div>
+            <div class="dy-field">
+              <label for="yanlis_sayisi">Yanlış</label>
+              <input id="yanlis_sayisi" name="yanlis_sayisi" type="number" min="0" value="1" />
+            </div>
+          </div>
+          <div class="field-group" style="margin-top:0;">
+            <label for="soru_notu">Soru No / Not (Opsiyonel)</label>
+            <input id="soru_notu" name="soru_notu" type="text" placeholder="Örn: Soru 7, 14" />
+          </div>
+          <div class="field-group" style="margin-top:0;">
+            <label style="display:flex; align-items:center; gap:0.45rem; font-size:0.85rem; cursor:pointer; margin-bottom:0.5rem;">
+              <input type="checkbox" name="db_kaydet" value="1" checked />
+              Veritabanına (son denemeye) de kaydet
+            </label>
+            <button type="submit" class="btn-nav-primary" style="width:100%; border:none; cursor:pointer;">
+              Konu Tekrarı &amp; Test Üret
+            </button>
+          </div>
+        </div>
+      </form>
+
+      {% if denemeler %}
+      <div style="margin-top:1.15rem; padding-top:1rem; border-top:1px solid #E2E8F0; display:flex; flex-wrap:wrap; align-items:center; gap:0.5rem;">
+        <span style="font-size:0.84rem; font-weight:700; color:#475569;">Denemeye Göre Filtrele:</span>
+        <a href="/konu-calisma?ogrenci_id={{ ogrenci_id }}" class="btn-nav-secondary" style="padding:0.35rem 0.75rem; font-size:0.8rem;">Tümü</a>
+        {% for d in denemeler %}
+          {% if d|length > 9 and d[9] %}
+            <a href="/konu-calisma?ogrenci_id={{ ogrenci_id }}&score_id={{ d[9] }}"
+               class="{{ 'btn-nav-primary' if score_id == d[9] else 'btn-nav-secondary' }}"
+               style="padding:0.35rem 0.75rem; font-size:0.8rem;">
+              {{ d[1] }} ({{ d[0] }})
+            </a>
+          {% endif %}
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      <details style="margin-top:1rem; padding-top:0.85rem; border-top:1px dashed #CBD5E1;">
+        <summary style="cursor:pointer; font-size:0.88rem; font-weight:700; color:#312E81;">
+          📤 Konu Test PDF Arşivine Hazır PDF Yükle (Sorular HTML'de gömülü tutulmadan PDF olarak sunulur)
+        </summary>
+        <div style="margin-top:0.75rem; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:0.85rem; padding:1rem;">
+          <div class="grid-3">
+            <div class="field-group" style="margin-top:0;">
+              <label for="arsiv_oturum">Sınav Türü</label>
+              <select id="arsiv_oturum" onchange="arsivDersDoldur()">
+                {% if ogrenci_turu == 'LGS' or not ogrenci_turu %}
+                <option value="LGS">LGS</option>
+                {% endif %}
+                {% if ogrenci_turu in ('YKS', 'ARA') or not ogrenci_turu %}
+                <option value="TYT">TYT</option>
+                <option value="AYT">AYT</option>
+                {% endif %}
+              </select>
+            </div>
+            <div class="field-group" style="margin-top:0;">
+              <label for="arsiv_ders">Ders</label>
+              <select id="arsiv_ders" onchange="arsivKonuDoldur()"></select>
+            </div>
+            <div class="field-group" style="margin-top:0;">
+              <label for="arsiv_konu">Konu</label>
+              <input id="arsiv_konu" type="text" list="arsiv_konu_list" placeholder="Örn: Genotip ve Fenotip (Kalıtım)" />
+              <datalist id="arsiv_konu_list"></datalist>
+            </div>
+          </div>
+          <div class="grid-3" style="margin-top:0.75rem; align-items:end;">
+            <div class="field-group" style="margin-top:0;">
+              <label for="arsiv_test_no">Test No</label>
+              <select id="arsiv_test_no">
+                <option value="1">Test 1</option>
+                <option value="2">Test 2</option>
+                <option value="3">Test 3</option>
+                <option value="4">Test 4</option>
+              </select>
+            </div>
+            <div class="field-group" style="margin-top:0;">
+              <label for="arsiv_pdf_dosya">Hazır Konu Test PDF Dosyası (.pdf)</label>
+              <input id="arsiv_pdf_dosya" type="file" accept=".pdf,application/pdf" />
+            </div>
+            <div style="display:flex; align-items:center; gap:0.75rem;">
+              <button type="button" id="btn_arsiv_pdf_yukle" class="btn-nav-primary" style="border:none; cursor:pointer; padding:0.6rem 1.1rem;">
+                PDF'i Arşive Kaydet
+              </button>
+              <span id="arsiv_pdf_durum" style="font-size:0.84rem; font-weight:600;"></span>
+            </div>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    {% if paketler %}
+      {% for paket in paketler %}
+      {% set paket_idx = loop.index %}
+      <article class="konu-kart" data-paket-idx="{{ paket_idx }}">
+        <div class="konu-ust">
+          <div>
+            <span class="konu-etiket">{{ paket.ders_adi }} • {{ paket.sinav_turu }}</span>
+            <h3 style="font-size:1.25rem; color:#0F172A; margin:0;">{{ paket.konu_adi }}</h3>
+            <p style="font-size:0.84rem; color:#64748B; margin-top:0.25rem;">
+              Kaynak: <strong>{{ paket.kaynak or 'Deneme Analizi' }}</strong>
+              {% if paket.yanlis is defined %} • D: {{ paket.dogru | int }} / Y: {{ paket.yanlis | int }} / B: {{ paket.bos | int }}{% endif %}
+              {% if paket.soru_notu %} • Not: {{ paket.soru_notu }}{% endif %}
+            </p>
+          </div>
+          <a href="/konu-calisma/pdf?ogrenci_id={{ ogrenci_id }}&ders={{ paket.ders_adi | urlencode }}&konu={{ paket.konu_adi | urlencode }}&sinav_turu={{ paket.sinav_turu }}"
+             class="btn-nav-secondary" style="padding:0.5rem 0.9rem; font-size:0.82rem;">
+            📄 Sadece Bu Konunun PDF'i
+          </a>
+        </div>
+
+        <div class="tekrar-kutu">
+          <h4>📘 Konu Tekrarı — {{ paket.baslik }}</h4>
+          <ul>
+            {% for madde in paket.ozet_maddeleri %}
+              <li>{{ madde }}</li>
+            {% endfor %}
+          </ul>
+          <p style="margin-top:0.65rem; font-size:0.86rem; color:#4338CA; font-weight:600;">
+            📌 Çalışma Önerisi: {{ paket.tekrar_onerisi }}
+          </p>
+        </div>
+
+        <div class="ornek-ipucu-grid">
+          <div class="ornek-kutu">
+            <strong>✅ Çözümlü Örnek</strong><br/>
+            <div style="margin-top:0.35rem;"><strong>Soru:</strong> {{ paket.ornek_soru }}</div>
+            <div style="margin-top:0.35rem;"><strong>Çözüm:</strong> {{ paket.ornek_cozum }}</div>
+          </div>
+          <div class="ipucu-kutu">
+            <strong>💡 Dikkat &amp; Sınav İpucu</strong><br/>
+            <div style="margin-top:0.35rem;">{{ paket.ipucu }}</div>
+          </div>
+        </div>
+
+        <div style="margin-top:1rem;">
+          {% set ui_sorular = paket.sorular[:3] %}
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.85rem;">
+            <h4 style="color:#1E293B; font-size:1.05rem;">
+              📝 Örnek Pekiştirme Soruları (Ekranda {{ ui_sorular | length }} Soru • Tamamı PDF'te)
+            </h4>
+            <div style="display:flex; gap:0.5rem;">
+              <button type="button" onclick="testiKontrolEt({{ paket_idx }})" class="btn-nav-primary" style="border:none; cursor:pointer; padding:0.45rem 0.95rem; font-size:0.84rem;">
+                Cevapları Kontrol Et
+              </button>
+              <button type="button" onclick="cevaplariAcKapat({{ paket_idx }})" class="btn-nav-secondary" style="cursor:pointer; padding:0.45rem 0.95rem; font-size:0.84rem;">
+                Cevap Anahtarını Göster
+              </button>
+            </div>
+          </div>
+
+          <div id="test_sonuc_{{ paket_idx }}" style="display:none; margin-bottom:0.85rem; padding:0.7rem 1rem; border-radius:0.7rem; font-weight:700; font-size:0.9rem;"></div>
+
+          {% for s in ui_sorular %}
+          {% set soru_idx = loop.index %}
+          <div class="soru-kart" data-dogru="{{ s.dogru }}">
+            <div class="soru-metni">{{ soru_idx }}. {{ s.soru }}</div>
+            <div class="sik-listesi">
+              {% for harf, metin in s.siklar.items() %}
+              <label class="sik-secenek">
+                <input type="radio" name="p{{ paket_idx }}_q{{ soru_idx }}" value="{{ harf }}" />
+                <span><strong>{{ harf }})</strong> {{ metin }}</span>
+              </label>
+              {% endfor %}
+            </div>
+            <div class="cozum-not">
+              <strong>Doğru Cevap: {{ s.dogru }}</strong> — {{ s.aciklama }}
+            </div>
+          </div>
+          {% endfor %}
+
+          <div style="margin-top:0.85rem; padding:0.85rem 1rem; background:#EEF2FF; border:1px solid #C7D2FE; border-radius:0.75rem; display:flex; flex-direction:column; gap:0.65rem;">
+            <div style="font-size:0.86rem; color:#312E81; font-weight:600;">
+              📁 Bu konu için <code>pdf/</code> klasöründe <strong>4 farklı 50 soruluk test PDF'i</strong> hazırdır (Ekranda yalnızca ilk 3 örnek soru gösterilir):
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+              {% for t in (paket.hazir_testler or []) %}
+                <a href="/konu-calisma/pdf?ogrenci_id={{ ogrenci_id }}&ders={{ paket.ders_adi | urlencode }}&konu={{ paket.konu_adi | urlencode }}&sinav_turu={{ paket.sinav_turu }}&test_no={{ t.test_no }}"
+                   class="btn-nav-primary" style="padding:0.45rem 0.9rem; font-size:0.82rem;">
+                  ⬇ {{ t.etiket }} (50 Soru PDF)
+                </a>
+              {% else %}
+                <a href="/konu-calisma/pdf?ogrenci_id={{ ogrenci_id }}&ders={{ paket.ders_adi | urlencode }}&konu={{ paket.konu_adi | urlencode }}&sinav_turu={{ paket.sinav_turu }}&test_no=1"
+                   class="btn-nav-primary" style="padding:0.45rem 0.95rem; font-size:0.82rem;">
+                  ⬇ 50 Soruluk PDF İndir
+                </a>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    {% else %}
+      <section class="panel-card" style="text-align:center;">
+        <p style="color:#475569; margin-bottom:1rem;">
+          Bu öğrenci için henüz veritabanında ders/konu eksikliği kaydı bulunamadı.
+          {% if zayif_dersler_metni %}
+            (Son denemede kayıtlı zayıf dersler: <strong>{{ zayif_dersler_metni }}</strong>)
+          {% endif %}
+          Yukarıdaki formdan ders ve konu seçerek anında konu tekrarı, test ve PDF çıktısı üretebilirsiniz.
+        </p>
+        {% if ogrenci_turu in ('YKS', 'ARA') %}
+        <a href="/konu-calisma?ogrenci_id={{ ogrenci_id }}&ders=Matematik&konu=Fonksiyonlar&sinav_turu=TYT" class="btn-nav-primary">
+          Örnek Üret: TYT Matematik — Fonksiyonlar
+        </a>
+        {% else %}
+        <a href="/konu-calisma?ogrenci_id={{ ogrenci_id }}&ders=Fen+Bilimleri&konu=Genotip+ve+Fenotip+(Kal%C4%B1t%C4%B1m)&sinav_turu=LGS" class="btn-nav-primary">
+          Örnek Üret: Fen Bilimleri — Genotip
+        </a>
+        {% endif %}
+      </section>
+    {% endif %}
+
+    <section class="panel-card">
+      <div class="nav-actions">
+        <a href="/exam_score?ogrenci_id={{ ogrenci_id }}" class="btn-nav-primary">← Deneme Girişine Dön</a>
+        <a href="/skill-gaps?ogrenci_id={{ ogrenci_id }}" class="btn-nav-secondary">AI Eksik Tamamlama &amp; Skill Gaps</a>
+        <a href="/ders_programi?ogrenci_id={{ ogrenci_id }}" class="btn-nav-secondary">Ders Programı</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="test-footer">
+    Kariyer &amp; Sınav Planlama Platformu • Konu Bazlı Eksik Tamamlama &amp; Öğretmen PDF Çıktısı
+  </footer>
+
+  <script>
+    const KONU_KATALOGU = {{ (konu_katalogu or {}) | tojson }};
+    const BASE_QUERY = {{ pdf_query | tojson }};
+
+    function hizliDersleriDoldur() {
+      const oturumEl = document.getElementById('oturum_sec');
+      const dersEl = document.getElementById('ders_sec');
+      if (!oturumEl || !dersEl) return;
+
+      const ot = oturumEl.value || 'LGS';
+      const dersler = Object.keys(KONU_KATALOGU[ot] || {});
+      const secili = {{ (secili_ders or '') | tojson }};
+      dersEl.innerHTML = dersler.map(d => `<option value="${d}">${d}</option>`).join('');
+      if (secili && dersler.includes(secili)) {
+        dersEl.value = secili;
+      } else if (ot === 'LGS' && dersler.includes('Fen Bilimleri')) {
+        dersEl.value = 'Fen Bilimleri';
+      }
+      hizliKonulariDoldur();
+    }
+
+    function hizliKonulariDoldur() {
+      const ot = document.getElementById('oturum_sec')?.value || 'LGS';
+      const ders = document.getElementById('ders_sec')?.value || '';
+      const dl = document.getElementById('hizli_konu_list');
+      if (!dl) return;
+      const konular = ((KONU_KATALOGU[ot] || {})[ders]) || [];
+      dl.innerHTML = konular.map(k => `<option value="${k}"></option>`).join('');
+    }
+
+    function pdfLinkleriniGuncelle() {
+      const chk = document.getElementById('chk_cevap_pdf');
+      const cevapParam = (chk && !chk.checked) ? '0' : '1';
+      const pdfLink = document.getElementById('link_pdf_indir');
+      const yazdirLink = document.getElementById('link_yazdir');
+      if (pdfLink) pdfLink.href = `/konu-calisma/pdf?${BASE_QUERY}&cevap_anahtari=${cevapParam}`;
+      if (yazdirLink) yazdirLink.href = `/konu-calisma/yazdir?${BASE_QUERY}&cevap_anahtari=${cevapParam}`;
+    }
+
+    function testiKontrolEt(paketIdx) {
+      const kart = document.querySelector(`.konu-kart[data-paket-idx="${paketIdx}"]`);
+      if (!kart) return;
+      const sorular = kart.querySelectorAll('.soru-kart');
+      let dogruSayisi = 0;
+      let toplam = sorular.length;
+
+      sorular.forEach(s => {
+        const dogruHarf = s.dataset.dogru;
+        const secili = s.querySelector('input[type="radio"]:checked');
+        const labels = s.querySelectorAll('.sik-secenek');
+        labels.forEach(l => l.classList.remove('dogru-secenek', 'yanlis-secenek'));
+
+        labels.forEach(l => {
+          const inp = l.querySelector('input');
+          if (inp && inp.value === dogruHarf) {
+            l.classList.add('dogru-secenek');
+          }
+          if (secili && inp === secili && inp.value !== dogruHarf) {
+            l.classList.add('yanlis-secenek');
+          }
+        });
+        if (secili && secili.value === dogruHarf) {
+          dogruSayisi += 1;
+        }
+        const cozum = s.querySelector('.cozum-not');
+        if (cozum) cozum.style.display = 'block';
+      });
+
+      const sonucKutu = document.getElementById(`test_sonuc_${paketIdx}`);
+      if (sonucKutu) {
+        sonucKutu.style.display = 'block';
+        const basarili = dogruSayisi >= Math.ceil(toplam * 0.7);
+        sonucKutu.style.background = basarili ? '#ECFDF5' : '#FEF3C7';
+        sonucKutu.style.color = basarili ? '#065F46' : '#92400E';
+        sonucKutu.style.border = basarili ? '1px solid #A7F3D0' : '1px solid #FDE68A';
+        sonucKutu.textContent = `Sonuç: ${toplam} soruda ${dogruSayisi} doğru (${Math.round((dogruSayisi / Math.max(1, toplam)) * 100)}%)`;
+      }
+    }
+
+    function cevaplariAcKapat(paketIdx) {
+      const kart = document.querySelector(`.konu-kart[data-paket-idx="${paketIdx}"]`);
+      if (!kart) return;
+      kart.querySelectorAll('.cozum-not').forEach(el => {
+        el.style.display = el.style.display === 'block' ? 'none' : 'block';
+      });
+    }
+
+    function arsivDersDoldur() {
+      const otEl = document.getElementById('arsiv_oturum');
+      const dEl = document.getElementById('arsiv_ders');
+      if (!otEl || !dEl) return;
+      const dersler = Object.keys(KONU_KATALOGU[otEl.value || 'LGS'] || {});
+      dEl.innerHTML = dersler.map(d => `<option value="${d}">${d}</option>`).join('');
+      arsivKonuDoldur();
+    }
+
+    function arsivKonuDoldur() {
+      const ot = document.getElementById('arsiv_oturum')?.value || 'LGS';
+      const ders = document.getElementById('arsiv_ders')?.value || '';
+      const dl = document.getElementById('arsiv_konu_list');
+      if (!dl) return;
+      const konular = ((KONU_KATALOGU[ot] || {})[ders]) || [];
+      dl.innerHTML = konular.map(k => `<option value="${k}"></option>`).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      hizliDersleriDoldur();
+      arsivDersDoldur();
+      pdfLinkleriniGuncelle();
+
+      const btnYukle = document.getElementById('btn_arsiv_pdf_yukle');
+      if (btnYukle) {
+        btnYukle.addEventListener('click', async () => {
+          const durum = document.getElementById('arsiv_pdf_durum');
+          const fd = new FormData();
+          fd.append('sinav_turu', document.getElementById('arsiv_oturum')?.value || 'LGS');
+          fd.append('ders_adi', document.getElementById('arsiv_ders')?.value || '');
+          fd.append('konu_adi', document.getElementById('arsiv_konu')?.value || '');
+          fd.append('test_no', document.getElementById('arsiv_test_no')?.value || '1');
+          const dosya = document.getElementById('arsiv_pdf_dosya')?.files?.[0];
+          if (dosya) fd.append('pdf_dosyasi', dosya);
+          if (durum) durum.textContent = 'Yükleniyor...';
+          try {
+            const r = await fetch('/api/konu-pdf-yukle', { method: 'POST', body: fd });
+            const d = await r.json();
+            if (durum) {
+              durum.style.color = d.ok ? '#059669' : '#DC2626';
+              durum.textContent = d.ok ? d.mesaj : (d.hata || 'Hata');
+            }
+          } catch (err) {
+            if (durum) { durum.style.color = '#DC2626'; durum.textContent = 'Bağlantı hatası: ' + err; }
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,839 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [5 0 R 7 0 R 9 0 R 11 0 R 13 0 R 15 0 R 17 0 R 19 0 R 21 0 R] /Count 9 >> endobj
+3 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
+4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >> endobj
+5 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >> endobj
+6 0 obj << /Length 6375 >> stream
+0.118 0.227 0.541 rg 36.0 756.0 523.0 56.0 re f
+0.020 0.588 0.412 rg 36 756 523 4 re f
+1 1 1 rg BT /F2 13 Tf 50 790 Td (TYT | Matematik - Uslu ve Koklu Sayilar) Tj ET
+0.93 0.95 1.0 rg BT /F2 9.2 Tf 50 770 Td (Test 4 - Sinav Provasi  *  50 SORU  *  ODAK CALISMA KAGIDI) Tj ET
+1.000 0.973 0.878 rg 36.0 695.0 523.0 49.0 re f
+0.988 0.827 0.302 RG 0.75 w 36.0 695.0 523.0 49.0 re S
+0.961 0.620 0.043 rg 36.0 695.0 4.0 49.0 re f
+0.573 0.251 0.055 rg BT /F2 9.5 Tf 48 730.0 Td (ODAK NOKTASI & SINAV IPUCU) Tj ET
+0.471 0.208 0.059 rg BT /F1 8.8 Tf 48 716.0 Td (Yaklasik deger sorularinda sayiyi iki ardisik tam kare sayi arasina sikistir \(or.) Tj ET
+0.471 0.208 0.059 rg BT /F1 8.8 Tf 48 703.5 Td (kok20, kok16=4 ile kok25=5 arasinda ve 4'e daha yakindir\).) Tj ET
+0.973 0.980 0.988 rg 36.0 579.0 523.0 108.0 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 579.0 523.0 108.0 re S
+0.118 0.227 0.541 rg 36.0 579.0 4.0 108.0 re f
+0.118 0.227 0.541 rg BT /F2 9.5 Tf 48 673.0 Td (KONU TEKRARI OZETI) Tj ET
+0.15 0.20 0.28 rg BT /F1 8.6 Tf 48 659.0 Td (* Tam kare sayilar \(1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144...\) kok disina) Tj ET
+0.15 0.20 0.28 rg BT /F1 8.6 Tf 48 647.0 Td (tam sayi olarak cikar.) Tj ET
+0.15 0.20 0.28 rg BT /F1 8.6 Tf 48 635.0 Td (* akokb biciminde yazma: Icerideki sayiyi en buyuk tam kare carpani ile ayir \(or.) Tj ET
+0.15 0.20 0.28 rg BT /F1 8.6 Tf 48 623.0 Td (kok72 = kok\(36*2\) = 6kok2\).) Tj ET
+0.15 0.20 0.28 rg BT /F1 8.6 Tf 48 611.0 Td (* Toplama/Cikarma yalnizca kok icleri esitse katsayilar arasinda yapilir.) Tj ET
+0.15 0.20 0.28 rg BT /F1 8.6 Tf 48 599.0 Td (* Carpma/Bolme: Katsayi kendi arasinda, kok ici kendi arasinda carpilir veya) Tj ET
+0.15 0.20 0.28 rg BT /F1 8.6 Tf 48 587.0 Td (bolunur.) Tj ET
+0.925 0.992 0.961 rg 36.0 523.0 523.0 48.0 re f
+0.655 0.953 0.816 RG 0.75 w 36.0 523.0 523.0 48.0 re S
+0.063 0.725 0.506 rg 36.0 523.0 4.0 48.0 re f
+0.024 0.373 0.275 rg BT /F2 9.5 Tf 48 557.0 Td (COZUMLU ORNEK) Tj ET
+0.024 0.306 0.231 rg BT /F1 8.6 Tf 48 543.0 Td (Soru: kok75 + kok48 - kok12 isleminin sonucu nedir?) Tj ET
+0.024 0.306 0.231 rg BT /F1 8.6 Tf 48 531.0 Td (Cozum: kok75 = 5kok3, kok48 = 4kok3, kok12 = 2kok3. Toplam: \(5 + 4 - 2\)kok3 = 7kok3.) Tj ET
+0.937 0.965 1.000 rg 36.0 489.0 523.0 22.0 re f
+0.020 0.588 0.412 rg 36.0 489.0 4.0 22.0 re f
+0.118 0.227 0.541 rg BT /F2 10 Tf 48 496.0 Td (PEKISTIRME TESTI - 50 SORU | SIKLARI ISARETLEYEREK COZUN) Tj ET
+0.980 0.985 0.996 rg 36.0 406.8 523.0 74.2 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 406.8 523.0 74.2 re S
+0.118 0.227 0.541 rg 36.0 406.8 4.0 74.2 re f
+0.937 0.965 1.000 rg 44.0 463.0 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 466.5 Td (SORU 1) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 466.5 Td ([Test 4] \(2^5\)^2 / 2^3 isleminin sonucu nedir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 452.3 Td ([ ] A\) 2^7) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 452.3 Td ([ ] B\) 2^9) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 440.3 Td ([ ] C\) 2^8) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 440.3 Td ([ ] D\) 2^6) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 428.3 Td ([ ] E\) 2^10) Tj ET
+1.000 1.000 1.000 rg 36.0 326.6 523.0 74.2 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 326.6 523.0 74.2 re S
+0.020 0.588 0.412 rg 36.0 326.6 4.0 74.2 re f
+0.937 0.965 1.000 rg 44.0 382.8 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 386.3 Td (SORU 2) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 386.3 Td ([Test 4] 171 * 10^4 sayisinin bilimsel gosterimi asagidakilerden hangisidir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 372.1 Td ([ ] A\) 17.1 * 10^4) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 372.1 Td ([ ] B\) 17.1 * 10^5) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 360.1 Td ([ ] C\) 17.1 * 10^6) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 360.1 Td ([ ] D\) 171 * 10^5) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 348.1 Td ([ ] E\) 1.71 * 10^5) Tj ET
+0.980 0.985 0.996 rg 36.0 234.2 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 234.2 523.0 86.4 re S
+0.118 0.227 0.541 rg 36.0 234.2 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 302.6 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 306.1 Td (SORU 3) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 306.1 Td ([Test 4] 4^7 * 4^1 carpiminin sonucu uslu ifade olarak asagidakilerden) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 293.9 Td (hangisidir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 279.7 Td ([ ] A\) 4^7) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 279.7 Td ([ ] B\) 4^9) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 267.7 Td ([ ] C\) 4^8) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 267.7 Td ([ ] D\) 4^10) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 255.7 Td ([ ] E\) Alternatif deger \(1\)) Tj ET
+1.000 1.000 1.000 rg 36.0 154.0 523.0 74.2 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 154.0 523.0 74.2 re S
+0.020 0.588 0.412 rg 36.0 154.0 4.0 74.2 re f
+0.937 0.965 1.000 rg 44.0 210.2 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 213.7 Td (SORU 4) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 213.7 Td ([Test 4] \(5^8\)^2 / 5^2 isleminin sonucu nedir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 199.5 Td ([ ] A\) 5^16) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 199.5 Td ([ ] B\) 5^10) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 187.5 Td ([ ] C\) 5^13) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 187.5 Td ([ ] D\) 5^14) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 175.5 Td ([ ] E\) 5^17) Tj ET
+0.980 0.985 0.996 rg 36.0 73.8 523.0 74.2 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 73.8 523.0 74.2 re S
+0.118 0.227 0.541 rg 36.0 73.8 4.0 74.2 re f
+0.937 0.965 1.000 rg 44.0 130.0 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 133.5 Td (SORU 5) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 133.5 Td ([Test 4] 174 * 10^3 sayisinin bilimsel gosterimi asagidakilerden hangisidir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 119.3 Td ([ ] A\) 17.4 * 10^3) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 119.3 Td ([ ] B\) 17.4 * 10^5) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 107.3 Td ([ ] C\) 174 * 10^4) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 107.3 Td ([ ] D\) 1.74 * 10^4) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 95.3 Td ([ ] E\) 17.4 * 10^4) Tj ET
+0.020 0.588 0.412 RG 0.8 w 36 38 m 559 38 l S
+0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 1 / 9) Tj ET
+endstream
+endobj
+7 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >> endobj
+8 0 obj << /Length 6481 >> stream
+0.118 0.227 0.541 rg 36 812 523 3 re f
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 36 820 Td (TYT | Matematik - Uslu ve Koklu Sayilar) Tj ET
+0.020 0.588 0.412 rg BT /F2 8.5 Tf 460 820 Td (TEST 4 - 50 SORU) Tj ET
+1.000 1.000 1.000 rg 36.0 707.6 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 707.6 523.0 86.4 re S
+0.020 0.588 0.412 rg 36.0 707.6 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 776.0 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 779.5 Td (SORU 6) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 779.5 Td ([Test 4] 2^5 * 2^4 carpiminin sonucu uslu ifade olarak asagidakilerden) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 767.3 Td (hangisidir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 753.1 Td ([ ] A\) 2^9) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 753.1 Td ([ ] B\) 2^20) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 741.1 Td ([ ] C\) 2^2) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 741.1 Td ([ ] D\) 2^10) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 729.1 Td ([ ] E\) 2^11) Tj ET
+0.980 0.985 0.996 rg 36.0 627.4 523.0 74.2 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 627.4 523.0 74.2 re S
+0.118 0.227 0.541 rg 36.0 627.4 4.0 74.2 re f
+0.937 0.965 1.000 rg 44.0 683.6 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 687.1 Td (SORU 7) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 687.1 Td ([Test 4] \(3^6\)^2 / 3^1 isleminin sonucu nedir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 672.9 Td ([ ] A\) 3^13) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 672.9 Td ([ ] B\) 3^11) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 660.9 Td ([ ] C\) 3^7) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 660.9 Td ([ ] D\) 3^10) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 648.9 Td ([ ] E\) 3^14) Tj ET
+1.000 1.000 1.000 rg 36.0 547.2 523.0 74.2 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 547.2 523.0 74.2 re S
+0.020 0.588 0.412 rg 36.0 547.2 4.0 74.2 re f
+0.937 0.965 1.000 rg 44.0 603.4 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 606.9 Td (SORU 8) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 606.9 Td ([Test 4] 177 * 10^2 sayisinin bilimsel gosterimi asagidakilerden hangisidir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 592.7 Td ([ ] A\) 17.7 * 10^2) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 592.7 Td ([ ] B\) 17.7 * 10^4) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 580.7 Td ([ ] C\) 17.7 * 10^3) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 580.7 Td ([ ] D\) 177 * 10^3) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 568.7 Td ([ ] E\) 1.77 * 10^3) Tj ET
+0.980 0.985 0.996 rg 36.0 454.8 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 454.8 523.0 86.4 re S
+0.118 0.227 0.541 rg 36.0 454.8 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 523.2 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 526.7 Td (SORU 9) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 526.7 Td ([Test 4] 5^8 * 5^3 carpiminin sonucu uslu ifade olarak asagidakilerden) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 514.5 Td (hangisidir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 500.3 Td ([ ] A\) 5^24) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 500.3 Td ([ ] B\) 5^6) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 488.3 Td ([ ] C\) 5^12) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 488.3 Td ([ ] D\) 5^11) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 476.3 Td ([ ] E\) 5^13) Tj ET
+1.000 1.000 1.000 rg 36.0 374.6 523.0 74.2 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 374.6 523.0 74.2 re S
+0.020 0.588 0.412 rg 36.0 374.6 4.0 74.2 re f
+0.937 0.965 1.000 rg 44.0 430.8 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 434.3 Td (SORU 10) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 434.3 Td ([Test 4] \(6^9\)^2 / 6^4 isleminin sonucu nedir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 420.1 Td ([ ] A\) 6^16) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 420.1 Td ([ ] B\) 6^13) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 408.1 Td ([ ] C\) 6^17) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 408.1 Td ([ ] D\) Alternatif deger \(1\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 396.1 Td ([ ] E\) 6^14) Tj ET
+0.980 0.985 0.996 rg 36.0 294.4 523.0 74.2 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 294.4 523.0 74.2 re S
+0.118 0.227 0.541 rg 36.0 294.4 4.0 74.2 re f
+0.937 0.965 1.000 rg 44.0 350.6 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 354.1 Td (SORU 11) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 354.1 Td ([Test 4] 180 * 10^1 sayisinin bilimsel gosterimi asagidakilerden hangisidir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 339.9 Td ([ ] A\) 18.0 * 10^2) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 339.9 Td ([ ] B\) 18.0 * 10^1) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 327.9 Td ([ ] C\) 18.0 * 10^3) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 327.9 Td ([ ] D\) 180 * 10^2) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 315.9 Td ([ ] E\) 1.80 * 10^2) Tj ET
+1.000 1.000 1.000 rg 36.0 202.0 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 202.0 523.0 86.4 re S
+0.020 0.588 0.412 rg 36.0 202.0 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 270.4 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 273.9 Td (SORU 12) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 273.9 Td ([Test 4] 3^6 * 3^2 carpiminin sonucu uslu ifade olarak asagidakilerden) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 261.7 Td (hangisidir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 247.5 Td ([ ] A\) 3^12) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 247.5 Td ([ ] B\) 3^8) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 235.5 Td ([ ] C\) 3^5) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 235.5 Td ([ ] D\) 3^9) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 223.5 Td ([ ] E\) 3^10) Tj ET
+0.980 0.985 0.996 rg 36.0 121.8 523.0 74.2 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 121.8 523.0 74.2 re S
+0.118 0.227 0.541 rg 36.0 121.8 4.0 74.2 re f
+0.937 0.965 1.000 rg 44.0 178.0 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 181.5 Td (SORU 13) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 181.5 Td ([Test 4] \(4^7\)^2 / 4^3 isleminin sonucu nedir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 167.3 Td ([ ] A\) 4^13) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 167.3 Td ([ ] B\) 4^10) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 155.3 Td ([ ] C\) 4^11) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 155.3 Td ([ ] D\) 4^14) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 143.3 Td ([ ] E\) Alternatif deger \(1\)) Tj ET
+0.020 0.588 0.412 RG 0.8 w 36 38 m 559 38 l S
+0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 2 / 9) Tj ET
+endstream
+endobj
+9 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >> endobj
+10 0 obj << /Length 6546 >> stream
+0.118 0.227 0.541 rg 36 812 523 3 re f
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 36 820 Td (TYT | Matematik - Uslu ve Koklu Sayilar) Tj ET
+0.020 0.588 0.412 rg BT /F2 8.5 Tf 460 820 Td (TEST 4 - 50 SORU) Tj ET
+1.000 1.000 1.000 rg 36.0 719.8 523.0 74.2 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 719.8 523.0 74.2 re S
+0.020 0.588 0.412 rg 36.0 719.8 4.0 74.2 re f
+0.937 0.965 1.000 rg 44.0 776.0 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 779.5 Td (SORU 14) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 779.5 Td ([Test 4] 183 * 10^4 sayisinin bilimsel gosterimi asagidakilerden hangisidir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 765.3 Td ([ ] A\) 18.3 * 10^4) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 765.3 Td ([ ] B\) 18.3 * 10^6) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 753.3 Td ([ ] C\) 183 * 10^5) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 753.3 Td ([ ] D\) 18.3 * 10^5) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 741.3 Td ([ ] E\) 1.83 * 10^5) Tj ET
+0.980 0.985 0.996 rg 36.0 627.4 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 627.4 523.0 86.4 re S
+0.118 0.227 0.541 rg 36.0 627.4 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 695.8 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 699.3 Td (SORU 15) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 699.3 Td ([Test 4] 6^9 * 6^1 carpiminin sonucu uslu ifade olarak asagidakilerden) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 687.1 Td (hangisidir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 672.9 Td ([ ] A\) 6^9) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 672.9 Td ([ ] B\) 6^11) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 660.9 Td ([ ] C\) 6^12) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 660.9 Td ([ ] D\) Alternatif deger \(1\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 648.9 Td ([ ] E\) 6^10) Tj ET
+1.000 1.000 1.000 rg 36.0 547.2 523.0 74.2 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 547.2 523.0 74.2 re S
+0.020 0.588 0.412 rg 36.0 547.2 4.0 74.2 re f
+0.937 0.965 1.000 rg 44.0 603.4 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 606.9 Td (SORU 16) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 606.9 Td ([Test 4] \(2^5\)^2 / 2^2 isleminin sonucu nedir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 592.7 Td ([ ] A\) 2^8) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 592.7 Td ([ ] B\) 2^10) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 580.7 Td ([ ] C\) 2^7) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 580.7 Td ([ ] D\) 2^11) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 568.7 Td ([ ] E\) Alternatif deger \(1\)) Tj ET
+0.980 0.985 0.996 rg 36.0 467.0 523.0 74.2 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 467.0 523.0 74.2 re S
+0.118 0.227 0.541 rg 36.0 467.0 4.0 74.2 re f
+0.937 0.965 1.000 rg 44.0 523.2 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 526.7 Td (SORU 17) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 526.7 Td ([Test 4] 186 * 10^3 sayisinin bilimsel gosterimi asagidakilerden hangisidir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 512.5 Td ([ ] A\) 18.6 * 10^3) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 512.5 Td ([ ] B\) 18.6 * 10^4) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 500.5 Td ([ ] C\) 18.6 * 10^5) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 500.5 Td ([ ] D\) 186 * 10^4) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 488.5 Td ([ ] E\) 1.86 * 10^4) Tj ET
+1.000 1.000 1.000 rg 36.0 374.6 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 374.6 523.0 86.4 re S
+0.020 0.588 0.412 rg 36.0 374.6 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 443.0 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 446.5 Td (SORU 18) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 446.5 Td ([Test 4] 4^7 * 4^4 carpiminin sonucu uslu ifade olarak asagidakilerden) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 434.3 Td (hangisidir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 420.1 Td ([ ] A\) 4^28) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 420.1 Td ([ ] B\) 4^4) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 408.1 Td ([ ] C\) 4^11) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 408.1 Td ([ ] D\) 4^12) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 396.1 Td ([ ] E\) 4^13) Tj ET
+0.980 0.985 0.996 rg 36.0 294.4 523.0 74.2 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 294.4 523.0 74.2 re S
+0.118 0.227 0.541 rg 36.0 294.4 4.0 74.2 re f
+0.937 0.965 1.000 rg 44.0 350.6 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 354.1 Td (SORU 19) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 354.1 Td ([Test 4] \(5^8\)^2 / 5^1 isleminin sonucu nedir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 339.9 Td ([ ] A\) 5^17) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 339.9 Td ([ ] B\) 5^9) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 327.9 Td ([ ] C\) 5^14) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 327.9 Td ([ ] D\) 5^15) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 315.9 Td ([ ] E\) 5^18) Tj ET
+1.000 1.000 1.000 rg 36.0 214.2 523.0 74.2 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 214.2 523.0 74.2 re S
+0.020 0.588 0.412 rg 36.0 214.2 4.0 74.2 re f
+0.937 0.965 1.000 rg 44.0 270.4 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 273.9 Td (SORU 20) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 273.9 Td ([Test 4] 189 * 10^2 sayisinin bilimsel gosterimi asagidakilerden hangisidir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 259.7 Td ([ ] A\) 18.9 * 10^2) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 259.7 Td ([ ] B\) 18.9 * 10^4) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 247.7 Td ([ ] C\) 189 * 10^3) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 247.7 Td ([ ] D\) 1.89 * 10^3) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 235.7 Td ([ ] E\) 18.9 * 10^3) Tj ET
+0.980 0.985 0.996 rg 36.0 121.8 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 121.8 523.0 86.4 re S
+0.118 0.227 0.541 rg 36.0 121.8 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 190.2 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 193.7 Td (SORU 21) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 193.7 Td ([Test 4] 2^5 * 2^3 carpiminin sonucu uslu ifade olarak asagidakilerden) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 181.5 Td (hangisidir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 167.3 Td ([ ] A\) 2^8) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 167.3 Td ([ ] B\) 2^15) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 155.3 Td ([ ] C\) 2^3) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 155.3 Td ([ ] D\) 2^9) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 143.3 Td ([ ] E\) 2^10) Tj ET
+0.020 0.588 0.412 RG 0.8 w 36 38 m 559 38 l S
+0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 3 / 9) Tj ET
+endstream
+endobj
+11 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 12 0 R >> endobj
+12 0 obj << /Length 6455 >> stream
+0.118 0.227 0.541 rg 36 812 523 3 re f
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 36 820 Td (TYT | Matematik - Uslu ve Koklu Sayilar) Tj ET
+0.020 0.588 0.412 rg BT /F2 8.5 Tf 460 820 Td (TEST 4 - 50 SORU) Tj ET
+1.000 1.000 1.000 rg 36.0 719.8 523.0 74.2 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 719.8 523.0 74.2 re S
+0.020 0.588 0.412 rg 36.0 719.8 4.0 74.2 re f
+0.937 0.965 1.000 rg 44.0 776.0 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 779.5 Td (SORU 22) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 779.5 Td ([Test 4] \(3^6\)^2 / 3^4 isleminin sonucu nedir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 765.3 Td ([ ] A\) 3^10) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 765.3 Td ([ ] B\) 3^8) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 753.3 Td ([ ] C\) 3^7) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 753.3 Td ([ ] D\) 3^11) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 741.3 Td ([ ] E\) Alternatif deger \(1\)) Tj ET
+0.980 0.985 0.996 rg 36.0 639.6 523.0 74.2 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 639.6 523.0 74.2 re S
+0.118 0.227 0.541 rg 36.0 639.6 4.0 74.2 re f
+0.937 0.965 1.000 rg 44.0 695.8 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 699.3 Td (SORU 23) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 699.3 Td ([Test 4] 192 * 10^1 sayisinin bilimsel gosterimi asagidakilerden hangisidir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 685.1 Td ([ ] A\) 19.2 * 10^1) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 685.1 Td ([ ] B\) 19.2 * 10^3) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 673.1 Td ([ ] C\) 19.2 * 10^2) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 673.1 Td ([ ] D\) 192 * 10^2) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 661.1 Td ([ ] E\) 1.92 * 10^2) Tj ET
+1.000 1.000 1.000 rg 36.0 547.2 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 547.2 523.0 86.4 re S
+0.020 0.588 0.412 rg 36.0 547.2 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 615.6 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 619.1 Td (SORU 24) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 619.1 Td ([Test 4] 5^8 * 5^2 carpiminin sonucu uslu ifade olarak asagidakilerden) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 606.9 Td (hangisidir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 592.7 Td ([ ] A\) 5^16) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 592.7 Td ([ ] B\) 5^7) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 580.7 Td ([ ] C\) 5^11) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 580.7 Td ([ ] D\) 5^10) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 568.7 Td ([ ] E\) 5^12) Tj ET
+0.980 0.985 0.996 rg 36.0 467.0 523.0 74.2 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 467.0 523.0 74.2 re S
+0.118 0.227 0.541 rg 36.0 467.0 4.0 74.2 re f
+0.937 0.965 1.000 rg 44.0 523.2 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 526.7 Td (SORU 25) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 526.7 Td ([Test 4] \(6^9\)^2 / 6^3 isleminin sonucu nedir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 512.5 Td ([ ] A\) 6^17) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 512.5 Td ([ ] B\) 6^12) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 500.5 Td ([ ] C\) 6^14) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 500.5 Td ([ ] D\) 6^18) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 488.5 Td ([ ] E\) 6^15) Tj ET
+1.000 1.000 1.000 rg 36.0 386.8 523.0 74.2 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 386.8 523.0 74.2 re S
+0.020 0.588 0.412 rg 36.0 386.8 4.0 74.2 re f
+0.937 0.965 1.000 rg 44.0 443.0 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 446.5 Td (SORU 26) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 446.5 Td ([Test 4] 195 * 10^4 sayisinin bilimsel gosterimi asagidakilerden hangisidir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 432.3 Td ([ ] A\) 19.5 * 10^5) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 432.3 Td ([ ] B\) 19.5 * 10^4) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 420.3 Td ([ ] C\) 19.5 * 10^6) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 420.3 Td ([ ] D\) 195 * 10^5) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 408.3 Td ([ ] E\) 1.95 * 10^5) Tj ET
+0.980 0.985 0.996 rg 36.0 294.4 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 294.4 523.0 86.4 re S
+0.118 0.227 0.541 rg 36.0 294.4 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 362.8 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 366.3 Td (SORU 27) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 366.3 Td ([Test 4] 3^6 * 3^1 carpiminin sonucu uslu ifade olarak asagidakilerden) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 354.1 Td (hangisidir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 339.9 Td ([ ] A\) 3^6) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 339.9 Td ([ ] B\) 3^7) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 327.9 Td ([ ] C\) 3^8) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 327.9 Td ([ ] D\) 3^9) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 315.9 Td ([ ] E\) Alternatif deger \(1\)) Tj ET
+1.000 1.000 1.000 rg 36.0 214.2 523.0 74.2 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 214.2 523.0 74.2 re S
+0.020 0.588 0.412 rg 36.0 214.2 4.0 74.2 re f
+0.937 0.965 1.000 rg 44.0 270.4 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 273.9 Td (SORU 28) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 273.9 Td ([Test 4] \(4^7\)^2 / 4^2 isleminin sonucu nedir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 259.7 Td ([ ] A\) 4^14) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 259.7 Td ([ ] B\) 4^9) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 247.7 Td ([ ] C\) 4^12) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 247.7 Td ([ ] D\) 4^11) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 235.7 Td ([ ] E\) 4^15) Tj ET
+0.980 0.985 0.996 rg 36.0 134.0 523.0 74.2 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 134.0 523.0 74.2 re S
+0.118 0.227 0.541 rg 36.0 134.0 4.0 74.2 re f
+0.937 0.965 1.000 rg 44.0 190.2 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 193.7 Td (SORU 29) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 193.7 Td ([Test 4] 198 * 10^3 sayisinin bilimsel gosterimi asagidakilerden hangisidir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 179.5 Td ([ ] A\) 19.8 * 10^3) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 179.5 Td ([ ] B\) 19.8 * 10^5) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 167.5 Td ([ ] C\) 198 * 10^4) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 167.5 Td ([ ] D\) 19.8 * 10^4) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 155.5 Td ([ ] E\) 1.98 * 10^4) Tj ET
+0.020 0.588 0.412 RG 0.8 w 36 38 m 559 38 l S
+0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 4 / 9) Tj ET
+endstream
+endobj
+13 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 14 0 R >> endobj
+14 0 obj << /Length 6481 >> stream
+0.118 0.227 0.541 rg 36 812 523 3 re f
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 36 820 Td (TYT | Matematik - Uslu ve Koklu Sayilar) Tj ET
+0.020 0.588 0.412 rg BT /F2 8.5 Tf 460 820 Td (TEST 4 - 50 SORU) Tj ET
+1.000 1.000 1.000 rg 36.0 707.6 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 707.6 523.0 86.4 re S
+0.020 0.588 0.412 rg 36.0 707.6 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 776.0 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 779.5 Td (SORU 30) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 779.5 Td ([Test 4] 6^9 * 6^4 carpiminin sonucu uslu ifade olarak asagidakilerden) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 767.3 Td (hangisidir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 753.1 Td ([ ] A\) 6^36) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 753.1 Td ([ ] B\) 6^6) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 741.1 Td ([ ] C\) 6^14) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 741.1 Td ([ ] D\) 6^15) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 729.1 Td ([ ] E\) 6^13) Tj ET
+0.980 0.985 0.996 rg 36.0 627.4 523.0 74.2 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 627.4 523.0 74.2 re S
+0.118 0.227 0.541 rg 36.0 627.4 4.0 74.2 re f
+0.937 0.965 1.000 rg 44.0 683.6 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 687.1 Td (SORU 31) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 687.1 Td ([Test 4] \(2^5\)^2 / 2^1 isleminin sonucu nedir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 672.9 Td ([ ] A\) 2^9) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 672.9 Td ([ ] B\) 2^11) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 660.9 Td ([ ] C\) 2^6) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 660.9 Td ([ ] D\) 2^8) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 648.9 Td ([ ] E\) 2^12) Tj ET
+1.000 1.000 1.000 rg 36.0 547.2 523.0 74.2 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 547.2 523.0 74.2 re S
+0.020 0.588 0.412 rg 36.0 547.2 4.0 74.2 re f
+0.937 0.965 1.000 rg 44.0 603.4 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 606.9 Td (SORU 32) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 606.9 Td ([Test 4] 201 * 10^2 sayisinin bilimsel gosterimi asagidakilerden hangisidir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 592.7 Td ([ ] A\) 20.1 * 10^2) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 592.7 Td ([ ] B\) 20.1 * 10^3) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 580.7 Td ([ ] C\) 20.1 * 10^4) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 580.7 Td ([ ] D\) 201 * 10^3) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 568.7 Td ([ ] E\) 2.01 * 10^3) Tj ET
+0.980 0.985 0.996 rg 36.0 454.8 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 454.8 523.0 86.4 re S
+0.118 0.227 0.541 rg 36.0 454.8 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 523.2 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 526.7 Td (SORU 33) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 526.7 Td ([Test 4] 4^7 * 4^3 carpiminin sonucu uslu ifade olarak asagidakilerden) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 514.5 Td (hangisidir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 500.3 Td ([ ] A\) 4^21) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 500.3 Td ([ ] B\) 4^5) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 488.3 Td ([ ] C\) 4^10) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 488.3 Td ([ ] D\) 4^11) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 476.3 Td ([ ] E\) 4^12) Tj ET
+1.000 1.000 1.000 rg 36.0 374.6 523.0 74.2 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 374.6 523.0 74.2 re S
+0.020 0.588 0.412 rg 36.0 374.6 4.0 74.2 re f
+0.937 0.965 1.000 rg 44.0 430.8 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 434.3 Td (SORU 34) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 434.3 Td ([Test 4] \(5^8\)^2 / 5^4 isleminin sonucu nedir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 420.1 Td ([ ] A\) 5^14) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 420.1 Td ([ ] B\) 5^11) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 408.1 Td ([ ] C\) 5^15) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 408.1 Td ([ ] D\) 5^12) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 396.1 Td ([ ] E\) Alternatif deger \(1\)) Tj ET
+0.980 0.985 0.996 rg 36.0 294.4 523.0 74.2 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 294.4 523.0 74.2 re S
+0.118 0.227 0.541 rg 36.0 294.4 4.0 74.2 re f
+0.937 0.965 1.000 rg 44.0 350.6 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 354.1 Td (SORU 35) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 354.1 Td ([Test 4] 204 * 10^1 sayisinin bilimsel gosterimi asagidakilerden hangisidir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 339.9 Td ([ ] A\) 20.4 * 10^1) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 339.9 Td ([ ] B\) 20.4 * 10^3) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 327.9 Td ([ ] C\) 204 * 10^2) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 327.9 Td ([ ] D\) 2.04 * 10^2) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 315.9 Td ([ ] E\) 20.4 * 10^2) Tj ET
+1.000 1.000 1.000 rg 36.0 202.0 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 202.0 523.0 86.4 re S
+0.020 0.588 0.412 rg 36.0 202.0 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 270.4 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 273.9 Td (SORU 36) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 273.9 Td ([Test 4] 2^5 * 2^2 carpiminin sonucu uslu ifade olarak asagidakilerden) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 261.7 Td (hangisidir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 247.5 Td ([ ] A\) 2^7) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 247.5 Td ([ ] B\) 2^10) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 235.5 Td ([ ] C\) 2^4) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 235.5 Td ([ ] D\) 2^8) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 223.5 Td ([ ] E\) 2^9) Tj ET
+0.980 0.985 0.996 rg 36.0 121.8 523.0 74.2 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 121.8 523.0 74.2 re S
+0.118 0.227 0.541 rg 36.0 121.8 4.0 74.2 re f
+0.937 0.965 1.000 rg 44.0 178.0 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 181.5 Td (SORU 37) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 181.5 Td ([Test 4] \(3^6\)^2 / 3^3 isleminin sonucu nedir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 167.3 Td ([ ] A\) 3^11) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 167.3 Td ([ ] B\) 3^9) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 155.3 Td ([ ] C\) 3^8) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 155.3 Td ([ ] D\) 3^12) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 143.3 Td ([ ] E\) Alternatif deger \(1\)) Tj ET
+0.020 0.588 0.412 RG 0.8 w 36 38 m 559 38 l S
+0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 5 / 9) Tj ET
+endstream
+endobj
+15 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 16 0 R >> endobj
+16 0 obj << /Length 6531 >> stream
+0.118 0.227 0.541 rg 36 812 523 3 re f
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 36 820 Td (TYT | Matematik - Uslu ve Koklu Sayilar) Tj ET
+0.020 0.588 0.412 rg BT /F2 8.5 Tf 460 820 Td (TEST 4 - 50 SORU) Tj ET
+1.000 1.000 1.000 rg 36.0 719.8 523.0 74.2 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 719.8 523.0 74.2 re S
+0.020 0.588 0.412 rg 36.0 719.8 4.0 74.2 re f
+0.937 0.965 1.000 rg 44.0 776.0 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 779.5 Td (SORU 38) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 779.5 Td ([Test 4] 207 * 10^4 sayisinin bilimsel gosterimi asagidakilerden hangisidir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 765.3 Td ([ ] A\) 20.7 * 10^4) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 765.3 Td ([ ] B\) 20.7 * 10^6) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 753.3 Td ([ ] C\) 20.7 * 10^5) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 753.3 Td ([ ] D\) 207 * 10^5) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 741.3 Td ([ ] E\) 2.07 * 10^5) Tj ET
+0.980 0.985 0.996 rg 36.0 627.4 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 627.4 523.0 86.4 re S
+0.118 0.227 0.541 rg 36.0 627.4 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 695.8 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 699.3 Td (SORU 39) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 699.3 Td ([Test 4] 5^8 * 5^1 carpiminin sonucu uslu ifade olarak asagidakilerden) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 687.1 Td (hangisidir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 672.9 Td ([ ] A\) 5^8) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 672.9 Td ([ ] B\) 5^10) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 660.9 Td ([ ] C\) 5^11) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 660.9 Td ([ ] D\) 5^9) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 648.9 Td ([ ] E\) Alternatif deger \(1\)) Tj ET
+1.000 1.000 1.000 rg 36.0 547.2 523.0 74.2 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 547.2 523.0 74.2 re S
+0.020 0.588 0.412 rg 36.0 547.2 4.0 74.2 re f
+0.937 0.965 1.000 rg 44.0 603.4 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 606.9 Td (SORU 40) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 606.9 Td ([Test 4] \(6^9\)^2 / 6^2 isleminin sonucu nedir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 592.7 Td ([ ] A\) 6^18) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 592.7 Td ([ ] B\) 6^11) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 580.7 Td ([ ] C\) 6^15) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 580.7 Td ([ ] D\) 6^19) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 568.7 Td ([ ] E\) 6^16) Tj ET
+0.980 0.985 0.996 rg 36.0 467.0 523.0 74.2 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 467.0 523.0 74.2 re S
+0.118 0.227 0.541 rg 36.0 467.0 4.0 74.2 re f
+0.937 0.965 1.000 rg 44.0 523.2 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 526.7 Td (SORU 41) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 526.7 Td ([Test 4] 210 * 10^3 sayisinin bilimsel gosterimi asagidakilerden hangisidir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 512.5 Td ([ ] A\) 21.0 * 10^4) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 512.5 Td ([ ] B\) 21.0 * 10^3) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 500.5 Td ([ ] C\) 21.0 * 10^5) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 500.5 Td ([ ] D\) 210 * 10^4) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 488.5 Td ([ ] E\) 2.10 * 10^4) Tj ET
+1.000 1.000 1.000 rg 36.0 374.6 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 374.6 523.0 86.4 re S
+0.020 0.588 0.412 rg 36.0 374.6 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 443.0 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 446.5 Td (SORU 42) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 446.5 Td ([Test 4] 3^6 * 3^4 carpiminin sonucu uslu ifade olarak asagidakilerden) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 434.3 Td (hangisidir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 420.1 Td ([ ] A\) 3^24) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 420.1 Td ([ ] B\) 3^10) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 408.1 Td ([ ] C\) 3^3) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 408.1 Td ([ ] D\) 3^11) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 396.1 Td ([ ] E\) 3^12) Tj ET
+0.980 0.985 0.996 rg 36.0 294.4 523.0 74.2 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 294.4 523.0 74.2 re S
+0.118 0.227 0.541 rg 36.0 294.4 4.0 74.2 re f
+0.937 0.965 1.000 rg 44.0 350.6 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 354.1 Td (SORU 43) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 354.1 Td ([Test 4] \(4^7\)^2 / 4^1 isleminin sonucu nedir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 339.9 Td ([ ] A\) 4^15) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 339.9 Td ([ ] B\) 4^8) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 327.9 Td ([ ] C\) 4^13) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 327.9 Td ([ ] D\) 4^12) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 315.9 Td ([ ] E\) 4^16) Tj ET
+1.000 1.000 1.000 rg 36.0 214.2 523.0 74.2 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 214.2 523.0 74.2 re S
+0.020 0.588 0.412 rg 36.0 214.2 4.0 74.2 re f
+0.937 0.965 1.000 rg 44.0 270.4 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 273.9 Td (SORU 44) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 273.9 Td ([Test 4] 213 * 10^2 sayisinin bilimsel gosterimi asagidakilerden hangisidir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 259.7 Td ([ ] A\) 21.3 * 10^2) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 259.7 Td ([ ] B\) 21.3 * 10^4) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 247.7 Td ([ ] C\) 213 * 10^3) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 247.7 Td ([ ] D\) 21.3 * 10^3) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 235.7 Td ([ ] E\) 2.13 * 10^3) Tj ET
+0.980 0.985 0.996 rg 36.0 121.8 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 121.8 523.0 86.4 re S
+0.118 0.227 0.541 rg 36.0 121.8 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 190.2 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 193.7 Td (SORU 45) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 193.7 Td ([Test 4] 6^9 * 6^3 carpiminin sonucu uslu ifade olarak asagidakilerden) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 181.5 Td (hangisidir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 167.3 Td ([ ] A\) 6^27) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 167.3 Td ([ ] B\) 6^7) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 155.3 Td ([ ] C\) 6^13) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 155.3 Td ([ ] D\) 6^14) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 143.3 Td ([ ] E\) 6^12) Tj ET
+0.020 0.588 0.412 RG 0.8 w 36 38 m 559 38 l S
+0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 6 / 9) Tj ET
+endstream
+endobj
+17 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 18 0 R >> endobj
+18 0 obj << /Length 4186 >> stream
+0.118 0.227 0.541 rg 36 812 523 3 re f
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 36 820 Td (TYT | Matematik - Uslu ve Koklu Sayilar) Tj ET
+0.020 0.588 0.412 rg BT /F2 8.5 Tf 460 820 Td (TEST 4 - 50 SORU) Tj ET
+1.000 1.000 1.000 rg 36.0 719.8 523.0 74.2 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 719.8 523.0 74.2 re S
+0.020 0.588 0.412 rg 36.0 719.8 4.0 74.2 re f
+0.937 0.965 1.000 rg 44.0 776.0 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 779.5 Td (SORU 46) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 779.5 Td ([Test 4] \(2^5\)^2 / 2^4 isleminin sonucu nedir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 765.3 Td ([ ] A\) 2^6) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 765.3 Td ([ ] B\) 2^8) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 753.3 Td ([ ] C\) 2^9) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 753.3 Td ([ ] D\) 2^5) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 741.3 Td ([ ] E\) Alternatif deger \(1\)) Tj ET
+0.980 0.985 0.996 rg 36.0 639.6 523.0 74.2 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 639.6 523.0 74.2 re S
+0.118 0.227 0.541 rg 36.0 639.6 4.0 74.2 re f
+0.937 0.965 1.000 rg 44.0 695.8 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 699.3 Td (SORU 47) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 699.3 Td ([Test 4] 216 * 10^1 sayisinin bilimsel gosterimi asagidakilerden hangisidir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 685.1 Td ([ ] A\) 21.6 * 10^1) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 685.1 Td ([ ] B\) 21.6 * 10^2) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 673.1 Td ([ ] C\) 21.6 * 10^3) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 673.1 Td ([ ] D\) 216 * 10^2) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 661.1 Td ([ ] E\) 2.16 * 10^2) Tj ET
+1.000 1.000 1.000 rg 36.0 547.2 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 547.2 523.0 86.4 re S
+0.020 0.588 0.412 rg 36.0 547.2 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 615.6 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 619.1 Td (SORU 48) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 619.1 Td ([Test 4] 4^7 * 4^2 carpiminin sonucu uslu ifade olarak asagidakilerden) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 606.9 Td (hangisidir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 592.7 Td ([ ] A\) 4^14) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 592.7 Td ([ ] B\) 4^6) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 580.7 Td ([ ] C\) 4^9) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 580.7 Td ([ ] D\) 4^10) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 568.7 Td ([ ] E\) 4^11) Tj ET
+0.980 0.985 0.996 rg 36.0 467.0 523.0 74.2 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 467.0 523.0 74.2 re S
+0.118 0.227 0.541 rg 36.0 467.0 4.0 74.2 re f
+0.937 0.965 1.000 rg 44.0 523.2 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 526.7 Td (SORU 49) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 526.7 Td ([Test 4] \(5^8\)^2 / 5^3 isleminin sonucu nedir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 512.5 Td ([ ] A\) 5^15) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 512.5 Td ([ ] B\) 5^11) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 500.5 Td ([ ] C\) 5^12) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 500.5 Td ([ ] D\) 5^13) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 488.5 Td ([ ] E\) 5^16) Tj ET
+1.000 1.000 1.000 rg 36.0 386.8 523.0 74.2 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 386.8 523.0 74.2 re S
+0.020 0.588 0.412 rg 36.0 386.8 4.0 74.2 re f
+0.937 0.965 1.000 rg 44.0 443.0 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 446.5 Td (SORU 50) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 446.5 Td ([Test 4] 219 * 10^4 sayisinin bilimsel gosterimi asagidakilerden hangisidir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 432.3 Td ([ ] A\) 21.9 * 10^4) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 432.3 Td ([ ] B\) 21.9 * 10^6) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 420.3 Td ([ ] C\) 219 * 10^5) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 420.3 Td ([ ] D\) 2.19 * 10^5) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 408.3 Td ([ ] E\) 21.9 * 10^5) Tj ET
+0.020 0.588 0.412 RG 0.8 w 36 38 m 559 38 l S
+0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 7 / 9) Tj ET
+endstream
+endobj
+19 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 20 0 R >> endobj
+20 0 obj << /Length 8487 >> stream
+0.118 0.227 0.541 rg 36 812 523 3 re f
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 36 820 Td (TYT | Matematik - Uslu ve Koklu Sayilar) Tj ET
+0.020 0.588 0.412 rg BT /F2 8.5 Tf 460 820 Td (TEST 4 - 50 SORU) Tj ET
+0.118 0.227 0.541 rg 36.0 766.0 523.0 28.0 re f
+1 1 1 rg BT /F2 11 Tf 48 776.0 Td (CEVAP ANAHTARI & KISA COZUM REHBERI - TEST 4) Tj ET
+0.937 0.965 1.000 rg 36.0 607.0 523.0 151.0 re f
+0.780 0.820 0.990 RG 0.75 w 36.0 607.0 523.0 151.0 re S
+0.020 0.588 0.412 rg 36.0 607.0 4.0 151.0 re f
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 50.0 744.0 Td (S1: A) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 152.0 744.0 Td (S11: A) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 254.0 744.0 Td (S21: A) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 356.0 744.0 Td (S31: A) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 458.0 744.0 Td (S41: A) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 50.0 730.5 Td (S2: B) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 152.0 730.5 Td (S12: B) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 254.0 730.5 Td (S22: B) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 356.0 730.5 Td (S32: B) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 458.0 730.5 Td (S42: B) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 50.0 717.0 Td (S3: C) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 152.0 717.0 Td (S13: C) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 254.0 717.0 Td (S23: C) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 356.0 717.0 Td (S33: C) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 458.0 717.0 Td (S43: C) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 50.0 703.5 Td (S4: D) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 152.0 703.5 Td (S14: D) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 254.0 703.5 Td (S24: D) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 356.0 703.5 Td (S34: D) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 458.0 703.5 Td (S44: D) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 50.0 690.0 Td (S5: E) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 152.0 690.0 Td (S15: E) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 254.0 690.0 Td (S25: E) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 356.0 690.0 Td (S35: E) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 458.0 690.0 Td (S45: E) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 50.0 676.5 Td (S6: A) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 152.0 676.5 Td (S16: A) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 254.0 676.5 Td (S26: A) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 356.0 676.5 Td (S36: A) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 458.0 676.5 Td (S46: A) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 50.0 663.0 Td (S7: B) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 152.0 663.0 Td (S17: B) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 254.0 663.0 Td (S27: B) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 356.0 663.0 Td (S37: B) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 458.0 663.0 Td (S47: B) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 50.0 649.5 Td (S8: C) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 152.0 649.5 Td (S18: C) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 254.0 649.5 Td (S28: C) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 356.0 649.5 Td (S38: C) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 458.0 649.5 Td (S48: C) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 50.0 636.0 Td (S9: D) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 152.0 636.0 Td (S19: D) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 254.0 636.0 Td (S29: D) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 356.0 636.0 Td (S39: D) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 458.0 636.0 Td (S49: D) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 50.0 622.5 Td (S10: E) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 152.0 622.5 Td (S20: E) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 254.0 622.5 Td (S30: E) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 356.0 622.5 Td (S40: E) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 458.0 622.5 Td (S50: E) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 595.0 Td (S1 [A]: Ussun ussu carpilir \(2^10\), bolmede us cikarilir: 2^7.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 581.0 Td (S2 [B]: Katsayi 1 ile 10 arasina alinirken virgul 1 basamak sola kayar, 10'un kuvveti) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 569.5 Td (1 artar: 17.1 * 10^5.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 555.5 Td (S3 [C]: Tabanlar ayni oldugu icin usler toplanir: 4^\(7+1\) = 4^8.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 541.5 Td (S4 [D]: Ussun ussu carpilir \(5^16\), bolmede us cikarilir: 5^14.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 527.5 Td (S5 [E]: Katsayi 1 ile 10 arasina alinirken virgul 1 basamak sola kayar, 10'un kuvveti) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 516.0 Td (1 artar: 17.4 * 10^4.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 502.0 Td (S6 [A]: Tabanlar ayni oldugu icin usler toplanir: 2^\(5+4\) = 2^9.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 488.0 Td (S7 [B]: Ussun ussu carpilir \(3^12\), bolmede us cikarilir: 3^11.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 474.0 Td (S8 [C]: Katsayi 1 ile 10 arasina alinirken virgul 1 basamak sola kayar, 10'un kuvveti) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 462.5 Td (1 artar: 17.7 * 10^3.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 448.5 Td (S9 [D]: Tabanlar ayni oldugu icin usler toplanir: 5^\(8+3\) = 5^11.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 434.5 Td (S10 [E]: Ussun ussu carpilir \(6^18\), bolmede us cikarilir: 6^14.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 420.5 Td (S11 [A]: Katsayi 1 ile 10 arasina alinirken virgul 1 basamak sola kayar, 10'un kuvveti) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 409.0 Td (1 artar: 18.0 * 10^2.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 395.0 Td (S12 [B]: Tabanlar ayni oldugu icin usler toplanir: 3^\(6+2\) = 3^8.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 381.0 Td (S13 [C]: Ussun ussu carpilir \(4^14\), bolmede us cikarilir: 4^11.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 367.0 Td (S14 [D]: Katsayi 1 ile 10 arasina alinirken virgul 1 basamak sola kayar, 10'un kuvveti) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 355.5 Td (1 artar: 18.3 * 10^5.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 341.5 Td (S15 [E]: Tabanlar ayni oldugu icin usler toplanir: 6^\(9+1\) = 6^10.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 327.5 Td (S16 [A]: Ussun ussu carpilir \(2^10\), bolmede us cikarilir: 2^8.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 313.5 Td (S17 [B]: Katsayi 1 ile 10 arasina alinirken virgul 1 basamak sola kayar, 10'un kuvveti) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 302.0 Td (1 artar: 18.6 * 10^4.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 288.0 Td (S18 [C]: Tabanlar ayni oldugu icin usler toplanir: 4^\(7+4\) = 4^11.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 274.0 Td (S19 [D]: Ussun ussu carpilir \(5^16\), bolmede us cikarilir: 5^15.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 260.0 Td (S20 [E]: Katsayi 1 ile 10 arasina alinirken virgul 1 basamak sola kayar, 10'un kuvveti) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 248.5 Td (1 artar: 18.9 * 10^3.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 234.5 Td (S21 [A]: Tabanlar ayni oldugu icin usler toplanir: 2^\(5+3\) = 2^8.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 220.5 Td (S22 [B]: Ussun ussu carpilir \(3^12\), bolmede us cikarilir: 3^8.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 206.5 Td (S23 [C]: Katsayi 1 ile 10 arasina alinirken virgul 1 basamak sola kayar, 10'un kuvveti) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 195.0 Td (1 artar: 19.2 * 10^2.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 181.0 Td (S24 [D]: Tabanlar ayni oldugu icin usler toplanir: 5^\(8+2\) = 5^10.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 167.0 Td (S25 [E]: Ussun ussu carpilir \(6^18\), bolmede us cikarilir: 6^15.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 153.0 Td (S26 [A]: Katsayi 1 ile 10 arasina alinirken virgul 1 basamak sola kayar, 10'un kuvveti) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 141.5 Td (1 artar: 19.5 * 10^5.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 127.5 Td (S27 [B]: Tabanlar ayni oldugu icin usler toplanir: 3^\(6+1\) = 3^7.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 113.5 Td (S28 [C]: Ussun ussu carpilir \(4^14\), bolmede us cikarilir: 4^12.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 99.5 Td (S29 [D]: Katsayi 1 ile 10 arasina alinirken virgul 1 basamak sola kayar, 10'un kuvveti) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 88.0 Td (1 artar: 19.8 * 10^4.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 74.0 Td (S30 [E]: Tabanlar ayni oldugu icin usler toplanir: 6^\(9+4\) = 6^13.) Tj ET
+0.020 0.588 0.412 RG 0.8 w 36 38 m 559 38 l S
+0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 8 / 9) Tj ET
+endstream
+endobj
+21 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 22 0 R >> endobj
+22 0 obj << /Length 3503 >> stream
+0.118 0.227 0.541 rg 36 812 523 3 re f
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 36 820 Td (TYT | Matematik - Uslu ve Koklu Sayilar) Tj ET
+0.020 0.588 0.412 rg BT /F2 8.5 Tf 460 820 Td (TEST 4 - 50 SORU) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 794.0 Td (S31 [A]: Ussun ussu carpilir \(2^10\), bolmede us cikarilir: 2^9.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 780.0 Td (S32 [B]: Katsayi 1 ile 10 arasina alinirken virgul 1 basamak sola kayar, 10'un kuvveti) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 768.5 Td (1 artar: 20.1 * 10^3.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 754.5 Td (S33 [C]: Tabanlar ayni oldugu icin usler toplanir: 4^\(7+3\) = 4^10.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 740.5 Td (S34 [D]: Ussun ussu carpilir \(5^16\), bolmede us cikarilir: 5^12.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 726.5 Td (S35 [E]: Katsayi 1 ile 10 arasina alinirken virgul 1 basamak sola kayar, 10'un kuvveti) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 715.0 Td (1 artar: 20.4 * 10^2.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 701.0 Td (S36 [A]: Tabanlar ayni oldugu icin usler toplanir: 2^\(5+2\) = 2^7.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 687.0 Td (S37 [B]: Ussun ussu carpilir \(3^12\), bolmede us cikarilir: 3^9.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 673.0 Td (S38 [C]: Katsayi 1 ile 10 arasina alinirken virgul 1 basamak sola kayar, 10'un kuvveti) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 661.5 Td (1 artar: 20.7 * 10^5.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 647.5 Td (S39 [D]: Tabanlar ayni oldugu icin usler toplanir: 5^\(8+1\) = 5^9.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 633.5 Td (S40 [E]: Ussun ussu carpilir \(6^18\), bolmede us cikarilir: 6^16.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 619.5 Td (S41 [A]: Katsayi 1 ile 10 arasina alinirken virgul 1 basamak sola kayar, 10'un kuvveti) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 608.0 Td (1 artar: 21.0 * 10^4.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 594.0 Td (S42 [B]: Tabanlar ayni oldugu icin usler toplanir: 3^\(6+4\) = 3^10.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 580.0 Td (S43 [C]: Ussun ussu carpilir \(4^14\), bolmede us cikarilir: 4^13.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 566.0 Td (S44 [D]: Katsayi 1 ile 10 arasina alinirken virgul 1 basamak sola kayar, 10'un kuvveti) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 554.5 Td (1 artar: 21.3 * 10^3.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 540.5 Td (S45 [E]: Tabanlar ayni oldugu icin usler toplanir: 6^\(9+3\) = 6^12.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 526.5 Td (S46 [A]: Ussun ussu carpilir \(2^10\), bolmede us cikarilir: 2^6.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 512.5 Td (S47 [B]: Katsayi 1 ile 10 arasina alinirken virgul 1 basamak sola kayar, 10'un kuvveti) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 501.0 Td (1 artar: 21.6 * 10^2.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 487.0 Td (S48 [C]: Tabanlar ayni oldugu icin usler toplanir: 4^\(7+2\) = 4^9.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 473.0 Td (S49 [D]: Ussun ussu carpilir \(5^16\), bolmede us cikarilir: 5^13.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 459.0 Td (S50 [E]: Katsayi 1 ile 10 arasina alinirken virgul 1 basamak sola kayar, 10'un kuvveti) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 447.5 Td (1 artar: 21.9 * 10^5.) Tj ET
+0.020 0.588 0.412 RG 0.8 w 36 38 m 559 38 l S
+0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 9 / 9) Tj ET
+endstream
+endobj
+xref
+0 23
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000169 00000 n 
+0000000239 00000 n 
+0000000314 00000 n 
+0000000450 00000 n 
+0000006877 00000 n 
+0000007013 00000 n 
+0000013546 00000 n 
+0000013683 00000 n 
+0000020282 00000 n 
+0000020420 00000 n 
+0000026928 00000 n 
+0000027066 00000 n 
+0000033600 00000 n 
+0000033738 00000 n 
+0000040322 00000 n 
+0000040460 00000 n 
+0000044699 00000 n 
+0000044837 00000 n 
+0000053377 00000 n 
+0000053515 00000 n 
+trailer << /Size 23 /Root 1 0 R >>
+startxref
+57071
+%%EOF

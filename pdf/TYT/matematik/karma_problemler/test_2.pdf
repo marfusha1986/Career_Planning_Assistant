@@ -1,0 +1,857 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [5 0 R 7 0 R 9 0 R 11 0 R 13 0 R 15 0 R 17 0 R 19 0 R 21 0 R] /Count 9 >> endobj
+3 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
+4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >> endobj
+5 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >> endobj
+6 0 obj << /Length 6031 >> stream
+0.118 0.227 0.541 rg 36.0 756.0 523.0 56.0 re f
+0.020 0.588 0.412 rg 36 756 523 4 re f
+1 1 1 rg BT /F2 13 Tf 50 790 Td (TYT | Matematik - Karma Problemler) Tj ET
+0.93 0.95 1.0 rg BT /F2 9.2 Tf 50 770 Td (Test 2 - Uygulama ve Pekistirme  *  50 SORU  *  ODAK CALISMA KAGIDI) Tj ET
+1.000 0.973 0.878 rg 36.0 695.0 523.0 49.0 re f
+0.988 0.827 0.302 RG 0.75 w 36.0 695.0 523.0 49.0 re S
+0.961 0.620 0.043 rg 36.0 695.0 4.0 49.0 re f
+0.573 0.251 0.055 rg BT /F2 9.5 Tf 48 730.0 Td (ODAK NOKTASI & SINAV IPUCU) Tj ET
+0.471 0.208 0.059 rg BT /F1 8.8 Tf 48 716.0 Td (Yas ve yuzde sorularinda bilinmeyen olarak 'x' yerine '100x' veya paydalarin) Tj ET
+0.471 0.208 0.059 rg BT /F1 8.8 Tf 48 703.5 Td (EKOK'unu kullanmak hiz kazandirir.) Tj ET
+0.973 0.980 0.988 rg 36.0 591.0 523.0 96.0 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 591.0 523.0 96.0 re S
+0.118 0.227 0.541 rg 36.0 591.0 4.0 96.0 re f
+0.118 0.227 0.541 rg BT /F2 9.5 Tf 48 673.0 Td (KONU TEKRARI OZETI) Tj ET
+0.15 0.20 0.28 rg BT /F1 8.6 Tf 48 659.0 Td (* Dogru Oranti: y/x = k \(bolum sabit\); Ters Oranti: x * y = k \(carpim sabit\).) Tj ET
+0.15 0.20 0.28 rg BT /F1 8.6 Tf 48 647.0 Td (* Yuzde / Kar-Zarar: Maliyeti 100x almak kesirlerle ugrasmayi onler. %20 kar =>) Tj ET
+0.15 0.20 0.28 rg BT /F1 8.6 Tf 48 635.0 Td (120x; %25 indirim => 90x.) Tj ET
+0.15 0.20 0.28 rg BT /F1 8.6 Tf 48 623.0 Td (* Hareket Problemleri: Yol = Hiz x Zaman \(X = V * t\). Ayni yonlu hareketlerde hizlar) Tj ET
+0.15 0.20 0.28 rg BT /F1 8.6 Tf 48 611.0 Td (cikarilir \(V1 - V2\), zit yonlude toplanir \(V1 + V2\).) Tj ET
+0.15 0.20 0.28 rg BT /F1 8.6 Tf 48 599.0 Td (* Yas Problemleri: Iki kisinin yaslari farki yillar gecse de SABITTIR!) Tj ET
+0.925 0.992 0.961 rg 36.0 511.0 523.0 72.0 re f
+0.655 0.953 0.816 RG 0.75 w 36.0 511.0 523.0 72.0 re S
+0.063 0.725 0.506 rg 36.0 511.0 4.0 72.0 re f
+0.024 0.373 0.275 rg BT /F2 9.5 Tf 48 569.0 Td (COZUMLU ORNEK) Tj ET
+0.024 0.306 0.231 rg BT /F1 8.6 Tf 48 555.0 Td (Soru: Bir urun %20 kar ile satilirken satis fiyati uzerinden %10 indirim yapiliyor.) Tj ET
+0.024 0.306 0.231 rg BT /F1 8.6 Tf 48 543.0 Td (Son durumdaki kar orani yuzde kactir?) Tj ET
+0.024 0.306 0.231 rg BT /F1 8.6 Tf 48 531.0 Td (Cozum: Maliyet = 100 TL olsun. %20 karla satis = 120 TL. 120'nin %10 indirimi = 12) Tj ET
+0.024 0.306 0.231 rg BT /F1 8.6 Tf 48 519.0 Td (TL => yeni satis = 108 TL. Kar = %8.) Tj ET
+0.937 0.965 1.000 rg 36.0 477.0 523.0 22.0 re f
+0.020 0.588 0.412 rg 36.0 477.0 4.0 22.0 re f
+0.118 0.227 0.541 rg BT /F2 10 Tf 48 484.0 Td (PEKISTIRME TESTI - 50 SORU | SIKLARI ISARETLEYEREK COZUN) Tj ET
+0.980 0.985 0.996 rg 36.0 382.6 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 382.6 523.0 86.4 re S
+0.118 0.227 0.541 rg 36.0 382.6 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 451.0 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 454.5 Td (SORU 1) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 454.5 Td ([Test 2] 'Karma Problemler' pratigi: Bir kural f\(n\) = 2n - 2 ile) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 442.3 Td (tanimlandigina gore f\(11\) degeri kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 428.1 Td ([ ] A\) 22) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 428.1 Td ([ ] B\) 18) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 416.1 Td ([ ] C\) 23) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 416.1 Td ([ ] D\) Alternatif deger \(1\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 404.1 Td ([ ] E\) 20) Tj ET
+1.000 1.000 1.000 rg 36.0 290.2 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 290.2 523.0 86.4 re S
+0.020 0.588 0.412 rg 36.0 290.2 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 358.6 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 362.1 Td (SORU 2) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 362.1 Td ([Test 2] 'Karma Problemler' uygulamasi: 3x + 3 = 36 esitligini saglayan x) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 349.9 Td (degeri kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 335.7 Td ([ ] A\) 11) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 335.7 Td ([ ] B\) 12) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 323.7 Td ([ ] C\) 13) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 323.7 Td ([ ] D\) 10) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 311.7 Td ([ ] E\) 14) Tj ET
+0.980 0.985 0.996 rg 36.0 197.8 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 197.8 523.0 86.4 re S
+0.118 0.227 0.541 rg 36.0 197.8 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 266.2 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 269.7 Td (SORU 3) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 269.7 Td ([Test 2] 'Karma Problemler' pratigi: Bir kural f\(n\) = 4n - 4 ile) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 257.5 Td (tanimlandigina gore f\(5\) degeri kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 243.3 Td ([ ] A\) 20) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 243.3 Td ([ ] B\) 16) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 231.3 Td ([ ] C\) 14) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 231.3 Td ([ ] D\) 19) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 219.3 Td ([ ] E\) Alternatif deger \(1\)) Tj ET
+1.000 1.000 1.000 rg 36.0 105.4 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 105.4 523.0 86.4 re S
+0.020 0.588 0.412 rg 36.0 105.4 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 173.8 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 177.3 Td (SORU 4) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 177.3 Td ([Test 2] 'Karma Problemler' uygulamasi: 5x + 5 = 30 esitligini saglayan x) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 165.1 Td (degeri kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 150.9 Td ([ ] A\) 6) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 150.9 Td ([ ] B\) 7) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 138.9 Td ([ ] C\) 5) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 138.9 Td ([ ] D\) 4) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 126.9 Td ([ ] E\) 8) Tj ET
+0.020 0.588 0.412 RG 0.8 w 36 38 m 559 38 l S
+0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 1 / 9) Tj ET
+endstream
+endobj
+7 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >> endobj
+8 0 obj << /Length 6829 >> stream
+0.118 0.227 0.541 rg 36 812 523 3 re f
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 36 820 Td (TYT | Matematik - Karma Problemler) Tj ET
+0.020 0.588 0.412 rg BT /F2 8.5 Tf 460 820 Td (TEST 2 - 50 SORU) Tj ET
+0.980 0.985 0.996 rg 36.0 707.6 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 707.6 523.0 86.4 re S
+0.118 0.227 0.541 rg 36.0 707.6 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 776.0 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 779.5 Td (SORU 5) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 779.5 Td ([Test 2] 'Karma Problemler' pratigi: Bir kural f\(n\) = 6n - 6 ile) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 767.3 Td (tanimlandigina gore f\(7\) degeri kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 753.1 Td ([ ] A\) 42) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 753.1 Td ([ ] B\) 34) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 741.1 Td ([ ] C\) 39) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 741.1 Td ([ ] D\) 36) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 729.1 Td ([ ] E\) Alternatif deger \(1\)) Tj ET
+1.000 1.000 1.000 rg 36.0 615.2 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 615.2 523.0 86.4 re S
+0.020 0.588 0.412 rg 36.0 615.2 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 683.6 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 687.1 Td (SORU 6) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 687.1 Td ([Test 2] 'Karma Problemler' uygulamasi: 7x + 7 = 56 esitligini saglayan x) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 674.9 Td (degeri kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 660.7 Td ([ ] A\) 8) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 660.7 Td ([ ] B\) 9) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 648.7 Td ([ ] C\) 6) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 648.7 Td ([ ] D\) 10) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 636.7 Td ([ ] E\) 7) Tj ET
+0.980 0.985 0.996 rg 36.0 522.8 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 522.8 523.0 86.4 re S
+0.118 0.227 0.541 rg 36.0 522.8 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 591.2 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 594.7 Td (SORU 7) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 594.7 Td ([Test 2] 'Karma Problemler' pratigi: Bir kural f\(n\) = 2n - 8 ile) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 582.5 Td (tanimlandigina gore f\(9\) degeri kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 568.3 Td ([ ] A\) 10) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 568.3 Td ([ ] B\) 12) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 556.3 Td ([ ] C\) 8) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 556.3 Td ([ ] D\) 16) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 544.3 Td ([ ] E\) 13) Tj ET
+1.000 1.000 1.000 rg 36.0 430.4 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 430.4 523.0 86.4 re S
+0.020 0.588 0.412 rg 36.0 430.4 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 498.8 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 502.3 Td (SORU 8) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 502.3 Td ([Test 2] 'Karma Problemler' uygulamasi: 3x + 9 = 36 esitligini saglayan x) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 490.1 Td (degeri kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 475.9 Td ([ ] A\) 10) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 475.9 Td ([ ] B\) 9) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 463.9 Td ([ ] C\) 11) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 463.9 Td ([ ] D\) 8) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 451.9 Td ([ ] E\) 12) Tj ET
+0.980 0.985 0.996 rg 36.0 338.0 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 338.0 523.0 86.4 re S
+0.118 0.227 0.541 rg 36.0 338.0 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 406.4 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 409.9 Td (SORU 9) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 409.9 Td ([Test 2] 'Karma Problemler' pratigi: Bir kural f\(n\) = 4n - 10 ile) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 397.7 Td (tanimlandigina gore f\(11\) degeri kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 383.5 Td ([ ] A\) 38) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 383.5 Td ([ ] B\) 32) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 371.5 Td ([ ] C\) 34) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 371.5 Td ([ ] D\) 40) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 359.5 Td ([ ] E\) 37) Tj ET
+1.000 1.000 1.000 rg 36.0 245.6 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 245.6 523.0 86.4 re S
+0.020 0.588 0.412 rg 36.0 245.6 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 314.0 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 317.5 Td (SORU 10) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 317.5 Td ([Test 2] 'Karma Problemler' uygulamasi: 5x + 2 = 57 esitligini saglayan x) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 305.3 Td (degeri kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 291.1 Td ([ ] A\) 12) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 291.1 Td ([ ] B\) 13) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 279.1 Td ([ ] C\) 10) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 279.1 Td ([ ] D\) 11) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 267.1 Td ([ ] E\) 14) Tj ET
+0.980 0.985 0.996 rg 36.0 153.2 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 153.2 523.0 86.4 re S
+0.118 0.227 0.541 rg 36.0 153.2 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 221.6 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 225.1 Td (SORU 11) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 225.1 Td ([Test 2] 'Karma Problemler' pratigi: Bir kural f\(n\) = 6n - 3 ile) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 212.9 Td (tanimlandigina gore f\(5\) degeri kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 198.7 Td ([ ] A\) 33) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 198.7 Td ([ ] B\) 25) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 186.7 Td ([ ] C\) 24) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 186.7 Td ([ ] D\) 30) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 174.7 Td ([ ] E\) 27) Tj ET
+1.000 1.000 1.000 rg 36.0 60.8 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 60.8 523.0 86.4 re S
+0.020 0.588 0.412 rg 36.0 60.8 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 129.2 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 132.7 Td (SORU 12) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 132.7 Td ([Test 2] 'Karma Problemler' uygulamasi: 7x + 4 = 39 esitligini saglayan x) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 120.5 Td (degeri kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 106.3 Td ([ ] A\) 5) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 106.3 Td ([ ] B\) 6) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 94.3 Td ([ ] C\) 7) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 94.3 Td ([ ] D\) 4) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 82.3 Td ([ ] E\) 8) Tj ET
+0.020 0.588 0.412 RG 0.8 w 36 38 m 559 38 l S
+0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 2 / 9) Tj ET
+endstream
+endobj
+9 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >> endobj
+10 0 obj << /Length 6891 >> stream
+0.118 0.227 0.541 rg 36 812 523 3 re f
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 36 820 Td (TYT | Matematik - Karma Problemler) Tj ET
+0.020 0.588 0.412 rg BT /F2 8.5 Tf 460 820 Td (TEST 2 - 50 SORU) Tj ET
+0.980 0.985 0.996 rg 36.0 707.6 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 707.6 523.0 86.4 re S
+0.118 0.227 0.541 rg 36.0 707.6 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 776.0 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 779.5 Td (SORU 13) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 779.5 Td ([Test 2] 'Karma Problemler' pratigi: Bir kural f\(n\) = 2n - 5 ile) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 767.3 Td (tanimlandigina gore f\(7\) degeri kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 753.1 Td ([ ] A\) 11) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 753.1 Td ([ ] B\) 9) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 741.1 Td ([ ] C\) 7) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 741.1 Td ([ ] D\) 12) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 729.1 Td ([ ] E\) Alternatif deger \(1\)) Tj ET
+1.000 1.000 1.000 rg 36.0 615.2 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 615.2 523.0 86.4 re S
+0.020 0.588 0.412 rg 36.0 615.2 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 683.6 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 687.1 Td (SORU 14) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 687.1 Td ([Test 2] 'Karma Problemler' uygulamasi: 3x + 6 = 27 esitligini saglayan x) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 674.9 Td (degeri kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 660.7 Td ([ ] A\) 8) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 660.7 Td ([ ] B\) 9) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 648.7 Td ([ ] C\) 7) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 648.7 Td ([ ] D\) 6) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 636.7 Td ([ ] E\) 10) Tj ET
+0.980 0.985 0.996 rg 36.0 522.8 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 522.8 523.0 86.4 re S
+0.118 0.227 0.541 rg 36.0 522.8 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 591.2 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 594.7 Td (SORU 15) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 594.7 Td ([Test 2] 'Karma Problemler' pratigi: Bir kural f\(n\) = 4n - 7 ile) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 582.5 Td (tanimlandigina gore f\(9\) degeri kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 568.3 Td ([ ] A\) 33) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 568.3 Td ([ ] B\) 27) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 556.3 Td ([ ] C\) 32) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 556.3 Td ([ ] D\) 29) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 544.3 Td ([ ] E\) Alternatif deger \(1\)) Tj ET
+1.000 1.000 1.000 rg 36.0 430.4 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 430.4 523.0 86.4 re S
+0.020 0.588 0.412 rg 36.0 430.4 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 498.8 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 502.3 Td (SORU 16) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 502.3 Td ([Test 2] 'Karma Problemler' uygulamasi: 5x + 8 = 53 esitligini saglayan x) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 490.1 Td (degeri kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 475.9 Td ([ ] A\) 10) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 475.9 Td ([ ] B\) 11) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 463.9 Td ([ ] C\) 8) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 463.9 Td ([ ] D\) 12) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 451.9 Td ([ ] E\) 9) Tj ET
+0.980 0.985 0.996 rg 36.0 338.0 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 338.0 523.0 86.4 re S
+0.118 0.227 0.541 rg 36.0 338.0 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 406.4 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 409.9 Td (SORU 17) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 409.9 Td ([Test 2] 'Karma Problemler' pratigi: Bir kural f\(n\) = 6n - 9 ile) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 397.7 Td (tanimlandigina gore f\(11\) degeri kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 383.5 Td ([ ] A\) 57) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 383.5 Td ([ ] B\) 63) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 371.5 Td ([ ] C\) 55) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 371.5 Td ([ ] D\) 60) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 359.5 Td ([ ] E\) Alternatif deger \(1\)) Tj ET
+1.000 1.000 1.000 rg 36.0 245.6 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 245.6 523.0 86.4 re S
+0.020 0.588 0.412 rg 36.0 245.6 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 314.0 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 317.5 Td (SORU 18) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 317.5 Td ([Test 2] 'Karma Problemler' uygulamasi: 7x + 10 = 87 esitligini saglayan x) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 305.3 Td (degeri kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 291.1 Td ([ ] A\) 12) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 291.1 Td ([ ] B\) 11) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 279.1 Td ([ ] C\) 13) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 279.1 Td ([ ] D\) 10) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 267.1 Td ([ ] E\) 14) Tj ET
+0.980 0.985 0.996 rg 36.0 153.2 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 153.2 523.0 86.4 re S
+0.118 0.227 0.541 rg 36.0 153.2 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 221.6 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 225.1 Td (SORU 19) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 225.1 Td ([Test 2] 'Karma Problemler' pratigi: Bir kural f\(n\) = 2n - 2 ile) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 212.9 Td (tanimlandigina gore f\(5\) degeri kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 198.7 Td ([ ] A\) 10) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 198.7 Td ([ ] B\) 6) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 186.7 Td ([ ] C\) 8) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 186.7 Td ([ ] D\) 11) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 174.7 Td ([ ] E\) Alternatif deger \(1\)) Tj ET
+1.000 1.000 1.000 rg 36.0 60.8 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 60.8 523.0 86.4 re S
+0.020 0.588 0.412 rg 36.0 60.8 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 129.2 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 132.7 Td (SORU 20) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 132.7 Td ([Test 2] 'Karma Problemler' uygulamasi: 3x + 3 = 18 esitligini saglayan x) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 120.5 Td (degeri kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 106.3 Td ([ ] A\) 6) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 106.3 Td ([ ] B\) 7) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 94.3 Td ([ ] C\) 4) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 94.3 Td ([ ] D\) 5) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 82.3 Td ([ ] E\) 8) Tj ET
+0.020 0.588 0.412 RG 0.8 w 36 38 m 559 38 l S
+0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 3 / 9) Tj ET
+endstream
+endobj
+11 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 12 0 R >> endobj
+12 0 obj << /Length 6854 >> stream
+0.118 0.227 0.541 rg 36 812 523 3 re f
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 36 820 Td (TYT | Matematik - Karma Problemler) Tj ET
+0.020 0.588 0.412 rg BT /F2 8.5 Tf 460 820 Td (TEST 2 - 50 SORU) Tj ET
+0.980 0.985 0.996 rg 36.0 707.6 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 707.6 523.0 86.4 re S
+0.118 0.227 0.541 rg 36.0 707.6 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 776.0 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 779.5 Td (SORU 21) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 779.5 Td ([Test 2] 'Karma Problemler' pratigi: Bir kural f\(n\) = 4n - 4 ile) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 767.3 Td (tanimlandigina gore f\(7\) degeri kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 753.1 Td ([ ] A\) 28) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 753.1 Td ([ ] B\) 22) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 741.1 Td ([ ] C\) 27) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 741.1 Td ([ ] D\) Alternatif deger \(1\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 729.1 Td ([ ] E\) 24) Tj ET
+1.000 1.000 1.000 rg 36.0 615.2 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 615.2 523.0 86.4 re S
+0.020 0.588 0.412 rg 36.0 615.2 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 683.6 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 687.1 Td (SORU 22) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 687.1 Td ([Test 2] 'Karma Problemler' uygulamasi: 5x + 5 = 40 esitligini saglayan x) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 674.9 Td (degeri kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 660.7 Td ([ ] A\) 7) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 660.7 Td ([ ] B\) 8) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 648.7 Td ([ ] C\) 9) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 648.7 Td ([ ] D\) 6) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 636.7 Td ([ ] E\) 10) Tj ET
+0.980 0.985 0.996 rg 36.0 522.8 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 522.8 523.0 86.4 re S
+0.118 0.227 0.541 rg 36.0 522.8 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 591.2 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 594.7 Td (SORU 23) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 594.7 Td ([Test 2] 'Karma Problemler' pratigi: Bir kural f\(n\) = 6n - 6 ile) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 582.5 Td (tanimlandigina gore f\(9\) degeri kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 568.3 Td ([ ] A\) 54) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 568.3 Td ([ ] B\) 48) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 556.3 Td ([ ] C\) 46) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 556.3 Td ([ ] D\) 51) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 544.3 Td ([ ] E\) Alternatif deger \(1\)) Tj ET
+1.000 1.000 1.000 rg 36.0 430.4 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 430.4 523.0 86.4 re S
+0.020 0.588 0.412 rg 36.0 430.4 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 498.8 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 502.3 Td (SORU 24) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 502.3 Td ([Test 2] 'Karma Problemler' uygulamasi: 7x + 7 = 70 esitligini saglayan x) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 490.1 Td (degeri kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 475.9 Td ([ ] A\) 10) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 475.9 Td ([ ] B\) 11) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 463.9 Td ([ ] C\) 9) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 463.9 Td ([ ] D\) 8) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 451.9 Td ([ ] E\) 12) Tj ET
+0.980 0.985 0.996 rg 36.0 338.0 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 338.0 523.0 86.4 re S
+0.118 0.227 0.541 rg 36.0 338.0 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 406.4 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 409.9 Td (SORU 25) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 409.9 Td ([Test 2] 'Karma Problemler' pratigi: Bir kural f\(n\) = 2n - 8 ile) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 397.7 Td (tanimlandigina gore f\(11\) degeri kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 383.5 Td ([ ] A\) 16) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 383.5 Td ([ ] B\) 12) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 371.5 Td ([ ] C\) 20) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 371.5 Td ([ ] D\) 14) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 359.5 Td ([ ] E\) 17) Tj ET
+1.000 1.000 1.000 rg 36.0 245.6 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 245.6 523.0 86.4 re S
+0.020 0.588 0.412 rg 36.0 245.6 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 314.0 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 317.5 Td (SORU 26) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 317.5 Td ([Test 2] 'Karma Problemler' uygulamasi: 3x + 9 = 42 esitligini saglayan x) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 305.3 Td (degeri kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 291.1 Td ([ ] A\) 12) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 291.1 Td ([ ] B\) 13) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 279.1 Td ([ ] C\) 10) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 279.1 Td ([ ] D\) 14) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 267.1 Td ([ ] E\) 11) Tj ET
+0.980 0.985 0.996 rg 36.0 153.2 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 153.2 523.0 86.4 re S
+0.118 0.227 0.541 rg 36.0 153.2 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 221.6 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 225.1 Td (SORU 27) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 225.1 Td ([Test 2] 'Karma Problemler' pratigi: Bir kural f\(n\) = 4n - 10 ile) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 212.9 Td (tanimlandigina gore f\(5\) degeri kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 198.7 Td ([ ] A\) 10) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 198.7 Td ([ ] B\) 14) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 186.7 Td ([ ] C\) 8) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 186.7 Td ([ ] D\) 16) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 174.7 Td ([ ] E\) 13) Tj ET
+1.000 1.000 1.000 rg 36.0 60.8 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 60.8 523.0 86.4 re S
+0.020 0.588 0.412 rg 36.0 60.8 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 129.2 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 132.7 Td (SORU 28) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 132.7 Td ([Test 2] 'Karma Problemler' uygulamasi: 5x + 2 = 27 esitligini saglayan x) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 120.5 Td (degeri kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 106.3 Td ([ ] A\) 6) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 106.3 Td ([ ] B\) 5) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 94.3 Td ([ ] C\) 7) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 94.3 Td ([ ] D\) 4) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 82.3 Td ([ ] E\) 8) Tj ET
+0.020 0.588 0.412 RG 0.8 w 36 38 m 559 38 l S
+0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 4 / 9) Tj ET
+endstream
+endobj
+13 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 14 0 R >> endobj
+14 0 obj << /Length 6875 >> stream
+0.118 0.227 0.541 rg 36 812 523 3 re f
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 36 820 Td (TYT | Matematik - Karma Problemler) Tj ET
+0.020 0.588 0.412 rg BT /F2 8.5 Tf 460 820 Td (TEST 2 - 50 SORU) Tj ET
+0.980 0.985 0.996 rg 36.0 707.6 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 707.6 523.0 86.4 re S
+0.118 0.227 0.541 rg 36.0 707.6 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 776.0 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 779.5 Td (SORU 29) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 779.5 Td ([Test 2] 'Karma Problemler' pratigi: Bir kural f\(n\) = 6n - 3 ile) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 767.3 Td (tanimlandigina gore f\(7\) degeri kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 753.1 Td ([ ] A\) 45) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 753.1 Td ([ ] B\) 37) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 741.1 Td ([ ] C\) 39) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 741.1 Td ([ ] D\) 36) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 729.1 Td ([ ] E\) 42) Tj ET
+1.000 1.000 1.000 rg 36.0 615.2 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 615.2 523.0 86.4 re S
+0.020 0.588 0.412 rg 36.0 615.2 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 683.6 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 687.1 Td (SORU 30) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 687.1 Td ([Test 2] 'Karma Problemler' uygulamasi: 7x + 4 = 53 esitligini saglayan x) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 674.9 Td (degeri kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 660.7 Td ([ ] A\) 8) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 660.7 Td ([ ] B\) 9) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 648.7 Td ([ ] C\) 6) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 648.7 Td ([ ] D\) 7) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 636.7 Td ([ ] E\) 10) Tj ET
+0.980 0.985 0.996 rg 36.0 522.8 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 522.8 523.0 86.4 re S
+0.118 0.227 0.541 rg 36.0 522.8 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 591.2 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 594.7 Td (SORU 31) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 594.7 Td ([Test 2] 'Karma Problemler' pratigi: Bir kural f\(n\) = 2n - 5 ile) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 582.5 Td (tanimlandigina gore f\(9\) degeri kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 568.3 Td ([ ] A\) 15) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 568.3 Td ([ ] B\) 11) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 556.3 Td ([ ] C\) 16) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 556.3 Td ([ ] D\) Alternatif deger \(1\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 544.3 Td ([ ] E\) 13) Tj ET
+1.000 1.000 1.000 rg 36.0 430.4 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 430.4 523.0 86.4 re S
+0.020 0.588 0.412 rg 36.0 430.4 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 498.8 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 502.3 Td (SORU 32) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 502.3 Td ([Test 2] 'Karma Problemler' uygulamasi: 3x + 6 = 33 esitligini saglayan x) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 490.1 Td (degeri kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 475.9 Td ([ ] A\) 9) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 475.9 Td ([ ] B\) 10) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 463.9 Td ([ ] C\) 11) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 463.9 Td ([ ] D\) 8) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 451.9 Td ([ ] E\) 12) Tj ET
+0.980 0.985 0.996 rg 36.0 338.0 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 338.0 523.0 86.4 re S
+0.118 0.227 0.541 rg 36.0 338.0 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 406.4 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 409.9 Td (SORU 33) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 409.9 Td ([Test 2] 'Karma Problemler' pratigi: Bir kural f\(n\) = 4n - 7 ile) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 397.7 Td (tanimlandigina gore f\(11\) degeri kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 383.5 Td ([ ] A\) 41) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 383.5 Td ([ ] B\) 37) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 371.5 Td ([ ] C\) 35) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 371.5 Td ([ ] D\) 40) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 359.5 Td ([ ] E\) Alternatif deger \(1\)) Tj ET
+1.000 1.000 1.000 rg 36.0 245.6 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 245.6 523.0 86.4 re S
+0.020 0.588 0.412 rg 36.0 245.6 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 314.0 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 317.5 Td (SORU 34) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 317.5 Td ([Test 2] 'Karma Problemler' uygulamasi: 5x + 8 = 63 esitligini saglayan x) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 305.3 Td (degeri kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 291.1 Td ([ ] A\) 12) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 291.1 Td ([ ] B\) 13) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 279.1 Td ([ ] C\) 11) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 279.1 Td ([ ] D\) 10) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 267.1 Td ([ ] E\) 14) Tj ET
+0.980 0.985 0.996 rg 36.0 153.2 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 153.2 523.0 86.4 re S
+0.118 0.227 0.541 rg 36.0 153.2 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 221.6 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 225.1 Td (SORU 35) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 225.1 Td ([Test 2] 'Karma Problemler' pratigi: Bir kural f\(n\) = 6n - 9 ile) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 212.9 Td (tanimlandigina gore f\(5\) degeri kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 198.7 Td ([ ] A\) 27) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 198.7 Td ([ ] B\) 19) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 186.7 Td ([ ] C\) 24) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 186.7 Td ([ ] D\) 21) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 174.7 Td ([ ] E\) Alternatif deger \(1\)) Tj ET
+1.000 1.000 1.000 rg 36.0 60.8 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 60.8 523.0 86.4 re S
+0.020 0.588 0.412 rg 36.0 60.8 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 129.2 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 132.7 Td (SORU 36) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 132.7 Td ([Test 2] 'Karma Problemler' uygulamasi: 7x + 10 = 45 esitligini saglayan x) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 120.5 Td (degeri kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 106.3 Td ([ ] A\) 6) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 106.3 Td ([ ] B\) 7) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 94.3 Td ([ ] C\) 4) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 94.3 Td ([ ] D\) 8) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 82.3 Td ([ ] E\) 5) Tj ET
+0.020 0.588 0.412 RG 0.8 w 36 38 m 559 38 l S
+0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 5 / 9) Tj ET
+endstream
+endobj
+15 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 16 0 R >> endobj
+16 0 obj << /Length 6869 >> stream
+0.118 0.227 0.541 rg 36 812 523 3 re f
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 36 820 Td (TYT | Matematik - Karma Problemler) Tj ET
+0.020 0.588 0.412 rg BT /F2 8.5 Tf 460 820 Td (TEST 2 - 50 SORU) Tj ET
+0.980 0.985 0.996 rg 36.0 707.6 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 707.6 523.0 86.4 re S
+0.118 0.227 0.541 rg 36.0 707.6 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 776.0 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 779.5 Td (SORU 37) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 779.5 Td ([Test 2] 'Karma Problemler' pratigi: Bir kural f\(n\) = 2n - 2 ile) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 767.3 Td (tanimlandigina gore f\(7\) degeri kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 753.1 Td ([ ] A\) 12) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 753.1 Td ([ ] B\) 14) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 741.1 Td ([ ] C\) 10) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 741.1 Td ([ ] D\) 15) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 729.1 Td ([ ] E\) Alternatif deger \(1\)) Tj ET
+1.000 1.000 1.000 rg 36.0 615.2 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 615.2 523.0 86.4 re S
+0.020 0.588 0.412 rg 36.0 615.2 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 683.6 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 687.1 Td (SORU 38) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 687.1 Td ([Test 2] 'Karma Problemler' uygulamasi: 3x + 3 = 24 esitligini saglayan x) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 674.9 Td (degeri kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 660.7 Td ([ ] A\) 8) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 660.7 Td ([ ] B\) 7) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 648.7 Td ([ ] C\) 9) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 648.7 Td ([ ] D\) 6) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 636.7 Td ([ ] E\) 10) Tj ET
+0.980 0.985 0.996 rg 36.0 522.8 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 522.8 523.0 86.4 re S
+0.118 0.227 0.541 rg 36.0 522.8 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 591.2 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 594.7 Td (SORU 39) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 594.7 Td ([Test 2] 'Karma Problemler' pratigi: Bir kural f\(n\) = 4n - 4 ile) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 582.5 Td (tanimlandigina gore f\(9\) degeri kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 568.3 Td ([ ] A\) 36) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 568.3 Td ([ ] B\) 30) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 556.3 Td ([ ] C\) 32) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 556.3 Td ([ ] D\) 35) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 544.3 Td ([ ] E\) Alternatif deger \(1\)) Tj ET
+1.000 1.000 1.000 rg 36.0 430.4 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 430.4 523.0 86.4 re S
+0.020 0.588 0.412 rg 36.0 430.4 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 498.8 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 502.3 Td (SORU 40) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 502.3 Td ([Test 2] 'Karma Problemler' uygulamasi: 5x + 5 = 50 esitligini saglayan x) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 490.1 Td (degeri kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 475.9 Td ([ ] A\) 10) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 475.9 Td ([ ] B\) 11) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 463.9 Td ([ ] C\) 8) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 463.9 Td ([ ] D\) 9) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 451.9 Td ([ ] E\) 12) Tj ET
+0.980 0.985 0.996 rg 36.0 338.0 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 338.0 523.0 86.4 re S
+0.118 0.227 0.541 rg 36.0 338.0 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 406.4 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 409.9 Td (SORU 41) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 409.9 Td ([Test 2] 'Karma Problemler' pratigi: Bir kural f\(n\) = 6n - 6 ile) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 397.7 Td (tanimlandigina gore f\(11\) degeri kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 383.5 Td ([ ] A\) 66) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 383.5 Td ([ ] B\) 58) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 371.5 Td ([ ] C\) 63) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 371.5 Td ([ ] D\) Alternatif deger \(1\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 359.5 Td ([ ] E\) 60) Tj ET
+1.000 1.000 1.000 rg 36.0 245.6 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 245.6 523.0 86.4 re S
+0.020 0.588 0.412 rg 36.0 245.6 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 314.0 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 317.5 Td (SORU 42) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 317.5 Td ([Test 2] 'Karma Problemler' uygulamasi: 7x + 7 = 84 esitligini saglayan x) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 305.3 Td (degeri kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 291.1 Td ([ ] A\) 11) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 291.1 Td ([ ] B\) 12) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 279.1 Td ([ ] C\) 13) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 279.1 Td ([ ] D\) 10) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 267.1 Td ([ ] E\) 14) Tj ET
+0.980 0.985 0.996 rg 36.0 153.2 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 153.2 523.0 86.4 re S
+0.118 0.227 0.541 rg 36.0 153.2 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 221.6 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 225.1 Td (SORU 43) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 225.1 Td ([Test 2] 'Karma Problemler' pratigi: Bir kural f\(n\) = 2n - 8 ile) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 212.9 Td (tanimlandigina gore f\(5\) degeri kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 198.7 Td ([ ] A\) 4) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 198.7 Td ([ ] B\) 2) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 186.7 Td ([ ] C\) 0) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 186.7 Td ([ ] D\) 8) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 174.7 Td ([ ] E\) 5) Tj ET
+1.000 1.000 1.000 rg 36.0 60.8 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 60.8 523.0 86.4 re S
+0.020 0.588 0.412 rg 36.0 60.8 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 129.2 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 132.7 Td (SORU 44) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 132.7 Td ([Test 2] 'Karma Problemler' uygulamasi: 3x + 9 = 24 esitligini saglayan x) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 120.5 Td (degeri kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 106.3 Td ([ ] A\) 6) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 106.3 Td ([ ] B\) 7) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 94.3 Td ([ ] C\) 5) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 94.3 Td ([ ] D\) 4) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 82.3 Td ([ ] E\) 8) Tj ET
+0.020 0.588 0.412 RG 0.8 w 36 38 m 559 38 l S
+0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 6 / 9) Tj ET
+endstream
+endobj
+17 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 18 0 R >> endobj
+18 0 obj << /Length 5252 >> stream
+0.118 0.227 0.541 rg 36 812 523 3 re f
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 36 820 Td (TYT | Matematik - Karma Problemler) Tj ET
+0.020 0.588 0.412 rg BT /F2 8.5 Tf 460 820 Td (TEST 2 - 50 SORU) Tj ET
+0.980 0.985 0.996 rg 36.0 707.6 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 707.6 523.0 86.4 re S
+0.118 0.227 0.541 rg 36.0 707.6 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 776.0 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 779.5 Td (SORU 45) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 779.5 Td ([Test 2] 'Karma Problemler' pratigi: Bir kural f\(n\) = 4n - 10 ile) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 767.3 Td (tanimlandigina gore f\(7\) degeri kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 753.1 Td ([ ] A\) 22) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 753.1 Td ([ ] B\) 16) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 741.1 Td ([ ] C\) 24) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 741.1 Td ([ ] D\) 18) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 729.1 Td ([ ] E\) 21) Tj ET
+1.000 1.000 1.000 rg 36.0 615.2 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 615.2 523.0 86.4 re S
+0.020 0.588 0.412 rg 36.0 615.2 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 683.6 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 687.1 Td (SORU 46) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 687.1 Td ([Test 2] 'Karma Problemler' uygulamasi: 5x + 2 = 37 esitligini saglayan x) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 674.9 Td (degeri kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 660.7 Td ([ ] A\) 8) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 660.7 Td ([ ] B\) 9) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 648.7 Td ([ ] C\) 6) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 648.7 Td ([ ] D\) 10) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 636.7 Td ([ ] E\) 7) Tj ET
+0.980 0.985 0.996 rg 36.0 522.8 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 522.8 523.0 86.4 re S
+0.118 0.227 0.541 rg 36.0 522.8 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 591.2 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 594.7 Td (SORU 47) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 594.7 Td ([Test 2] 'Karma Problemler' pratigi: Bir kural f\(n\) = 6n - 3 ile) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 582.5 Td (tanimlandigina gore f\(9\) degeri kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 568.3 Td ([ ] A\) 51) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 568.3 Td ([ ] B\) 57) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 556.3 Td ([ ] C\) 49) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 556.3 Td ([ ] D\) 48) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 544.3 Td ([ ] E\) 54) Tj ET
+1.000 1.000 1.000 rg 36.0 430.4 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 430.4 523.0 86.4 re S
+0.020 0.588 0.412 rg 36.0 430.4 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 498.8 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 502.3 Td (SORU 48) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 502.3 Td ([Test 2] 'Karma Problemler' uygulamasi: 7x + 4 = 67 esitligini saglayan x) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 490.1 Td (degeri kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 475.9 Td ([ ] A\) 10) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 475.9 Td ([ ] B\) 9) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 463.9 Td ([ ] C\) 11) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 463.9 Td ([ ] D\) 8) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 451.9 Td ([ ] E\) 12) Tj ET
+0.980 0.985 0.996 rg 36.0 338.0 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 338.0 523.0 86.4 re S
+0.118 0.227 0.541 rg 36.0 338.0 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 406.4 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 409.9 Td (SORU 49) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 409.9 Td ([Test 2] 'Karma Problemler' pratigi: Bir kural f\(n\) = 2n - 5 ile) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 397.7 Td (tanimlandigina gore f\(11\) degeri kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 383.5 Td ([ ] A\) 19) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 383.5 Td ([ ] B\) 15) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 371.5 Td ([ ] C\) 17) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 371.5 Td ([ ] D\) 20) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 359.5 Td ([ ] E\) Alternatif deger \(1\)) Tj ET
+1.000 1.000 1.000 rg 36.0 245.6 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 245.6 523.0 86.4 re S
+0.020 0.588 0.412 rg 36.0 245.6 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 314.0 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 317.5 Td (SORU 50) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 317.5 Td ([Test 2] 'Karma Problemler' uygulamasi: 3x + 6 = 39 esitligini saglayan x) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 305.3 Td (degeri kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 291.1 Td ([ ] A\) 12) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 291.1 Td ([ ] B\) 13) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 279.1 Td ([ ] C\) 10) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 279.1 Td ([ ] D\) 11) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 267.1 Td ([ ] E\) 14) Tj ET
+0.020 0.588 0.412 RG 0.8 w 36 38 m 559 38 l S
+0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 7 / 9) Tj ET
+endstream
+endobj
+19 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 20 0 R >> endobj
+20 0 obj << /Length 7892 >> stream
+0.118 0.227 0.541 rg 36 812 523 3 re f
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 36 820 Td (TYT | Matematik - Karma Problemler) Tj ET
+0.020 0.588 0.412 rg BT /F2 8.5 Tf 460 820 Td (TEST 2 - 50 SORU) Tj ET
+0.118 0.227 0.541 rg 36.0 766.0 523.0 28.0 re f
+1 1 1 rg BT /F2 11 Tf 48 776.0 Td (CEVAP ANAHTARI & KISA COZUM REHBERI - TEST 2) Tj ET
+0.937 0.965 1.000 rg 36.0 607.0 523.0 151.0 re f
+0.780 0.820 0.990 RG 0.75 w 36.0 607.0 523.0 151.0 re S
+0.020 0.588 0.412 rg 36.0 607.0 4.0 151.0 re f
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 50.0 744.0 Td (S1: E) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 152.0 744.0 Td (S11: E) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 254.0 744.0 Td (S21: E) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 356.0 744.0 Td (S31: E) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 458.0 744.0 Td (S41: E) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 50.0 730.5 Td (S2: A) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 152.0 730.5 Td (S12: A) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 254.0 730.5 Td (S22: A) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 356.0 730.5 Td (S32: A) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 458.0 730.5 Td (S42: A) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 50.0 717.0 Td (S3: B) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 152.0 717.0 Td (S13: B) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 254.0 717.0 Td (S23: B) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 356.0 717.0 Td (S33: B) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 458.0 717.0 Td (S43: B) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 50.0 703.5 Td (S4: C) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 152.0 703.5 Td (S14: C) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 254.0 703.5 Td (S24: C) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 356.0 703.5 Td (S34: C) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 458.0 703.5 Td (S44: C) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 50.0 690.0 Td (S5: D) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 152.0 690.0 Td (S15: D) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 254.0 690.0 Td (S25: D) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 356.0 690.0 Td (S35: D) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 458.0 690.0 Td (S45: D) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 50.0 676.5 Td (S6: E) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 152.0 676.5 Td (S16: E) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 254.0 676.5 Td (S26: E) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 356.0 676.5 Td (S36: E) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 458.0 676.5 Td (S46: E) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 50.0 663.0 Td (S7: A) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 152.0 663.0 Td (S17: A) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 254.0 663.0 Td (S27: A) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 356.0 663.0 Td (S37: A) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 458.0 663.0 Td (S47: A) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 50.0 649.5 Td (S8: B) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 152.0 649.5 Td (S18: B) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 254.0 649.5 Td (S28: B) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 356.0 649.5 Td (S38: B) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 458.0 649.5 Td (S48: B) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 50.0 636.0 Td (S9: C) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 152.0 636.0 Td (S19: C) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 254.0 636.0 Td (S29: C) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 356.0 636.0 Td (S39: C) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 458.0 636.0 Td (S49: C) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 50.0 622.5 Td (S10: D) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 152.0 622.5 Td (S20: D) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 254.0 622.5 Td (S30: D) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 356.0 622.5 Td (S40: D) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 458.0 622.5 Td (S50: D) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 595.0 Td (S1 [E]: n = 11 yerine konursa 2*\(11\) - 2 = 20 olur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 581.0 Td (S2 [A]: 3x = 36 - 3 = 33 buradan x = 11 bulunur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 567.0 Td (S3 [B]: n = 5 yerine konursa 4*\(5\) - 4 = 16 olur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 553.0 Td (S4 [C]: 5x = 30 - 5 = 25 buradan x = 5 bulunur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 539.0 Td (S5 [D]: n = 7 yerine konursa 6*\(7\) - 6 = 36 olur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 525.0 Td (S6 [E]: 7x = 56 - 7 = 49 buradan x = 7 bulunur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 511.0 Td (S7 [A]: n = 9 yerine konursa 2*\(9\) - 8 = 10 olur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 497.0 Td (S8 [B]: 3x = 36 - 9 = 27 buradan x = 9 bulunur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 483.0 Td (S9 [C]: n = 11 yerine konursa 4*\(11\) - 10 = 34 olur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 469.0 Td (S10 [D]: 5x = 57 - 2 = 55 buradan x = 11 bulunur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 455.0 Td (S11 [E]: n = 5 yerine konursa 6*\(5\) - 3 = 27 olur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 441.0 Td (S12 [A]: 7x = 39 - 4 = 35 buradan x = 5 bulunur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 427.0 Td (S13 [B]: n = 7 yerine konursa 2*\(7\) - 5 = 9 olur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 413.0 Td (S14 [C]: 3x = 27 - 6 = 21 buradan x = 7 bulunur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 399.0 Td (S15 [D]: n = 9 yerine konursa 4*\(9\) - 7 = 29 olur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 385.0 Td (S16 [E]: 5x = 53 - 8 = 45 buradan x = 9 bulunur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 371.0 Td (S17 [A]: n = 11 yerine konursa 6*\(11\) - 9 = 57 olur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 357.0 Td (S18 [B]: 7x = 87 - 10 = 77 buradan x = 11 bulunur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 343.0 Td (S19 [C]: n = 5 yerine konursa 2*\(5\) - 2 = 8 olur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 329.0 Td (S20 [D]: 3x = 18 - 3 = 15 buradan x = 5 bulunur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 315.0 Td (S21 [E]: n = 7 yerine konursa 4*\(7\) - 4 = 24 olur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 301.0 Td (S22 [A]: 5x = 40 - 5 = 35 buradan x = 7 bulunur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 287.0 Td (S23 [B]: n = 9 yerine konursa 6*\(9\) - 6 = 48 olur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 273.0 Td (S24 [C]: 7x = 70 - 7 = 63 buradan x = 9 bulunur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 259.0 Td (S25 [D]: n = 11 yerine konursa 2*\(11\) - 8 = 14 olur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 245.0 Td (S26 [E]: 3x = 42 - 9 = 33 buradan x = 11 bulunur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 231.0 Td (S27 [A]: n = 5 yerine konursa 4*\(5\) - 10 = 10 olur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 217.0 Td (S28 [B]: 5x = 27 - 2 = 25 buradan x = 5 bulunur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 203.0 Td (S29 [C]: n = 7 yerine konursa 6*\(7\) - 3 = 39 olur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 189.0 Td (S30 [D]: 7x = 53 - 4 = 49 buradan x = 7 bulunur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 175.0 Td (S31 [E]: n = 9 yerine konursa 2*\(9\) - 5 = 13 olur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 161.0 Td (S32 [A]: 3x = 33 - 6 = 27 buradan x = 9 bulunur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 147.0 Td (S33 [B]: n = 11 yerine konursa 4*\(11\) - 7 = 37 olur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 133.0 Td (S34 [C]: 5x = 63 - 8 = 55 buradan x = 11 bulunur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 119.0 Td (S35 [D]: n = 5 yerine konursa 6*\(5\) - 9 = 21 olur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 105.0 Td (S36 [E]: 7x = 45 - 10 = 35 buradan x = 5 bulunur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 91.0 Td (S37 [A]: n = 7 yerine konursa 2*\(7\) - 2 = 12 olur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 77.0 Td (S38 [B]: 3x = 24 - 3 = 21 buradan x = 7 bulunur.) Tj ET
+0.020 0.588 0.412 RG 0.8 w 36 38 m 559 38 l S
+0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 8 / 9) Tj ET
+endstream
+endobj
+21 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 22 0 R >> endobj
+22 0 obj << /Length 1696 >> stream
+0.118 0.227 0.541 rg 36 812 523 3 re f
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 36 820 Td (TYT | Matematik - Karma Problemler) Tj ET
+0.020 0.588 0.412 rg BT /F2 8.5 Tf 460 820 Td (TEST 2 - 50 SORU) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 794.0 Td (S39 [C]: n = 9 yerine konursa 4*\(9\) - 4 = 32 olur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 780.0 Td (S40 [D]: 5x = 50 - 5 = 45 buradan x = 9 bulunur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 766.0 Td (S41 [E]: n = 11 yerine konursa 6*\(11\) - 6 = 60 olur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 752.0 Td (S42 [A]: 7x = 84 - 7 = 77 buradan x = 11 bulunur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 738.0 Td (S43 [B]: n = 5 yerine konursa 2*\(5\) - 8 = 2 olur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 724.0 Td (S44 [C]: 3x = 24 - 9 = 15 buradan x = 5 bulunur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 710.0 Td (S45 [D]: n = 7 yerine konursa 4*\(7\) - 10 = 18 olur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 696.0 Td (S46 [E]: 5x = 37 - 2 = 35 buradan x = 7 bulunur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 682.0 Td (S47 [A]: n = 9 yerine konursa 6*\(9\) - 3 = 51 olur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 668.0 Td (S48 [B]: 7x = 67 - 4 = 63 buradan x = 9 bulunur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 654.0 Td (S49 [C]: n = 11 yerine konursa 2*\(11\) - 5 = 17 olur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 640.0 Td (S50 [D]: 3x = 39 - 6 = 33 buradan x = 11 bulunur.) Tj ET
+0.020 0.588 0.412 RG 0.8 w 36 38 m 559 38 l S
+0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 9 / 9) Tj ET
+endstream
+endobj
+xref
+0 23
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000169 00000 n 
+0000000239 00000 n 
+0000000314 00000 n 
+0000000450 00000 n 
+0000006533 00000 n 
+0000006669 00000 n 
+0000013550 00000 n 
+0000013687 00000 n 
+0000020631 00000 n 
+0000020769 00000 n 
+0000027676 00000 n 
+0000027814 00000 n 
+0000034742 00000 n 
+0000034880 00000 n 
+0000041802 00000 n 
+0000041940 00000 n 
+0000047245 00000 n 
+0000047383 00000 n 
+0000055328 00000 n 
+0000055466 00000 n 
+trailer << /Size 23 /Root 1 0 R >>
+startxref
+57215
+%%EOF

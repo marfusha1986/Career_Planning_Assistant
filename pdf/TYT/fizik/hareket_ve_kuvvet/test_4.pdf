@@ -1,0 +1,985 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [5 0 R 7 0 R 9 0 R 11 0 R 13 0 R 15 0 R 17 0 R 19 0 R 21 0 R 23 0 R 25 0 R] /Count 11 >> endobj
+3 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
+4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >> endobj
+5 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >> endobj
+6 0 obj << /Length 6057 >> stream
+0.118 0.227 0.541 rg 36.0 756.0 523.0 56.0 re f
+0.020 0.588 0.412 rg 36 756 523 4 re f
+1 1 1 rg BT /F2 13 Tf 50 790 Td (TYT | Fizik - Hareket ve Kuvvet) Tj ET
+0.93 0.95 1.0 rg BT /F2 9.2 Tf 50 770 Td (Test 4 - Sinav Provasi  *  50 SORU  *  ODAK CALISMA KAGIDI) Tj ET
+1.000 0.973 0.878 rg 36.0 707.5 523.0 36.5 re f
+0.988 0.827 0.302 RG 0.75 w 36.0 707.5 523.0 36.5 re S
+0.961 0.620 0.043 rg 36.0 707.5 4.0 36.5 re f
+0.573 0.251 0.055 rg BT /F2 9.5 Tf 48 730.0 Td (ODAK NOKTASI & SINAV IPUCU) Tj ET
+0.471 0.208 0.059 rg BT /F1 8.8 Tf 48 716.0 Td (Sabit hizla giden bir cisimde net kuvvet KESINLIKLE SIFIRDIR \(F_net = 0\).) Tj ET
+0.973 0.980 0.988 rg 36.0 591.5 523.0 108.0 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 591.5 523.0 108.0 re S
+0.118 0.227 0.541 rg 36.0 591.5 4.0 108.0 re f
+0.118 0.227 0.541 rg BT /F2 9.5 Tf 48 685.5 Td (KONU TEKRARI OZETI) Tj ET
+0.15 0.20 0.28 rg BT /F1 8.6 Tf 48 671.5 Td (* Newton'un II. Yasasi: F_net = m * a. Ivme daima net kuvvet yonundedir.) Tj ET
+0.15 0.20 0.28 rg BT /F1 8.6 Tf 48 659.5 Td (* Is-Enerji Teoremi: Net kuvvetin yaptigi is = Kinetik enerjideki degisim \(W =) Tj ET
+0.15 0.20 0.28 rg BT /F1 8.6 Tf 48 647.5 Td (F*Deltax = DeltaE_k\). Surtunmesiz ortamda mekanik enerji korunur.) Tj ET
+0.15 0.20 0.28 rg BT /F1 8.6 Tf 48 635.5 Td (* Itme ve Momentum: I = F*Deltat = DeltaP = m*Deltav. Dis kuvvet sifirsa toplam) Tj ET
+0.15 0.20 0.28 rg BT /F1 8.6 Tf 48 623.5 Td (momentum korunur.) Tj ET
+0.15 0.20 0.28 rg BT /F1 8.6 Tf 48 611.5 Td (* Cembersel Harekette merkezcil ivme a = v^2/r ve merkezcil kuvvet F = m*v^2/r) Tj ET
+0.15 0.20 0.28 rg BT /F1 8.6 Tf 48 599.5 Td (merkeze dogrudur.) Tj ET
+0.925 0.992 0.961 rg 36.0 523.5 523.0 60.0 re f
+0.655 0.953 0.816 RG 0.75 w 36.0 523.5 523.0 60.0 re S
+0.063 0.725 0.506 rg 36.0 523.5 4.0 60.0 re f
+0.024 0.373 0.275 rg BT /F2 9.5 Tf 48 569.5 Td (COZUMLU ORNEK) Tj ET
+0.024 0.306 0.231 rg BT /F1 8.6 Tf 48 555.5 Td (Soru: Surtunmesiz yatay duzlemde duran 4 kg kutleli cisme 20 N net kuvvet 3 saniye) Tj ET
+0.024 0.306 0.231 rg BT /F1 8.6 Tf 48 543.5 Td (boyunca uygulaniyor. Cismin son hizi kac m/s olur?) Tj ET
+0.024 0.306 0.231 rg BT /F1 8.6 Tf 48 531.5 Td (Cozum: a = F/m = 20/4 = 5 m/s^2. v = a*t = 5 * 3 = 15 m/s.) Tj ET
+0.937 0.965 1.000 rg 36.0 489.5 523.0 22.0 re f
+0.020 0.588 0.412 rg 36.0 489.5 4.0 22.0 re f
+0.118 0.227 0.541 rg BT /F2 10 Tf 48 496.5 Td (PEKISTIRME TESTI - 50 SORU | SIKLARI ISARETLEYEREK COZUN) Tj ET
+0.980 0.985 0.996 rg 36.0 395.1 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 395.1 523.0 86.4 re S
+0.118 0.227 0.541 rg 36.0 395.1 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 463.5 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 467.0 Td (SORU 1) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 467.0 Td ([Test 4] Agirligi 140 N ve taban alani 1 m^2 olan bir cismin yatay zemine) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 454.8 Td (yaptigi kati basinci kac Pascal'dir? \(P = F/S\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 440.6 Td ([ ] A\) 140 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 440.6 Td ([ ] B\) 280 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 428.6 Td ([ ] C\) 70 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 428.6 Td ([ ] D\) 155 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 416.6 Td ([ ] E\) Alternatif deger \(1\)) Tj ET
+1.000 1.000 1.000 rg 36.0 302.7 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 302.7 523.0 86.4 re S
+0.020 0.588 0.412 rg 36.0 302.7 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 371.1 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 374.6 Td (SORU 2) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 374.6 Td ([Test 4] Agirligi 160 N ve taban alani 2 m^2 olan bir cismin yatay zemine) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 362.4 Td (yaptigi kati basinci kac Pascal'dir? \(P = F/S\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 348.2 Td ([ ] A\) 160 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 348.2 Td ([ ] B\) 80 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 336.2 Td ([ ] C\) 40 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 336.2 Td ([ ] D\) 95 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 324.2 Td ([ ] E\) Alternatif deger \(1\)) Tj ET
+0.980 0.985 0.996 rg 36.0 210.3 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 210.3 523.0 86.4 re S
+0.118 0.227 0.541 rg 36.0 210.3 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 278.7 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 282.2 Td (SORU 3) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 282.2 Td ([Test 4] Agirligi 270 N ve taban alani 3 m^2 olan bir cismin yatay zemine) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 270.0 Td (yaptigi kati basinci kac Pascal'dir? \(P = F/S\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 255.8 Td ([ ] A\) 180 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 255.8 Td ([ ] B\) 45 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 243.8 Td ([ ] C\) 90 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 243.8 Td ([ ] D\) 270 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 231.8 Td ([ ] E\) 105 Pa) Tj ET
+1.000 1.000 1.000 rg 36.0 117.9 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 117.9 523.0 86.4 re S
+0.020 0.588 0.412 rg 36.0 117.9 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 186.3 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 189.8 Td (SORU 4) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 189.8 Td ([Test 4] Agirligi 400 N ve taban alani 4 m^2 olan bir cismin yatay zemine) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 177.6 Td (yaptigi kati basinci kac Pascal'dir? \(P = F/S\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 163.4 Td ([ ] A\) 200 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 163.4 Td ([ ] B\) 50 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 151.4 Td ([ ] C\) 400 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 151.4 Td ([ ] D\) 100 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 139.4 Td ([ ] E\) 115 Pa) Tj ET
+0.020 0.588 0.412 RG 0.8 w 36 38 m 559 38 l S
+0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 1 / 11) Tj ET
+endstream
+endobj
+7 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >> endobj
+8 0 obj << /Length 7222 >> stream
+0.118 0.227 0.541 rg 36 812 523 3 re f
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 36 820 Td (TYT | Fizik - Hareket ve Kuvvet) Tj ET
+0.020 0.588 0.412 rg BT /F2 8.5 Tf 460 820 Td (TEST 4 - 50 SORU) Tj ET
+0.980 0.985 0.996 rg 36.0 707.6 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 707.6 523.0 86.4 re S
+0.118 0.227 0.541 rg 36.0 707.6 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 776.0 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 779.5 Td (SORU 5) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 779.5 Td ([Test 4] Agirligi 550 N ve taban alani 5 m^2 olan bir cismin yatay zemine) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 767.3 Td (yaptigi kati basinci kac Pascal'dir? \(P = F/S\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 753.1 Td ([ ] A\) 220 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 753.1 Td ([ ] B\) 55 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 741.1 Td ([ ] C\) 550 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 741.1 Td ([ ] D\) 125 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 729.1 Td ([ ] E\) 110 Pa) Tj ET
+1.000 1.000 1.000 rg 36.0 615.2 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 615.2 523.0 86.4 re S
+0.020 0.588 0.412 rg 36.0 615.2 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 683.6 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 687.1 Td (SORU 6) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 687.1 Td ([Test 4] Agirligi 120 N ve taban alani 1 m^2 olan bir cismin yatay zemine) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 674.9 Td (yaptigi kati basinci kac Pascal'dir? \(P = F/S\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 660.7 Td ([ ] A\) 120 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 660.7 Td ([ ] B\) 240 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 648.7 Td ([ ] C\) 60 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 648.7 Td ([ ] D\) 135 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 636.7 Td ([ ] E\) Alternatif deger \(1\)) Tj ET
+0.980 0.985 0.996 rg 36.0 522.8 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 522.8 523.0 86.4 re S
+0.118 0.227 0.541 rg 36.0 522.8 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 591.2 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 594.7 Td (SORU 7) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 594.7 Td ([Test 4] Agirligi 260 N ve taban alani 2 m^2 olan bir cismin yatay zemine) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 582.5 Td (yaptigi kati basinci kac Pascal'dir? \(P = F/S\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 568.3 Td ([ ] A\) 260 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 568.3 Td ([ ] B\) 130 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 556.3 Td ([ ] C\) 65 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 556.3 Td ([ ] D\) 145 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 544.3 Td ([ ] E\) Alternatif deger \(1\)) Tj ET
+1.000 1.000 1.000 rg 36.0 430.4 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 430.4 523.0 86.4 re S
+0.020 0.588 0.412 rg 36.0 430.4 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 498.8 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 502.3 Td (SORU 8) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 502.3 Td ([Test 4] Agirligi 420 N ve taban alani 3 m^2 olan bir cismin yatay zemine) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 490.1 Td (yaptigi kati basinci kac Pascal'dir? \(P = F/S\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 475.9 Td ([ ] A\) 280 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 475.9 Td ([ ] B\) 70 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 463.9 Td ([ ] C\) 140 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 463.9 Td ([ ] D\) 420 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 451.9 Td ([ ] E\) 155 Pa) Tj ET
+0.980 0.985 0.996 rg 36.0 338.0 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 338.0 523.0 86.4 re S
+0.118 0.227 0.541 rg 36.0 338.0 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 406.4 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 409.9 Td (SORU 9) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 409.9 Td ([Test 4] Agirligi 320 N ve taban alani 4 m^2 olan bir cismin yatay zemine) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 397.7 Td (yaptigi kati basinci kac Pascal'dir? \(P = F/S\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 383.5 Td ([ ] A\) 160 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 383.5 Td ([ ] B\) 40 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 371.5 Td ([ ] C\) 320 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 371.5 Td ([ ] D\) 80 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 359.5 Td ([ ] E\) 95 Pa) Tj ET
+1.000 1.000 1.000 rg 36.0 245.6 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 245.6 523.0 86.4 re S
+0.020 0.588 0.412 rg 36.0 245.6 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 314.0 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 317.5 Td (SORU 10) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 317.5 Td ([Test 4] Agirligi 450 N ve taban alani 5 m^2 olan bir cismin yatay zemine) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 305.3 Td (yaptigi kati basinci kac Pascal'dir? \(P = F/S\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 291.1 Td ([ ] A\) 180 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 291.1 Td ([ ] B\) 45 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 279.1 Td ([ ] C\) 450 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 279.1 Td ([ ] D\) 105 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 267.1 Td ([ ] E\) 90 Pa) Tj ET
+0.980 0.985 0.996 rg 36.0 153.2 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 153.2 523.0 86.4 re S
+0.118 0.227 0.541 rg 36.0 153.2 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 221.6 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 225.1 Td (SORU 11) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 225.1 Td ([Test 4] Agirligi 100 N ve taban alani 1 m^2 olan bir cismin yatay zemine) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 212.9 Td (yaptigi kati basinci kac Pascal'dir? \(P = F/S\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 198.7 Td ([ ] A\) 100 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 198.7 Td ([ ] B\) 200 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 186.7 Td ([ ] C\) 50 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 186.7 Td ([ ] D\) 115 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 174.7 Td ([ ] E\) Alternatif deger \(1\)) Tj ET
+1.000 1.000 1.000 rg 36.0 60.8 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 60.8 523.0 86.4 re S
+0.020 0.588 0.412 rg 36.0 60.8 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 129.2 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 132.7 Td (SORU 12) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 132.7 Td ([Test 4] Agirligi 220 N ve taban alani 2 m^2 olan bir cismin yatay zemine) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 120.5 Td (yaptigi kati basinci kac Pascal'dir? \(P = F/S\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 106.3 Td ([ ] A\) 220 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 106.3 Td ([ ] B\) 110 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 94.3 Td ([ ] C\) 55 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 94.3 Td ([ ] D\) 125 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 82.3 Td ([ ] E\) Alternatif deger \(1\)) Tj ET
+0.020 0.588 0.412 RG 0.8 w 36 38 m 559 38 l S
+0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 2 / 11) Tj ET
+endstream
+endobj
+9 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >> endobj
+10 0 obj << /Length 7194 >> stream
+0.118 0.227 0.541 rg 36 812 523 3 re f
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 36 820 Td (TYT | Fizik - Hareket ve Kuvvet) Tj ET
+0.020 0.588 0.412 rg BT /F2 8.5 Tf 460 820 Td (TEST 4 - 50 SORU) Tj ET
+0.980 0.985 0.996 rg 36.0 707.6 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 707.6 523.0 86.4 re S
+0.118 0.227 0.541 rg 36.0 707.6 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 776.0 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 779.5 Td (SORU 13) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 779.5 Td ([Test 4] Agirligi 360 N ve taban alani 3 m^2 olan bir cismin yatay zemine) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 767.3 Td (yaptigi kati basinci kac Pascal'dir? \(P = F/S\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 753.1 Td ([ ] A\) 240 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 753.1 Td ([ ] B\) 60 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 741.1 Td ([ ] C\) 120 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 741.1 Td ([ ] D\) 360 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 729.1 Td ([ ] E\) 135 Pa) Tj ET
+1.000 1.000 1.000 rg 36.0 615.2 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 615.2 523.0 86.4 re S
+0.020 0.588 0.412 rg 36.0 615.2 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 683.6 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 687.1 Td (SORU 14) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 687.1 Td ([Test 4] Agirligi 520 N ve taban alani 4 m^2 olan bir cismin yatay zemine) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 674.9 Td (yaptigi kati basinci kac Pascal'dir? \(P = F/S\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 660.7 Td ([ ] A\) 260 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 660.7 Td ([ ] B\) 65 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 648.7 Td ([ ] C\) 520 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 648.7 Td ([ ] D\) 130 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 636.7 Td ([ ] E\) 145 Pa) Tj ET
+0.980 0.985 0.996 rg 36.0 522.8 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 522.8 523.0 86.4 re S
+0.118 0.227 0.541 rg 36.0 522.8 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 591.2 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 594.7 Td (SORU 15) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 594.7 Td ([Test 4] Agirligi 700 N ve taban alani 5 m^2 olan bir cismin yatay zemine) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 582.5 Td (yaptigi kati basinci kac Pascal'dir? \(P = F/S\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 568.3 Td ([ ] A\) 280 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 568.3 Td ([ ] B\) 70 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 556.3 Td ([ ] C\) 700 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 556.3 Td ([ ] D\) 155 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 544.3 Td ([ ] E\) 140 Pa) Tj ET
+1.000 1.000 1.000 rg 36.0 430.4 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 430.4 523.0 86.4 re S
+0.020 0.588 0.412 rg 36.0 430.4 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 498.8 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 502.3 Td (SORU 16) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 502.3 Td ([Test 4] Agirligi 80 N ve taban alani 1 m^2 olan bir cismin yatay zemine) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 490.1 Td (yaptigi kati basinci kac Pascal'dir? \(P = F/S\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 475.9 Td ([ ] A\) 80 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 475.9 Td ([ ] B\) 160 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 463.9 Td ([ ] C\) 40 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 463.9 Td ([ ] D\) 95 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 451.9 Td ([ ] E\) Alternatif deger \(1\)) Tj ET
+0.980 0.985 0.996 rg 36.0 338.0 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 338.0 523.0 86.4 re S
+0.118 0.227 0.541 rg 36.0 338.0 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 406.4 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 409.9 Td (SORU 17) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 409.9 Td ([Test 4] Agirligi 180 N ve taban alani 2 m^2 olan bir cismin yatay zemine) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 397.7 Td (yaptigi kati basinci kac Pascal'dir? \(P = F/S\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 383.5 Td ([ ] A\) 180 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 383.5 Td ([ ] B\) 90 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 371.5 Td ([ ] C\) 45 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 371.5 Td ([ ] D\) 105 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 359.5 Td ([ ] E\) Alternatif deger \(1\)) Tj ET
+1.000 1.000 1.000 rg 36.0 245.6 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 245.6 523.0 86.4 re S
+0.020 0.588 0.412 rg 36.0 245.6 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 314.0 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 317.5 Td (SORU 18) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 317.5 Td ([Test 4] Agirligi 300 N ve taban alani 3 m^2 olan bir cismin yatay zemine) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 305.3 Td (yaptigi kati basinci kac Pascal'dir? \(P = F/S\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 291.1 Td ([ ] A\) 200 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 291.1 Td ([ ] B\) 50 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 279.1 Td ([ ] C\) 100 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 279.1 Td ([ ] D\) 300 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 267.1 Td ([ ] E\) 115 Pa) Tj ET
+0.980 0.985 0.996 rg 36.0 153.2 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 153.2 523.0 86.4 re S
+0.118 0.227 0.541 rg 36.0 153.2 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 221.6 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 225.1 Td (SORU 19) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 225.1 Td ([Test 4] Agirligi 440 N ve taban alani 4 m^2 olan bir cismin yatay zemine) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 212.9 Td (yaptigi kati basinci kac Pascal'dir? \(P = F/S\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 198.7 Td ([ ] A\) 220 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 198.7 Td ([ ] B\) 55 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 186.7 Td ([ ] C\) 440 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 186.7 Td ([ ] D\) 110 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 174.7 Td ([ ] E\) 125 Pa) Tj ET
+1.000 1.000 1.000 rg 36.0 60.8 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 60.8 523.0 86.4 re S
+0.020 0.588 0.412 rg 36.0 60.8 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 129.2 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 132.7 Td (SORU 20) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 132.7 Td ([Test 4] Agirligi 600 N ve taban alani 5 m^2 olan bir cismin yatay zemine) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 120.5 Td (yaptigi kati basinci kac Pascal'dir? \(P = F/S\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 106.3 Td ([ ] A\) 240 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 106.3 Td ([ ] B\) 60 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 94.3 Td ([ ] C\) 600 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 94.3 Td ([ ] D\) 135 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 82.3 Td ([ ] E\) 120 Pa) Tj ET
+0.020 0.588 0.412 RG 0.8 w 36 38 m 559 38 l S
+0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 3 / 11) Tj ET
+endstream
+endobj
+11 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 12 0 R >> endobj
+12 0 obj << /Length 7227 >> stream
+0.118 0.227 0.541 rg 36 812 523 3 re f
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 36 820 Td (TYT | Fizik - Hareket ve Kuvvet) Tj ET
+0.020 0.588 0.412 rg BT /F2 8.5 Tf 460 820 Td (TEST 4 - 50 SORU) Tj ET
+0.980 0.985 0.996 rg 36.0 707.6 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 707.6 523.0 86.4 re S
+0.118 0.227 0.541 rg 36.0 707.6 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 776.0 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 779.5 Td (SORU 21) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 779.5 Td ([Test 4] Agirligi 130 N ve taban alani 1 m^2 olan bir cismin yatay zemine) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 767.3 Td (yaptigi kati basinci kac Pascal'dir? \(P = F/S\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 753.1 Td ([ ] A\) 130 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 753.1 Td ([ ] B\) 260 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 741.1 Td ([ ] C\) 65 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 741.1 Td ([ ] D\) 145 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 729.1 Td ([ ] E\) Alternatif deger \(1\)) Tj ET
+1.000 1.000 1.000 rg 36.0 615.2 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 615.2 523.0 86.4 re S
+0.020 0.588 0.412 rg 36.0 615.2 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 683.6 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 687.1 Td (SORU 22) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 687.1 Td ([Test 4] Agirligi 280 N ve taban alani 2 m^2 olan bir cismin yatay zemine) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 674.9 Td (yaptigi kati basinci kac Pascal'dir? \(P = F/S\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 660.7 Td ([ ] A\) 280 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 660.7 Td ([ ] B\) 140 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 648.7 Td ([ ] C\) 70 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 648.7 Td ([ ] D\) 155 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 636.7 Td ([ ] E\) Alternatif deger \(1\)) Tj ET
+0.980 0.985 0.996 rg 36.0 522.8 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 522.8 523.0 86.4 re S
+0.118 0.227 0.541 rg 36.0 522.8 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 591.2 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 594.7 Td (SORU 23) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 594.7 Td ([Test 4] Agirligi 240 N ve taban alani 3 m^2 olan bir cismin yatay zemine) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 582.5 Td (yaptigi kati basinci kac Pascal'dir? \(P = F/S\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 568.3 Td ([ ] A\) 160 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 568.3 Td ([ ] B\) 40 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 556.3 Td ([ ] C\) 80 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 556.3 Td ([ ] D\) 240 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 544.3 Td ([ ] E\) 95 Pa) Tj ET
+1.000 1.000 1.000 rg 36.0 430.4 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 430.4 523.0 86.4 re S
+0.020 0.588 0.412 rg 36.0 430.4 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 498.8 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 502.3 Td (SORU 24) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 502.3 Td ([Test 4] Agirligi 360 N ve taban alani 4 m^2 olan bir cismin yatay zemine) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 490.1 Td (yaptigi kati basinci kac Pascal'dir? \(P = F/S\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 475.9 Td ([ ] A\) 180 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 475.9 Td ([ ] B\) 45 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 463.9 Td ([ ] C\) 360 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 463.9 Td ([ ] D\) 90 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 451.9 Td ([ ] E\) 105 Pa) Tj ET
+0.980 0.985 0.996 rg 36.0 338.0 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 338.0 523.0 86.4 re S
+0.118 0.227 0.541 rg 36.0 338.0 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 406.4 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 409.9 Td (SORU 25) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 409.9 Td ([Test 4] Agirligi 500 N ve taban alani 5 m^2 olan bir cismin yatay zemine) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 397.7 Td (yaptigi kati basinci kac Pascal'dir? \(P = F/S\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 383.5 Td ([ ] A\) 200 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 383.5 Td ([ ] B\) 50 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 371.5 Td ([ ] C\) 500 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 371.5 Td ([ ] D\) 115 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 359.5 Td ([ ] E\) 100 Pa) Tj ET
+1.000 1.000 1.000 rg 36.0 245.6 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 245.6 523.0 86.4 re S
+0.020 0.588 0.412 rg 36.0 245.6 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 314.0 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 317.5 Td (SORU 26) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 317.5 Td ([Test 4] Agirligi 110 N ve taban alani 1 m^2 olan bir cismin yatay zemine) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 305.3 Td (yaptigi kati basinci kac Pascal'dir? \(P = F/S\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 291.1 Td ([ ] A\) 110 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 291.1 Td ([ ] B\) 220 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 279.1 Td ([ ] C\) 55 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 279.1 Td ([ ] D\) 125 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 267.1 Td ([ ] E\) Alternatif deger \(1\)) Tj ET
+0.980 0.985 0.996 rg 36.0 153.2 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 153.2 523.0 86.4 re S
+0.118 0.227 0.541 rg 36.0 153.2 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 221.6 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 225.1 Td (SORU 27) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 225.1 Td ([Test 4] Agirligi 240 N ve taban alani 2 m^2 olan bir cismin yatay zemine) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 212.9 Td (yaptigi kati basinci kac Pascal'dir? \(P = F/S\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 198.7 Td ([ ] A\) 240 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 198.7 Td ([ ] B\) 120 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 186.7 Td ([ ] C\) 60 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 186.7 Td ([ ] D\) 135 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 174.7 Td ([ ] E\) Alternatif deger \(1\)) Tj ET
+1.000 1.000 1.000 rg 36.0 60.8 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 60.8 523.0 86.4 re S
+0.020 0.588 0.412 rg 36.0 60.8 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 129.2 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 132.7 Td (SORU 28) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 132.7 Td ([Test 4] Agirligi 390 N ve taban alani 3 m^2 olan bir cismin yatay zemine) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 120.5 Td (yaptigi kati basinci kac Pascal'dir? \(P = F/S\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 106.3 Td ([ ] A\) 260 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 106.3 Td ([ ] B\) 65 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 94.3 Td ([ ] C\) 130 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 94.3 Td ([ ] D\) 390 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 82.3 Td ([ ] E\) 145 Pa) Tj ET
+0.020 0.588 0.412 RG 0.8 w 36 38 m 559 38 l S
+0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 4 / 11) Tj ET
+endstream
+endobj
+13 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 14 0 R >> endobj
+14 0 obj << /Length 6360 >> stream
+0.118 0.227 0.541 rg 36 812 523 3 re f
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 36 820 Td (TYT | Fizik - Hareket ve Kuvvet) Tj ET
+0.020 0.588 0.412 rg BT /F2 8.5 Tf 460 820 Td (TEST 4 - 50 SORU) Tj ET
+0.980 0.985 0.996 rg 36.0 707.6 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 707.6 523.0 86.4 re S
+0.118 0.227 0.541 rg 36.0 707.6 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 776.0 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 779.5 Td (SORU 29) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 779.5 Td ([Test 4] Agirligi 560 N ve taban alani 4 m^2 olan bir cismin yatay zemine) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 767.3 Td (yaptigi kati basinci kac Pascal'dir? \(P = F/S\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 753.1 Td ([ ] A\) 280 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 753.1 Td ([ ] B\) 70 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 741.1 Td ([ ] C\) 560 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 741.1 Td ([ ] D\) 140 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 729.1 Td ([ ] E\) 155 Pa) Tj ET
+1.000 1.000 1.000 rg 36.0 615.2 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 615.2 523.0 86.4 re S
+0.020 0.588 0.412 rg 36.0 615.2 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 683.6 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 687.1 Td (SORU 30) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 687.1 Td ([Test 4] Agirligi 400 N ve taban alani 5 m^2 olan bir cismin yatay zemine) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 674.9 Td (yaptigi kati basinci kac Pascal'dir? \(P = F/S\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 660.7 Td ([ ] A\) 160 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 660.7 Td ([ ] B\) 40 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 648.7 Td ([ ] C\) 400 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 648.7 Td ([ ] D\) 95 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 636.7 Td ([ ] E\) 80 Pa) Tj ET
+0.980 0.985 0.996 rg 36.0 522.8 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 522.8 523.0 86.4 re S
+0.118 0.227 0.541 rg 36.0 522.8 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 591.2 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 594.7 Td (SORU 31) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 594.7 Td ([Test 4] Agirligi 90 N ve taban alani 1 m^2 olan bir cismin yatay zemine) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 582.5 Td (yaptigi kati basinci kac Pascal'dir? \(P = F/S\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 568.3 Td ([ ] A\) 90 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 568.3 Td ([ ] B\) 180 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 556.3 Td ([ ] C\) 45 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 556.3 Td ([ ] D\) 105 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 544.3 Td ([ ] E\) Alternatif deger \(1\)) Tj ET
+1.000 1.000 1.000 rg 36.0 430.4 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 430.4 523.0 86.4 re S
+0.020 0.588 0.412 rg 36.0 430.4 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 498.8 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 502.3 Td (SORU 32) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 502.3 Td ([Test 4] Agirligi 200 N ve taban alani 2 m^2 olan bir cismin yatay zemine) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 490.1 Td (yaptigi kati basinci kac Pascal'dir? \(P = F/S\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 475.9 Td ([ ] A\) 200 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 475.9 Td ([ ] B\) 100 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 463.9 Td ([ ] C\) 50 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 463.9 Td ([ ] D\) 115 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 451.9 Td ([ ] E\) Alternatif deger \(1\)) Tj ET
+0.980 0.985 0.996 rg 36.0 338.0 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 338.0 523.0 86.4 re S
+0.118 0.227 0.541 rg 36.0 338.0 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 406.4 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 409.9 Td (SORU 33) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 409.9 Td ([Test 4] Agirligi 330 N ve taban alani 3 m^2 olan bir cismin yatay zemine) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 397.7 Td (yaptigi kati basinci kac Pascal'dir? \(P = F/S\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 383.5 Td ([ ] A\) 220 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 383.5 Td ([ ] B\) 55 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 371.5 Td ([ ] C\) 110 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 371.5 Td ([ ] D\) 330 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 359.5 Td ([ ] E\) 125 Pa) Tj ET
+1.000 1.000 1.000 rg 36.0 245.6 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 245.6 523.0 86.4 re S
+0.020 0.588 0.412 rg 36.0 245.6 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 314.0 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 317.5 Td (SORU 34) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 317.5 Td ([Test 4] Agirligi 480 N ve taban alani 4 m^2 olan bir cismin yatay zemine) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 305.3 Td (yaptigi kati basinci kac Pascal'dir? \(P = F/S\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 291.1 Td ([ ] A\) 240 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 291.1 Td ([ ] B\) 60 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 279.1 Td ([ ] C\) 480 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 279.1 Td ([ ] D\) 120 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 267.1 Td ([ ] E\) 135 Pa) Tj ET
+0.980 0.985 0.996 rg 36.0 153.2 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 153.2 523.0 86.4 re S
+0.118 0.227 0.541 rg 36.0 153.2 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 221.6 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 225.1 Td (SORU 35) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 225.1 Td ([Test 4] Agirligi 650 N ve taban alani 5 m^2 olan bir cismin yatay zemine) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 212.9 Td (yaptigi kati basinci kac Pascal'dir? \(P = F/S\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 198.7 Td ([ ] A\) 260 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 198.7 Td ([ ] B\) 65 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 186.7 Td ([ ] C\) 650 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 186.7 Td ([ ] D\) 145 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 174.7 Td ([ ] E\) 130 Pa) Tj ET
+0.020 0.588 0.412 RG 0.8 w 36 38 m 559 38 l S
+0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 5 / 11) Tj ET
+endstream
+endobj
+15 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 16 0 R >> endobj
+16 0 obj << /Length 5561 >> stream
+0.118 0.227 0.541 rg 36 812 523 3 re f
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 36 820 Td (TYT | Fizik - Hareket ve Kuvvet) Tj ET
+0.020 0.588 0.412 rg BT /F2 8.5 Tf 460 820 Td (TEST 4 - 50 SORU) Tj ET
+1.000 1.000 1.000 rg 36.0 611.6 523.0 182.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 611.6 523.0 182.4 re S
+0.020 0.588 0.412 rg 36.0 611.6 4.0 182.4 re f
+0.937 0.965 1.000 rg 44.0 776.0 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 779.5 Td (SORU 36) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 779.5 Td ([Test 4 \(Sinav Provasi\) * Soru #36 * Soru Cozum Yaklasimi] 'Hareket ve Kuvvet') Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 767.3 Td (sorusu cozerken asagidaki yaklasimlardan hangisi hatayi en aza indirir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 753.1 Td ([ ] A\) Yanlis yapilan sorunun cozumunu incelemeden bir sonraki denemeye) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 741.1 Td (      gecmek.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 729.1 Td ([ ] B\) Sadece ezber cumlelere odaklanip soru tiplerindeki baglam farklarini) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 717.1 Td (      dikkate almamak.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 705.1 Td ([ ] C\) Soru kokunu ve verilenleri netlestirerek su kurali uygulamak: Is-Enerji) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 693.1 Td (      Teoremi: Net kuvvetin yaptigi is = Kinetik enerjideki degisim \(W = F*Deltax =) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 681.1 Td (      DeltaE_k\). Surtunmesiz ortamda mekanik enerji korunur.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 669.1 Td ([ ] D\) Konu butunlugunu bozacak sekilde tek bir detaya takilip sureyi verimsiz) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 657.1 Td (      kullanmak.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 645.1 Td ([ ] E\) Soru kokundeki olumsuz ifadeleri \(degildir / yanlistir\) okumadan ilk) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 633.1 Td (      goze carpan sikki isaretlemek.) Tj ET
+0.980 0.985 0.996 rg 36.0 411.0 523.0 194.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 411.0 523.0 194.6 re S
+0.118 0.227 0.541 rg 36.0 411.0 4.0 194.6 re f
+0.937 0.965 1.000 rg 44.0 587.6 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 591.1 Td (SORU 37) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 591.1 Td ([Test 4 \(Sinav Provasi\) * Soru #37 * Hata Analizi] Denemede 'Hareket ve) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 578.9 Td (Kuvvet' sorusunu yanlis yapan bir ogrencinin oncelikle hangisini kontrol) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 566.7 Td (etmesi gerekir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 552.5 Td ([ ] A\) Sadece ezber cumlelere odaklanip soru tiplerindeki baglam farklarini) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 540.5 Td (      dikkate almamak.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 528.5 Td ([ ] B\) Konu butunlugunu bozacak sekilde tek bir detaya takilip sureyi verimsiz) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 516.5 Td (      kullanmak.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 504.5 Td ([ ] C\) Soru kokundeki olumsuz ifadeleri \(degildir / yanlistir\) okumadan ilk) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 492.5 Td (      goze carpan sikki isaretlemek.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 480.5 Td ([ ] D\) Soru kokunu ve verilenleri netlestirerek su kurali uygulamak: Itme ve) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 468.5 Td (      Momentum: I = F*Deltat = DeltaP = m*Deltav. Dis kuvvet sifirsa toplam momentum) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 456.5 Td (      korunur.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 444.5 Td ([ ] E\) Konu kurallarini goz ardi ederek yalnizca tahmine dayali eleme yapmadan) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 432.5 Td (      isaretlemek.) Tj ET
+1.000 1.000 1.000 rg 36.0 234.6 523.0 170.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 234.6 523.0 170.4 re S
+0.020 0.588 0.412 rg 36.0 234.6 4.0 170.4 re f
+0.937 0.965 1.000 rg 44.0 387.0 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 390.5 Td (SORU 38) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 390.5 Td ([Test 4 \(Sinav Provasi\) * Soru #38 * Bilgi Uygulama] 'Hareket ve Kuvvet') Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 378.3 Td (basligindaki temel kurali gunluk soru pratigine uygularken hangisi gecerlidir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 364.1 Td ([ ] A\) Konu butunlugunu bozacak sekilde tek bir detaya takilip sureyi verimsiz) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 352.1 Td (      kullanmak.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 340.1 Td ([ ] B\) Soru kokundeki olumsuz ifadeleri \(degildir / yanlistir\) okumadan ilk) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 328.1 Td (      goze carpan sikki isaretlemek.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 316.1 Td ([ ] C\) Konu kurallarini goz ardi ederek yalnizca tahmine dayali eleme yapmadan) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 304.1 Td (      isaretlemek.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 292.1 Td ([ ] D\) Verilen bilgileri not etmeden ve birim/kavram kontrolu yapmadan sonuca) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 280.1 Td (      atlamak.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 268.1 Td ([ ] E\) Cembersel Harekette merkezcil ivme a = v^2/r ve merkezcil kuvvet F =) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 256.1 Td (      m*v^2/r merkeze dogrudur.) Tj ET
+0.020 0.588 0.412 RG 0.8 w 36 38 m 559 38 l S
+0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 6 / 11) Tj ET
+endstream
+endobj
+17 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 18 0 R >> endobj
+18 0 obj << /Length 7028 >> stream
+0.118 0.227 0.541 rg 36 812 523 3 re f
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 36 820 Td (TYT | Fizik - Hareket ve Kuvvet) Tj ET
+0.020 0.588 0.412 rg BT /F2 8.5 Tf 460 820 Td (TEST 4 - 50 SORU) Tj ET
+0.980 0.985 0.996 rg 36.0 611.4 523.0 182.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 611.4 523.0 182.6 re S
+0.118 0.227 0.541 rg 36.0 611.4 4.0 182.6 re f
+0.937 0.965 1.000 rg 44.0 776.0 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 779.5 Td (SORU 39) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 779.5 Td ([Test 4 \(Sinav Provasi\) * Soru #39 * Karsilastirma & Secim] Fizik testinde) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 767.3 Td ('Hareket ve Kuvvet' ile ilgili cikarimlardan hangisi bilimsel/akademik acidan) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 755.1 Td (dogrudur?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 740.9 Td ([ ] A\) Sabit hizla giden bir cisimde net kuvvet KESINLIKLE SIFIRDIR \(F_net =) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 728.9 Td (      0\).) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 716.9 Td ([ ] B\) Soru kokundeki olumsuz ifadeleri \(degildir / yanlistir\) okumadan ilk) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 704.9 Td (      goze carpan sikki isaretlemek.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 692.9 Td ([ ] C\) Konu kurallarini goz ardi ederek yalnizca tahmine dayali eleme yapmadan) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 680.9 Td (      isaretlemek.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 668.9 Td ([ ] D\) Verilen bilgileri not etmeden ve birim/kavram kontrolu yapmadan sonuca) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 656.9 Td (      atlamak.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 644.9 Td ([ ] E\) Yanlis yapilan sorunun cozumunu incelemeden bir sonraki denemeye) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 632.9 Td (      gecmek.) Tj ET
+1.000 1.000 1.000 rg 36.0 447.0 523.0 158.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 447.0 523.0 158.4 re S
+0.020 0.588 0.412 rg 36.0 447.0 4.0 158.4 re f
+0.937 0.965 1.000 rg 44.0 587.4 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 590.9 Td (SORU 40) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 590.9 Td ([Test 4 \(Sinav Provasi\) * Soru #40 * Kavram Dogrulama] Fizik - 'Hareket ve) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 578.7 Td (Kuvvet' konusuyla ilgili asagidaki temel yargilardan hangisi dogrudur?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 564.5 Td ([ ] A\) Konu kurallarini goz ardi ederek yalnizca tahmine dayali eleme yapmadan) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 552.5 Td (      isaretlemek.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 540.5 Td ([ ] B\) Newton'un II. Yasasi: F_net = m * a. Ivme daima net kuvvet yonundedir.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 528.5 Td ([ ] C\) Verilen bilgileri not etmeden ve birim/kavram kontrolu yapmadan sonuca) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 516.5 Td (      atlamak.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 504.5 Td ([ ] D\) Yanlis yapilan sorunun cozumunu incelemeden bir sonraki denemeye) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 492.5 Td (      gecmek.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 480.5 Td ([ ] E\) Sadece ezber cumlelere odaklanip soru tiplerindeki baglam farklarini) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 468.5 Td (      dikkate almamak.) Tj ET
+0.980 0.985 0.996 rg 36.0 258.6 523.0 182.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 258.6 523.0 182.4 re S
+0.118 0.227 0.541 rg 36.0 258.6 4.0 182.4 re f
+0.937 0.965 1.000 rg 44.0 423.0 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 426.5 Td (SORU 41) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 426.5 Td ([Test 4 \(Sinav Provasi\) * Soru #41 * Soru Cozum Yaklasimi] 'Hareket ve Kuvvet') Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 414.3 Td (sorusu cozerken asagidaki yaklasimlardan hangisi hatayi en aza indirir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 400.1 Td ([ ] A\) Verilen bilgileri not etmeden ve birim/kavram kontrolu yapmadan sonuca) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 388.1 Td (      atlamak.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 376.1 Td ([ ] B\) Yanlis yapilan sorunun cozumunu incelemeden bir sonraki denemeye) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 364.1 Td (      gecmek.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 352.1 Td ([ ] C\) Soru kokunu ve verilenleri netlestirerek su kurali uygulamak: Is-Enerji) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 340.1 Td (      Teoremi: Net kuvvetin yaptigi is = Kinetik enerjideki degisim \(W = F*Deltax =) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 328.1 Td (      DeltaE_k\). Surtunmesiz ortamda mekanik enerji korunur.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 316.1 Td ([ ] D\) Sadece ezber cumlelere odaklanip soru tiplerindeki baglam farklarini) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 304.1 Td (      dikkate almamak.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 292.1 Td ([ ] E\) Konu butunlugunu bozacak sekilde tek bir detaya takilip sureyi verimsiz) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 280.1 Td (      kullanmak.) Tj ET
+1.000 1.000 1.000 rg 36.0 58.0 523.0 194.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 58.0 523.0 194.6 re S
+0.020 0.588 0.412 rg 36.0 58.0 4.0 194.6 re f
+0.937 0.965 1.000 rg 44.0 234.6 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 238.1 Td (SORU 42) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 238.1 Td ([Test 4 \(Sinav Provasi\) * Soru #42 * Hata Analizi] Denemede 'Hareket ve) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 225.9 Td (Kuvvet' sorusunu yanlis yapan bir ogrencinin oncelikle hangisini kontrol) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 213.7 Td (etmesi gerekir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 199.5 Td ([ ] A\) Yanlis yapilan sorunun cozumunu incelemeden bir sonraki denemeye) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 187.5 Td (      gecmek.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 175.5 Td ([ ] B\) Sadece ezber cumlelere odaklanip soru tiplerindeki baglam farklarini) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 163.5 Td (      dikkate almamak.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 151.5 Td ([ ] C\) Konu butunlugunu bozacak sekilde tek bir detaya takilip sureyi verimsiz) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 139.5 Td (      kullanmak.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 127.5 Td ([ ] D\) Soru kokunu ve verilenleri netlestirerek su kurali uygulamak: Itme ve) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 115.5 Td (      Momentum: I = F*Deltat = DeltaP = m*Deltav. Dis kuvvet sifirsa toplam momentum) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 103.5 Td (      korunur.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 91.5 Td ([ ] E\) Soru kokundeki olumsuz ifadeleri \(degildir / yanlistir\) okumadan ilk) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 79.5 Td (      goze carpan sikki isaretlemek.) Tj ET
+0.020 0.588 0.412 RG 0.8 w 36 38 m 559 38 l S
+0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 7 / 11) Tj ET
+endstream
+endobj
+19 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 20 0 R >> endobj
+20 0 obj << /Length 6881 >> stream
+0.118 0.227 0.541 rg 36 812 523 3 re f
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 36 820 Td (TYT | Fizik - Hareket ve Kuvvet) Tj ET
+0.020 0.588 0.412 rg BT /F2 8.5 Tf 460 820 Td (TEST 4 - 50 SORU) Tj ET
+0.980 0.985 0.996 rg 36.0 623.6 523.0 170.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 623.6 523.0 170.4 re S
+0.118 0.227 0.541 rg 36.0 623.6 4.0 170.4 re f
+0.937 0.965 1.000 rg 44.0 776.0 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 779.5 Td (SORU 43) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 779.5 Td ([Test 4 \(Sinav Provasi\) * Soru #43 * Bilgi Uygulama] 'Hareket ve Kuvvet') Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 767.3 Td (basligindaki temel kurali gunluk soru pratigine uygularken hangisi gecerlidir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 753.1 Td ([ ] A\) Sadece ezber cumlelere odaklanip soru tiplerindeki baglam farklarini) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 741.1 Td (      dikkate almamak.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 729.1 Td ([ ] B\) Konu butunlugunu bozacak sekilde tek bir detaya takilip sureyi verimsiz) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 717.1 Td (      kullanmak.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 705.1 Td ([ ] C\) Soru kokundeki olumsuz ifadeleri \(degildir / yanlistir\) okumadan ilk) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 693.1 Td (      goze carpan sikki isaretlemek.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 681.1 Td ([ ] D\) Konu kurallarini goz ardi ederek yalnizca tahmine dayali eleme yapmadan) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 669.1 Td (      isaretlemek.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 657.1 Td ([ ] E\) Cembersel Harekette merkezcil ivme a = v^2/r ve merkezcil kuvvet F =) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 645.1 Td (      m*v^2/r merkeze dogrudur.) Tj ET
+1.000 1.000 1.000 rg 36.0 435.0 523.0 182.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 435.0 523.0 182.6 re S
+0.020 0.588 0.412 rg 36.0 435.0 4.0 182.6 re f
+0.937 0.965 1.000 rg 44.0 599.6 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 603.1 Td (SORU 44) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 603.1 Td ([Test 4 \(Sinav Provasi\) * Soru #44 * Karsilastirma & Secim] Fizik testinde) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 590.9 Td ('Hareket ve Kuvvet' ile ilgili cikarimlardan hangisi bilimsel/akademik acidan) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 578.7 Td (dogrudur?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 564.5 Td ([ ] A\) Sabit hizla giden bir cisimde net kuvvet KESINLIKLE SIFIRDIR \(F_net =) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 552.5 Td (      0\).) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 540.5 Td ([ ] B\) Konu butunlugunu bozacak sekilde tek bir detaya takilip sureyi verimsiz) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 528.5 Td (      kullanmak.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 516.5 Td ([ ] C\) Soru kokundeki olumsuz ifadeleri \(degildir / yanlistir\) okumadan ilk) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 504.5 Td (      goze carpan sikki isaretlemek.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 492.5 Td ([ ] D\) Konu kurallarini goz ardi ederek yalnizca tahmine dayali eleme yapmadan) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 480.5 Td (      isaretlemek.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 468.5 Td ([ ] E\) Verilen bilgileri not etmeden ve birim/kavram kontrolu yapmadan sonuca) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 456.5 Td (      atlamak.) Tj ET
+0.980 0.985 0.996 rg 36.0 270.6 523.0 158.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 270.6 523.0 158.4 re S
+0.118 0.227 0.541 rg 36.0 270.6 4.0 158.4 re f
+0.937 0.965 1.000 rg 44.0 411.0 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 414.5 Td (SORU 45) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 414.5 Td ([Test 4 \(Sinav Provasi\) * Soru #45 * Kavram Dogrulama] Fizik - 'Hareket ve) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 402.3 Td (Kuvvet' konusuyla ilgili asagidaki temel yargilardan hangisi dogrudur?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 388.1 Td ([ ] A\) Soru kokundeki olumsuz ifadeleri \(degildir / yanlistir\) okumadan ilk) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 376.1 Td (      goze carpan sikki isaretlemek.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 364.1 Td ([ ] B\) Newton'un II. Yasasi: F_net = m * a. Ivme daima net kuvvet yonundedir.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 352.1 Td ([ ] C\) Konu kurallarini goz ardi ederek yalnizca tahmine dayali eleme yapmadan) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 340.1 Td (      isaretlemek.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 328.1 Td ([ ] D\) Verilen bilgileri not etmeden ve birim/kavram kontrolu yapmadan sonuca) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 316.1 Td (      atlamak.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 304.1 Td ([ ] E\) Yanlis yapilan sorunun cozumunu incelemeden bir sonraki denemeye) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 292.1 Td (      gecmek.) Tj ET
+1.000 1.000 1.000 rg 36.0 82.2 523.0 182.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 82.2 523.0 182.4 re S
+0.020 0.588 0.412 rg 36.0 82.2 4.0 182.4 re f
+0.937 0.965 1.000 rg 44.0 246.6 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 250.1 Td (SORU 46) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 250.1 Td ([Test 4 \(Sinav Provasi\) * Soru #46 * Soru Cozum Yaklasimi] 'Hareket ve Kuvvet') Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 237.9 Td (sorusu cozerken asagidaki yaklasimlardan hangisi hatayi en aza indirir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 223.7 Td ([ ] A\) Konu kurallarini goz ardi ederek yalnizca tahmine dayali eleme yapmadan) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 211.7 Td (      isaretlemek.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 199.7 Td ([ ] B\) Verilen bilgileri not etmeden ve birim/kavram kontrolu yapmadan sonuca) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 187.7 Td (      atlamak.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 175.7 Td ([ ] C\) Soru kokunu ve verilenleri netlestirerek su kurali uygulamak: Is-Enerji) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 163.7 Td (      Teoremi: Net kuvvetin yaptigi is = Kinetik enerjideki degisim \(W = F*Deltax =) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 151.7 Td (      DeltaE_k\). Surtunmesiz ortamda mekanik enerji korunur.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 139.7 Td ([ ] D\) Yanlis yapilan sorunun cozumunu incelemeden bir sonraki denemeye) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 127.7 Td (      gecmek.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 115.7 Td ([ ] E\) Sadece ezber cumlelere odaklanip soru tiplerindeki baglam farklarini) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 103.7 Td (      dikkate almamak.) Tj ET
+0.020 0.588 0.412 RG 0.8 w 36 38 m 559 38 l S
+0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 8 / 11) Tj ET
+endstream
+endobj
+21 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 22 0 R >> endobj
+22 0 obj << /Length 6900 >> stream
+0.118 0.227 0.541 rg 36 812 523 3 re f
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 36 820 Td (TYT | Fizik - Hareket ve Kuvvet) Tj ET
+0.020 0.588 0.412 rg BT /F2 8.5 Tf 460 820 Td (TEST 4 - 50 SORU) Tj ET
+0.980 0.985 0.996 rg 36.0 599.4 523.0 194.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 599.4 523.0 194.6 re S
+0.118 0.227 0.541 rg 36.0 599.4 4.0 194.6 re f
+0.937 0.965 1.000 rg 44.0 776.0 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 779.5 Td (SORU 47) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 779.5 Td ([Test 4 \(Sinav Provasi\) * Soru #47 * Hata Analizi] Denemede 'Hareket ve) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 767.3 Td (Kuvvet' sorusunu yanlis yapan bir ogrencinin oncelikle hangisini kontrol) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 755.1 Td (etmesi gerekir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 740.9 Td ([ ] A\) Verilen bilgileri not etmeden ve birim/kavram kontrolu yapmadan sonuca) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 728.9 Td (      atlamak.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 716.9 Td ([ ] B\) Yanlis yapilan sorunun cozumunu incelemeden bir sonraki denemeye) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 704.9 Td (      gecmek.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 692.9 Td ([ ] C\) Sadece ezber cumlelere odaklanip soru tiplerindeki baglam farklarini) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 680.9 Td (      dikkate almamak.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 668.9 Td ([ ] D\) Soru kokunu ve verilenleri netlestirerek su kurali uygulamak: Itme ve) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 656.9 Td (      Momentum: I = F*Deltat = DeltaP = m*Deltav. Dis kuvvet sifirsa toplam momentum) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 644.9 Td (      korunur.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 632.9 Td ([ ] E\) Konu butunlugunu bozacak sekilde tek bir detaya takilip sureyi verimsiz) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 620.9 Td (      kullanmak.) Tj ET
+1.000 1.000 1.000 rg 36.0 423.0 523.0 170.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 423.0 523.0 170.4 re S
+0.020 0.588 0.412 rg 36.0 423.0 4.0 170.4 re f
+0.937 0.965 1.000 rg 44.0 575.4 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 578.9 Td (SORU 48) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 578.9 Td ([Test 4 \(Sinav Provasi\) * Soru #48 * Bilgi Uygulama] 'Hareket ve Kuvvet') Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 566.7 Td (basligindaki temel kurali gunluk soru pratigine uygularken hangisi gecerlidir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 552.5 Td ([ ] A\) Yanlis yapilan sorunun cozumunu incelemeden bir sonraki denemeye) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 540.5 Td (      gecmek.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 528.5 Td ([ ] B\) Sadece ezber cumlelere odaklanip soru tiplerindeki baglam farklarini) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 516.5 Td (      dikkate almamak.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 504.5 Td ([ ] C\) Konu butunlugunu bozacak sekilde tek bir detaya takilip sureyi verimsiz) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 492.5 Td (      kullanmak.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 480.5 Td ([ ] D\) Soru kokundeki olumsuz ifadeleri \(degildir / yanlistir\) okumadan ilk) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 468.5 Td (      goze carpan sikki isaretlemek.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 456.5 Td ([ ] E\) Cembersel Harekette merkezcil ivme a = v^2/r ve merkezcil kuvvet F =) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 444.5 Td (      m*v^2/r merkeze dogrudur.) Tj ET
+0.980 0.985 0.996 rg 36.0 234.4 523.0 182.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 234.4 523.0 182.6 re S
+0.118 0.227 0.541 rg 36.0 234.4 4.0 182.6 re f
+0.937 0.965 1.000 rg 44.0 399.0 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 402.5 Td (SORU 49) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 402.5 Td ([Test 4 \(Sinav Provasi\) * Soru #49 * Karsilastirma & Secim] Fizik testinde) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 390.3 Td ('Hareket ve Kuvvet' ile ilgili cikarimlardan hangisi bilimsel/akademik acidan) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 378.1 Td (dogrudur?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 363.9 Td ([ ] A\) Sabit hizla giden bir cisimde net kuvvet KESINLIKLE SIFIRDIR \(F_net =) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 351.9 Td (      0\).) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 339.9 Td ([ ] B\) Sadece ezber cumlelere odaklanip soru tiplerindeki baglam farklarini) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 327.9 Td (      dikkate almamak.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 315.9 Td ([ ] C\) Konu butunlugunu bozacak sekilde tek bir detaya takilip sureyi verimsiz) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 303.9 Td (      kullanmak.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 291.9 Td ([ ] D\) Soru kokundeki olumsuz ifadeleri \(degildir / yanlistir\) okumadan ilk) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 279.9 Td (      goze carpan sikki isaretlemek.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 267.9 Td ([ ] E\) Konu kurallarini goz ardi ederek yalnizca tahmine dayali eleme yapmadan) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 255.9 Td (      isaretlemek.) Tj ET
+1.000 1.000 1.000 rg 36.0 70.0 523.0 158.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 70.0 523.0 158.4 re S
+0.020 0.588 0.412 rg 36.0 70.0 4.0 158.4 re f
+0.937 0.965 1.000 rg 44.0 210.4 42.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 8 Tf 48 213.9 Td (SORU 50) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 213.9 Td ([Test 4 \(Sinav Provasi\) * Soru #50 * Kavram Dogrulama] Fizik - 'Hareket ve) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 201.7 Td (Kuvvet' konusuyla ilgili asagidaki temel yargilardan hangisi dogrudur?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 187.5 Td ([ ] A\) Konu butunlugunu bozacak sekilde tek bir detaya takilip sureyi verimsiz) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 175.5 Td (      kullanmak.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 163.5 Td ([ ] B\) Newton'un II. Yasasi: F_net = m * a. Ivme daima net kuvvet yonundedir.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 151.5 Td ([ ] C\) Soru kokundeki olumsuz ifadeleri \(degildir / yanlistir\) okumadan ilk) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 139.5 Td (      goze carpan sikki isaretlemek.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 127.5 Td ([ ] D\) Konu kurallarini goz ardi ederek yalnizca tahmine dayali eleme yapmadan) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 115.5 Td (      isaretlemek.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 103.5 Td ([ ] E\) Verilen bilgileri not etmeden ve birim/kavram kontrolu yapmadan sonuca) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 91.5 Td (      atlamak.) Tj ET
+0.020 0.588 0.412 RG 0.8 w 36 38 m 559 38 l S
+0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 9 / 11) Tj ET
+endstream
+endobj
+23 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 24 0 R >> endobj
+24 0 obj << /Length 7948 >> stream
+0.118 0.227 0.541 rg 36 812 523 3 re f
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 36 820 Td (TYT | Fizik - Hareket ve Kuvvet) Tj ET
+0.020 0.588 0.412 rg BT /F2 8.5 Tf 460 820 Td (TEST 4 - 50 SORU) Tj ET
+0.118 0.227 0.541 rg 36.0 766.0 523.0 28.0 re f
+1 1 1 rg BT /F2 11 Tf 48 776.0 Td (CEVAP ANAHTARI & KISA COZUM REHBERI - TEST 4) Tj ET
+0.937 0.965 1.000 rg 36.0 607.0 523.0 151.0 re f
+0.780 0.820 0.990 RG 0.75 w 36.0 607.0 523.0 151.0 re S
+0.020 0.588 0.412 rg 36.0 607.0 4.0 151.0 re f
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 50.0 744.0 Td (S1: A) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 152.0 744.0 Td (S11: A) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 254.0 744.0 Td (S21: A) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 356.0 744.0 Td (S31: A) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 458.0 744.0 Td (S41: C) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 50.0 730.5 Td (S2: B) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 152.0 730.5 Td (S12: B) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 254.0 730.5 Td (S22: B) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 356.0 730.5 Td (S32: B) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 458.0 730.5 Td (S42: D) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 50.0 717.0 Td (S3: C) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 152.0 717.0 Td (S13: C) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 254.0 717.0 Td (S23: C) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 356.0 717.0 Td (S33: C) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 458.0 717.0 Td (S43: E) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 50.0 703.5 Td (S4: D) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 152.0 703.5 Td (S14: D) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 254.0 703.5 Td (S24: D) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 356.0 703.5 Td (S34: D) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 458.0 703.5 Td (S44: A) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 50.0 690.0 Td (S5: E) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 152.0 690.0 Td (S15: E) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 254.0 690.0 Td (S25: E) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 356.0 690.0 Td (S35: E) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 458.0 690.0 Td (S45: B) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 50.0 676.5 Td (S6: A) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 152.0 676.5 Td (S16: A) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 254.0 676.5 Td (S26: A) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 356.0 676.5 Td (S36: C) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 458.0 676.5 Td (S46: C) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 50.0 663.0 Td (S7: B) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 152.0 663.0 Td (S17: B) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 254.0 663.0 Td (S27: B) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 356.0 663.0 Td (S37: D) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 458.0 663.0 Td (S47: D) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 50.0 649.5 Td (S8: C) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 152.0 649.5 Td (S18: C) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 254.0 649.5 Td (S28: C) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 356.0 649.5 Td (S38: E) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 458.0 649.5 Td (S48: E) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 50.0 636.0 Td (S9: D) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 152.0 636.0 Td (S19: D) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 254.0 636.0 Td (S29: D) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 356.0 636.0 Td (S39: A) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 458.0 636.0 Td (S49: A) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 50.0 622.5 Td (S10: E) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 152.0 622.5 Td (S20: E) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 254.0 622.5 Td (S30: E) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 356.0 622.5 Td (S40: B) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 458.0 622.5 Td (S50: B) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 595.0 Td (S1 [A]: Kati basinci P = 140 / 1 = 140 Pa bulunur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 581.0 Td (S2 [B]: Kati basinci P = 160 / 2 = 80 Pa bulunur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 567.0 Td (S3 [C]: Kati basinci P = 270 / 3 = 90 Pa bulunur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 553.0 Td (S4 [D]: Kati basinci P = 400 / 4 = 100 Pa bulunur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 539.0 Td (S5 [E]: Kati basinci P = 550 / 5 = 110 Pa bulunur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 525.0 Td (S6 [A]: Kati basinci P = 120 / 1 = 120 Pa bulunur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 511.0 Td (S7 [B]: Kati basinci P = 260 / 2 = 130 Pa bulunur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 497.0 Td (S8 [C]: Kati basinci P = 420 / 3 = 140 Pa bulunur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 483.0 Td (S9 [D]: Kati basinci P = 320 / 4 = 80 Pa bulunur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 469.0 Td (S10 [E]: Kati basinci P = 450 / 5 = 90 Pa bulunur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 455.0 Td (S11 [A]: Kati basinci P = 100 / 1 = 100 Pa bulunur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 441.0 Td (S12 [B]: Kati basinci P = 220 / 2 = 110 Pa bulunur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 427.0 Td (S13 [C]: Kati basinci P = 360 / 3 = 120 Pa bulunur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 413.0 Td (S14 [D]: Kati basinci P = 520 / 4 = 130 Pa bulunur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 399.0 Td (S15 [E]: Kati basinci P = 700 / 5 = 140 Pa bulunur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 385.0 Td (S16 [A]: Kati basinci P = 80 / 1 = 80 Pa bulunur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 371.0 Td (S17 [B]: Kati basinci P = 180 / 2 = 90 Pa bulunur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 357.0 Td (S18 [C]: Kati basinci P = 300 / 3 = 100 Pa bulunur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 343.0 Td (S19 [D]: Kati basinci P = 440 / 4 = 110 Pa bulunur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 329.0 Td (S20 [E]: Kati basinci P = 600 / 5 = 120 Pa bulunur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 315.0 Td (S21 [A]: Kati basinci P = 130 / 1 = 130 Pa bulunur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 301.0 Td (S22 [B]: Kati basinci P = 280 / 2 = 140 Pa bulunur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 287.0 Td (S23 [C]: Kati basinci P = 240 / 3 = 80 Pa bulunur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 273.0 Td (S24 [D]: Kati basinci P = 360 / 4 = 90 Pa bulunur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 259.0 Td (S25 [E]: Kati basinci P = 500 / 5 = 100 Pa bulunur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 245.0 Td (S26 [A]: Kati basinci P = 110 / 1 = 110 Pa bulunur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 231.0 Td (S27 [B]: Kati basinci P = 240 / 2 = 120 Pa bulunur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 217.0 Td (S28 [C]: Kati basinci P = 390 / 3 = 130 Pa bulunur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 203.0 Td (S29 [D]: Kati basinci P = 560 / 4 = 140 Pa bulunur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 189.0 Td (S30 [E]: Kati basinci P = 400 / 5 = 80 Pa bulunur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 175.0 Td (S31 [A]: Kati basinci P = 90 / 1 = 90 Pa bulunur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 161.0 Td (S32 [B]: Kati basinci P = 200 / 2 = 100 Pa bulunur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 147.0 Td (S33 [C]: Kati basinci P = 330 / 3 = 110 Pa bulunur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 133.0 Td (S34 [D]: Kati basinci P = 480 / 4 = 120 Pa bulunur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 119.0 Td (S35 [E]: Kati basinci P = 650 / 5 = 130 Pa bulunur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 105.0 Td (S36 [C]: Adim adim kontrol ve kural dogrulamasi dikkatsizlik hatalarini onler.) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 93.5 Td (\(Is-Enerji Teoremi: Net kuvvetin yaptigi is = Kinetik enerjideki degisim \(W = F*Deltax) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 82.0 Td (= DeltaE_k\). Surtunmesiz ortamda\)) Tj ET
+0.020 0.588 0.412 RG 0.8 w 36 38 m 559 38 l S
+0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 10 / 11) Tj ET
+endstream
+endobj
+25 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 26 0 R >> endobj
+26 0 obj << /Length 4539 >> stream
+0.118 0.227 0.541 rg 36 812 523 3 re f
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 36 820 Td (TYT | Fizik - Hareket ve Kuvvet) Tj ET
+0.020 0.588 0.412 rg BT /F2 8.5 Tf 460 820 Td (TEST 4 - 50 SORU) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 794.0 Td (S37 [D]: Yanlisin bilgi eksikliginden mi islem/okuma hatasindan mi kaynaklandigi) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 782.5 Td (ayristirilmalidir. \(Itme ve Momentum: I = F*Deltat = DeltaP = m*Deltav. Dis kuvvet) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 771.0 Td (sifirsa toplam momentum korunur.\)) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 757.0 Td (S38 [E]: Verilenler netlestirildikten sonra konu kurali uygulanmalidir. \(Cembersel) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 745.5 Td (Harekette merkezcil ivme a = v^2/r ve merkezcil kuvvet F = m*v^2/r merkeze dogrudur.\)) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 731.5 Td (S39 [A]: Konu ozetindeki temel yargi dogru cikarimi verir. \(Sabit hizla giden bir) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 720.0 Td (cisimde net kuvvet KESINLIKLE SIFIRDIR \(F_net = 0\).\)) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 706.0 Td (S40 [B]: Konunun temel ilkesi dogrudan dogru sikta ifade edilmistir. \(Newton'un II.) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 694.5 Td (Yasasi: F_net = m * a. Ivme daima net kuvvet yonundedir.\)) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 680.5 Td (S41 [C]: Adim adim kontrol ve kural dogrulamasi dikkatsizlik hatalarini onler.) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 669.0 Td (\(Is-Enerji Teoremi: Net kuvvetin yaptigi is = Kinetik enerjideki degisim \(W = F*Deltax) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 657.5 Td (= DeltaE_k\). Surtunmesiz ortamda\)) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 643.5 Td (S42 [D]: Yanlisin bilgi eksikliginden mi islem/okuma hatasindan mi kaynaklandigi) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 632.0 Td (ayristirilmalidir. \(Itme ve Momentum: I = F*Deltat = DeltaP = m*Deltav. Dis kuvvet) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 620.5 Td (sifirsa toplam momentum korunur.\)) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 606.5 Td (S43 [E]: Verilenler netlestirildikten sonra konu kurali uygulanmalidir. \(Cembersel) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 595.0 Td (Harekette merkezcil ivme a = v^2/r ve merkezcil kuvvet F = m*v^2/r merkeze dogrudur.\)) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 581.0 Td (S44 [A]: Konu ozetindeki temel yargi dogru cikarimi verir. \(Sabit hizla giden bir) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 569.5 Td (cisimde net kuvvet KESINLIKLE SIFIRDIR \(F_net = 0\).\)) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 555.5 Td (S45 [B]: Konunun temel ilkesi dogrudan dogru sikta ifade edilmistir. \(Newton'un II.) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 544.0 Td (Yasasi: F_net = m * a. Ivme daima net kuvvet yonundedir.\)) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 530.0 Td (S46 [C]: Adim adim kontrol ve kural dogrulamasi dikkatsizlik hatalarini onler.) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 518.5 Td (\(Is-Enerji Teoremi: Net kuvvetin yaptigi is = Kinetik enerjideki degisim \(W = F*Deltax) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 507.0 Td (= DeltaE_k\). Surtunmesiz ortamda\)) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 493.0 Td (S47 [D]: Yanlisin bilgi eksikliginden mi islem/okuma hatasindan mi kaynaklandigi) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 481.5 Td (ayristirilmalidir. \(Itme ve Momentum: I = F*Deltat = DeltaP = m*Deltav. Dis kuvvet) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 470.0 Td (sifirsa toplam momentum korunur.\)) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 456.0 Td (S48 [E]: Verilenler netlestirildikten sonra konu kurali uygulanmalidir. \(Cembersel) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 444.5 Td (Harekette merkezcil ivme a = v^2/r ve merkezcil kuvvet F = m*v^2/r merkeze dogrudur.\)) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 430.5 Td (S49 [A]: Konu ozetindeki temel yargi dogru cikarimi verir. \(Sabit hizla giden bir) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 419.0 Td (cisimde net kuvvet KESINLIKLE SIFIRDIR \(F_net = 0\).\)) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 405.0 Td (S50 [B]: Konunun temel ilkesi dogrudan dogru sikta ifade edilmistir. \(Newton'un II.) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 393.5 Td (Yasasi: F_net = m * a. Ivme daima net kuvvet yonundedir.\)) Tj ET
+0.020 0.588 0.412 RG 0.8 w 36 38 m 559 38 l S
+0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 11 / 11) Tj ET
+endstream
+endobj
+xref
+0 27
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000184 00000 n 
+0000000254 00000 n 
+0000000329 00000 n 
+0000000465 00000 n 
+0000006574 00000 n 
+0000006710 00000 n 
+0000013984 00000 n 
+0000014121 00000 n 
+0000021368 00000 n 
+0000021506 00000 n 
+0000028786 00000 n 
+0000028924 00000 n 
+0000035337 00000 n 
+0000035475 00000 n 
+0000041089 00000 n 
+0000041227 00000 n 
+0000048308 00000 n 
+0000048446 00000 n 
+0000055380 00000 n 
+0000055518 00000 n 
+0000062471 00000 n 
+0000062609 00000 n 
+0000070610 00000 n 
+0000070748 00000 n 
+trailer << /Size 27 /Root 1 0 R >>
+startxref
+75340
+%%EOF
