@@ -1,4 +1,5 @@
-from flask import Blueprint, render_template, request
+from flask import Blueprint, render_template, request, redirect, url_for, flash
+from rehber_yonetimi import aktif_ogrenci_id_coz
 
 nitelikli_lise_bp = Blueprint("nitelikli_lise_bp", __name__)
 
@@ -1703,6 +1704,261 @@ ISTANBUL_NITELIKLI_LISELER_100 = [
         "kulup_proje": "Kültür, edebiyat, doğa ve akademik kulüpler.",
         "kimler_icin_uygun": "Eşit ağırlık ve düzenli okul-etüt temposu isteyen öğrenciler.",
     },
+    {
+        "id": 101,
+        "slug": "teknopark-istanbul-mesleki-ve-teknik-anadolu-lisesi",
+        "ad": "Teknopark İstanbul Mesleki ve Teknik Anadolu Lisesi",
+        "il": "İstanbul",
+        "ilce": "Pendik",
+        "tur": "Nitelikli MTAL",
+        "alan_turu": "Sayısal / Siber Güvenlik & Bilişim",
+        "ortalama_puan": 462.4,
+        "yerlesim_dilimi": 2.40,
+        "ogrenci_sayisi": 360,
+        "agirlikli_brans": "Siber Güvenlik, Bilişim Teknolojileri, Matematik & İngilizce",
+        "hazirlik_dili": "İngilizce Hazırlık",
+        "gun_akisi": "İngilizce hazırlık, savunma/teknopark laboratuvar uygulamaları, yazılım geliştirme ve siber güvenlik CTF atölyeleri.",
+        "kulup_proje": "Siber güvenlik takımları, Teknofest projeleri, Teknopark Ar-Ge staj ve mentorluk programları.",
+        "kimler_icin_uygun": "LGS ile siber güvenlik, yazılım ve teknoloji ekosisteminde erken uzmanlaşmak isteyen sayısal öğrenciler.",
+    },
+    {
+        "id": 102,
+        "slug": "itu-mesleki-ve-teknik-anadolu-lisesi",
+        "ad": "İTÜ Mesleki ve Teknik Anadolu Lisesi",
+        "il": "İstanbul",
+        "ilce": "Beşiktaş",
+        "tur": "Nitelikli MTAL",
+        "alan_turu": "Sayısal / Bilişim, Elektrik-Elektronik & Denizcilik",
+        "ortalama_puan": 454.8,
+        "yerlesim_dilimi": 3.15,
+        "ogrenci_sayisi": 420,
+        "agirlikli_brans": "Bilişim Teknolojileri, Elektrik-Elektronik, Matematik & Fizik",
+        "hazirlik_dili": "İngilizce Hazırlık",
+        "gun_akisi": "İTÜ akademik desteğiyle mühendislik temelli meslek dersleri, laboratuvar uygulamaları ve proje etütleri.",
+        "kulup_proje": "İTÜ kulüpleriyle ortak robotik, yapay zekâ, insansız araçlar ve denizcilik/elektronik projeleri.",
+        "kimler_icin_uygun": "Üniversite-sanayi iş birliği içinde mühendislik ve M.T.O.K. hedefleyen LGS adayları.",
+    },
+    {
+        "id": 103,
+        "slug": "demiroren-medya-ve-teknoloji-mtal",
+        "ad": "Demirören Medya ve Teknoloji Mesleki ve Teknik Anadolu Lisesi",
+        "il": "İstanbul",
+        "ilce": "Bağcılar",
+        "tur": "Nitelikli MTAL",
+        "alan_turu": "Sözel & Dijital Medya / Gazetecilik & Radyo-TV",
+        "ortalama_puan": 438.5,
+        "yerlesim_dilimi": 5.10,
+        "ogrenci_sayisi": 320,
+        "agirlikli_brans": "Gazetecilik, Radyo-Televizyon, Dijital Medya, Türkçe & İngilizce",
+        "hazirlik_dili": "İngilizce Hazırlık",
+        "gun_akisi": "Stüdyo ve reji uygulamaları, dijital yayıncılık atölyeleri ve yoğun dil/iletişim dersleri.",
+        "kulup_proje": "Canlı yayın simülasyonları, haber prodüksiyonu, podcast ve dijital medya yarışma ekipleri.",
+        "kimler_icin_uygun": "Medya, iletişim, içerik üretimi ve yayıncılık teknolojilerine ilgi duyan LGS öğrencileri.",
+    },
+    {
+        "id": 104,
+        "slug": "borsa-istanbul-basaksehir-mtal",
+        "ad": "Borsa İstanbul Başakşehir Mesleki ve Teknik Anadolu Lisesi",
+        "il": "İstanbul",
+        "ilce": "Başakşehir",
+        "tur": "Nitelikli MTAL",
+        "alan_turu": "Sayısal / Bilişim, Biyomedikal & Elektrik-Elektronik",
+        "ortalama_puan": 424.0,
+        "yerlesim_dilimi": 7.20,
+        "ogrenci_sayisi": 640,
+        "agirlikli_brans": "Biyomedikal Cihaz Teknolojileri, Bilişim, Elektrik-Elektronik & Matematik",
+        "hazirlik_dili": "İngilizce Odaklı",
+        "gun_akisi": "Atölye ve laboratuvar blokları, proje tabanlı teknik eğitim ve YKS/M.T.O.K. etütleri.",
+        "kulup_proje": "Biyomedikal cihaz Ar-Ge, Teknofest robotik, yenilenebilir enerji ve yazılım kulüpleri.",
+        "kimler_icin_uygun": "Fizik-Biyoloji (Biyomedikal) veya Bilişim alanında uygulamalı mesleki eğitim almak isteyen öğrenciler.",
+    },
+    {
+        "id": 105,
+        "slug": "haydarpasa-mesleki-ve-teknik-anadolu-lisesi",
+        "ad": "Haydarpaşa Mesleki ve Teknik Anadolu Lisesi",
+        "il": "İstanbul",
+        "ilce": "Üsküdar",
+        "tur": "Nitelikli MTAL",
+        "alan_turu": "Sayısal / Bilişim, Raylı Sistemler & Endüstriyel Otomasyon",
+        "ortalama_puan": 416.2,
+        "yerlesim_dilimi": 8.60,
+        "ogrenci_sayisi": 780,
+        "agirlikli_brans": "Bilişim Teknolojileri, Endüstriyel Otomasyon, Elektrik-Elektronik & Raylı Sistemler",
+        "hazirlik_dili": "İngilizce Odaklı",
+        "gun_akisi": "Köklü atölye uygulamaları, PLC/otomasyon laboratuvarları ve sektör staj hazırlıkları.",
+        "kulup_proje": "Otomasyon, elektrikli araçlar, yazılım ve uluslararası Erasmus+ mesleki değişim projeleri.",
+        "kimler_icin_uygun": "Uygulamalı mühendislik teknolojileri ve güçlü Anadolu yakası teknik okul kültürü isteyen öğrenciler.",
+    },
+    {
+        "id": 106,
+        "slug": "macka-akif-tuncel-mtal",
+        "ad": "Maçka Akif Tuncel Mesleki ve Teknik Anadolu Lisesi",
+        "il": "İstanbul",
+        "ilce": "Şişli",
+        "tur": "Nitelikli MTAL",
+        "alan_turu": "Sayısal / Bilişim, Elektrik-Elektronik & Kimya Teknolojisi",
+        "ortalama_puan": 412.5,
+        "yerlesim_dilimi": 9.40,
+        "ogrenci_sayisi": 690,
+        "agirlikli_brans": "Bilişim Teknolojileri, Kimya Teknolojisi, Elektrik-Elektronik & Makine",
+        "hazirlik_dili": "İngilizce Odaklı",
+        "gun_akisi": "Laboratuvar/atölye uygulamaları, teknik çizim ve YKS sayısal destek oturumları.",
+        "kulup_proje": "Kimya Ar-Ge, yenilenebilir enerji, siber güvenlik ve robotik kulüpleri.",
+        "kimler_icin_uygun": "Merkezi konumda teknik branşlarda uzmanlaşmak ve M.T.O.K. avantajından yararlanmak isteyen öğrenciler.",
+    },
+    {
+        "id": 107,
+        "slug": "sisli-mesleki-ve-teknik-anadolu-lisesi",
+        "ad": "Şişli Mesleki ve Teknik Anadolu Lisesi",
+        "il": "İstanbul",
+        "ilce": "Şişli",
+        "tur": "Nitelikli MTAL",
+        "alan_turu": "Sayısal / Bilişim, Biyomedikal & Mekatronik",
+        "ortalama_puan": 408.0,
+        "yerlesim_dilimi": 10.50,
+        "ogrenci_sayisi": 740,
+        "agirlikli_brans": "Biyomedikal Cihaz, Bilişim, Elektrik-Elektronik & Endüstriyel Otomasyon",
+        "hazirlik_dili": "İngilizce Odaklı",
+        "gun_akisi": "Proje okulu atölyeleri, teknik tasarım uygulamaları ve alan bazlı etüt saatleri.",
+        "kulup_proje": "TÜBİTAK mesleki projeleri, biyomedikal cihaz bakım/tasarım ve otomasyon takımları.",
+        "kimler_icin_uygun": "Biyomedikal, otomasyon veya bilişim alanlarında uygulamalı lise eğitimi hedefleyen öğrenciler.",
+    },
+    {
+        "id": 108,
+        "slug": "ito-sehit-ahmet-aslanhan-mtal",
+        "ad": "Pendik İTO Şehit Ahmet Aslanhan Mesleki ve Teknik Anadolu Lisesi",
+        "il": "İstanbul",
+        "ilce": "Pendik",
+        "tur": "Nitelikli MTAL",
+        "alan_turu": "Sayısal / Uçak Bakım, Havacılık & Bilişim",
+        "ortalama_puan": 419.5,
+        "yerlesim_dilimi": 8.05,
+        "ogrenci_sayisi": 560,
+        "agirlikli_brans": "Uçak Bakım Teknolojileri, Havacılık Elektroniği, Bilişim & Matematik",
+        "hazirlik_dili": "İngilizce Odaklı",
+        "gun_akisi": "Sabiha Gökçen havacılık ekosistemiyle uyumlu teknik atölye ve hangar uygulamaları.",
+        "kulup_proje": "İHA/drone tasarım, havacılık teknolojileri ve Teknofest yarışma ekipleri.",
+        "kimler_icin_uygun": "Havacılık, uçak bakım ve elektronik alanlarında sınavla nitelikli eğitim almak isteyen öğrenciler.",
+    },
+    {
+        "id": 109,
+        "slug": "sabiha-gokcen-mtal",
+        "ad": "Sabiha Gökçen Mesleki ve Teknik Anadolu Lisesi",
+        "il": "İstanbul",
+        "ilce": "Pendik",
+        "tur": "Nitelikli MTAL",
+        "alan_turu": "Sayısal / Uçak Bakım & Lojistik",
+        "ortalama_puan": 405.6,
+        "yerlesim_dilimi": 11.10,
+        "ogrenci_sayisi": 580,
+        "agirlikli_brans": "Uçak Bakım, Bilişim Teknolojileri, Fizik & İngilizce",
+        "hazirlik_dili": "İngilizce Odaklı",
+        "gun_akisi": "Havacılık bakım prosedürleri, teknik İngilizce ve uygulamalı laboratuvar dersleri.",
+        "kulup_proje": "Model uçak, İHA ve havacılık kariyer günleri.",
+        "kimler_icin_uygun": "Havacılık sektöründe erken teknik yeterlilik kazanmak isteyen öğrenciler.",
+    },
+    {
+        "id": 110,
+        "slug": "kartal-sehit-ogretmen-huseyin-agirman-mtal",
+        "ad": "Kartal Şehit Öğretmen Hüseyin Ağırman Mesleki ve Teknik Anadolu Lisesi",
+        "il": "İstanbul",
+        "ilce": "Kartal",
+        "tur": "Nitelikli MTAL",
+        "alan_turu": "Sayısal / Bilişim, Elektrik-Elektronik & Makine",
+        "ortalama_puan": 398.4,
+        "yerlesim_dilimi": 13.40,
+        "ogrenci_sayisi": 620,
+        "agirlikli_brans": "Bilişim Teknolojileri, Elektrik-Elektronik, Makine Tasarımı",
+        "hazirlik_dili": "İngilizce Odaklı",
+        "gun_akisi": "Atölye/CAD-CAM uygulamaları, yazılım dersleri ve M.T.O.K. YKS hazırlığı.",
+        "kulup_proje": "3D tasarım, CNC otomasyon ve bilişim proje kulüpleri.",
+        "kimler_icin_uygun": "Anadolu yakasında sınavlı teknik proje okulunda üretim ve yazılım öğrenmek isteyen öğrenciler.",
+    },
+    {
+        "id": 111,
+        "slug": "inonu-mesleki-ve-teknik-anadolu-lisesi",
+        "ad": "Bayrampaşa İnönü Mesleki ve Teknik Anadolu Lisesi",
+        "il": "İstanbul",
+        "ilce": "Bayrampaşa",
+        "tur": "Nitelikli MTAL",
+        "alan_turu": "Sayısal / Bilişim, Biyomedikal & Endüstriyel Otomasyon",
+        "ortalama_puan": 394.0,
+        "yerlesim_dilimi": 14.50,
+        "ogrenci_sayisi": 710,
+        "agirlikli_brans": "Biyomedikal Cihaz, Bilişim, Elektrik-Elektronik & Otomasyon",
+        "hazirlik_dili": "İngilizce Odaklı",
+        "gun_akisi": "Proje okulu teknik laboratuvarları, uygulamalı devre/yazılım dersleri ve etütler.",
+        "kulup_proje": "Robotik, biyomedikal cihaz teknolojileri ve AB mesleki staj projeleri.",
+        "kimler_icin_uygun": "Avrupa yakasında biyomedikal ve otomasyon odaklı nitelikli MTAL arayan öğrenciler.",
+    },
+    {
+        "id": 112,
+        "slug": "tuzla-mtal-aselsan-itosb",
+        "ad": "Tuzla İTOSB Mesleki ve Teknik Anadolu Lisesi",
+        "il": "İstanbul",
+        "ilce": "Tuzla",
+        "tur": "Nitelikli MTAL",
+        "alan_turu": "Sayısal / Endüstriyel Otomasyon, Makine & Bilişim",
+        "ortalama_puan": 391.2,
+        "yerlesim_dilimi": 15.20,
+        "ogrenci_sayisi": 520,
+        "agirlikli_brans": "Endüstriyel Otomasyon, Makine, Elektrik-Elektronik & Bilişim",
+        "hazirlik_dili": "İngilizce Odaklı",
+        "gun_akisi": "Organize sanayi bölgesi içi uygulamalı atölyeler, staj ve üretim teknolojileri.",
+        "kulup_proje": "Akıllı fabrika otomasyonu, PLC ve endüstriyel robotik projeleri.",
+        "kimler_icin_uygun": "Sanayi ile iç içe otomasyon ve mekatronik eğitimi hedefleyen öğrenciler.",
+    },
+    {
+        "id": 113,
+        "slug": "umraniye-asim-ulker-mtal",
+        "ad": "Ümraniye Asım Ülker Çok Programlı / Proje MTAL",
+        "il": "İstanbul",
+        "ilce": "Ümraniye",
+        "tur": "Nitelikli MTAL",
+        "alan_turu": "Sayısal & EA / Bilişim, Muhasebe-Finans & Tasarım",
+        "ortalama_puan": 386.5,
+        "yerlesim_dilimi": 16.40,
+        "ogrenci_sayisi": 610,
+        "agirlikli_brans": "Bilişim Teknolojileri, Grafik-Fotoğraf & Muhasebe-Finansman",
+        "hazirlik_dili": "İngilizce Odaklı",
+        "gun_akisi": "Bilgisayar laboratuvarları, tasarım stüdyoları ve proje tabanlı meslek eğitimi.",
+        "kulup_proje": "Web geliştirme, dijital tasarım ve girişimcilik kulüpleri.",
+        "kimler_icin_uygun": "Yazılım, dijital tasarım veya finans alanlarında uygulamalı lise eğitimi isteyen öğrenciler.",
+    },
+    {
+        "id": 114,
+        "slug": "zeytinburnu-trisad-mtal",
+        "ad": "Zeytinburnu TRİSAD Mesleki ve Teknik Anadolu Lisesi",
+        "il": "İstanbul",
+        "ilce": "Zeytinburnu",
+        "tur": "Nitelikli MTAL",
+        "alan_turu": "Tasarım & Teknoloji / Moda Tasarımı & Tekstil Teknolojisi",
+        "ortalama_puan": 374.0,
+        "yerlesim_dilimi": 19.30,
+        "ogrenci_sayisi": 490,
+        "agirlikli_brans": "Moda Tasarımı, Tekstil Teknolojileri, Dijital Kalıp & Bilişim",
+        "hazirlik_dili": "İngilizce Odaklı",
+        "gun_akisi": "Tasarım stüdyosu, dijital modelleme ve sektör destekli üretim atölyeleri.",
+        "kulup_proje": "Ulusal genç tasarımcı yarışmaları ve sürdürülebilir tekstil projeleri.",
+        "kimler_icin_uygun": "Tasarım, moda ve endüstriyel üretim teknolojilerine ilgi duyan öğrenciler.",
+    },
+    {
+        "id": 115,
+        "slug": "fatih-sultan-ahmet-mtal",
+        "ad": "Sultanahmet Mesleki ve Teknik Anadolu Lisesi",
+        "il": "İstanbul",
+        "ilce": "Fatih",
+        "tur": "Nitelikli MTAL",
+        "alan_turu": "Sayısal / Bilişim, Elektrik-Elektronik & Matbaa",
+        "ortalama_puan": 382.0,
+        "yerlesim_dilimi": 17.60,
+        "ogrenci_sayisi": 660,
+        "agirlikli_brans": "Bilişim Teknolojileri, Elektrik-Elektronik, Grafik & Matbaa",
+        "hazirlik_dili": "İngilizce Odaklı",
+        "gun_akisi": "Tarihî yarımadadaki atölyelerde uygulamalı elektrik, yazılım ve dijital baskı eğitimi.",
+        "kulup_proje": "Robotik, dijital yayıncılık ve tarihî teknik okul mirası projeleri.",
+        "kimler_icin_uygun": "Tarihî ve merkezi bir teknik okulda bilişim veya elektronik alanında uzmanlaşmak isteyen öğrenciler.",
+    },
 ]
 
 _DB_CONN_FN = None
@@ -1724,99 +1980,340 @@ def _varsayilan_float(val):
         return None
 
 
+def _lgs_puan_ve_dilim_hesapla(net_val):
+    if net_val is None:
+        return None, None
+    try:
+        net_f = float(net_val)
+    except (TypeError, ValueError):
+        return None, None
+    oran = max(0.0, min(1.0, net_f / 90.0))
+    kalibre = oran ** 0.77
+    puan = round(max(100.0, min(500.0, 100.0 + (kalibre * 400.0))), 2)
+    dilim = round(max(0.1, min(99.0, 100.0 - (kalibre * 99.5))), 2)
+    return puan, dilim
+
+
+def lgs_obp_kaydet(ogrenci_id, obp_puani):
+    """Girilen OBP puanını öğrencinin son LGS denemesine kaydeder."""
+    if not _DB_CONN_FN or not ogrenci_id or obp_puani is None:
+        return False
+    connection = None
+    cursor = None
+    try:
+        obp_val = round(max(50.0, min(100.0, float(obp_puani))), 2)
+        connection = _DB_CONN_FN()
+        if not connection:
+            return False
+        cursor = connection.cursor()
+        cursor.execute(
+            """
+            UPDATE "C##CAREER_PLANNING_ASSISTANT".exam_scores
+            SET obp_puani = :1, updated_at = CURRENT_TIMESTAMP
+            WHERE score_id = (
+                SELECT score_id
+                FROM "C##CAREER_PLANNING_ASSISTANT".exam_scores
+                WHERE ogrenci_id = :2 AND UPPER(sinav_turu) = 'LGS'
+                ORDER BY score_id DESC
+                FETCH FIRST 1 ROWS ONLY
+            )
+            """,
+            (obp_val, int(ogrenci_id)),
+        )
+        connection.commit()
+        return cursor.rowcount > 0
+    except Exception as e:
+        if connection:
+            connection.rollback()
+        print(f"⚠️ lgs_obp_kaydet uyarısı: {e}")
+        return False
+    finally:
+        if cursor:
+            cursor.close()
+        if connection:
+            connection.close()
+
+
 def son_lgs_denemesi_getir(ogrenci_id):
     if not _DB_CONN_FN:
         return None
-    connection = _DB_CONN_FN()
-    cursor = connection.cursor()
-    cursor.execute(
-        """
-        SELECT lgs_net, yuzdelik_dilim, obp_puani, zayif_dersler, total_net, deneme_adi
-        FROM "C##CAREER_PLANNING_ASSISTANT".exam_scores
-        WHERE ogrenci_id = :1
-          AND UPPER(sinav_turu) = 'LGS'
-        ORDER BY score_id DESC
-        FETCH FIRST 1 ROWS ONLY
-        """,
-        (int(ogrenci_id),),
-    )
-    row = cursor.fetchone()
-    cursor.close()
-    connection.close()
-    if not row:
+    connection = None
+    cursor = None
+    try:
+        connection = _DB_CONN_FN()
+        if not connection:
+            return None
+        cursor = connection.cursor()
+        cursor.execute(
+            """
+            SELECT lgs_net, yuzdelik_dilim, obp_puani, zayif_dersler, total_net,
+                   deneme_adi, calculated_placement_score, score_id
+            FROM "C##CAREER_PLANNING_ASSISTANT".exam_scores
+            WHERE ogrenci_id = :1
+              AND UPPER(sinav_turu) = 'LGS'
+            ORDER BY score_id DESC
+            FETCH FIRST 1 ROWS ONLY
+            """,
+            (int(ogrenci_id),),
+        )
+        row = cursor.fetchone()
+        if not row:
+            return None
+
+        lgs_net = _varsayilan_float(row[0])
+        total_net = _varsayilan_float(row[4])
+        efektif_net = lgs_net if lgs_net is not None else total_net
+        calc_puan = _varsayilan_float(row[6])
+
+        hesap_puan, hesap_dilim = _lgs_puan_ve_dilim_hesapla(efektif_net)
+        lgs_puan = calc_puan if (calc_puan is not None and calc_puan >= 100.0) else hesap_puan
+        dilim = _varsayilan_float(row[1])
+        if dilim is None:
+            dilim = hesap_dilim
+
+        score_id = int(row[7]) if row[7] is not None else None
+        konu_eksikleri = []
+        if score_id is not None:
+            try:
+                cursor.execute(
+                    """
+                    SELECT ders_adi, konu_adi, yanlis_sayisi, bos_sayisi
+                    FROM "C##CAREER_PLANNING_ASSISTANT".exam_score_topics
+                    WHERE score_id = :1 AND eksik_durumu <> 'IYI'
+                    ORDER BY yanlis_sayisi DESC, topic_id ASC
+                    """,
+                    (score_id,),
+                )
+                konu_eksikleri = [
+                    {
+                        "ders_adi": r[0],
+                        "konu_adi": r[1],
+                        "yanlis": float(r[2] or 0),
+                        "bos": float(r[3] or 0),
+                    }
+                    for r in cursor.fetchall()
+                ]
+            except Exception:
+                konu_eksikleri = []
+
+        return {
+            "score_id": score_id,
+            "lgs_net": efektif_net,
+            "lgs_puan": lgs_puan,
+            "yuzdelik_dilim": dilim,
+            "obp_puani": _varsayilan_float(row[2]),
+            "zayif_dersler": row[3],
+            "konu_eksikleri": konu_eksikleri,
+            "total_net": total_net if total_net is not None else efektif_net,
+            "deneme_adi": row[5],
+        }
+    except Exception as e:
+        print(f"⚠️ son_lgs_denemesi_getir hatası: {e}")
         return None
-    return {
-        "lgs_net": row[0],
-        "yuzdelik_dilim": row[1],
-        "obp_puani": row[2],
-        "zayif_dersler": row[3],
-        "total_net": row[4],
-        "deneme_adi": row[5],
-    }
+    finally:
+        if cursor:
+            cursor.close()
+        if connection:
+            connection.close()
 
 
 def nitelikli_lise_projeksiyon_hesapla(son_deneme, obp_override=None):
     son_deneme = son_deneme or {}
-    lgs_net = son_deneme.get("lgs_net")
-    if lgs_net is None and son_deneme.get("total_net") is not None:
-        lgs_net = round(min(500.0, max(100.0, 200.0 + float(son_deneme["total_net"]) * 3.3)), 2)
+    lgs_net = _varsayilan_float(son_deneme.get("lgs_net"))
+    if lgs_net is None:
+        lgs_net = _varsayilan_float(son_deneme.get("total_net"))
 
-    dilim = son_deneme.get("yuzdelik_dilim")
-    if dilim is None and lgs_net is not None:
-        dilim = round(max(0.1, min(99.0, (505.0 - float(lgs_net)) * 0.25)), 2)
+    ham_lgs_puan = _varsayilan_float(
+        son_deneme.get("lgs_puan") or son_deneme.get("calculated_placement_score")
+    )
+    if ham_lgs_puan is None and lgs_net is not None:
+        if lgs_net > 90.0:
+            ham_lgs_puan = round(min(500.0, lgs_net), 2)
+        else:
+            ham_lgs_puan, _ = _lgs_puan_ve_dilim_hesapla(lgs_net)
 
-    obp = obp_override if obp_override is not None else son_deneme.get("obp_puani")
+    dilim = _varsayilan_float(son_deneme.get("yuzdelik_dilim"))
+    if dilim is None and lgs_net is not None and lgs_net <= 90.0:
+        _, dilim = _lgs_puan_ve_dilim_hesapla(lgs_net)
+    elif dilim is None and ham_lgs_puan is not None:
+        dilim = round(max(0.1, min(99.0, (505.0 - float(ham_lgs_puan)) * 0.25)), 2)
+
+    obp = obp_override if obp_override is not None else _varsayilan_float(son_deneme.get("obp_puani"))
+    if obp is not None:
+        obp = round(max(50.0, min(100.0, float(obp))), 2)
+
+    konu_eksikleri = son_deneme.get("konu_eksikleri") or []
+    zayif_dersler = son_deneme.get("zayif_dersler")
+
+    # Deneme puanı + OBP harmanlaması
+    obp_etkisi = None
+    harman_puan = ham_lgs_puan
+    hedef_tavan_puan = ham_lgs_puan
+    eksik_kazanc = 0.0
+    if ham_lgs_puan is not None:
+        if obp is not None:
+            obp_etkisi = round((obp - 75.0) * 0.40, 2)
+            harman_puan = round(max(100.0, min(500.0, ham_lgs_puan + obp_etkisi)), 2)
+        if konu_eksikleri:
+            eksik_kazanc = round(min(22.0, max(8.0, len(konu_eksikleri) * 5.0)), 1)
+        elif zayif_dersler:
+            eksik_kazanc = 12.0
+        else:
+            eksik_kazanc = 6.0
+        hedef_tavan_puan = round(min(500.0, harman_puan + eksik_kazanc), 2)
+
+    karsilastirma_puani = harman_puan if harman_puan is not None else ham_lgs_puan
 
     liseler = []
     for lise in ISTANBUL_NITELIKLI_LISELER_100:
         item = dict(lise)
-        if lgs_net is not None:
-            fark = round(float(lgs_net) - lise["ortalama_puan"], 2)
+        mtal_mi = "MTAL" in str(item.get("tur", "")).upper()
+        if karsilastirma_puani is not None:
+            fark = round(float(karsilastirma_puani) - lise["ortalama_puan"], 2)
             item["puan_farki"] = fark
             if fark >= 0:
-                item["durum_etiketi"] = "Hedef Bandında"
-                item["projeksiyon_notu"] = f"Mevcut projeksiyonun bu okulun bandının +{fark} puan üzerinde; eksik konuları koruyarak dilimini pekiştirebilirsin."
-            elif fark >= -25:
-                item["durum_etiketi"] = "Eksik Kapatılırsa Yakın"
-                item["projeksiyon_notu"] = f"Hedef bandına {abs(fark)} puan mesafede; eksik konuları tamamladığında bu aralığa yaklaşabilirsin."
+                item["durum_etiketi"] = "Güvenli / Hedef Bandında"
+                item["oncelik_skoru"] = 1
+                item["projeksiyon_notu"] = (
+                    f"Harmanlanmış puanın bu okulun +{fark} puan üzerinde; "
+                    + ("atölye + M.T.O.K. avantajıyla teknik uzmanlaşma için çok uygun." if mtal_mi else "mevcut performansı koruyarak yerleşebilirsin.")
+                )
+            elif fark >= -10:
+                item["durum_etiketi"] = "Tam Hedef Bandında"
+                item["oncelik_skoru"] = 0
+                item["projeksiyon_notu"] = (
+                    f"Hedef okula sadece {abs(fark)} puan mesafede; mevcut deneme + OBP profilinle güçlü bir tercih adayı."
+                )
+            elif fark >= -28:
+                item["durum_etiketi"] = "Eksik Kapatılırsa Ulaşılabilir"
+                item["oncelik_skoru"] = 2
+                item["projeksiyon_notu"] = (
+                    f"Hedef bandına {abs(fark)} puan mesafede; denemedeki eksik konuları kapattığında ulaşılabilir."
+                )
             else:
-                item["durum_etiketi"] = "OBP / Yerel Anadolu Önerilir"
-                item["projeksiyon_notu"] = f"Bu nitelikli lise bandına {abs(fark)} puan uzakta; OBP ve İstanbul içi yerel Anadolu liseleri dengeli bir rota sunar."
+                item["durum_etiketi"] = "OBP / Yerel Anadolu Önerilir" if not mtal_mi else "OBP / Sınavsız MTAL Alternatifi"
+                item["oncelik_skoru"] = 4
+                item["projeksiyon_notu"] = (
+                    f"Harmanlanmış puanın bu okulun {abs(fark)} puan altında; "
+                    + ("OBP ile sınavsız MTAL / mesleki proje okulları değerlendirilebilir." if mtal_mi else "OBP ile yerel Anadolu liseleri daha dengeli bir rota sunar.")
+                )
         else:
             item["puan_farki"] = None
+            item["oncelik_skoru"] = 5
             item["durum_etiketi"] = "Deneme Bekleniyor"
-            item["projeksiyon_notu"] = "Deneme girdikçe bu okul için tahmini puan/dilim farkı ve eksik tamamlama etkisi hesaplanır."
+            item["projeksiyon_notu"] = "Deneme ve OBP girildiğinde bu okul için hedef uyumu hesaplanır."
         liseler.append(item)
 
-    nitelikli_yetiyor_mu = (
-        (lgs_net is not None and float(lgs_net) >= 400.0)
-        or (dilim is not None and float(dilim) <= 13.0)
+    liseler.sort(key=lambda x: x["ortalama_puan"], reverse=True)
+
+    # Otomatik Hedef Liseler Listesi (115 okulun tamamını dökmek yerine harmanlanmış puana göre ~12-15 okul)
+    if karsilastirma_puani is not None:
+        hedef_adaylar = [
+            x for x in liseler
+            if x["puan_farki"] is not None and -28.0 <= x["puan_farki"] <= 26.0
+        ]
+        # Eğer bantta çok az okul varsa en yakın 10 okulu seç
+        if len(hedef_adaylar) < 6:
+            hedef_adaylar = sorted(
+                liseler,
+                key=lambda x: abs(x["puan_farki"]) if x["puan_farki"] is not None else 999.0,
+            )[:10]
+        else:
+            # Çok kalabalık olmasın: en yakın 14 okul + aralıkta uygun MTAL'ler
+            hedef_adaylar.sort(key=lambda x: abs(x["puan_farki"]))
+            secilen = hedef_adaylar[:12]
+            secilen_sluglar = {s["slug"] for s in secilen}
+            mtal_ekler = [
+                x for x in hedef_adaylar
+                if "MTAL" in str(x.get("tur", "")).upper() and x["slug"] not in secilen_sluglar
+            ][:2]
+            hedef_adaylar = secilen + mtal_ekler
+
+        hedef_adaylar.sort(key=lambda x: x["ortalama_puan"], reverse=True)
+        hedef_liseler = hedef_adaylar
+    else:
+        hedef_liseler = liseler[:12]
+
+    min_nitelikli_puan = min((x["ortalama_puan"] for x in liseler), default=374.0)
+    nitelikli_uygun_sayisi = sum(
+        1 for x in liseler if x["puan_farki"] is not None and x["puan_farki"] >= 0
     )
 
-    if nitelikli_yetiyor_mu:
+    referans_puan = karsilastirma_puani if karsilastirma_puani is not None else 0.0
+    nitelikli_yetiyor_mu = (
+        nitelikli_uygun_sayisi > 0
+        or (karsilastirma_puani is not None and referans_puan >= min_nitelikli_puan)
+        or (dilim is not None and float(dilim) <= 18.0)
+    )
+
+    if ham_lgs_puan is None:
+        alternatif_rota = {
+            "aktif": True,
+            "baslik": "Henüz LGS Deneme Sonucu Bulunamadı",
+            "aciklama": "Önce Deneme Girişi ekranından bir LGS denemesi girin; ardından OBP ile harmanlanmış hedef lise listeniz otomatik oluşturulur.",
+            "obp": obp,
+        }
+    elif not nitelikli_yetiyor_mu and nitelikli_uygun_sayisi == 0:
+        alternatif_rota = {
+            "aktif": True,
+            "baslik": f"Nitelikli Lise Bandı Altında ({ham_lgs_puan} Puan) → OBP Lise Seçimi Önerilir",
+            "aciklama": (
+                f"Mevcut puanın ({ham_lgs_puan}"
+                + (f", harmanlanmış {harman_puan}" if harman_puan is not None else "")
+                + f") ile katalogdaki en düşük nitelikli lise taban puanına ({min_nitelikli_puan}) henüz ulaşılamıyor. "
+                f"Şu an yerleşebileceğin okullar için OBP Lise Seçimi ekranından yalnızca OBP ile alan liseleri puan ve ilçelere göre inceleyebilirsin."
+            ),
+            "obp": obp,
+        }
+    elif obp is None:
+        alternatif_rota = {
+            "aktif": True,
+            "baslik": "Deneme Puanı Bağlandı • OBP Bekleniyor",
+            "aciklama": (
+                f"Son deneme puanın ({ham_lgs_puan}) otomatik bağlandı. Aşağıdan OBP puanını girdiğinde "
+                f"deneme + OBP harmanlanarak sana özel hedef lise listen netleşecek."
+            ),
+            "obp": None,
+        }
+    elif nitelikli_yetiyor_mu:
         alternatif_rota = {
             "aktif": False,
-            "baslik": "İstanbul 400–500 Nitelikli Lise Bandı Aktif",
-            "aciklama": "Mevcut deneme/dilim projeksiyonun İstanbul nitelikli lise bandında. Eksik konuları kapatarak dilimini daha üst sıralara taşıyabilirsin.",
+            "baslik": f"Hedef Liste Hazır • Harmanlanmış Puan: {harman_puan}",
+            "aciklama": (
+                f"Deneme puanın ({ham_lgs_puan}) ile OBP ({obp} → {'+' if obp_etkisi >= 0 else ''}{obp_etkisi} etki) "
+                f"harmanlandı. Senin bandına uygun {len(hedef_liseler)} hedef lise (Nitelikli Anadolu / Fen / MTAL) listelendi."
+            ),
             "obp": obp,
         }
     else:
         alternatif_rota = {
             "aktif": True,
-            "baslik": "OBP & İstanbul Yerel Anadolu Lisesi Yönlendirmesi",
+            "baslik": "OBP & Sınavsız Yerel Anadolu / MTAL Ağırlıklı Rota",
             "aciklama": (
-                f"Mevcut puan/dilim projeksiyonun 400–500 nitelikli lise bandının altında görünüyor. "
-                f"OBP ({obp if obp is not None else 'girilmemiş'}) ve İstanbul içi yerel Anadolu liseleri üzerinden "
-                f"ilerleme + eksik tamamlama planı önerilir."
+                f"Harmanlanmış puanın ({harman_puan}) {min_nitelikli_puan}–500 nitelikli sınavlı lise bandının altında görünüyor. "
+                f"OBP ({obp}) ile yerel yerleştirme Anadolu liselerini puan ve ilçelere göre inceleyebilirsin."
             ),
             "obp": obp,
         }
 
     return {
-        "lgs_puan": lgs_net,
+        "lgs_net": lgs_net,
+        "lgs_puan": ham_lgs_puan,
+        "harman_puan": harman_puan,
+        "obp_etkisi": obp_etkisi,
+        "eksik_kazanc": eksik_kazanc,
+        "hedef_tavan_puan": hedef_tavan_puan,
         "yuzdelik_dilim": dilim,
         "obp": obp,
-        "liseler": liseler,
+        "nitelikli_yetiyor_mu": nitelikli_yetiyor_mu,
+        "nitelikli_uygun_sayisi": nitelikli_uygun_sayisi,
+        "min_nitelikli_puan": min_nitelikli_puan,
+        "konu_eksikleri": konu_eksikleri,
+        "zayif_dersler": zayif_dersler,
+        "hedef_liseler": hedef_liseler,
+        "liseler": hedef_liseler,
+        "tum_liseler": liseler,
+        "toplam_katalog_sayisi": len(liseler),
         "alternatif_rota": alternatif_rota,
     }
 
@@ -1824,29 +2321,43 @@ def nitelikli_lise_projeksiyon_hesapla(son_deneme, obp_override=None):
 @nitelikli_lise_bp.route("/lise-secimi", methods=["GET", "POST"])
 def lise_secimi():
     parser = _FLOAT_PARSER_FN or _varsayilan_float
-    ogrenci_id = int(request.args.get("ogrenci_id") or request.form.get("ogrenci_id") or 1)
+    ogrenci_id = aktif_ogrenci_id_coz()
+    if not ogrenci_id:
+        flash("İşlem yapmak için önce kendi listenizden bir öğrenci ekleyin veya seçin.", "info")
+        return redirect(url_for("main_routes.ogrenci_kayit_sayfasi"))
+    tur_filtresi = (request.args.get("tur") or "TUMU").strip()
+    tumunu_goster = request.args.get("tum") == "1"
     obp_override = parser(request.form.get("obp_puani")) if request.method == "POST" else None
+    if request.method == "POST" and obp_override is not None:
+        lgs_obp_kaydet(ogrenci_id, obp_override)
     son_deneme = son_lgs_denemesi_getir(ogrenci_id)
     projeksiyon = nitelikli_lise_projeksiyon_hesapla(son_deneme, obp_override=obp_override)
+    if tumunu_goster:
+        projeksiyon["liseler"] = projeksiyon["tum_liseler"]
 
     return render_template(
         "lise_secimi.html",
         ogrenci_id=ogrenci_id,
         son_deneme=son_deneme,
         projeksiyon=projeksiyon,
+        tur_filtresi=tur_filtresi,
+        tumunu_goster=tumunu_goster,
     )
 
 
 @nitelikli_lise_bp.route("/lise-secimi/<slug>")
 def lise_detay(slug):
-    ogrenci_id = int(request.args.get("ogrenci_id") or 1)
+    ogrenci_id = aktif_ogrenci_id_coz()
+    if not ogrenci_id:
+        flash("İşlem yapmak için önce kendi listenizden bir öğrenci ekleyin veya seçin.", "info")
+        return redirect(url_for("main_routes.ogrenci_kayit_sayfasi"))
     secili = next((l for l in ISTANBUL_NITELIKLI_LISELER_100 if l["slug"] == slug), None)
     if not secili:
         return "Lise bulunamadı", 404
 
     son_deneme = son_lgs_denemesi_getir(ogrenci_id)
     projeksiyon = nitelikli_lise_projeksiyon_hesapla(son_deneme)
-    lise_proj = next((l for l in projeksiyon["liseler"] if l["slug"] == slug), secili)
+    lise_proj = next((l for l in projeksiyon["tum_liseler"] if l["slug"] == slug), secili)
 
     return render_template(
         "lise_detay.html",

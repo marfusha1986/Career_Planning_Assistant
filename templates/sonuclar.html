@@ -6,34 +6,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Test Sonucu ve Kariyer Eşleşmesi - Kariyer Asistani</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-    <!--<style>
-        .breakdown-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-            gap: 1rem;
-            margin-bottom: 2rem;
-            text-align: left;
-        }
-        
-        .breakdown-box {
-            background: #F1F5F9;
-            padding: 1rem;
-            border-radius: 0.5rem;
-            border: 1px solid #E2E8F0;
-        }
-        
-        .breakdown-box h4 {
-            font-size: 0.85rem;
-            color: #64748B;
-            margin-bottom: 0.25rem;
-        }
-        
-        .breakdown-box span {
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: #1E293B;
-        }
-    </style>-->
 </head>
 
 <body class="test-body">
@@ -43,8 +15,9 @@
         <div class="header-content">
             <span class="badge-pill" style="background: #EEF2FF; color: #4F46E5;">🎯 Modül 03</span>
             <h1>Kural Tabanlı Kariyer Eşleşmeniz</h1>
+            {% include '_ogrenci_header_badge.html' %}
         </div>
-        <a href="/" class="back-link">← Ana Sayfa</a>
+        <a href="/exam_score?ogrenci_id={{ ogrenci_id or 1 }}" class="back-link">← Deneme Girişi</a>
     </header>
 
     <!-- Main Content -->
@@ -96,7 +69,7 @@
 
             <div style="display: flex; gap: 1rem; justify-content: center;">
 
-                <a href="/gelecek-meslekleri?alan={{ alan }}" style="background: #E2E8F0; color: #1E293B; padding: 0.75rem 1.5rem; border-radius: 0.5rem; text-decoration: none; font-weight: 600;">Gelecek Trendlerini İncele</a>
+                <a href="/gelecek-meslekleri?ogrenci_id={{ ogrenci_id or 1 }}&alan={{ alan }}" style="background: #E2E8F0; color: #1E293B; padding: 0.75rem 1.5rem; border-radius: 0.5rem; text-decoration: none; font-weight: 600;">Gelecek Trendlerini İncele</a>
 
             </div>
         </div>

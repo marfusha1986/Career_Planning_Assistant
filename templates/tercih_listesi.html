@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LGS 1–10 Lise Tercih Sıralama Sistemi</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/tercih_listesi.css') }}" />
+</head>
+<body>
+  <header class="test-header">
+    <div class="header-content">
+      <h1>LGS 1–10 Lise Tercih Sistemi</h1>
+      {% include '_ogrenci_header_badge.html' %}
+    </div>
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <a href="/exam_score?ogrenci_id={{ ogrenci_id }}" class="back-link">← Denemelere Dön</a>
+      <a href="/lise-secimi?ogrenci_id={{ ogrenci_id }}" class="back-link">Nitelikli Liseler</a>
+      <a href="/obp-liseler?ogrenci_id={{ ogrenci_id }}" class="back-link">OBP Liseleri</a>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <section class="hero-box">
+      <h2>Son LGS Sonucuna Göre 1'den 10'a Tercih Sıralama Robotu</h2>
+      <p>
+        Son LGS puanın ve OBP ortalaman baz alınarak; <strong>1–2. sıra Zorlama (Üst Hedef)</strong>,
+        <strong>3–6. sıra Tam Hedef</strong>, <strong>7–8. sıra Güvenli Tercih</strong> ve
+        <strong>9–10. sıra Mutlak Emniyet</strong> düzeniyle, ölü tercih riskini önleyen sıralı liste oluşturulur.
+      </p>
+    </section>
+
+    <section class="panel-card">
+      <h3>Tercih Parametreleri &amp; Anlık Puan/İlçe Simülasyonu</h3>
+      {% if tercih_plani.veri_var_mi %}
+      <div class="ozet-serit">
+        <span>Son LGS Neti: <strong>{{ tercih_plani.lgs_net if tercih_plani.lgs_net is not none else '-' }}</strong></span>
+        <span>LGS Puanı: <strong>{{ tercih_plani.lgs_puan }}</strong></span>
+        <span>Yüzdelik Dilim: <strong>%{{ tercih_plani.yuzdelik_dilim }}</strong></span>
+        <span>OBP Puanı: <strong>{{ tercih_plani.obp }}</strong></span>
+        <span>Harman Puan: <strong>{{ tercih_plani.harman_puan }}</strong></span>
+      </div>
+      {% endif %}
+
+      <div class="mod-uyari {{ 'obp' if tercih_plani.yerlestirme_modu == 'OBP_AGIRLIKLI' else '' }}">
+        <strong>{{ tercih_plani.mod_baslik }}</strong><br />
+        {{ tercih_plani.mod_aciklama }}
+      </div>
+
+      <form method="POST" action="/tercih-listesi?ogrenci_id={{ ogrenci_id }}">
+        <div class="grid-4">
+          <div class="field-group">
+            <label for="lgs_puan">LGS Puanı (Simüle / Güncelle)</label>
+            <input id="lgs_puan" name="lgs_puan" type="number" step="0.01" min="100" max="500"
+                   value="{{ lgs_puan_override if lgs_puan_override is not none else (tercih_plani.lgs_puan if tercih_plani.lgs_puan is not none else '') }}"
+                   placeholder="Örn: 395 veya 300" />
+          </div>
+
+          <div class="field-group">
+            <label for="obp_puani">OBP Puanı (50–100)</label>
+            <input id="obp_puani" name="obp_puani" type="number" step="0.01" min="50" max="100"
+                   value="{{ tercih_plani.obp if tercih_plani.obp is not none else '' }}"
+                   placeholder="Örn: 85.00" />
+          </div>
+
+          <div class="field-group">
+            <label for="ilce_sec">Öncelikli İlçe</label>
+            <select id="ilce_sec" name="ilce">
+              <option value="">Tüm İstanbul İlçeleri</option>
+              {% for ilce in tum_ilceler %}
+                <option value="{{ ilce }}" {{ 'selected' if ilce_filtre and ilce_filtre.lower() == ilce.lower() else '' }}>{{ ilce }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="tur_sec">Okul Türü Tercihi</label>
+            <select id="tur_sec" name="tur">
+              <option value="TUMU" {{ 'selected' if tur_filtre == 'TUMU' else '' }}>Karma (Tüm Uygun Türler)</option>
+              <option value="ANADOLU" {{ 'selected' if tur_filtre == 'ANADOLU' else '' }}>Anadolu Lisesi</option>
+              <option value="FEN" {{ 'selected' if tur_filtre == 'FEN' else '' }}>Fen Lisesi</option>
+              <option value="SOSYAL" {{ 'selected' if tur_filtre == 'SOSYAL' else '' }}>Sosyal Bilimler</option>
+              <option value="MTAL" {{ 'selected' if tur_filtre == 'MTAL' else '' }}>MTAL / Çok Programlı</option>
+              <option value="IMAM_HATIP" {{ 'selected' if tur_filtre == 'IMAM_HATIP' else '' }}>Anadolu İmam Hatip</option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end;">
+          <a href="/tercih-listesi?ogrenci_id={{ ogrenci_id }}" class="btn-nav-secondary">Son Kayıtlı Sonuca Sıfırla</a>
+          <button type="submit" class="btn-submit">1–10 Tercih Listesini Oluştur</button>
+        </div>
+      </form>
+    </section>
+
+    {% if tercih_plani.veri_var_mi %}
+    <section class="panel-card">
+      <h3>
+        {% if tercih_plani.yerlestirme_modu == 'MERKEZI_NITELIKLI' %}
+          🎯 1'den 10'a Sınavlı (Merkezi) Tercih Sıralaması
+        {% else %}
+          🏫 1'den 10'a OBP Odaklı Yerel Yerleştirme Sıralaması
+        {% endif %}
+      </h3>
+
+      <div class="tercih-liste" id="ana_tercih_listesi">
+        {% for t in tercih_plani.ana_tercihler %}
+        <article class="tercih-kart {{ t.bant_renk }}" data-sira="{{ t.sira }}" data-taban="{{ t.taban_deger }}">
+          <div class="tercih-sira-kutu">
+            <div class="tercih-sira-no">{{ t.sira }}.</div>
+            <div class="tercih-sira-etiket">Tercih</div>
+          </div>
+
+          <div>
+            <span class="bant-rozet {{ t.bant_renk }}">{{ t.bant_baslik }}</span><br />
+            <a href="{{ t.detay_url }}?ogrenci_id={{ ogrenci_id }}" class="okul-baslik">{{ t.ad }}</a>
+            <div class="okul-alt"><strong>{{ t.ilce }}</strong> • {{ t.tur }}</div>
+            <div class="okul-neden">{{ t.neden }}</div>
+          </div>
+
+          <div class="puan-sutun">
+            <div class="puan-deger">{{ t.taban_deger }} {{ t.taban_birim }}</div>
+            {% if t.dilim is not none %}
+              <div class="okul-alt">%{{ t.dilim }} Dilim</div>
+            {% endif %}
+            <div class="okul-alt">Fark: <strong>{{ "%+.2f"|format(t.fark) }}</strong></div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    {% if tercih_plani.yedek_tercihler %}
+    <section class="panel-card">
+      <h3>
+        {% if tercih_plani.yerlestirme_modu == 'MERKEZI_NITELIKLI' %}
+          🛡️ Zorunlu MEB 5'li Yerel Yerleştirme (OBP) Sigorta Listesi
+        {% else %}
+          📈 Puan Yükseltme Hedefinde En Yakın 5 Nitelikli Sınavlı Lise
+        {% endif %}
+      </h3>
+      <div class="tercih-liste" id="yedek_tercih_listesi">
+        {% for y in tercih_plani.yedek_tercihler %}
+        <article class="tercih-kart {{ 'guvenli' if y.tip == 'OBP' else 'zorlama' }}">
+          <div class="tercih-sira-kutu">
+            <div class="tercih-sira-no">{{ y.sira }}.</div>
+            <div class="tercih-sira-etiket">{{ 'OBP' if y.tip == 'OBP' else 'Hedef' }}</div>
+          </div>
+          <div>
+            <span class="bant-rozet {{ 'guvenli' if y.tip == 'OBP' else 'zorlama' }}">{{ y.bant_baslik }}</span><br />
+            <a href="{{ y.detay_url }}?ogrenci_id={{ ogrenci_id }}" class="okul-baslik">{{ y.ad }}</a>
+            <div class="okul-alt"><strong>{{ y.ilce }}</strong> • {{ y.tur }}</div>
+            <div class="okul-neden">{{ y.neden }}</div>
+          </div>
+          <div class="puan-sutun">
+            <div class="puan-deger">{{ y.taban_deger }} {{ y.taban_birim }}</div>
+            <div class="okul-alt">Fark: <strong>{{ "%+.2f"|format(y.fark) }}</strong></div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    <section class="panel-card">
+      <h3>1'den 10'a Tercih Yaparken Uyulması Gereken 5 Altın Kural</h3>
+      <ul class="kural-liste">
+        {% for kural in tercih_plani.kurallar %}
+          <li>{{ kural }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% else %}
+    <section class="panel-card">
+      <p>Henüz kayıtlı LGS denemesi yok. Yukarıdaki formdan <strong>LGS Puanı</strong> ve <strong>OBP</strong> girerek anında 1–10 tercih simülasyonu yapabilir veya Deneme Girişi ekranından sonucunuzu kaydedebilirsiniz.</p>
+      <div class="nav-actions">
+        <a href="/exam_score?ogrenci_id={{ ogrenci_id }}" class="btn-nav-primary">Deneme Sonucu Gir →</a>
+      </div>
+    </section>
+    {% endif %}
+
+    <section class="panel-card">
+      <div class="nav-actions">
+        <a href="/ogrenci-profili?ogrenci_id={{ ogrenci_id }}" class="btn-nav-primary">📊 Öğrenci Gelişim Profili →</a>
+        <a href="/obp-liseler?ogrenci_id={{ ogrenci_id }}" class="btn-nav-secondary">🏫 Tüm OBP Liseleri</a>
+        <a href="/lise-secimi?ogrenci_id={{ ogrenci_id }}" class="btn-nav-secondary">🎯 Nitelikli Lise Kataloğu</a>
+        <a href="/konu-calisma?ogrenci_id={{ ogrenci_id }}" class="btn-nav-secondary">📚 Eksik Konu Çalışma</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="test-footer">
+    Kariyer &amp; Sınav Planlama Platformu • Son LGS Sonucuna Göre 1–10 Lise Tercih Sistemi
+  </footer>
+</body>
+</html>

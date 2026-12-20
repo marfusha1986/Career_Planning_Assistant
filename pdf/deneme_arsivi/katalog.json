@@ -1,0 +1,272 @@
+[
+  {
+    "sinav_turu": "LGS",
+    "deneme_no": 1,
+    "baslik": "LGS Özgün Deneme Sınavı #1",
+    "soru_sayisi": 90,
+    "sure_bilgi": "155 Dakika (Sözel 75 dk + Sayısal 80 dk) • 4 Şıklı",
+    "dosya_adi": "lgs_ozgun_deneme_1.pdf",
+    "goreli_yol": "pdf/deneme_arsivi/LGS/deneme_1.pdf"
+  },
+  {
+    "sinav_turu": "LGS",
+    "deneme_no": 2,
+    "baslik": "LGS Özgün Deneme Sınavı #2",
+    "soru_sayisi": 90,
+    "sure_bilgi": "155 Dakika (Sözel 75 dk + Sayısal 80 dk) • 4 Şıklı",
+    "dosya_adi": "lgs_ozgun_deneme_2.pdf",
+    "goreli_yol": "pdf/deneme_arsivi/LGS/deneme_2.pdf"
+  },
+  {
+    "sinav_turu": "LGS",
+    "deneme_no": 3,
+    "baslik": "LGS Özgün Deneme Sınavı #3",
+    "soru_sayisi": 90,
+    "sure_bilgi": "155 Dakika (Sözel 75 dk + Sayısal 80 dk) • 4 Şıklı",
+    "dosya_adi": "lgs_ozgun_deneme_3.pdf",
+    "goreli_yol": "pdf/deneme_arsivi/LGS/deneme_3.pdf"
+  },
+  {
+    "sinav_turu": "LGS",
+    "deneme_no": 4,
+    "baslik": "LGS Özgün Deneme Sınavı #4",
+    "soru_sayisi": 90,
+    "sure_bilgi": "155 Dakika (Sözel 75 dk + Sayısal 80 dk) • 4 Şıklı",
+    "dosya_adi": "lgs_ozgun_deneme_4.pdf",
+    "goreli_yol": "pdf/deneme_arsivi/LGS/deneme_4.pdf"
+  },
+  {
+    "sinav_turu": "LGS",
+    "deneme_no": 5,
+    "baslik": "LGS Özgün Deneme Sınavı #5",
+    "soru_sayisi": 90,
+    "sure_bilgi": "155 Dakika (Sözel 75 dk + Sayısal 80 dk) • 4 Şıklı",
+    "dosya_adi": "lgs_ozgun_deneme_5.pdf",
+    "goreli_yol": "pdf/deneme_arsivi/LGS/deneme_5.pdf"
+  },
+  {
+    "sinav_turu": "LGS",
+    "deneme_no": 6,
+    "baslik": "LGS Özgün Deneme Sınavı #6",
+    "soru_sayisi": 90,
+    "sure_bilgi": "155 Dakika (Sözel 75 dk + Sayısal 80 dk) • 4 Şıklı",
+    "dosya_adi": "lgs_ozgun_deneme_6.pdf",
+    "goreli_yol": "pdf/deneme_arsivi/LGS/deneme_6.pdf"
+  },
+  {
+    "sinav_turu": "LGS",
+    "deneme_no": 7,
+    "baslik": "LGS Özgün Deneme Sınavı #7",
+    "soru_sayisi": 90,
+    "sure_bilgi": "155 Dakika (Sözel 75 dk + Sayısal 80 dk) • 4 Şıklı",
+    "dosya_adi": "lgs_ozgun_deneme_7.pdf",
+    "goreli_yol": "pdf/deneme_arsivi/LGS/deneme_7.pdf"
+  },
+  {
+    "sinav_turu": "LGS",
+    "deneme_no": 8,
+    "baslik": "LGS Özgün Deneme Sınavı #8",
+    "soru_sayisi": 90,
+    "sure_bilgi": "155 Dakika (Sözel 75 dk + Sayısal 80 dk) • 4 Şıklı",
+    "dosya_adi": "lgs_ozgun_deneme_8.pdf",
+    "goreli_yol": "pdf/deneme_arsivi/LGS/deneme_8.pdf"
+  },
+  {
+    "sinav_turu": "LGS",
+    "deneme_no": 9,
+    "baslik": "LGS Özgün Deneme Sınavı #9",
+    "soru_sayisi": 90,
+    "sure_bilgi": "155 Dakika (Sözel 75 dk + Sayısal 80 dk) • 4 Şıklı",
+    "dosya_adi": "lgs_ozgun_deneme_9.pdf",
+    "goreli_yol": "pdf/deneme_arsivi/LGS/deneme_9.pdf"
+  },
+  {
+    "sinav_turu": "LGS",
+    "deneme_no": 10,
+    "baslik": "LGS Özgün Deneme Sınavı #10",
+    "soru_sayisi": 90,
+    "sure_bilgi": "155 Dakika (Sözel 75 dk + Sayısal 80 dk) • 4 Şıklı",
+    "dosya_adi": "lgs_ozgun_deneme_10.pdf",
+    "goreli_yol": "pdf/deneme_arsivi/LGS/deneme_10.pdf"
+  },
+  {
+    "sinav_turu": "TYT",
+    "deneme_no": 1,
+    "baslik": "TYT Özgün Deneme Sınavı #1",
+    "soru_sayisi": 120,
+    "sure_bilgi": "165 Dakika • 120 Soru • 5 Şıklı",
+    "dosya_adi": "tyt_ozgun_deneme_1.pdf",
+    "goreli_yol": "pdf/deneme_arsivi/TYT/deneme_1.pdf"
+  },
+  {
+    "sinav_turu": "TYT",
+    "deneme_no": 2,
+    "baslik": "TYT Özgün Deneme Sınavı #2",
+    "soru_sayisi": 120,
+    "sure_bilgi": "165 Dakika • 120 Soru • 5 Şıklı",
+    "dosya_adi": "tyt_ozgun_deneme_2.pdf",
+    "goreli_yol": "pdf/deneme_arsivi/TYT/deneme_2.pdf"
+  },
+  {
+    "sinav_turu": "TYT",
+    "deneme_no": 3,
+    "baslik": "TYT Özgün Deneme Sınavı #3",
+    "soru_sayisi": 120,
+    "sure_bilgi": "165 Dakika • 120 Soru • 5 Şıklı",
+    "dosya_adi": "tyt_ozgun_deneme_3.pdf",
+    "goreli_yol": "pdf/deneme_arsivi/TYT/deneme_3.pdf"
+  },
+  {
+    "sinav_turu": "TYT",
+    "deneme_no": 4,
+    "baslik": "TYT Özgün Deneme Sınavı #4",
+    "soru_sayisi": 120,
+    "sure_bilgi": "165 Dakika • 120 Soru • 5 Şıklı",
+    "dosya_adi": "tyt_ozgun_deneme_4.pdf",
+    "goreli_yol": "pdf/deneme_arsivi/TYT/deneme_4.pdf"
+  },
+  {
+    "sinav_turu": "TYT",
+    "deneme_no": 5,
+    "baslik": "TYT Özgün Deneme Sınavı #5",
+    "soru_sayisi": 120,
+    "sure_bilgi": "165 Dakika • 120 Soru • 5 Şıklı",
+    "dosya_adi": "tyt_ozgun_deneme_5.pdf",
+    "goreli_yol": "pdf/deneme_arsivi/TYT/deneme_5.pdf"
+  },
+  {
+    "sinav_turu": "TYT",
+    "deneme_no": 6,
+    "baslik": "TYT Özgün Deneme Sınavı #6",
+    "soru_sayisi": 120,
+    "sure_bilgi": "165 Dakika • 120 Soru • 5 Şıklı",
+    "dosya_adi": "tyt_ozgun_deneme_6.pdf",
+    "goreli_yol": "pdf/deneme_arsivi/TYT/deneme_6.pdf"
+  },
+  {
+    "sinav_turu": "TYT",
+    "deneme_no": 7,
+    "baslik": "TYT Özgün Deneme Sınavı #7",
+    "soru_sayisi": 120,
+    "sure_bilgi": "165 Dakika • 120 Soru • 5 Şıklı",
+    "dosya_adi": "tyt_ozgun_deneme_7.pdf",
+    "goreli_yol": "pdf/deneme_arsivi/TYT/deneme_7.pdf"
+  },
+  {
+    "sinav_turu": "TYT",
+    "deneme_no": 8,
+    "baslik": "TYT Özgün Deneme Sınavı #8",
+    "soru_sayisi": 120,
+    "sure_bilgi": "165 Dakika • 120 Soru • 5 Şıklı",
+    "dosya_adi": "tyt_ozgun_deneme_8.pdf",
+    "goreli_yol": "pdf/deneme_arsivi/TYT/deneme_8.pdf"
+  },
+  {
+    "sinav_turu": "TYT",
+    "deneme_no": 9,
+    "baslik": "TYT Özgün Deneme Sınavı #9",
+    "soru_sayisi": 120,
+    "sure_bilgi": "165 Dakika • 120 Soru • 5 Şıklı",
+    "dosya_adi": "tyt_ozgun_deneme_9.pdf",
+    "goreli_yol": "pdf/deneme_arsivi/TYT/deneme_9.pdf"
+  },
+  {
+    "sinav_turu": "TYT",
+    "deneme_no": 10,
+    "baslik": "TYT Özgün Deneme Sınavı #10",
+    "soru_sayisi": 120,
+    "sure_bilgi": "165 Dakika • 120 Soru • 5 Şıklı",
+    "dosya_adi": "tyt_ozgun_deneme_10.pdf",
+    "goreli_yol": "pdf/deneme_arsivi/TYT/deneme_10.pdf"
+  },
+  {
+    "sinav_turu": "AYT",
+    "deneme_no": 1,
+    "baslik": "AYT Özgün Deneme Sınavı #1",
+    "soru_sayisi": 160,
+    "sure_bilgi": "180 Dakika • Çoklu Alan Testleri • 5 Şıklı",
+    "dosya_adi": "ayt_ozgun_deneme_1.pdf",
+    "goreli_yol": "pdf/deneme_arsivi/AYT/deneme_1.pdf"
+  },
+  {
+    "sinav_turu": "AYT",
+    "deneme_no": 2,
+    "baslik": "AYT Özgün Deneme Sınavı #2",
+    "soru_sayisi": 160,
+    "sure_bilgi": "180 Dakika • Çoklu Alan Testleri • 5 Şıklı",
+    "dosya_adi": "ayt_ozgun_deneme_2.pdf",
+    "goreli_yol": "pdf/deneme_arsivi/AYT/deneme_2.pdf"
+  },
+  {
+    "sinav_turu": "AYT",
+    "deneme_no": 3,
+    "baslik": "AYT Özgün Deneme Sınavı #3",
+    "soru_sayisi": 160,
+    "sure_bilgi": "180 Dakika • Çoklu Alan Testleri • 5 Şıklı",
+    "dosya_adi": "ayt_ozgun_deneme_3.pdf",
+    "goreli_yol": "pdf/deneme_arsivi/AYT/deneme_3.pdf"
+  },
+  {
+    "sinav_turu": "AYT",
+    "deneme_no": 4,
+    "baslik": "AYT Özgün Deneme Sınavı #4",
+    "soru_sayisi": 160,
+    "sure_bilgi": "180 Dakika • Çoklu Alan Testleri • 5 Şıklı",
+    "dosya_adi": "ayt_ozgun_deneme_4.pdf",
+    "goreli_yol": "pdf/deneme_arsivi/AYT/deneme_4.pdf"
+  },
+  {
+    "sinav_turu": "AYT",
+    "deneme_no": 5,
+    "baslik": "AYT Özgün Deneme Sınavı #5",
+    "soru_sayisi": 160,
+    "sure_bilgi": "180 Dakika • Çoklu Alan Testleri • 5 Şıklı",
+    "dosya_adi": "ayt_ozgun_deneme_5.pdf",
+    "goreli_yol": "pdf/deneme_arsivi/AYT/deneme_5.pdf"
+  },
+  {
+    "sinav_turu": "AYT",
+    "deneme_no": 6,
+    "baslik": "AYT Özgün Deneme Sınavı #6",
+    "soru_sayisi": 160,
+    "sure_bilgi": "180 Dakika • Çoklu Alan Testleri • 5 Şıklı",
+    "dosya_adi": "ayt_ozgun_deneme_6.pdf",
+    "goreli_yol": "pdf/deneme_arsivi/AYT/deneme_6.pdf"
+  },
+  {
+    "sinav_turu": "AYT",
+    "deneme_no": 7,
+    "baslik": "AYT Özgün Deneme Sınavı #7",
+    "soru_sayisi": 160,
+    "sure_bilgi": "180 Dakika • Çoklu Alan Testleri • 5 Şıklı",
+    "dosya_adi": "ayt_ozgun_deneme_7.pdf",
+    "goreli_yol": "pdf/deneme_arsivi/AYT/deneme_7.pdf"
+  },
+  {
+    "sinav_turu": "AYT",
+    "deneme_no": 8,
+    "baslik": "AYT Özgün Deneme Sınavı #8",
+    "soru_sayisi": 160,
+    "sure_bilgi": "180 Dakika • Çoklu Alan Testleri • 5 Şıklı",
+    "dosya_adi": "ayt_ozgun_deneme_8.pdf",
+    "goreli_yol": "pdf/deneme_arsivi/AYT/deneme_8.pdf"
+  },
+  {
+    "sinav_turu": "AYT",
+    "deneme_no": 9,
+    "baslik": "AYT Özgün Deneme Sınavı #9",
+    "soru_sayisi": 160,
+    "sure_bilgi": "180 Dakika • Çoklu Alan Testleri • 5 Şıklı",
+    "dosya_adi": "ayt_ozgun_deneme_9.pdf",
+    "goreli_yol": "pdf/deneme_arsivi/AYT/deneme_9.pdf"
+  },
+  {
+    "sinav_turu": "AYT",
+    "deneme_no": 10,
+    "baslik": "AYT Özgün Deneme Sınavı #10",
+    "soru_sayisi": 160,
+    "sure_bilgi": "180 Dakika • Çoklu Alan Testleri • 5 Şıklı",
+    "dosya_adi": "ayt_ozgun_deneme_10.pdf",
+    "goreli_yol": "pdf/deneme_arsivi/AYT/deneme_10.pdf"
+  }
+]

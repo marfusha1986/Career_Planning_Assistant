@@ -3,94 +3,186 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OBP ile Lise Seçimi (250–400 Bandı)</title>
+  <title>OBP ile Lise Seçimi (Yalnızca OBP ile Alan Liseler)</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/obp_liseler.css') }}" />
 </head>
 <body>
   <header class="test-header">
     <div class="header-content">
       <h1>Kariyer &amp; Sınav Planlama Platformu</h1>
-      <span class="badge-pill">Öğrenci ID: {{ ogrenci_id or 1 }}</span>
+      {% include '_ogrenci_header_badge.html' %}
     </div>
     <a href="/exam_score?ogrenci_id={{ ogrenci_id or 1 }}" class="back-link">← Deneme Sonuçlarına Dön</a>
   </header>
 
   <main class="page-wrap">
     <section class="hero-box">
-      <h2>OBP ile Lise Yerleştirme &amp; Seçenek Analizi</h2>
+      <h2>OBP Lise Seçimi — Yalnızca Sınavsız (OBP) ile Alan Liseler</h2>
       <p>
-        250–400 LGS puan bandındaki adaylar için Ortaöğretim Başarı Puanı (OBP) ve kayıt alanı (adres/okul türü)
-        temelli lise seçenekleri.
+        LGS puanı nitelikli lise tabanlarının altında kaldığında veya yerel yerleştirme planlarken
+        <strong>yalnızca OBP (Ortaöğretim Başarı Puanı)</strong> ile öğrenci alan liseler,
+        <strong>OBP puanı</strong> ve <strong>ilçe</strong> kriterlerine göre sıralanarak listelenir.
       </p>
     </section>
 
     <section class="panel-card">
-      <h3>Mevcut LGS &amp; OBP Durumu</h3>
+      <h3>Mevcut LGS &amp; OBP Yerleştirme Özeti</h3>
       <div class="ozet-serit">
         <span>
-          LGS Puanı:
-          <strong>
-            {% if projeksiyon and projeksiyon.lgs_puan is not none %}
-              {{ projeksiyon.lgs_puan }}
-            {% elif son_deneme is mapping and son_deneme.lgs_puan is not none %}
-              {{ son_deneme.lgs_puan }}
+          Son LGS Puanı:
+          <strong>{{ lgs_puan if lgs_puan is not none else '-' }}</strong>
+        </span>
+        <span>
+          Son LGS Neti:
+          <strong>{{ lgs_net if lgs_net is not none else '-' }}</strong>
+        </span>
+        <span>
+          Aktif OBP:
+          <strong id="obp_tahmin_ozet">
+            {% if obp_puani is not none %}
+              {{ "%.2f"|format(obp_puani) }}{% if obp_tahmini_mi %} (Tahmini){% endif %}
             {% else %}
-              342.18
+              Girilmedi
             {% endif %}
           </strong>
         </span>
-        <span>Band: <strong>250 – 400 (OBP / Yerel Yerleştirme Uygun)</strong></span>
-        <span id="obp_tahmin_ozet">Tahmini OBP Yerleştirme Skoru: <strong>85.00</strong></span>
+        <span>
+          Listelenen OBP Okulu:
+          <strong id="gorunen_okul_sayisi">{{ toplam_okul }}</strong>
+        </span>
+        {% if obp_puani is not none %}
+        <span>
+          OBP Puanına Uygun Okul:
+          <strong>{{ uygun_okul_sayisi }}</strong>
+        </span>
+        {% endif %}
       </div>
 
-      <form class="grid-2" oninput="obpHesapla()">
-        <div class="field-group">
-          <label for="obp_input">6–7–8. Sınıf OBP Ortalaması (50 - 100)</label>
-          <input id="obp_input" type="number" step="0.01" min="50" max="100" value="85.00" />
+      <form method="POST" action="/obp-liseler?ogrenci_id={{ ogrenci_id or 1 }}" id="obp_filtre_form">
+        <div class="grid-4">
+          <div class="field-group">
+            <label for="obp_input">6–7–8. Sınıf OBP Puanı (50 - 100)</label>
+            <input id="obp_input" name="obp_puani" type="number" step="0.01" min="50" max="100"
+                   value="{{ '%.2f'|format(obp_puani) if obp_puani is not none else '' }}"
+                   placeholder="Örn: 85.00" oninput="obpCanliGuncelle()" />
+          </div>
+
+          <div class="field-group">
+            <label for="ilce_filtre">İlçeye Göre Filtrele</label>
+            <select id="ilce_filtre" name="ilce" onchange="this.form.submit()">
+              <option value="">Tüm İlçeler ({{ tum_ilceler | length }} İlçe)</option>
+              {% for ilce in tum_ilceler %}
+                <option value="{{ ilce }}" {{ 'selected' if ilce_filtre and ilce_filtre.lower() == ilce.lower() else '' }}>
+                  {{ ilce }} ({{ ilce_sayilari.get(ilce, 0) }} Okul)
+                </option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="tur_filtre">OBP Okul Türü</label>
+            <select id="tur_filtre" name="tur" onchange="this.form.submit()">
+              <option value="TUMU" {{ 'selected' if tur_filtre == 'TUMU' else '' }}>Tümü (Anadolu / MTAL / İmam Hatip)</option>
+              <option value="ANADOLU" {{ 'selected' if tur_filtre == 'ANADOLU' else '' }}>OBP Anadolu Liseleri</option>
+              <option value="MTAL" {{ 'selected' if tur_filtre == 'MTAL' else '' }}>OBP MTAL &amp; Çok Programlı</option>
+              <option value="IMAM_HATIP" {{ 'selected' if tur_filtre == 'IMAM_HATIP' else '' }}>OBP Anadolu İmam Hatip</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="sirala_secim">Sıralama Ölçütü</label>
+            <select id="sirala_secim" name="sirala" onchange="this.form.submit()">
+              <option value="obp_azalan" {{ 'selected' if sirala == 'obp_azalan' else '' }}>OBP Puanı: Yüksekten Düşüğe</option>
+              <option value="obp_artan" {{ 'selected' if sirala == 'obp_artan' else '' }}>OBP Puanı: Düşükten Yükseğe</option>
+              <option value="ilce_artan" {{ 'selected' if sirala == 'ilce_artan' else '' }}>İlçe (A–Z) + OBP Yüksekten Düşüğe</option>
+              <option value="ilce_obp_artan" {{ 'selected' if sirala == 'ilce_obp_artan' else '' }}>İlçe (A–Z) + OBP Düşükten Yükseğe</option>
+              <option value="uygunluk" {{ 'selected' if sirala == 'uygunluk' else '' }}>OBP Puanıma Uygunluk Öncelikli</option>
+            </select>
+          </div>
         </div>
-        <div class="field-group">
-          <label for="okul_turu_filtre">Tercih Edilen Okul Türü</label>
-          <select id="okul_turu_filtre" onchange="obpHesapla()">
-            <option value="TUMU">Tüm Liseler (Anadolu / Mesleki / İmam Hatip)</option>
-            <option value="ANADOLU">Anadolu Liseleri (OBP / Kayıt Alanı)</option>
-            <option value="MESLEKI">Mesleki ve Teknik Anadolu Liseleri (MTAL)</option>
-            <option value="IMAM_HATIP">Anadolu İmam Hatip Liseleri</option>
-          </select>
+
+        <div class="filter-actions">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:14px;">
+            <input id="obp_arama" type="text" placeholder="Hızlı okul adı veya branş ara..." oninput="tabloAra()"
+                   style="padding:8px 12px; border:1px solid #cbd5e1; border-radius:8px; font-size:16px; width:100%; max-width:300px; min-width:0; flex:1 1 200px;" />
+            <label class="checkbox-label">
+              <input type="checkbox" name="sadece_uygun" value="1" {{ 'checked' if sadece_uygun else '' }} onchange="this.form.submit()" />
+              Yalnızca OBP puanımın yettiği liseleri göster
+            </label>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            {% if ilce_filtre or tur_filtre != 'TUMU' or sadece_uygun or sirala != 'obp_azalan' %}
+              <a href="/obp-liseler?ogrenci_id={{ ogrenci_id or 1 }}" class="btn-nav-secondary">Filtreleri Sıfırla</a>
+            {% endif %}
+            <button type="submit" class="btn-submit">OBP Kaydet &amp; Sıralamayı Uygula</button>
+          </div>
         </div>
       </form>
     </section>
 
     <section class="panel-card">
-      <h3>250–400 Bandı İçin Önerilen Lise Kategorileri</h3>
+      <h3>
+        Sadece OBP ile Alan Liseler
+        {% if ilce_filtre %} — {{ ilce_filtre }} İlçesi{% endif %}
+        ({{ toplam_okul }} Okul)
+      </h3>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
+              <th>#</th>
+              <th>Lise Adı</th>
+              <th>İlçe</th>
               <th>Okul Türü</th>
-              <th>Yerleştirme Kriteri</th>
-              <th>Öne Çıkan Avantaj</th>
-              <th>Hedef Profil</th>
+              <th>Taban OBP Puanı</th>
+              <th>OBP Farkı &amp; Uygunluk</th>
+              <th>Detay</th>
             </tr>
           </thead>
           <tbody id="obp_lise_tablosu">
-            <tr data-tur="ANADOLU">
-              <td><strong>Anadolu Lisesi (Kayıt Alanı / OBP)</strong></td>
-              <td>Kayıt alanı yakınlığı, devamsızlık ve OBP önceliği</td>
-              <td>YKS sayısal/eşit ağırlık/sözel için dengeli akademik temel</td>
-              <td>250–400 puan aralığında düzenli çalışma isteyen öğrenciler</td>
+            {% for okul in liseler %}
+            {% set fark = okul.obp_farki %}
+            <tr class="obp-kart-satir"
+                data-obp="{{ okul.obp_puan }}"
+                data-arama="{{ (okul.ad ~ ' ' ~ okul.ilce ~ ' ' ~ okul.tur ~ ' ' ~ (okul.alan_turu or '') ~ ' ' ~ (okul.agirlikli_brans or '')) | lower }}">
+              <td class="obp-sira-hucre">#{{ loop.index }}</td>
+              <td class="obp-ad-hucre">
+                <a href="/obp-liseler/{{ okul.slug }}?ogrenci_id={{ ogrenci_id or 1 }}" class="okul-link">{{ okul.ad }}</a>
+                <div class="okul-alt-meta obp-brans-detay">
+                  <span class="mobil-arka-etiket">Alan &amp; Branş:</span>
+                  <strong>{{ okul.alan_turu }}</strong> • {{ okul.agirlikli_brans }}
+                </div>
+              </td>
+              <td class="obp-ilce-hucre" data-label="İlçe"><strong>{{ okul.ilce }}</strong></td>
+              <td class="obp-tur-hucre" data-label="Okul Türü"><span class="badge-obp badge-obp-notr">{{ okul.tur }}</span></td>
+              <td class="obp-puan-hucre" data-label="Taban OBP"><strong>{{ "%.2f"|format(okul.obp_puan) }}</strong></td>
+              <td class="obp-durum-hucre">
+                {% if fark is none %}
+                  <span class="badge-obp badge-obp-notr">OBP Girilmedi</span>
+                {% elif fark >= 0 %}
+                  <span class="badge-obp badge-obp-uygun">Uygun (+{{ "%.2f"|format(fark) }})</span>
+                {% elif fark >= -5.0 %}
+                  <span class="badge-obp badge-obp-yakin">Sınırda ({{ "%.2f"|format(fark) }})</span>
+                {% else %}
+                  <span class="badge-obp badge-obp-ust">Üst Bant ({{ "%.2f"|format(fark) }})</span>
+                {% endif %}
+                <div class="okul-alt-meta obp-yorum-detay">{{ okul.obp_notu }}</div>
+              </td>
+              <td class="obp-islem-hucre">
+                <div class="obp-kart-aksiyon">
+                  <button type="button" class="obp-cevir-btn" onclick="obpKartCevir(this)">↻ Arka Yüz</button>
+                  <a href="/obp-liseler/{{ okul.slug }}?ogrenci_id={{ ogrenci_id or 1 }}" class="btn-nav-secondary obp-incele-btn">İncele →</a>
+                </div>
+              </td>
             </tr>
-            <tr data-tur="MESLEKI">
-              <td><strong>Mesleki ve Teknik Anadolu Lisesi (MTAL)</strong></td>
-              <td>OBP sıralaması ve alan/dal kontenjanı</td>
-              <td>Bilişim, endüstri, sağlık ve teknik atölye uygulamaları + M.T.O.K. avantajı</td>
-              <td>Uygulamalı eğitim ve erken mesleki beceri hedefleyenler</td>
+            {% else %}
+            <tr>
+              <td colspan="7" style="text-align:center; padding:24px; color:#64748b;">
+                Seçilen ilçe veya OBP filtresine uygun OBP lisesi bulunamadı.
+                <a href="/obp-liseler?ogrenci_id={{ ogrenci_id or 1 }}">Tüm OBP liselerini göster</a>.
+              </td>
             </tr>
-            <tr data-tur="IMAM_HATIP">
-              <td><strong>Anadolu İmam Hatip Lisesi</strong></td>
-              <td>OBP ve kayıt alanı / proje kontenjanı</td>
-              <td>Akademik müfredat ile dil/sosyal ve proje programları</td>
-              <td>Sosyal bilimler, dil ve proje odaklı lise arayanlar</td>
-            </tr>
+            {% endfor %}
           </tbody>
         </table>
       </div>
@@ -98,40 +190,66 @@
 
     <section class="panel-card">
       <div class="nav-actions">
-        <a href="/exam_score?ogrenci_id={{ ogrenci_id or 1 }}" class="btn-nav-primary">← Deneme Sonuçlarına Dön</a>
-        <a href="/lise-secimi?ogrenci_id={{ ogrenci_id or 1 }}" class="btn-nav-secondary">Lise Seçimi Ekranına Git</a>
-        <a href="/skill-gaps?ogrenci_id={{ ogrenci_id or 1 }}" class="btn-nav-secondary">AI Eksik Tamamlama &amp; Skill Gaps</a>
+        <a href="/tercih-listesi?ogrenci_id={{ ogrenci_id or 1 }}" class="btn-nav-primary">🎯 1–10 Lise Tercih Sıralaması →</a>
+        <a href="/lise-secimi?ogrenci_id={{ ogrenci_id or 1 }}" class="btn-nav-secondary">Nitelikli Liseler Sayfasına Geç</a>
+        <a href="/skill-gaps?ogrenci_id={{ ogrenci_id or 1 }}" class="btn-nav-primary">AI Eksik Tamamlama &amp; Skill Gaps →</a>
+        <a href="/ogrenci-profili?ogrenci_id={{ ogrenci_id or 1 }}" class="btn-nav-secondary">📊 Öğrenci Profili &amp; Gelişim</a>
         <a href="/ders_programi?ogrenci_id={{ ogrenci_id or 1 }}" class="btn-nav-secondary">Ders Programı</a>
       </div>
     </section>
   </main>
 
   <footer class="test-footer">
-    Kariyer &amp; Sınav Planlama Platformu • OBP &amp; Yerel Yerleştirme Rehberi
+    Kariyer &amp; Sınav Planlama Platformu • Sadece OBP ile Alan Liseler (Puan ve İlçe Sıralı)
   </footer>
 
   <script>
-    function obpHesapla() {
-      const obpVal = parseFloat(document.getElementById('obp_input')?.value || 85) || 85;
-      const clampedObp = Math.max(50, Math.min(100, obpVal));
-      const seciliTur = document.getElementById('okul_turu_filtre')?.value || 'TUMU';
-
-      const ozetEl = document.getElementById('obp_tahmin_ozet');
-      if (ozetEl) {
-        let seviye = 'Orta';
-        if (clampedObp >= 90) seviye = 'Çok Yüksek';
-        else if (clampedObp >= 80) seviye = 'Yüksek';
-        ozetEl.innerHTML = 'Tahmini OBP Skoru: <strong>' + clampedObp.toFixed(2) + ' (' + seviye + ')</strong>';
+    function obpCanliGuncelle() {
+      const val = parseFloat(document.getElementById('obp_input')?.value);
+      const ozet = document.getElementById('obp_tahmin_ozet');
+      if (ozet) {
+        ozet.textContent = isNaN(val) ? 'Girilmedi' : val.toFixed(2);
       }
-
-      const satirlar = document.querySelectorAll('#obp_lise_tablosu tr');
-      satirlar.forEach(tr => {
-        const tur = tr.getAttribute('data-tur');
-        tr.style.display = (seciliTur === 'TUMU' || seciliTur === tur) ? '' : 'none';
+      document.querySelectorAll('#obp_lise_tablosu tr[data-obp]').forEach(tr => {
+        const okulObp = parseFloat(tr.dataset.obp);
+        const hucre = tr.querySelector('.obp-durum-hucre');
+        if (!hucre || isNaN(val) || isNaN(okulObp)) return;
+        const fark = +(val - okulObp).toFixed(2);
+        let rozet = '';
+        let notMetni = '';
+        if (fark >= 0) {
+          rozet = `<span class="badge-obp badge-obp-uygun">Uygun (+${fark.toFixed(2)})</span>`;
+          notMetni = `OBP puanın bu okulun bandının +${fark.toFixed(2)} puan üzerinde.`;
+        } else if (fark >= -5.0) {
+          rozet = `<span class="badge-obp badge-obp-yakin">Sınırda (${fark.toFixed(2)})</span>`;
+          notMetni = `Bu okulun OBP bandına ${Math.abs(fark).toFixed(2)} puan mesafede; dönem sonu notlarıyla yakalanabilir.`;
+        } else {
+          rozet = `<span class="badge-obp badge-obp-ust">Üst Bant (${fark.toFixed(2)})</span>`;
+          notMetni = `Bu okul için OBP puanının ${Math.abs(fark).toFixed(2)} puan daha yüksek olması gerekir.`;
+        }
+        hucre.innerHTML = `${rozet}<div class="okul-alt-meta obp-yorum-detay">${notMetni}</div>`;
       });
     }
 
-    obpHesapla();
+    function obpKartCevir(btn) {
+      const tr = btn.closest('tr.obp-kart-satir');
+      if (!tr) return;
+      const arkaAcik = tr.classList.toggle('arka-yuz');
+      btn.textContent = arkaAcik ? '↻ Ön Yüz' : '↻ Arka Yüz';
+    }
+
+    function tabloAra() {
+      const q = (document.getElementById('obp_arama')?.value || '').trim().toLowerCase();
+      let gorunen = 0;
+      document.querySelectorAll('#obp_lise_tablosu tr[data-arama]').forEach(tr => {
+        const metin = tr.dataset.arama || '';
+        const goster = !q || metin.includes(q);
+        tr.style.display = goster ? '' : 'none';
+        if (goster) gorunen += 1;
+      });
+      const sayac = document.getElementById('gorunen_okul_sayisi');
+      if (sayac) sayac.textContent = gorunen;
+    }
   </script>
 </body>
 </html>

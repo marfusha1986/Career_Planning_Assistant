@@ -45,10 +45,94 @@
         <a id="link_pdf_indir" href="/konu-calisma/pdf?{{ pdf_query }}&cevap_anahtari=1" class="btn-pdf">
           ⬇ PDF İndir (.pdf)
         </a>
+        {% if secili_ders and secili_konu %}
+        <a href="/konu-calisma/pdf?{{ pdf_query }}&cevap_anahtari=1&kisisel=1" class="btn-nav-primary" style="background:#059669;">
+          ✨ Tekrarsız Kişisel PDF
+        </a>
+        {% endif %}
         <a id="link_yazdir" href="/konu-calisma/yazdir?{{ pdf_query }}&cevap_anahtari=1" target="_blank" class="btn-nav-primary">
           🖨️ Yazdır / PDF Kaydet
         </a>
       </div>
+    </section>
+
+    <section class="panel-card harman-kutu">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.65rem; margin-bottom:0.8rem;">
+        <div>
+          <h3 style="margin:0; color:#1E3A8A;">🔀 Test Harmanlama &amp; Tekrarsız Kişisel PDF Üretici</h3>
+          <p style="font-size:0.84rem; color:#475569; margin-top:0.2rem;">
+            Örn. <strong>Test 1 + Test 4</strong>'ü veya öğrencinin birden fazla eksik konusunu harmanlayarak <strong>kolaydan zora sıralı</strong> ve <strong>daha önce çözülmemiş sorulardan</strong> yeni PDF üretin.
+          </p>
+        </div>
+        <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+          <span class="gecmis-rozet" id="gorulen_sayac_rozet">
+            🛡️ Tekrar Koruması: {{ gorulen_soru_sayisi or 0 }} soru kayıtlı
+          </span>
+          <button type="button" onclick="gecmisiSifirla()" class="btn-nav-secondary" style="padding:0.35rem 0.7rem; font-size:0.78rem; cursor:pointer;">
+            Geçmişi Sıfırla
+          </button>
+        </div>
+      </div>
+
+      <form method="GET" action="/konu-calisma/harmanla-pdf" target="_blank">
+        <input type="hidden" name="ogrenci_id" value="{{ ogrenci_id }}" />
+        {% if score_id %}<input type="hidden" name="score_id" value="{{ score_id }}" />{% endif %}
+        {% if secili_ders %}<input type="hidden" name="ders" value="{{ secili_ders }}" />{% endif %}
+        {% if secili_konu %}<input type="hidden" name="konu" value="{{ secili_konu }}" />{% endif %}
+        {% if aktif_tur %}<input type="hidden" name="sinav_turu" value="{{ aktif_tur }}" />{% endif %}
+
+        <div class="harman-grid">
+          <div class="harman-alt-kart">
+            <strong>1. Harmanlanacak Test Düzeyleri (Kolaydan Zora 1–20)</strong>
+            <div class="harman-check-row">
+              {% for t_i in range(1, 21) %}
+                <label><input type="checkbox" name="test_no" value="{{ t_i }}" {{ 'checked' if t_i in (1, 10, 20) else '' }} /> Test {{ t_i }}</label>
+              {% endfor %}
+            </div>
+          </div>
+
+          <div class="harman-alt-kart">
+            <strong>2. Soru Sayısı &amp; Tekrar Ayarı</strong>
+            <div style="display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center; margin-top:0.45rem;">
+              <select name="toplam_soru" style="padding:0.4rem 0.65rem; border-radius:0.5rem; border:1px solid #CBD5E1;">
+                <option value="20">20 Soru (Hızlı Tekrar)</option>
+                <option value="30">30 Soru</option>
+                <option value="40">40 Soru</option>
+                <option value="50" selected>50 Soru (Tam Test)</option>
+              </select>
+              <label style="font-size:0.83rem; font-weight:600; color:#065F46; cursor:pointer;">
+                <input type="checkbox" name="tekrarsiz" value="1" checked /> Önceki soruları bir daha kullanma
+              </label>
+              <label style="font-size:0.83rem; font-weight:600; color:#312E81; cursor:pointer;">
+                <input type="checkbox" name="cevap_anahtari" value="1" checked /> Cevap Anahtarlı
+              </label>
+            </div>
+          </div>
+        </div>
+
+        {% if db_konular %}
+        <div class="harman-alt-kart" style="margin-top:0.75rem;">
+          <strong>3. Öğrencinin Eksik Konularından Seç (Boş bırakılırsa aktif konu veya tüm eksikler harmanlanır)</strong>
+          <div class="harman-check-row" style="margin-top:0.45rem;">
+            {% for k in db_konular[:10] %}
+              <label class="konu-chip-check">
+                <input type="checkbox" name="konu_secim" value="{{ k.oturum or aktif_tur }}|||{{ k.ders_adi }}|||{{ k.konu_adi }}|||{{ k.dogru or 0 }}|||{{ k.yanlis or 1 }}|||{{ k.bos or 0 }}" />
+                {{ k.ders_adi }}: {{ k.konu_adi }} (D:{{ k.dogru | int }}/Y:{{ k.yanlis | int }})
+              </label>
+            {% endfor %}
+          </div>
+        </div>
+        {% endif %}
+
+        <div style="margin-top:0.85rem; display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center;">
+          <button type="submit" class="btn-nav-primary" style="border:none; cursor:pointer;">
+            🔀 Seçilen Testleri / Konuları Harmanla &amp; Yeni PDF İndir
+          </button>
+          <span style="font-size:0.8rem; color:#64748B;">
+            Tüm harmanlanan sorular Kolay → Orta → Yeni Nesil Yorum → Zor sırasıyla dizilir.
+          </span>
+        </div>
+      </form>
     </section>
 
     <section class="panel-card">
@@ -153,10 +237,9 @@
             <div class="field-group" style="margin-top:0;">
               <label for="arsiv_test_no">Test No</label>
               <select id="arsiv_test_no">
-                <option value="1">Test 1</option>
-                <option value="2">Test 2</option>
-                <option value="3">Test 3</option>
-                <option value="4">Test 4</option>
+                {% for t_i in range(1, 21) %}
+                  <option value="{{ t_i }}">Test {{ t_i }}</option>
+                {% endfor %}
               </select>
             </div>
             <div class="field-group" style="margin-top:0;">
@@ -170,6 +253,83 @@
               <span id="arsiv_pdf_durum" style="font-size:0.84rem; font-weight:600;"></span>
             </div>
           </div>
+        </div>
+      </details>
+
+      <details style="margin-top:0.85rem; padding-top:0.85rem; border-top:1px dashed #CBD5E1;">
+        <summary style="cursor:pointer; font-size:0.88rem; font-weight:700; color:#065F46;">
+          📚 Yasal Yayınevi PDF Arşivi Yükle &amp; Birleştir (Fenomen, 3D, Bilgi Sarmalı, Sinan Kuzucu vb. kendi PDF'leriniz)
+        </summary>
+        <div style="margin-top:0.75rem; background:#F0FDF4; border:1px solid #BBF7D0; border-radius:0.85rem; padding:1rem;">
+          <p style="font-size:0.81rem; color:#166534; margin-bottom:0.65rem;">
+            Elinizdeki yasal/lisanslı yayınevi test veya deneme PDF'lerini kaynak etiketiyle yükleyip öğrencilere sunabilir veya birden fazla yüklediğiniz PDF'i tek PDF olarak birleştirebilirsiniz.
+          </p>
+          <div class="grid-3">
+            <div class="field-group" style="margin-top:0;">
+              <label for="yayinevi_oturum">Sınav Türü</label>
+              <select id="yayinevi_oturum">
+                <option value="LGS">LGS</option>
+                <option value="TYT">TYT</option>
+                <option value="AYT">AYT</option>
+              </select>
+            </div>
+            <div class="field-group" style="margin-top:0;">
+              <label for="yayinevi_adi">Kaynak / Yayınevi</label>
+              <select id="yayinevi_adi">
+                <option value="Fenomen">Fenomen</option>
+                <option value="Classmate">Classmate</option>
+                <option value="Bumerang">Bumerang</option>
+                <option value="3D">3D</option>
+                <option value="Mozaik">Mozaik</option>
+                <option value="Yargı">Yargı</option>
+                <option value="Tik-Tak">Tik-Tak</option>
+                <option value="OGM Materyal">OGM Materyal</option>
+                <option value="Bıyıklı">Bıyıklı</option>
+                <option value="Limit">Limit</option>
+                <option value="Bilgi Sarmalı">Bilgi Sarmalı</option>
+                <option value="Sinan Kuzucu">Sinan Kuzucu</option>
+                <option value="Diğer Kaynak">Diğer Kaynak</option>
+              </select>
+            </div>
+            <div class="field-group" style="margin-top:0;">
+              <label for="yayinevi_ders">Ders</label>
+              <input id="yayinevi_ders" type="text" placeholder="Örn: Matematik / Genel Deneme" />
+            </div>
+          </div>
+          <div class="grid-3" style="margin-top:0.65rem; align-items:end;">
+            <div class="field-group" style="margin-top:0;">
+              <label for="yayinevi_konu">Konu / Başlık</label>
+              <input id="yayinevi_konu" type="text" placeholder="Örn: Üslü İfadeler / Deneme 1" />
+            </div>
+            <div class="field-group" style="margin-top:0;">
+              <label for="yayinevi_pdf_dosya">PDF Dosyası (.pdf)</label>
+              <input id="yayinevi_pdf_dosya" type="file" accept=".pdf,application/pdf" />
+            </div>
+            <div style="display:flex; align-items:center; gap:0.65rem;">
+              <button type="button" id="btn_yayinevi_pdf_yukle" class="btn-nav-primary" style="border:none; cursor:pointer; background:#059669; padding:0.6rem 1.05rem;">
+                Yayınevi PDF'ini Kaydet
+              </button>
+              <span id="yayinevi_pdf_durum" style="font-size:0.82rem; font-weight:600;"></span>
+            </div>
+          </div>
+
+          {% if yayinevi_pdfleri %}
+          <form method="POST" action="/konu-calisma/harmanla-pdf?ogrenci_id={{ ogrenci_id }}" target="_blank" style="margin-top:0.9rem; padding-top:0.75rem; border-top:1px dashed #86EFAC;">
+            <strong style="font-size:0.85rem; color:#14532D;">Yüklü Yayınevi PDF'lerini Birleştir / İndir:</strong>
+            <div class="harman-check-row" style="margin-top:0.45rem;">
+              {% for yp in yayinevi_pdfleri %}
+                <label class="konu-chip-check" style="background:#FFFFFF;">
+                  <input type="checkbox" name="yayinevi_pdf_id" value="{{ yp.id }}" />
+                  <strong>{{ yp.yayinevi }}</strong> • {{ yp.sinav_turu }} • {{ yp.ders_adi }} ({{ yp.konu_adi }})
+                  <a href="/yayinevi-pdf/indir/{{ yp.id }}" style="margin-left:0.35rem; color:#2563EB;">[İndir]</a>
+                </label>
+              {% endfor %}
+            </div>
+            <button type="submit" class="btn-nav-secondary" style="margin-top:0.6rem; cursor:pointer; padding:0.45rem 0.9rem; font-size:0.82rem;">
+              📑 Seçili Yayınevi PDF'lerini Harmanla / Birleştir (.pdf)
+            </button>
+          </form>
+          {% endif %}
         </div>
       </details>
     </section>
@@ -195,34 +355,162 @@
         </div>
 
         <div class="tekrar-kutu">
-          <h4>📘 Konu Tekrarı — {{ paket.baslik }}</h4>
+          <h4>📘 Konu Tekrarı Özeti — {{ paket.baslik }}</h4>
           <ul>
             {% for madde in paket.ozet_maddeleri %}
-              <li>{{ madde }}</li>
+              {% if ':' in madde %}
+                {% set parca = madde.split(':', 1) %}
+                <li><strong>{{ parca[0] }}:</strong>{{ parca[1] }}</li>
+              {% else %}
+                <li>{{ madde }}</li>
+              {% endif %}
             {% endfor %}
           </ul>
-          <p style="margin-top:0.65rem; font-size:0.86rem; color:#4338CA; font-weight:600;">
+          <p class="tekrar-oneri-satir">
             📌 Çalışma Önerisi: {{ paket.tekrar_onerisi }}
           </p>
         </div>
 
-        <div class="ornek-ipucu-grid">
-          <div class="ornek-kutu">
-            <strong>✅ Çözümlü Örnek</strong><br/>
-            <div style="margin-top:0.35rem;"><strong>Soru:</strong> {{ paket.ornek_soru }}</div>
-            <div style="margin-top:0.35rem;"><strong>Çözüm:</strong> {{ paket.ornek_cozum }}</div>
+        {% if paket.sema and paket.sema.tip %}
+        <div class="sema-kutu">
+          <div class="sema-baslik-satir">
+            <h4>🗺️ Konu Şeması — {{ paket.sema.baslik }}</h4>
+            <span class="sema-tip-etiket">
+              {% if paket.sema.tip == 'hiyerarsi' %}Kavram Haritası
+              {% elif paket.sema.tip == 'akis' %}Süreç / Akış Şeması
+              {% elif paket.sema.tip == 'karsilastirma' %}Karşılaştırma Tablosu
+              {% elif paket.sema.tip == 'formul' %}Formül &amp; Kural Haritası
+              {% endif %}
+            </span>
           </div>
-          <div class="ipucu-kutu">
-            <strong>💡 Dikkat &amp; Sınav İpucu</strong><br/>
+
+          {% if paket.sema.tip == 'akis' %}
+            <div class="sema-akis-wrap">
+              {% for ad in paket.sema.adimlar %}
+                <div class="sema-akis-kart">
+                  <span class="sema-adim-rozet">{{ ad.adim }}</span>
+                  <div class="sema-akis-baslik">{{ ad.baslik }}</div>
+                  <div class="sema-akis-detay">{{ ad.detay }}</div>
+                </div>
+                {% if not loop.last %}
+                  <div class="sema-ok" aria-hidden="true">→</div>
+                {% endif %}
+              {% endfor %}
+            </div>
+          {% elif paket.sema.tip == 'hiyerarsi' %}
+            <div class="sema-hiyerarsi">
+              <div class="sema-kok">{{ paket.sema.kok }}</div>
+              <div class="sema-bag-cizgi" aria-hidden="true"></div>
+              <div class="sema-dallar-grid">
+                {% for dal in paket.sema.dallar %}
+                  <div class="sema-dal-kart">
+                    <div class="sema-dal-ust">
+                      <strong>{{ dal.baslik }}</strong>
+                      {% if dal.etiket %}<span class="sema-dal-etiket">{{ dal.etiket }}</span>{% endif %}
+                    </div>
+                    <ul>
+                      {% for m in dal.maddeler %}
+                        <li>{{ m }}</li>
+                      {% endfor %}
+                    </ul>
+                  </div>
+                {% endfor %}
+              </div>
+            </div>
+          {% elif paket.sema.tip == 'karsilastirma' %}
+            <div class="sema-tablo-wrap">
+              <table class="sema-tablo">
+                <thead>
+                  <tr>
+                    {% for sutun in paket.sema.sutunlar %}
+                      <th>{{ sutun }}</th>
+                    {% endfor %}
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for satir in paket.sema.satirlar %}
+                    <tr>
+                      {% for hucre in satir %}
+                        <td class="{{ 'sema-ilk-hucre' if loop.first else '' }}">{{ hucre }}</td>
+                      {% endfor %}
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          {% elif paket.sema.tip == 'formul' %}
+            <div class="sema-formul-grid">
+              {% for kart in paket.sema.kartlar %}
+                <div class="sema-formul-kart">
+                  <div class="sema-formul-baslik">{{ kart.baslik }}</div>
+                  <div class="sema-formul-kod">{{ kart.formul }}</div>
+                  <div class="sema-formul-aciklama">{{ kart.aciklama }}</div>
+                </div>
+              {% endfor %}
+            </div>
+          {% endif %}
+        </div>
+        {% endif %}
+
+        <div class="ornek-kutu">
+          <div class="ornek-baslik">✅ Çözümlü Örnek (Adım Adım Net Anlatım)</div>
+          <div class="ornek-soru-blok"><strong>Soru:</strong> {{ paket.ornek_soru }}</div>
+          {% if paket.ornek_adimlari %}
+            <div class="cozum-adimlar">
+              {% for adim in paket.ornek_adimlari %}
+                <div class="cozum-adim-satir {{ 'cozum-sonuc-satir' if loop.last else '' }}">
+                  {{ adim }}
+                </div>
+              {% endfor %}
+            </div>
+          {% else %}
+            <div class="ornek-duz-cozum"><strong>Çözüm:</strong> {{ paket.ornek_cozum }}</div>
+          {% endif %}
+        </div>
+
+        <div class="ipucu-kutu">
+          <div class="ipucu-ust-baslik">
+            <span>💡 Sınav İpucu — Püf Noktalar &amp; Hızlı Çözüm Türetme</span>
+            <span class="ipucu-rozet">Sınav Stratejisi</span>
+          </div>
+          {% if paket.puf_noktalar or paket.hizli_cozum_taktikleri %}
+            <div class="ipucu-iki-sutun">
+              {% if paket.puf_noktalar %}
+              <div class="ipucu-kolon">
+                <h5>🎯 Püf Noktalar &amp; Kritik Ayrımlar</h5>
+                <ul>
+                  {% for p in paket.puf_noktalar %}
+                    <li>{{ p }}</li>
+                  {% endfor %}
+                </ul>
+              </div>
+              {% endif %}
+              {% if paket.hizli_cozum_taktikleri %}
+              <div class="ipucu-kolon ipucu-kolon-hiz">
+                <h5>⚡ Hızlı Çözüm Türetme Noktaları</h5>
+                <ul>
+                  {% for h in paket.hizli_cozum_taktikleri %}
+                    <li>{{ h }}</li>
+                  {% endfor %}
+                </ul>
+              </div>
+              {% endif %}
+            </div>
+            {% if paket.sinav_tuzagi %}
+              <div class="ipucu-tuzak-uyari">
+                <strong>⚠️ Dikkat (Sınav Tuzağı):</strong> {{ paket.sinav_tuzagi }}
+              </div>
+            {% endif %}
+          {% else %}
             <div style="margin-top:0.35rem;">{{ paket.ipucu }}</div>
-          </div>
+          {% endif %}
         </div>
 
         <div style="margin-top:1rem;">
-          {% set ui_sorular = paket.sorular[:3] %}
+          {% set ui_sorular = paket.sorular[:6] %}
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.85rem;">
             <h4 style="color:#1E293B; font-size:1.05rem;">
-              📝 Örnek Pekiştirme Soruları (Ekranda {{ ui_sorular | length }} Soru • Tamamı PDF'te)
+              📝 Örnek Pekiştirme Soruları (Kolaydan Zora • Ekranda {{ ui_sorular | length }} Çeşit • Tamamı PDF'te)
             </h4>
             <div style="display:flex; gap:0.5rem;">
               <button type="button" onclick="testiKontrolEt({{ paket_idx }})" class="btn-nav-primary" style="border:none; cursor:pointer; padding:0.45rem 0.95rem; font-size:0.84rem;">
@@ -239,6 +527,14 @@
           {% for s in ui_sorular %}
           {% set soru_idx = loop.index %}
           <div class="soru-kart" data-dogru="{{ s.dogru }}">
+            <div class="soru-ust-etiketler">
+              <span class="zorluk-rozet zorluk-{{ s.zorluk or 2 }}">
+                {{ s.zorluk_etiket or 'Orta • Uygulama' }}
+              </span>
+              {% if s.cesit %}
+                <span class="cesit-rozet">{{ s.cesit }}</span>
+              {% endif %}
+            </div>
             <div class="soru-metni">{{ soru_idx }}. {{ s.soru }}</div>
             <div class="sik-listesi">
               {% for harf, metin in s.siklar.items() %}
@@ -256,18 +552,21 @@
 
           <div style="margin-top:0.85rem; padding:0.85rem 1rem; background:#EEF2FF; border:1px solid #C7D2FE; border-radius:0.75rem; display:flex; flex-direction:column; gap:0.65rem;">
             <div style="font-size:0.86rem; color:#312E81; font-weight:600;">
-              📁 Bu konu için <code>pdf/</code> klasöründe <strong>4 farklı 50 soruluk test PDF'i</strong> hazırdır (Ekranda yalnızca ilk 3 örnek soru gösterilir):
+              📁 Bu konu için <code>pdf/</code> klasöründe <strong>4 farklı 50 soruluk (Kolay → Zor) test PDF'i</strong> hazırdır (Ekranda ilk {{ ui_sorular | length }} örnek gösterilir):
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+              <a href="/konu-calisma/pdf?ogrenci_id={{ ogrenci_id }}&ders={{ paket.ders_adi | urlencode }}&konu={{ paket.konu_adi | urlencode }}&sinav_turu={{ paket.sinav_turu }}&kisisel=1"
+                 class="btn-nav-primary" style="padding:0.45rem 0.9rem; font-size:0.82rem; background:#059669;">
+                ✨ Kişiye Özel Tekrarsız PDF (50 Soru)
+              </a>
+              <a href="/konu-calisma/harmanla-pdf?ogrenci_id={{ ogrenci_id }}&ders={{ paket.ders_adi | urlencode }}&konu={{ paket.konu_adi | urlencode }}&sinav_turu={{ paket.sinav_turu }}&test_no=1&test_no=4&toplam_soru=50"
+                 class="btn-nav-primary" style="padding:0.45rem 0.9rem; font-size:0.82rem; background:#D97706;">
+                🔀 Test 1 + Test 4 Harmanla (Yeni PDF)
+              </a>
               {% for t in (paket.hazir_testler or []) %}
                 <a href="/konu-calisma/pdf?ogrenci_id={{ ogrenci_id }}&ders={{ paket.ders_adi | urlencode }}&konu={{ paket.konu_adi | urlencode }}&sinav_turu={{ paket.sinav_turu }}&test_no={{ t.test_no }}"
-                   class="btn-nav-primary" style="padding:0.45rem 0.9rem; font-size:0.82rem;">
+                   class="btn-nav-secondary" style="padding:0.45rem 0.9rem; font-size:0.82rem;">
                   ⬇ {{ t.etiket }} (50 Soru PDF)
-                </a>
-              {% else %}
-                <a href="/konu-calisma/pdf?ogrenci_id={{ ogrenci_id }}&ders={{ paket.ders_adi | urlencode }}&konu={{ paket.konu_adi | urlencode }}&sinav_turu={{ paket.sinav_turu }}&test_no=1"
-                   class="btn-nav-primary" style="padding:0.45rem 0.95rem; font-size:0.82rem;">
-                  ⬇ 50 Soruluk PDF İndir
                 </a>
               {% endfor %}
             </div>
@@ -294,6 +593,25 @@
         </a>
         {% endif %}
       </section>
+    {% endif %}
+
+    {% if hazir_deneme_pdfleri %}
+    <section class="panel-card">
+      <details>
+        <summary style="cursor:pointer; font-weight:800; color:#1E293B; font-size:0.98rem;">
+          📚 Kademeye Göre Hazır Özgün Deneme Sınavı PDF'leri (10'ar Adet • Cevap Anahtarlı)
+        </summary>
+        <div style="margin-top:0.85rem; display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap:0.6rem;">
+          {% for dp in hazir_deneme_pdfleri %}
+            <a href="/deneme-arsivi/pdf/{{ dp.sinav_turu }}/{{ dp.deneme_no }}"
+               style="display:flex; flex-direction:column; gap:0.15rem; padding:0.65rem 0.8rem; background:#F8FAFC; border:1px solid #CBD5E1; border-radius:0.7rem; text-decoration:none; color:#0F172A;">
+              <strong style="font-size:0.86rem; color:#312E81;">⬇ {{ dp.baslik }}</strong>
+              <span style="font-size:0.76rem; color:#64748B;">{{ dp.soru_sayisi }} Soru • Kolay → Zor</span>
+            </a>
+          {% endfor %}
+        </div>
+      </details>
+    </section>
     {% endif %}
 
     <section class="panel-card">
@@ -443,7 +761,47 @@
           }
         });
       }
+
+      const btnYayinevi = document.getElementById('btn_yayinevi_pdf_yukle');
+      if (btnYayinevi) {
+        btnYayinevi.addEventListener('click', async () => {
+          const durum = document.getElementById('yayinevi_pdf_durum');
+          const fd = new FormData();
+          fd.append('sinav_turu', document.getElementById('yayinevi_oturum')?.value || 'LGS');
+          fd.append('yayinevi_adi', document.getElementById('yayinevi_adi')?.value || 'Diğer Kaynak');
+          fd.append('ders_adi', document.getElementById('yayinevi_ders')?.value || 'Genel');
+          fd.append('konu_adi', document.getElementById('yayinevi_konu')?.value || 'Karma');
+          const dosya = document.getElementById('yayinevi_pdf_dosya')?.files?.[0];
+          if (dosya) fd.append('pdf_dosyasi', dosya);
+          if (durum) durum.textContent = 'Kaydediliyor...';
+          try {
+            const r = await fetch('/api/yayinevi-pdf-yukle', { method: 'POST', body: fd });
+            const d = await r.json();
+            if (durum) {
+              durum.style.color = d.ok ? '#059669' : '#DC2626';
+              durum.textContent = d.ok ? d.mesaj : (d.hata || 'Hata');
+              if (d.ok) setTimeout(() => window.location.reload(), 700);
+            }
+          } catch (err) {
+            if (durum) { durum.style.color = '#DC2626'; durum.textContent = 'Bağlantı hatası: ' + err; }
+          }
+        });
+      }
     });
+
+    async function gecmisiSifirla() {
+      try {
+        const r = await fetch('/api/ogrenci-soru-gecmisi/sifirla', { method: 'POST' });
+        const d = await r.json();
+        const rozet = document.getElementById('gorulen_sayac_rozet');
+        if (d.ok && rozet) {
+          rozet.textContent = '🛡️ Tekrar Koruması: 0 soru kayıtlı';
+        }
+        alert(d.mesaj || d.hata || 'Tamamlandı');
+      } catch (err) {
+        alert('Hata: ' + err);
+      }
+    }
   </script>
 </body>
 </html>

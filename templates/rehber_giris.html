@@ -12,7 +12,10 @@
   <header class="test-header">
     <div class="header-content">
       <h1>Rehber Öğretmen Portalı</h1>
-      <span class="badge-pill">Dershane Öğrenci Takip Sistemi</span>
+      <div class="rehber-header-actions">
+        <span class="badge-pill">Dershane Öğrenci Takip Sistemi</span>
+        <a href="{{ url_for('ogrenci_portali_bp.ogrenci_giris_sayfasi') }}" class="btn btn-secondary" style="margin-left: 8px; text-decoration: none;">👨‍🎓 Öğrenci Girişi →</a>
+      </div>
     </div>
   </header>
 

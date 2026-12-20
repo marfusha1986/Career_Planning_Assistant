@@ -365,3 +365,278 @@ th {
 .hidden-block {
   display: none !important;
 }
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 1024px) {
+  .test-header {
+    padding: 1rem 1.4rem;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .header-content {
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  .page-wrap {
+    margin: 1.5rem auto;
+    padding: 0 1rem;
+  }
+
+  .panel-card {
+    padding: 1.35rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .test-header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0.9rem 1rem;
+  }
+
+  .header-content h1 {
+    font-size: 1.02rem;
+  }
+
+  .back-link {
+    width: 100%;
+    text-align: center;
+    padding: 0.65rem 0.9rem;
+    background: #EEF2FF;
+    border-radius: 0.6rem;
+  }
+
+  .hero-box h2 {
+    font-size: 1.35rem;
+  }
+
+  .hero-box p {
+    font-size: 0.9rem;
+  }
+
+  .panel-card {
+    padding: 1rem;
+    border-radius: 0.95rem;
+    margin-bottom: 1.15rem;
+  }
+
+  .grid-2,
+  .grid-3,
+  .ders-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ozet-serit {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+    padding: 0.8rem 0.95rem;
+  }
+
+  .field-group input,
+  .field-group select,
+  .dy-field input {
+    font-size: 16px;
+    min-height: 44px;
+  }
+
+  .nav-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn-nav-primary,
+  .btn-nav-secondary,
+  .btn-indigo {
+    width: 100%;
+    text-align: center;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  th,
+  td {
+    padding: 0.65rem 0.55rem;
+    font-size: 0.82rem;
+  }
+}
+
+.deneme-cevir-btn,
+.mobil-deneme-arka-baslik {
+  display: none;
+}
+
+.deneme-pdf-btn {
+  display: inline-block;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .deneme-gecmisi-wrap {
+    overflow-x: visible;
+  }
+
+  .deneme-gecmisi-tablo,
+  .deneme-gecmisi-tablo tbody {
+    display: block;
+    width: 100%;
+  }
+
+  .deneme-gecmisi-tablo thead {
+    display: none;
+  }
+
+  .deneme-gecmisi-tablo tr.deneme-kart-satir {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem 0.65rem;
+    width: 100%;
+    background: #F8FAFC;
+    border: 1px solid #CBD5E1;
+    border-left: 4px solid #4F46E5;
+    border-radius: 0.85rem;
+    padding: 0.8rem 0.85rem;
+    margin-bottom: 0.75rem;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+  }
+
+  .deneme-gecmisi-tablo tr.deneme-kart-satir td {
+    display: block;
+    border-bottom: none;
+    padding: 0;
+  }
+
+  .deneme-gecmisi-tablo td.deneme-tur-hucre {
+    order: 1;
+  }
+
+  .deneme-gecmisi-tablo td.deneme-net-hucre {
+    order: 2;
+    background: #EEF2FF;
+    color: #312E81;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.82rem;
+  }
+
+  .deneme-gecmisi-tablo td.deneme-net-hucre::before {
+    content: "Total Net: ";
+    font-weight: 600;
+    color: #4338CA;
+  }
+
+  .deneme-gecmisi-tablo td.deneme-ad-hucre {
+    order: 3;
+    flex: 1 1 100%;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: #0F172A;
+  }
+
+  .deneme-gecmisi-tablo td.deneme-sonuc-hucre {
+    order: 4;
+    flex: 1 1 100%;
+    font-size: 0.84rem;
+    color: #334155;
+    line-height: 1.45;
+  }
+
+  .deneme-gecmisi-tablo tr.deneme-kart-satir:not(.arka-yuz) td.deneme-eksik-hucre {
+    display: none;
+  }
+
+  .deneme-gecmisi-tablo td.deneme-islem-hucre {
+    order: 6;
+    flex: 1 1 100%;
+    margin-top: 0.35rem;
+    padding-top: 0.5rem;
+    border-top: 1px dashed #CBD5E1;
+  }
+
+  .deneme-kart-aksiyon {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem;
+    width: 100%;
+  }
+
+  .deneme-cevir-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 40px;
+    padding: 0.4rem 0.55rem;
+    border: 1px solid #818CF8;
+    border-radius: 0.65rem;
+    background: #EEF2FF;
+    color: #312E81;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .deneme-pdf-btn {
+    width: 100%;
+    min-height: 40px;
+    padding: 0.4rem 0.55rem;
+    font-size: 0.8rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  /* Arka Yüz Görünümü */
+  .deneme-gecmisi-tablo tr.deneme-kart-satir.arka-yuz {
+    background: #F5F3FF;
+    border-color: #A5B4FC;
+    border-left-color: #312E81;
+  }
+
+  .deneme-gecmisi-tablo tr.deneme-kart-satir.arka-yuz td.deneme-tur-hucre,
+  .deneme-gecmisi-tablo tr.deneme-kart-satir.arka-yuz td.deneme-net-hucre,
+  .deneme-gecmisi-tablo tr.deneme-kart-satir.arka-yuz td.deneme-sonuc-hucre {
+    display: none;
+  }
+
+  .deneme-gecmisi-tablo tr.deneme-kart-satir.arka-yuz td.deneme-eksik-hucre {
+    display: block;
+    order: 4;
+    flex: 1 1 100%;
+    background: #FFFFFF;
+    border: 1px solid #E0E7FF;
+    border-radius: 0.65rem;
+    padding: 0.55rem 0.65rem;
+    font-size: 0.84rem;
+    color: #1E293B;
+  }
+
+  .deneme-gecmisi-tablo tr.deneme-kart-satir.arka-yuz .mobil-deneme-arka-baslik {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #4338CA;
+    margin-bottom: 0.25rem;
+  }
+
+  .deneme-gecmisi-tablo tr.deneme-kart-satir.arka-yuz .deneme-cevir-btn {
+    background: #312E81;
+    color: #FFFFFF;
+    border-color: #312E81;
+  }
+}

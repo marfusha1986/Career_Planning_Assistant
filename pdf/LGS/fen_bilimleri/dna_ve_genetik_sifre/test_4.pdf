@@ -1,660 +1,853 @@
 %PDF-1.4
 1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
-2 0 obj << /Type /Pages /Kids [5 0 R 7 0 R 9 0 R 11 0 R 13 0 R 15 0 R 17 0 R 19 0 R 21 0 R] /Count 9 >> endobj
+2 0 obj << /Type /Pages /Kids [5 0 R 7 0 R 9 0 R 11 0 R 13 0 R 15 0 R 17 0 R 19 0 R 21 0 R 23 0 R 25 0 R 27 0 R] /Count 12 >> endobj
 3 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
 4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >> endobj
 5 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >> endobj
-6 0 obj << /Length 6072 >> stream
+6 0 obj << /Length 7031 >> stream
 0.192 0.180 0.506 rg 36.0 756.0 523.0 56.0 re f
 0.851 0.467 0.024 rg 36 756 523 4 re f
 1 1 1 rg BT /F2 13 Tf 50 790 Td (LGS | Fen Bilimleri - DNA ve Genetik Sifre) Tj ET
 0.93 0.95 1.0 rg BT /F2 9.2 Tf 50 770 Td (Test 4 - Sinav Provasi  *  50 SORU  *  ODAK CALISMA KAGIDI) Tj ET
-1.000 0.973 0.878 rg 36.0 695.0 523.0 49.0 re f
-0.988 0.827 0.302 RG 0.75 w 36.0 695.0 523.0 49.0 re S
-0.961 0.620 0.043 rg 36.0 695.0 4.0 49.0 re f
-0.573 0.251 0.055 rg BT /F2 9.5 Tf 48 730.0 Td (ODAK NOKTASI & SINAV IPUCU) Tj ET
-0.471 0.208 0.059 rg BT /F1 8.8 Tf 48 716.0 Td (DNA'da toplam baz sayisi = toplam seker = toplam fosfat esitligini unutma; verilen A) Tj ET
-0.471 0.208 0.059 rg BT /F1 8.8 Tf 48 703.5 Td (veya G sayisindan dogrudan digerlerini cikarabilirsin.) Tj ET
-0.973 0.980 0.988 rg 36.0 567.0 523.0 120.0 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 567.0 523.0 120.0 re S
-0.192 0.180 0.506 rg 36.0 567.0 4.0 120.0 re f
-0.192 0.180 0.506 rg BT /F2 9.5 Tf 48 673.0 Td (KONU TEKRARI OZETI) Tj ET
-0.15 0.20 0.28 rg BT /F1 8.6 Tf 48 659.0 Td (* Buyukluk sirasi \(Buyukten kucuge - KeDiGeN\): Kromozom > DNA > Gen > Nukleotid.) Tj ET
-0.15 0.20 0.28 rg BT /F1 8.6 Tf 48 647.0 Td (* Nukleotid = Fosfat \(P\) + Deoksiriboz Sekeri \(D\) + Organik Baz \(A, T, G veya S/C\).) Tj ET
-0.15 0.20 0.28 rg BT /F1 8.6 Tf 48 635.0 Td (* Bir DNA molekulunde toplam nukleotid sayisi = toplam fosfat sayisi = toplam) Tj ET
-0.15 0.20 0.28 rg BT /F1 8.6 Tf 48 623.0 Td (deoksiriboz sekeri sayisidir.) Tj ET
-0.15 0.20 0.28 rg BT /F1 8.6 Tf 48 611.0 Td (* Karsilikli zincir eslesmesi: Adenin \(A\) <-> Timin \(T\) ile 2'li, Guanin \(G\) <->) Tj ET
-0.15 0.20 0.28 rg BT /F1 8.6 Tf 48 599.0 Td (Sitozin \(S\) ile 3'lu zayif hidrojen bagi yapar \(A=T, G=S\).) Tj ET
-0.15 0.20 0.28 rg BT /F1 8.6 Tf 48 587.0 Td (* DNA'nin kendini eslemesi hucre bolunmesi oncesinde gerceklesir ve birbiriyle ayni) Tj ET
-0.15 0.20 0.28 rg BT /F1 8.6 Tf 48 575.0 Td (iki DNA molekulu olusur.) Tj ET
-0.925 0.992 0.961 rg 36.0 487.0 523.0 72.0 re f
-0.655 0.953 0.816 RG 0.75 w 36.0 487.0 523.0 72.0 re S
-0.063 0.725 0.506 rg 36.0 487.0 4.0 72.0 re f
-0.024 0.373 0.275 rg BT /F2 9.5 Tf 48 545.0 Td (COZUMLU ORNEK) Tj ET
-0.024 0.306 0.231 rg BT /F1 8.6 Tf 48 531.0 Td (Soru: Toplam 1200 nukleotidden olusan bir DNA molekulunde 250 Adenin varsa kac tane) Tj ET
-0.024 0.306 0.231 rg BT /F1 8.6 Tf 48 519.0 Td (Guanin nukleotidi bulunur?) Tj ET
-0.024 0.306 0.231 rg BT /F1 8.6 Tf 48 507.0 Td (Cozum: A = T oldugundan T = 250, A + T = 500'dur. Kalan 1200 - 500 = 700 nukleotid G) Tj ET
-0.024 0.306 0.231 rg BT /F1 8.6 Tf 48 495.0 Td (+ S'dir. G = S oldugu icin Guanin = 700 / 2 = 350 olur.) Tj ET
-0.933 0.949 1.000 rg 36.0 453.0 523.0 22.0 re f
-0.851 0.467 0.024 rg 36.0 453.0 4.0 22.0 re f
-0.192 0.180 0.506 rg BT /F2 10 Tf 48 460.0 Td (PEKISTIRME TESTI - 50 SORU | SIKLARI ISARETLEYEREK COZUN) Tj ET
-0.980 0.985 0.996 rg 36.0 370.6 523.0 74.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 370.6 523.0 74.4 re S
-0.192 0.180 0.506 rg 36.0 370.6 4.0 74.4 re f
-0.933 0.949 1.000 rg 44.0 427.0 42.0 13.0 re f
-0.192 0.180 0.506 rg BT /F2 8 Tf 48 430.5 Td (SORU 1) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 430.5 Td ([Test 4] Toplam 3600 nukleotidli bir DNA molekulunde 530 Adenin varsa kac tane) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 418.3 Td (Guanin nukleotidi bulunur?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 404.1 Td ([ ] A\) 1270) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 404.1 Td ([ ] B\) 530) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 392.1 Td ([ ] C\) 1290) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 392.1 Td ([ ] D\) 1800) Tj ET
-1.000 1.000 1.000 rg 36.0 290.2 523.0 74.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 290.2 523.0 74.4 re S
-0.851 0.467 0.024 rg 36.0 290.2 4.0 74.4 re f
-0.933 0.949 1.000 rg 44.0 346.6 42.0 13.0 re f
-0.192 0.180 0.506 rg BT /F2 8 Tf 48 350.1 Td (SORU 2) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 350.1 Td ([Test 4] Toplam 3620 nukleotidli bir DNA molekulunde 533 Adenin varsa kac tane) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 337.9 Td (Guanin nukleotidi bulunur?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 323.7 Td ([ ] A\) 533) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 323.7 Td ([ ] B\) 1277) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 311.7 Td ([ ] C\) 1297) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 311.7 Td ([ ] D\) 1810) Tj ET
-0.980 0.985 0.996 rg 36.0 209.8 523.0 74.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 209.8 523.0 74.4 re S
-0.192 0.180 0.506 rg 36.0 209.8 4.0 74.4 re f
-0.933 0.949 1.000 rg 44.0 266.2 42.0 13.0 re f
-0.192 0.180 0.506 rg BT /F2 8 Tf 48 269.7 Td (SORU 3) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 269.7 Td ([Test 4] Toplam 3640 nukleotidli bir DNA molekulunde 536 Adenin varsa kac tane) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 257.5 Td (Guanin nukleotidi bulunur?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 243.3 Td ([ ] A\) 536) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 243.3 Td ([ ] B\) 1304) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 231.3 Td ([ ] C\) 1284) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 231.3 Td ([ ] D\) 1820) Tj ET
-1.000 1.000 1.000 rg 36.0 129.4 523.0 74.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 129.4 523.0 74.4 re S
-0.851 0.467 0.024 rg 36.0 129.4 4.0 74.4 re f
-0.933 0.949 1.000 rg 44.0 185.8 42.0 13.0 re f
-0.192 0.180 0.506 rg BT /F2 8 Tf 48 189.3 Td (SORU 4) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 189.3 Td ([Test 4] Toplam 3660 nukleotidli bir DNA molekulunde 539 Adenin varsa kac tane) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 177.1 Td (Guanin nukleotidi bulunur?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 162.9 Td ([ ] A\) 539) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 162.9 Td ([ ] B\) 1311) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 150.9 Td ([ ] C\) 1830) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 150.9 Td ([ ] D\) 1291) Tj ET
+0.973 0.980 0.988 rg 36.0 539.0 523.0 205.0 re f
+0.820 0.855 0.910 RG 0.75 w 36.0 539.0 523.0 205.0 re S
+0.192 0.180 0.506 rg 36.0 539.0 4.0 205.0 re f
+0.192 0.180 0.506 rg BT /F2 9.4 Tf 48 730.0 Td (KONU TEKRARI OZETI \(GENISLETILMIS\)) Tj ET
+0.120 0.160 0.240 rg BT /F2 8.4 Tf 48 716.0 Td (* Kalitsal Yapilarin Siralamasi: Buyukten kucuge 'KeDiGeN' kodlamasiyla Kromozom >) Tj ET
+0.120 0.160 0.240 rg BT /F1 8.4 Tf 48 704.2 Td (DNA > Gen > Nukleotid seklindedir.) Tj ET
+0.120 0.160 0.240 rg BT /F2 8.4 Tf 48 692.4 Td (* Nukleotid Yapisi: DNA'nin en kucuk yapi birimi olup 1 Fosfat \(P\) + 1 Deoksiriboz) Tj ET
+0.120 0.160 0.240 rg BT /F1 8.4 Tf 48 680.6 Td (Sekeri \(D\) + 1 Organik Baz'dan \(A, T, G veya S/C\) olusur.) Tj ET
+0.120 0.160 0.240 rg BT /F2 8.4 Tf 48 668.8 Td (* Gen: DNA uzerinde belirli bir kalitsal ozelligi \(goz rengi, kan grubu vb.\)) Tj ET
+0.120 0.160 0.240 rg BT /F1 8.4 Tf 48 657.0 Td (kodlayan gorev birimidir.) Tj ET
+0.120 0.160 0.240 rg BT /F2 8.4 Tf 48 645.2 Td (* Kromozom: DNA'nin ozel proteinlerle \(histon\) sarilip kisalip kalinlasmasiyla) Tj ET
+0.120 0.160 0.240 rg BT /F1 8.4 Tf 48 633.4 Td (olusan yapidir. Saglikli insan vucut hucresinde 46 kromozom bulunur.) Tj ET
+0.120 0.160 0.240 rg BT /F2 8.4 Tf 48 621.6 Td (* Baz Eslesmesi: Cift sarmal yapida Adenin \(A\) karsisina Timin \(T\) 2'li, Guanin \(G\)) Tj ET
+0.120 0.160 0.240 rg BT /F1 8.4 Tf 48 609.8 Td (karsisina Sitozin \(S\) 3'lu zayif hidrojen bagi ile baglanir.) Tj ET
+0.120 0.160 0.240 rg BT /F2 8.4 Tf 48 598.0 Td (* Sayisal Esitlikler: Bir DNA molekulunde Toplam Nukleotid = Toplam Seker = Toplam) Tj ET
+0.120 0.160 0.240 rg BT /F1 8.4 Tf 48 586.2 Td (Fosfat = A + T + G + S ve A = T, G = S'dir.) Tj ET
+0.120 0.160 0.240 rg BT /F2 8.4 Tf 48 574.4 Td (* DNA'nin Kendini Eslemesi: Hucre bolunmesi oncesi cekirdekteki DNA fermuar gibi) Tj ET
+0.120 0.160 0.240 rg BT /F1 8.4 Tf 48 562.6 Td (acilir, sitoplazmadan gelen serbest nukleotidlerle iki ozdes DNA \(1 eski + 1 yeni) Tj ET
+0.120 0.160 0.240 rg BT /F1 8.4 Tf 48 550.8 Td (zincir\) olusur.) Tj ET
+0.937 0.965 1.000 rg 36.0 455.8 523.0 75.2 re f
+0.749 0.859 0.996 RG 0.75 w 36.0 455.8 523.0 75.2 re S
+0.145 0.388 0.922 rg 36.0 455.8 4.0 75.2 re f
+0.118 0.251 0.686 rg BT /F2 9.4 Tf 48 517.0 Td (KONU SEMASI: DNA Yapisi ve Kendini Esleme Sureci) Tj ET
+0.094 0.173 0.365 rg BT /F2 8.4 Tf 48 503.0 Td ([1. Hiyerarsi] Kromozom -> DNA -> Gen -> Nukleotid  ->  Buyukten kucuge KeDiGeN) Tj ET
+0.094 0.173 0.365 rg BT /F2 8.4 Tf 48 491.2 Td ([2. Yapi Tasi] Fosfat + Deoksiriboz + Baz  ->  A <-> T \(2 bag\), G <-> S \(3 bag\)) Tj ET
+0.094 0.173 0.365 rg BT /F2 8.4 Tf 48 479.4 Td ([3. Fermuar Acilir] Zayif H Baglari Kopar  ->  Iki zincir birbirinden ayrilir) Tj ET
+0.094 0.173 0.365 rg BT /F2 8.4 Tf 48 467.6 Td ([4. Eslenme Tamam] 2 Ozdes Yeni DNA  ->  Her birinde 1 eski + 1 yeni zincir) Tj ET
+0.925 0.992 0.961 rg 36.0 301.8 523.0 146.0 re f
+0.655 0.953 0.816 RG 0.75 w 36.0 301.8 523.0 146.0 re S
+0.063 0.725 0.506 rg 36.0 301.8 4.0 146.0 re f
+0.024 0.373 0.275 rg BT /F2 9.4 Tf 48 433.8 Td (COZUMLU ORNEK \(ADIM ADIM ANLATIM\)) Tj ET
+0.024 0.275 0.205 rg BT /F2 8.4 Tf 48 419.8 Td (Soru: Toplam 1200 nukleotidden olusan bir DNA molekulunde 250 tane Adenin organik) Tj ET
+0.024 0.275 0.205 rg BT /F1 8.4 Tf 48 408.0 Td (bazi varsa, bu DNA'da kac tane Guanin ve kac tane Deoksiriboz sekeri bulunur?) Tj ET
+0.024 0.275 0.205 rg BT /F2 8.4 Tf 48 396.2 Td (  1. Seker Sayisini Bul: Her nukleotidde 1 deoksiriboz sekeri ve 1 fosfat vardir.) Tj ET
+0.024 0.275 0.205 rg BT /F1 8.4 Tf 48 384.4 Td (Toplam 1200 nukleotid = 1200 Deoksiriboz sekeri \(ve 1200 Fosfat\).) Tj ET
+0.024 0.275 0.205 rg BT /F2 8.4 Tf 48 372.6 Td (  2. Adenin-Timin Ciftini Hesapla: DNA'da A = T kurali gecerlidir. A = 250) Tj ET
+0.024 0.275 0.205 rg BT /F1 8.4 Tf 48 360.8 Td (oldugundan T = 250 olur. Ikisinin toplami: A + T = 250 + 250 = 500 nukleotid.) Tj ET
+0.024 0.275 0.205 rg BT /F2 8.4 Tf 48 349.0 Td (  3. Guanin-Sitozin Payini Cikar: Toplam nukleotidden \(A + T\) cikarilir: G + S =) Tj ET
+0.024 0.275 0.205 rg BT /F1 8.4 Tf 48 337.2 Td (1200 - 500 = 700 nukleotid.) Tj ET
+0.024 0.275 0.205 rg BT /F2 8.4 Tf 48 325.4 Td (  4. Guanin Sayisini Bul: G = S oldugu icin 700 ikiye bolunur: G = 700 / 2 = 350) Tj ET
+0.024 0.275 0.205 rg BT /F1 8.4 Tf 48 313.6 Td (Guanin \(ve 350 Sitozin\).) Tj ET
+1.000 0.973 0.878 rg 36.0 65.2 523.0 228.6 re f
+0.988 0.827 0.302 RG 0.75 w 36.0 65.2 523.0 228.6 re S
+0.961 0.620 0.043 rg 36.0 65.2 4.0 228.6 re f
+0.573 0.251 0.055 rg BT /F2 9.4 Tf 48 279.8 Td (SINAV IPUCU: PUF NOKTALAR & HIZLI COZUM TURETME) Tj ET
+0.420 0.190 0.050 rg BT /F2 8.4 Tf 48 265.8 Td (PUF NOKTALAR & KRITIK AYRIMLAR:) Tj ET
+0.420 0.190 0.050 rg BT /F1 8.4 Tf 48 254.0 Td (  * Buyukluk sirasi 'KeDiGeN' \(Kromozom > DNA > Gen > Nukleotid\); gorev birimi) Tj ET
+0.420 0.190 0.050 rg BT /F1 8.4 Tf 48 242.2 Td ('Gen', yapi birimi 'Nukleotid'dir.) Tj ET
+0.420 0.190 0.050 rg BT /F1 8.4 Tf 48 230.4 Td (  * Nukleotid isimlendirmesini icindeki ORGANIK BAZ belirler \(Adenin nukleotidi,) Tj ET
+0.420 0.190 0.050 rg BT /F1 8.4 Tf 48 218.6 Td (Timin nukleotidi vb.\).) Tj ET
+0.420 0.190 0.050 rg BT /F1 8.4 Tf 48 206.8 Td (  * Tum canlilarda ayni 4 baz \(A, T, G, S\), seker ve fosfat bulunur; canli) Tj ET
+0.420 0.190 0.050 rg BT /F1 8.4 Tf 48 195.0 Td (cesitliligini nukleotidlerin SAYI ve DIZILISI saglar.) Tj ET
+0.420 0.190 0.050 rg BT /F1 8.4 Tf 48 183.2 Td (  * Kromozom sayisi canlilarin gelismisligini veya vucut buyuklugunu gostermez) Tj ET
+0.420 0.190 0.050 rg BT /F1 8.4 Tf 48 171.4 Td (\(egrelti otu 500, insan 46\).) Tj ET
+0.420 0.190 0.050 rg BT /F1 8.4 Tf 48 159.6 Td (  * Tek zincirdeki baz hatasi onarilabilir ama iki zincirde karsilikli ayni bolge) Tj ET
+0.420 0.190 0.050 rg BT /F1 8.4 Tf 48 147.8 Td (bossa onarilamaz \(mutasyon olur\).) Tj ET
+0.420 0.190 0.050 rg BT /F2 8.4 Tf 48 136.0 Td (HIZLI COZUM TURETME NOKTALARI:) Tj ET
+0.420 0.190 0.050 rg BT /F1 8.4 Tf 48 124.2 Td (  > Yari Kurali \(A + G = N/2\): Uzun islem yerine toplam nukleotidi hemen 2'ye bol!) Tj ET
+0.420 0.190 0.050 rg BT /F1 8.4 Tf 48 112.4 Td (1200/2 = 600; 600'den Adenin'i \(250\) cikar -> Guanin = 350!) Tj ET
+0.420 0.190 0.050 rg BT /F1 8.4 Tf 48 100.6 Td (  > Eslenme Yonu Kisa Yolu: Eslenirken sitoplazmadaki serbest nukleotid ve) Tj ET
+0.420 0.190 0.050 rg BT /F1 8.4 Tf 48 88.8 Td (fosfat/seker miktari AZALIR, cekirdekteki ARTAR.) Tj ET
+0.420 0.190 0.050 rg BT /F1 8.4 Tf 48 77.0 Td (  > Hidrojen Bagi Kisa Yolu: Toplam H bagi sayisi = 2*A + 3*G. Ayni uzunluktaki) Tj ET
 0.851 0.467 0.024 RG 0.8 w 36 38 m 559 38 l S
 0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
-0.192 0.180 0.506 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 1 / 9) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 1 / 12) Tj ET
 endstream
 endobj
 7 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >> endobj
-8 0 obj << /Length 7166 >> stream
+8 0 obj << /Length 6914 >> stream
 0.192 0.180 0.506 rg 36 812 523 3 re f
 0.192 0.180 0.506 rg BT /F2 8.5 Tf 36 820 Td (LGS | Fen Bilimleri - DNA ve Genetik Sifre) Tj ET
 0.851 0.467 0.024 rg BT /F2 8.5 Tf 460 820 Td (TEST 4 - 50 SORU) Tj ET
-0.980 0.985 0.996 rg 36.0 719.6 523.0 74.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 719.6 523.0 74.4 re S
-0.192 0.180 0.506 rg 36.0 719.6 4.0 74.4 re f
-0.933 0.949 1.000 rg 44.0 776.0 42.0 13.0 re f
-0.192 0.180 0.506 rg BT /F2 8 Tf 48 779.5 Td (SORU 5) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 779.5 Td ([Test 4] Toplam 3680 nukleotidli bir DNA molekulunde 542 Adenin varsa kac tane) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 767.3 Td (Guanin nukleotidi bulunur?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 753.1 Td ([ ] A\) 1298) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 753.1 Td ([ ] B\) 542) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 741.1 Td ([ ] C\) 1318) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 741.1 Td ([ ] D\) 1840) Tj ET
-1.000 1.000 1.000 rg 36.0 639.2 523.0 74.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 639.2 523.0 74.4 re S
-0.851 0.467 0.024 rg 36.0 639.2 4.0 74.4 re f
-0.933 0.949 1.000 rg 44.0 695.6 42.0 13.0 re f
-0.192 0.180 0.506 rg BT /F2 8 Tf 48 699.1 Td (SORU 6) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 699.1 Td ([Test 4] Toplam 3700 nukleotidli bir DNA molekulunde 545 Adenin varsa kac tane) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 686.9 Td (Guanin nukleotidi bulunur?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 672.7 Td ([ ] A\) 545) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 672.7 Td ([ ] B\) 1305) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 660.7 Td ([ ] C\) 1325) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 660.7 Td ([ ] D\) 1850) Tj ET
-0.980 0.985 0.996 rg 36.0 558.8 523.0 74.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 558.8 523.0 74.4 re S
-0.192 0.180 0.506 rg 36.0 558.8 4.0 74.4 re f
-0.933 0.949 1.000 rg 44.0 615.2 42.0 13.0 re f
-0.192 0.180 0.506 rg BT /F2 8 Tf 48 618.7 Td (SORU 7) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 618.7 Td ([Test 4] Toplam 3720 nukleotidli bir DNA molekulunde 548 Adenin varsa kac tane) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 606.5 Td (Guanin nukleotidi bulunur?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 592.3 Td ([ ] A\) 548) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 592.3 Td ([ ] B\) 1332) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 580.3 Td ([ ] C\) 1312) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 580.3 Td ([ ] D\) 1860) Tj ET
-1.000 1.000 1.000 rg 36.0 478.4 523.0 74.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 478.4 523.0 74.4 re S
-0.851 0.467 0.024 rg 36.0 478.4 4.0 74.4 re f
-0.933 0.949 1.000 rg 44.0 534.8 42.0 13.0 re f
-0.192 0.180 0.506 rg BT /F2 8 Tf 48 538.3 Td (SORU 8) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 538.3 Td ([Test 4] Toplam 3740 nukleotidli bir DNA molekulunde 551 Adenin varsa kac tane) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 526.1 Td (Guanin nukleotidi bulunur?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 511.9 Td ([ ] A\) 551) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 511.9 Td ([ ] B\) 1339) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 499.9 Td ([ ] C\) 1870) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 499.9 Td ([ ] D\) 1319) Tj ET
-0.980 0.985 0.996 rg 36.0 398.0 523.0 74.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 398.0 523.0 74.4 re S
-0.192 0.180 0.506 rg 36.0 398.0 4.0 74.4 re f
-0.933 0.949 1.000 rg 44.0 454.4 42.0 13.0 re f
-0.192 0.180 0.506 rg BT /F2 8 Tf 48 457.9 Td (SORU 9) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 457.9 Td ([Test 4] Toplam 3760 nukleotidli bir DNA molekulunde 554 Adenin varsa kac tane) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 445.7 Td (Guanin nukleotidi bulunur?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 431.5 Td ([ ] A\) 1326) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 431.5 Td ([ ] B\) 554) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 419.5 Td ([ ] C\) 1346) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 419.5 Td ([ ] D\) 1880) Tj ET
-1.000 1.000 1.000 rg 36.0 317.6 523.0 74.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 317.6 523.0 74.4 re S
-0.851 0.467 0.024 rg 36.0 317.6 4.0 74.4 re f
-0.933 0.949 1.000 rg 44.0 374.0 42.0 13.0 re f
-0.192 0.180 0.506 rg BT /F2 8 Tf 48 377.5 Td (SORU 10) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 377.5 Td ([Test 4] Toplam 3780 nukleotidli bir DNA molekulunde 557 Adenin varsa kac tane) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 365.3 Td (Guanin nukleotidi bulunur?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 351.1 Td ([ ] A\) 557) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 351.1 Td ([ ] B\) 1333) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 339.1 Td ([ ] C\) 1353) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 339.1 Td ([ ] D\) 1890) Tj ET
-0.980 0.985 0.996 rg 36.0 237.2 523.0 74.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 237.2 523.0 74.4 re S
-0.192 0.180 0.506 rg 36.0 237.2 4.0 74.4 re f
-0.933 0.949 1.000 rg 44.0 293.6 42.0 13.0 re f
-0.192 0.180 0.506 rg BT /F2 8 Tf 48 297.1 Td (SORU 11) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 297.1 Td ([Test 4] Toplam 3800 nukleotidli bir DNA molekulunde 560 Adenin varsa kac tane) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 284.9 Td (Guanin nukleotidi bulunur?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 270.7 Td ([ ] A\) 560) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 270.7 Td ([ ] B\) 1360) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 258.7 Td ([ ] C\) 1340) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 258.7 Td ([ ] D\) 1900) Tj ET
-1.000 1.000 1.000 rg 36.0 156.8 523.0 74.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 156.8 523.0 74.4 re S
-0.851 0.467 0.024 rg 36.0 156.8 4.0 74.4 re f
-0.933 0.949 1.000 rg 44.0 213.2 42.0 13.0 re f
-0.192 0.180 0.506 rg BT /F2 8 Tf 48 216.7 Td (SORU 12) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 216.7 Td ([Test 4] Toplam 3820 nukleotidli bir DNA molekulunde 563 Adenin varsa kac tane) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 204.5 Td (Guanin nukleotidi bulunur?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 190.3 Td ([ ] A\) 563) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 190.3 Td ([ ] B\) 1367) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 178.3 Td ([ ] C\) 1910) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 178.3 Td ([ ] D\) 1347) Tj ET
-0.980 0.985 0.996 rg 36.0 76.4 523.0 74.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 76.4 523.0 74.4 re S
-0.192 0.180 0.506 rg 36.0 76.4 4.0 74.4 re f
-0.933 0.949 1.000 rg 44.0 132.8 42.0 13.0 re f
-0.192 0.180 0.506 rg BT /F2 8 Tf 48 136.3 Td (SORU 13) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 136.3 Td ([Test 4] Toplam 3840 nukleotidli bir DNA molekulunde 566 Adenin varsa kac tane) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 124.1 Td (Guanin nukleotidi bulunur?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 109.9 Td ([ ] A\) 1354) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 109.9 Td ([ ] B\) 566) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 97.9 Td ([ ] C\) 1374) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 97.9 Td ([ ] D\) 1920) Tj ET
+1.000 0.973 0.878 rg 36.0 707.0 523.0 87.0 re f
+0.988 0.827 0.302 RG 0.75 w 36.0 707.0 523.0 87.0 re S
+0.961 0.620 0.043 rg 36.0 707.0 4.0 87.0 re f
+0.573 0.251 0.055 rg BT /F2 9.4 Tf 48 780.0 Td (SINAV IPUCU: PUF NOKTALAR & HIZLI COZUM TURETME \(Devam\)) Tj ET
+0.420 0.190 0.050 rg BT /F1 8.4 Tf 48 766.0 Td (DNA'larda G+S orani ne kadar fazlaysa DNA o kadar saglamdir.) Tj ET
+0.420 0.190 0.050 rg BT /F1 8.4 Tf 48 754.2 Td (  > Oran Sabiti: Her DNA'da \(A + G\) / \(T + S\) orani ve Fosfat / Seker orani) Tj ET
+0.420 0.190 0.050 rg BT /F1 8.4 Tf 48 742.4 Td (istisnasiz daima 1'dir.) Tj ET
+0.420 0.190 0.050 rg BT /F2 8.4 Tf 48 730.6 Td (SINAV TUZAGI: Tuzak: 'Sitoplazmadaki fosfat sayisi eslenme sirasinda artar' ifadesi) Tj ET
+0.420 0.190 0.050 rg BT /F1 8.4 Tf 48 718.8 Td (YANLISTIR; serbest nukleotidler cekirdege girdigi icin sitoplazmada azalir.) Tj ET
+0.933 0.949 1.000 rg 36.0 677.0 523.0 22.0 re f
+0.851 0.467 0.024 rg 36.0 677.0 4.0 22.0 re f
+0.192 0.180 0.506 rg BT /F2 10 Tf 48 684.0 Td (PEKISTIRME TESTI - 50 SORU | SIKLARI ISARETLEYEREK COZUN) Tj ET
+0.980 0.985 0.996 rg 36.0 594.6 523.0 74.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 594.6 523.0 74.4 re S
+0.192 0.180 0.506 rg 36.0 594.6 4.0 74.4 re f
+0.933 0.949 1.000 rg 44.0 651.0 62.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 7.4 Tf 47 654.5 Td (S1 | KOLAY) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 654.5 Td (Saglikli bir DNA molekulunde toplam 1000 deoksiriboz sekeri ve 180 Adenin bazi) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 642.3 Td (bulunduguna gore Guanin nukleotidi sayisi kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 628.1 Td ([ ] A\) 320) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 628.1 Td ([ ] B\) 180) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 616.1 Td ([ ] C\) 500) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 616.1 Td ([ ] D\) 360) Tj ET
+1.000 1.000 1.000 rg 36.0 514.2 523.0 74.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 514.2 523.0 74.4 re S
+0.851 0.467 0.024 rg 36.0 514.2 4.0 74.4 re f
+0.933 0.949 1.000 rg 44.0 570.6 62.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 7.4 Tf 47 574.1 Td (S2 | KOLAY) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 574.1 Td (Saglikli bir DNA molekulunde toplam 400 deoksiriboz sekeri ve 150 Adenin bazi) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 561.9 Td (bulunduguna gore Guanin nukleotidi sayisi kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 547.7 Td ([ ] A\) 50) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 547.7 Td ([ ] B\) 150) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 535.7 Td ([ ] C\) 200) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 535.7 Td ([ ] D\) 90) Tj ET
+0.980 0.985 0.996 rg 36.0 433.8 523.0 74.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 433.8 523.0 74.4 re S
+0.192 0.180 0.506 rg 36.0 433.8 4.0 74.4 re f
+0.933 0.949 1.000 rg 44.0 490.2 62.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 7.4 Tf 47 493.7 Td (S3 | KOLAY) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 493.7 Td (Saglikli bir DNA molekulunde toplam 600 deoksiriboz sekeri ve 120 Adenin bazi) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 481.5 Td (bulunduguna gore Guanin nukleotidi sayisi kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 467.3 Td ([ ] A\) 180) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 467.3 Td ([ ] B\) 120) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 455.3 Td ([ ] C\) 300) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 455.3 Td ([ ] D\) 220) Tj ET
+1.000 1.000 1.000 rg 36.0 353.4 523.0 74.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 353.4 523.0 74.4 re S
+0.851 0.467 0.024 rg 36.0 353.4 4.0 74.4 re f
+0.933 0.949 1.000 rg 44.0 409.8 62.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 7.4 Tf 47 413.3 Td (S4 | KOLAY) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 413.3 Td (Saglikli bir DNA molekulunde toplam 1200 deoksiriboz sekeri ve 150 Adenin bazi) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 401.1 Td (bulunduguna gore Guanin nukleotidi sayisi kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 386.9 Td ([ ] A\) 450) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 386.9 Td ([ ] B\) 150) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 374.9 Td ([ ] C\) 600) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 374.9 Td ([ ] D\) 490) Tj ET
+0.980 0.985 0.996 rg 36.0 189.0 523.0 158.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 189.0 523.0 158.4 re S
+0.192 0.180 0.506 rg 36.0 189.0 4.0 158.4 re f
+0.933 0.949 1.000 rg 44.0 329.4 62.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 7.4 Tf 47 332.9 Td (S5 | KOLAY) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 332.9 Td ('DNA ve Genetik Sifre' konusunda yer alan 'DNA'nin Kendini Eslemesi' kavrami) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 320.7 Td (veya ilkesi asagidakilerden hangisiyle dogru aciklanmistir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 306.5 Td ([ ] A\) Buyukten kucuge 'KeDiGeN' kodlamasiyla Kromozom > DNA > Gen > Nukleotid) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 294.5 Td (      seklindedir.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 282.5 Td ([ ] B\) DNA'nin en kucuk yapi birimi olup 1 Fosfat \(P\) + 1 Deoksiriboz Sekeri) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 270.5 Td (      \(D\) + 1 Organik Baz'dan \(A, T, G veya S/C\) olusur.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 258.5 Td ([ ] C\) Hucre bolunmesi oncesi cekirdekteki DNA fermuar gibi acilir,) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 246.5 Td (      sitoplazmadan gelen serbest nukleotidlerle iki ozdes DNA \(1 eski + 1 yeni) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 234.5 Td (      zincir\) olusur.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 222.5 Td ([ ] D\) DNA uzerinde belirli bir kalitsal ozelligi \(goz rengi, kan grubu vb.\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 210.5 Td (      kodlayan gorev birimidir.) Tj ET
+1.000 1.000 1.000 rg 36.0 108.6 523.0 74.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 108.6 523.0 74.4 re S
+0.851 0.467 0.024 rg 36.0 108.6 4.0 74.4 re f
+0.933 0.949 1.000 rg 44.0 165.0 62.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 7.4 Tf 47 168.5 Td (S6 | KOLAY) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 168.5 Td (Saglikli bir DNA molekulunde toplam 1000 deoksiriboz sekeri ve 200 Adenin bazi) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 156.3 Td (bulunduguna gore Guanin nukleotidi sayisi kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 142.1 Td ([ ] A\) 300) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 142.1 Td ([ ] B\) 200) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 130.1 Td ([ ] C\) 500) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 130.1 Td ([ ] D\) 340) Tj ET
 0.851 0.467 0.024 RG 0.8 w 36 38 m 559 38 l S
 0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
-0.192 0.180 0.506 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 2 / 9) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 2 / 12) Tj ET
 endstream
 endobj
 9 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >> endobj
-10 0 obj << /Length 7171 >> stream
+10 0 obj << /Length 7075 >> stream
 0.192 0.180 0.506 rg 36 812 523 3 re f
 0.192 0.180 0.506 rg BT /F2 8.5 Tf 36 820 Td (LGS | Fen Bilimleri - DNA ve Genetik Sifre) Tj ET
 0.851 0.467 0.024 rg BT /F2 8.5 Tf 460 820 Td (TEST 4 - 50 SORU) Tj ET
-1.000 1.000 1.000 rg 36.0 719.6 523.0 74.4 re f
+0.980 0.985 0.996 rg 36.0 719.6 523.0 74.4 re f
 0.886 0.910 0.941 RG 0.75 w 36.0 719.6 523.0 74.4 re S
-0.851 0.467 0.024 rg 36.0 719.6 4.0 74.4 re f
-0.933 0.949 1.000 rg 44.0 776.0 42.0 13.0 re f
-0.192 0.180 0.506 rg BT /F2 8 Tf 48 779.5 Td (SORU 14) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 779.5 Td ([Test 4] Toplam 3860 nukleotidli bir DNA molekulunde 569 Adenin varsa kac tane) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 767.3 Td (Guanin nukleotidi bulunur?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 753.1 Td ([ ] A\) 569) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 753.1 Td ([ ] B\) 1361) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 741.1 Td ([ ] C\) 1381) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 741.1 Td ([ ] D\) 1930) Tj ET
-0.980 0.985 0.996 rg 36.0 639.2 523.0 74.4 re f
+0.192 0.180 0.506 rg 36.0 719.6 4.0 74.4 re f
+0.933 0.949 1.000 rg 44.0 776.0 62.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 7.4 Tf 47 779.5 Td (S7 | KOLAY) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 779.5 Td (Saglikli bir DNA molekulunde toplam 400 deoksiriboz sekeri ve 100 Adenin bazi) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 767.3 Td (bulunduguna gore Guanin nukleotidi sayisi kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 753.1 Td ([ ] A\) 100) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 753.1 Td ([ ] B\) 200) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 741.1 Td ([ ] C\) 140) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 741.1 Td ([ ] D\) 70) Tj ET
+1.000 1.000 1.000 rg 36.0 639.2 523.0 74.4 re f
 0.886 0.910 0.941 RG 0.75 w 36.0 639.2 523.0 74.4 re S
-0.192 0.180 0.506 rg 36.0 639.2 4.0 74.4 re f
-0.933 0.949 1.000 rg 44.0 695.6 42.0 13.0 re f
-0.192 0.180 0.506 rg BT /F2 8 Tf 48 699.1 Td (SORU 15) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 699.1 Td ([Test 4] Toplam 3880 nukleotidli bir DNA molekulunde 572 Adenin varsa kac tane) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 686.9 Td (Guanin nukleotidi bulunur?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 672.7 Td ([ ] A\) 572) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 672.7 Td ([ ] B\) 1388) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 660.7 Td ([ ] C\) 1368) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 660.7 Td ([ ] D\) 1940) Tj ET
-1.000 1.000 1.000 rg 36.0 558.8 523.0 74.4 re f
+0.851 0.467 0.024 rg 36.0 639.2 4.0 74.4 re f
+0.933 0.949 1.000 rg 44.0 695.6 62.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 7.4 Tf 47 699.1 Td (S8 | KOLAY) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 699.1 Td (Saglikli bir DNA molekulunde toplam 600 deoksiriboz sekeri ve 180 Adenin bazi) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 686.9 Td (bulunduguna gore Guanin nukleotidi sayisi kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 672.7 Td ([ ] A\) 120) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 672.7 Td ([ ] B\) 180) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 660.7 Td ([ ] C\) 300) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 660.7 Td ([ ] D\) 160) Tj ET
+0.980 0.985 0.996 rg 36.0 558.8 523.0 74.4 re f
 0.886 0.910 0.941 RG 0.75 w 36.0 558.8 523.0 74.4 re S
-0.851 0.467 0.024 rg 36.0 558.8 4.0 74.4 re f
-0.933 0.949 1.000 rg 44.0 615.2 42.0 13.0 re f
-0.192 0.180 0.506 rg BT /F2 8 Tf 48 618.7 Td (SORU 16) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 618.7 Td ([Test 4] Toplam 3900 nukleotidli bir DNA molekulunde 575 Adenin varsa kac tane) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 606.5 Td (Guanin nukleotidi bulunur?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 592.3 Td ([ ] A\) 575) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 592.3 Td ([ ] B\) 1395) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 580.3 Td ([ ] C\) 1950) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 580.3 Td ([ ] D\) 1375) Tj ET
-0.980 0.985 0.996 rg 36.0 478.4 523.0 74.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 478.4 523.0 74.4 re S
-0.192 0.180 0.506 rg 36.0 478.4 4.0 74.4 re f
-0.933 0.949 1.000 rg 44.0 534.8 42.0 13.0 re f
-0.192 0.180 0.506 rg BT /F2 8 Tf 48 538.3 Td (SORU 17) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 538.3 Td ([Test 4] Toplam 3920 nukleotidli bir DNA molekulunde 578 Adenin varsa kac tane) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 526.1 Td (Guanin nukleotidi bulunur?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 511.9 Td ([ ] A\) 1382) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 511.9 Td ([ ] B\) 578) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 499.9 Td ([ ] C\) 1402) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 499.9 Td ([ ] D\) 1960) Tj ET
-1.000 1.000 1.000 rg 36.0 398.0 523.0 74.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 398.0 523.0 74.4 re S
-0.851 0.467 0.024 rg 36.0 398.0 4.0 74.4 re f
-0.933 0.949 1.000 rg 44.0 454.4 42.0 13.0 re f
-0.192 0.180 0.506 rg BT /F2 8 Tf 48 457.9 Td (SORU 18) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 457.9 Td ([Test 4] Toplam 3940 nukleotidli bir DNA molekulunde 581 Adenin varsa kac tane) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 445.7 Td (Guanin nukleotidi bulunur?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 431.5 Td ([ ] A\) 581) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 431.5 Td ([ ] B\) 1389) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 419.5 Td ([ ] C\) 1409) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 419.5 Td ([ ] D\) 1970) Tj ET
-0.980 0.985 0.996 rg 36.0 317.6 523.0 74.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 317.6 523.0 74.4 re S
-0.192 0.180 0.506 rg 36.0 317.6 4.0 74.4 re f
-0.933 0.949 1.000 rg 44.0 374.0 42.0 13.0 re f
-0.192 0.180 0.506 rg BT /F2 8 Tf 48 377.5 Td (SORU 19) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 377.5 Td ([Test 4] Toplam 3960 nukleotidli bir DNA molekulunde 584 Adenin varsa kac tane) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 365.3 Td (Guanin nukleotidi bulunur?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 351.1 Td ([ ] A\) 584) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 351.1 Td ([ ] B\) 1416) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 339.1 Td ([ ] C\) 1396) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 339.1 Td ([ ] D\) 1980) Tj ET
-1.000 1.000 1.000 rg 36.0 237.2 523.0 74.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 237.2 523.0 74.4 re S
-0.851 0.467 0.024 rg 36.0 237.2 4.0 74.4 re f
-0.933 0.949 1.000 rg 44.0 293.6 42.0 13.0 re f
-0.192 0.180 0.506 rg BT /F2 8 Tf 48 297.1 Td (SORU 20) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 297.1 Td ([Test 4] Toplam 3980 nukleotidli bir DNA molekulunde 587 Adenin varsa kac tane) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 284.9 Td (Guanin nukleotidi bulunur?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 270.7 Td ([ ] A\) 587) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 270.7 Td ([ ] B\) 1423) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 258.7 Td ([ ] C\) 1990) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 258.7 Td ([ ] D\) 1403) Tj ET
-0.980 0.985 0.996 rg 36.0 156.8 523.0 74.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 156.8 523.0 74.4 re S
-0.192 0.180 0.506 rg 36.0 156.8 4.0 74.4 re f
-0.933 0.949 1.000 rg 44.0 213.2 42.0 13.0 re f
-0.192 0.180 0.506 rg BT /F2 8 Tf 48 216.7 Td (SORU 21) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 216.7 Td ([Test 4] Toplam 4000 nukleotidli bir DNA molekulunde 590 Adenin varsa kac tane) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 204.5 Td (Guanin nukleotidi bulunur?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 190.3 Td ([ ] A\) 1410) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 190.3 Td ([ ] B\) 590) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 178.3 Td ([ ] C\) 1430) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 178.3 Td ([ ] D\) 2000) Tj ET
-1.000 1.000 1.000 rg 36.0 76.4 523.0 74.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 76.4 523.0 74.4 re S
-0.851 0.467 0.024 rg 36.0 76.4 4.0 74.4 re f
-0.933 0.949 1.000 rg 44.0 132.8 42.0 13.0 re f
-0.192 0.180 0.506 rg BT /F2 8 Tf 48 136.3 Td (SORU 22) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 136.3 Td ([Test 4] Toplam 4020 nukleotidli bir DNA molekulunde 593 Adenin varsa kac tane) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 124.1 Td (Guanin nukleotidi bulunur?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 109.9 Td ([ ] A\) 593) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 109.9 Td ([ ] B\) 1417) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 97.9 Td ([ ] C\) 1437) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 97.9 Td ([ ] D\) 2010) Tj ET
+0.192 0.180 0.506 rg 36.0 558.8 4.0 74.4 re f
+0.933 0.949 1.000 rg 44.0 615.2 62.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 7.4 Tf 47 618.7 Td (S9 | KOLAY) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 618.7 Td (Saglikli bir DNA molekulunde toplam 1000 deoksiriboz sekeri ve 120 Adenin bazi) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 606.5 Td (bulunduguna gore Guanin nukleotidi sayisi kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 592.3 Td ([ ] A\) 380) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 592.3 Td ([ ] B\) 120) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 580.3 Td ([ ] C\) 500) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 580.3 Td ([ ] D\) 420) Tj ET
+1.000 1.000 1.000 rg 36.0 406.4 523.0 146.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 406.4 523.0 146.4 re S
+0.851 0.467 0.024 rg 36.0 406.4 4.0 146.4 re f
+0.933 0.949 1.000 rg 44.0 534.8 62.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 7.4 Tf 47 538.3 Td (S10 | KOLAY) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 538.3 Td ('DNA ve Genetik Sifre' konusunda yer alan 'Sayisal Esitlikler' kavrami veya) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 526.1 Td (ilkesi asagidakilerden hangisiyle dogru aciklanmistir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 511.9 Td ([ ] A\) Buyukten kucuge 'KeDiGeN' kodlamasiyla Kromozom > DNA > Gen > Nukleotid) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 499.9 Td (      seklindedir.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 487.9 Td ([ ] B\) Bir DNA molekulunde Toplam Nukleotid = Toplam Seker = Toplam Fosfat = A) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 475.9 Td (      + T + G + S ve A = T, G = S'dir.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 463.9 Td ([ ] C\) DNA'nin en kucuk yapi birimi olup 1 Fosfat \(P\) + 1 Deoksiriboz Sekeri) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 451.9 Td (      \(D\) + 1 Organik Baz'dan \(A, T, G veya S/C\) olusur.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 439.9 Td ([ ] D\) DNA uzerinde belirli bir kalitsal ozelligi \(goz rengi, kan grubu vb.\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 427.9 Td (      kodlayan gorev birimidir.) Tj ET
+0.980 0.985 0.996 rg 36.0 254.0 523.0 146.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 254.0 523.0 146.4 re S
+0.192 0.180 0.506 rg 36.0 254.0 4.0 146.4 re f
+0.933 0.949 1.000 rg 44.0 382.4 62.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 7.4 Tf 47 385.9 Td (S11 | KOLAY) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 385.9 Td ('DNA ve Genetik Sifre' konusunda yer alan 'Kromozom' kavrami veya ilkesi) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 373.7 Td (asagidakilerden hangisiyle dogru aciklanmistir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 359.5 Td ([ ] A\) Buyukten kucuge 'KeDiGeN' kodlamasiyla Kromozom > DNA > Gen > Nukleotid) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 347.5 Td (      seklindedir.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 335.5 Td ([ ] B\) DNA'nin en kucuk yapi birimi olup 1 Fosfat \(P\) + 1 Deoksiriboz Sekeri) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 323.5 Td (      \(D\) + 1 Organik Baz'dan \(A, T, G veya S/C\) olusur.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 311.5 Td ([ ] C\) DNA uzerinde belirli bir kalitsal ozelligi \(goz rengi, kan grubu vb.\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 299.5 Td (      kodlayan gorev birimidir.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 287.5 Td ([ ] D\) DNA'nin ozel proteinlerle \(histon\) sarilip kisalip kalinlasmasiyla) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 275.5 Td (      olusan yapidir. Saglikli insan vucut hucresinde 46 kromozom bulunur.) Tj ET
+1.000 1.000 1.000 rg 36.0 101.6 523.0 146.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 101.6 523.0 146.4 re S
+0.851 0.467 0.024 rg 36.0 101.6 4.0 146.4 re f
+0.933 0.949 1.000 rg 44.0 230.0 62.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 7.4 Tf 47 233.5 Td (S12 | KOLAY) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 233.5 Td ('DNA ve Genetik Sifre' konusunda yer alan 'Nukleotid Yapisi' kavrami veya) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 221.3 Td (ilkesi asagidakilerden hangisiyle dogru aciklanmistir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 207.1 Td ([ ] A\) Buyukten kucuge 'KeDiGeN' kodlamasiyla Kromozom > DNA > Gen > Nukleotid) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 195.1 Td (      seklindedir.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 183.1 Td ([ ] B\) DNA'nin en kucuk yapi birimi olup 1 Fosfat \(P\) + 1 Deoksiriboz Sekeri) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 171.1 Td (      \(D\) + 1 Organik Baz'dan \(A, T, G veya S/C\) olusur.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 159.1 Td ([ ] C\) DNA uzerinde belirli bir kalitsal ozelligi \(goz rengi, kan grubu vb.\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 147.1 Td (      kodlayan gorev birimidir.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 135.1 Td ([ ] D\) DNA'nin ozel proteinlerle \(histon\) sarilip kisalip kalinlasmasiyla) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 123.1 Td (      olusan yapidir. Saglikli insan vucut hucresinde 46 kromozom bulunur.) Tj ET
 0.851 0.467 0.024 RG 0.8 w 36 38 m 559 38 l S
 0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
-0.192 0.180 0.506 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 3 / 9) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 3 / 12) Tj ET
 endstream
 endobj
 11 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 12 0 R >> endobj
-12 0 obj << /Length 7171 >> stream
+12 0 obj << /Length 6573 >> stream
 0.192 0.180 0.506 rg 36 812 523 3 re f
 0.192 0.180 0.506 rg BT /F2 8.5 Tf 36 820 Td (LGS | Fen Bilimleri - DNA ve Genetik Sifre) Tj ET
 0.851 0.467 0.024 rg BT /F2 8.5 Tf 460 820 Td (TEST 4 - 50 SORU) Tj ET
-0.980 0.985 0.996 rg 36.0 719.6 523.0 74.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 719.6 523.0 74.4 re S
-0.192 0.180 0.506 rg 36.0 719.6 4.0 74.4 re f
-0.933 0.949 1.000 rg 44.0 776.0 42.0 13.0 re f
-0.192 0.180 0.506 rg BT /F2 8 Tf 48 779.5 Td (SORU 23) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 779.5 Td ([Test 4] Toplam 4040 nukleotidli bir DNA molekulunde 596 Adenin varsa kac tane) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 767.3 Td (Guanin nukleotidi bulunur?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 753.1 Td ([ ] A\) 596) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 753.1 Td ([ ] B\) 1444) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 741.1 Td ([ ] C\) 1424) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 741.1 Td ([ ] D\) 2020) Tj ET
-1.000 1.000 1.000 rg 36.0 639.2 523.0 74.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 639.2 523.0 74.4 re S
-0.851 0.467 0.024 rg 36.0 639.2 4.0 74.4 re f
-0.933 0.949 1.000 rg 44.0 695.6 42.0 13.0 re f
-0.192 0.180 0.506 rg BT /F2 8 Tf 48 699.1 Td (SORU 24) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 699.1 Td ([Test 4] Toplam 4060 nukleotidli bir DNA molekulunde 599 Adenin varsa kac tane) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 686.9 Td (Guanin nukleotidi bulunur?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 672.7 Td ([ ] A\) 599) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 672.7 Td ([ ] B\) 1451) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 660.7 Td ([ ] C\) 2030) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 660.7 Td ([ ] D\) 1431) Tj ET
-0.980 0.985 0.996 rg 36.0 558.8 523.0 74.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 558.8 523.0 74.4 re S
-0.192 0.180 0.506 rg 36.0 558.8 4.0 74.4 re f
-0.933 0.949 1.000 rg 44.0 615.2 42.0 13.0 re f
-0.192 0.180 0.506 rg BT /F2 8 Tf 48 618.7 Td (SORU 25) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 618.7 Td ([Test 4] Toplam 4080 nukleotidli bir DNA molekulunde 602 Adenin varsa kac tane) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 606.5 Td (Guanin nukleotidi bulunur?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 592.3 Td ([ ] A\) 1438) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 592.3 Td ([ ] B\) 602) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 580.3 Td ([ ] C\) 1458) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 580.3 Td ([ ] D\) 2040) Tj ET
-1.000 1.000 1.000 rg 36.0 478.4 523.0 74.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 478.4 523.0 74.4 re S
-0.851 0.467 0.024 rg 36.0 478.4 4.0 74.4 re f
-0.933 0.949 1.000 rg 44.0 534.8 42.0 13.0 re f
-0.192 0.180 0.506 rg BT /F2 8 Tf 48 538.3 Td (SORU 26) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 538.3 Td ([Test 4] Toplam 4100 nukleotidli bir DNA molekulunde 605 Adenin varsa kac tane) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 526.1 Td (Guanin nukleotidi bulunur?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 511.9 Td ([ ] A\) 605) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 511.9 Td ([ ] B\) 1445) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 499.9 Td ([ ] C\) 1465) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 499.9 Td ([ ] D\) 2050) Tj ET
-0.980 0.985 0.996 rg 36.0 398.0 523.0 74.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 398.0 523.0 74.4 re S
-0.192 0.180 0.506 rg 36.0 398.0 4.0 74.4 re f
-0.933 0.949 1.000 rg 44.0 454.4 42.0 13.0 re f
-0.192 0.180 0.506 rg BT /F2 8 Tf 48 457.9 Td (SORU 27) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 457.9 Td ([Test 4] Toplam 4120 nukleotidli bir DNA molekulunde 608 Adenin varsa kac tane) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 445.7 Td (Guanin nukleotidi bulunur?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 431.5 Td ([ ] A\) 608) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 431.5 Td ([ ] B\) 1472) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 419.5 Td ([ ] C\) 1452) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 419.5 Td ([ ] D\) 2060) Tj ET
-1.000 1.000 1.000 rg 36.0 317.6 523.0 74.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 317.6 523.0 74.4 re S
-0.851 0.467 0.024 rg 36.0 317.6 4.0 74.4 re f
-0.933 0.949 1.000 rg 44.0 374.0 42.0 13.0 re f
-0.192 0.180 0.506 rg BT /F2 8 Tf 48 377.5 Td (SORU 28) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 377.5 Td ([Test 4] Toplam 4140 nukleotidli bir DNA molekulunde 611 Adenin varsa kac tane) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 365.3 Td (Guanin nukleotidi bulunur?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 351.1 Td ([ ] A\) 611) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 351.1 Td ([ ] B\) 1479) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 339.1 Td ([ ] C\) 2070) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 339.1 Td ([ ] D\) 1459) Tj ET
-0.980 0.985 0.996 rg 36.0 237.2 523.0 74.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 237.2 523.0 74.4 re S
-0.192 0.180 0.506 rg 36.0 237.2 4.0 74.4 re f
-0.933 0.949 1.000 rg 44.0 293.6 42.0 13.0 re f
-0.192 0.180 0.506 rg BT /F2 8 Tf 48 297.1 Td (SORU 29) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 297.1 Td ([Test 4] Toplam 4160 nukleotidli bir DNA molekulunde 614 Adenin varsa kac tane) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 284.9 Td (Guanin nukleotidi bulunur?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 270.7 Td ([ ] A\) 1466) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 270.7 Td ([ ] B\) 614) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 258.7 Td ([ ] C\) 1486) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 258.7 Td ([ ] D\) 2080) Tj ET
-1.000 1.000 1.000 rg 36.0 156.8 523.0 74.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 156.8 523.0 74.4 re S
-0.851 0.467 0.024 rg 36.0 156.8 4.0 74.4 re f
-0.933 0.949 1.000 rg 44.0 213.2 42.0 13.0 re f
-0.192 0.180 0.506 rg BT /F2 8 Tf 48 216.7 Td (SORU 30) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 216.7 Td ([Test 4] Toplam 4180 nukleotidli bir DNA molekulunde 617 Adenin varsa kac tane) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 204.5 Td (Guanin nukleotidi bulunur?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 190.3 Td ([ ] A\) 617) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 190.3 Td ([ ] B\) 1473) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 178.3 Td ([ ] C\) 1493) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 178.3 Td ([ ] D\) 2090) Tj ET
-0.980 0.985 0.996 rg 36.0 76.4 523.0 74.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 76.4 523.0 74.4 re S
-0.192 0.180 0.506 rg 36.0 76.4 4.0 74.4 re f
-0.933 0.949 1.000 rg 44.0 132.8 42.0 13.0 re f
-0.192 0.180 0.506 rg BT /F2 8 Tf 48 136.3 Td (SORU 31) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 136.3 Td ([Test 4] Toplam 4200 nukleotidli bir DNA molekulunde 620 Adenin varsa kac tane) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 124.1 Td (Guanin nukleotidi bulunur?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 109.9 Td ([ ] A\) 620) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 109.9 Td ([ ] B\) 1500) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 97.9 Td ([ ] C\) 1480) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 97.9 Td ([ ] D\) 2100) Tj ET
+0.980 0.985 0.996 rg 36.0 695.6 523.0 98.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 695.6 523.0 98.4 re S
+0.192 0.180 0.506 rg 36.0 695.6 4.0 98.4 re f
+0.933 0.949 1.000 rg 44.0 776.0 62.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 7.4 Tf 47 779.5 Td (S13 | KOLAY) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 779.5 Td (Kalitsal yapilarin buyukten kucuge dogru siralanisi asagidakilerden) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 767.3 Td (hangisidir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 753.1 Td ([ ] A\) Gen > Kromozom > DNA > Nukleotid) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 741.1 Td ([ ] B\) Kromozom > DNA > Gen > Nukleotid) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 729.1 Td ([ ] C\) DNA > Kromozom > Nukleotid > Gen) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 717.1 Td ([ ] D\) Kromozom > Gen > DNA > Nukleotid) Tj ET
+1.000 1.000 1.000 rg 36.0 579.0 523.0 110.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 579.0 523.0 110.6 re S
+0.851 0.467 0.024 rg 36.0 579.0 4.0 110.6 re f
+0.933 0.949 1.000 rg 44.0 671.6 62.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 7.4 Tf 47 675.1 Td (S14 | ORTA) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 675.1 Td (A = T arasinda 2'li, G = S arasinda 3'lu zayif hidrojen bagi bulunur. Toplam) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 662.9 Td (600 nukleotidli ve 200 Adenin iceren bir DNA'da toplam kac zayif hidrojen bagi) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 650.7 Td (vardir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 636.5 Td ([ ] A\) 600) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 624.5 Td ([ ] B\) 700) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 612.5 Td ([ ] C\) 800) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 600.5 Td ([ ] D\) Yukaridakilerden farkli bir deger \(1\)) Tj ET
+0.980 0.985 0.996 rg 36.0 486.4 523.0 86.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 486.4 523.0 86.6 re S
+0.192 0.180 0.506 rg 36.0 486.4 4.0 86.6 re f
+0.933 0.949 1.000 rg 44.0 555.0 62.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 7.4 Tf 47 558.5 Td (S15 | ORTA) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 558.5 Td (A = T arasinda 2'li, G = S arasinda 3'lu zayif hidrojen bagi bulunur. Toplam) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 546.3 Td (1600 nukleotidli ve 180 Adenin iceren bir DNA'da toplam kac zayif hidrojen) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 534.1 Td (bagi vardir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 519.9 Td ([ ] A\) 1600) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 519.9 Td ([ ] B\) 2220) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 507.9 Td ([ ] C\) 1780) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 507.9 Td ([ ] D\) 2320) Tj ET
+1.000 1.000 1.000 rg 36.0 393.8 523.0 86.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 393.8 523.0 86.6 re S
+0.851 0.467 0.024 rg 36.0 393.8 4.0 86.6 re f
+0.933 0.949 1.000 rg 44.0 462.4 62.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 7.4 Tf 47 465.9 Td (S16 | ORTA) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 465.9 Td (A = T arasinda 2'li, G = S arasinda 3'lu zayif hidrojen bagi bulunur. Toplam) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 453.7 Td (800 nukleotidli ve 150 Adenin iceren bir DNA'da toplam kac zayif hidrojen bagi) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 441.5 Td (vardir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 427.3 Td ([ ] A\) 800) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 427.3 Td ([ ] B\) 1050) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 415.3 Td ([ ] C\) 950) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 415.3 Td ([ ] D\) 1150) Tj ET
+0.980 0.985 0.996 rg 36.0 301.2 523.0 86.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 301.2 523.0 86.6 re S
+0.192 0.180 0.506 rg 36.0 301.2 4.0 86.6 re f
+0.933 0.949 1.000 rg 44.0 369.8 62.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 7.4 Tf 47 373.3 Td (S17 | ORTA) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 373.3 Td (A = T arasinda 2'li, G = S arasinda 3'lu zayif hidrojen bagi bulunur. Toplam) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 361.1 Td (1600 nukleotidli ve 240 Adenin iceren bir DNA'da toplam kac zayif hidrojen) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 348.9 Td (bagi vardir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 334.7 Td ([ ] A\) 1600) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 334.7 Td ([ ] B\) 2160) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 322.7 Td ([ ] C\) 1840) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 322.7 Td ([ ] D\) 2260) Tj ET
+1.000 1.000 1.000 rg 36.0 208.6 523.0 86.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 208.6 523.0 86.6 re S
+0.851 0.467 0.024 rg 36.0 208.6 4.0 86.6 re f
+0.933 0.949 1.000 rg 44.0 277.2 62.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 7.4 Tf 47 280.7 Td (S18 | ORTA) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 280.7 Td (A = T arasinda 2'li, G = S arasinda 3'lu zayif hidrojen bagi bulunur. Toplam) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 268.5 Td (1200 nukleotidli ve 120 Adenin iceren bir DNA'da toplam kac zayif hidrojen) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 256.3 Td (bagi vardir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 242.1 Td ([ ] A\) 1200) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 242.1 Td ([ ] B\) 1680) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 230.1 Td ([ ] C\) 1320) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 230.1 Td ([ ] D\) 1780) Tj ET
+0.980 0.985 0.996 rg 36.0 92.0 523.0 110.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 92.0 523.0 110.6 re S
+0.192 0.180 0.506 rg 36.0 92.0 4.0 110.6 re f
+0.933 0.949 1.000 rg 44.0 184.6 62.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 7.4 Tf 47 188.1 Td (S19 | ORTA) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 188.1 Td (A = T arasinda 2'li, G = S arasinda 3'lu zayif hidrojen bagi bulunur. Toplam) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 175.9 Td (400 nukleotidli ve 100 Adenin iceren bir DNA'da toplam kac zayif hidrojen bagi) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 163.7 Td (vardir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 149.5 Td ([ ] A\) 400) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 137.5 Td ([ ] B\) 500) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 125.5 Td ([ ] C\) 600) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 113.5 Td ([ ] D\) Yukaridakilerden farkli bir deger \(1\)) Tj ET
 0.851 0.467 0.024 RG 0.8 w 36 38 m 559 38 l S
 0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
-0.192 0.180 0.506 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 4 / 9) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 4 / 12) Tj ET
 endstream
 endobj
 13 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 14 0 R >> endobj
-14 0 obj << /Length 7171 >> stream
+14 0 obj << /Length 7160 >> stream
 0.192 0.180 0.506 rg 36 812 523 3 re f
 0.192 0.180 0.506 rg BT /F2 8.5 Tf 36 820 Td (LGS | Fen Bilimleri - DNA ve Genetik Sifre) Tj ET
 0.851 0.467 0.024 rg BT /F2 8.5 Tf 460 820 Td (TEST 4 - 50 SORU) Tj ET
-1.000 1.000 1.000 rg 36.0 719.6 523.0 74.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 719.6 523.0 74.4 re S
-0.851 0.467 0.024 rg 36.0 719.6 4.0 74.4 re f
-0.933 0.949 1.000 rg 44.0 776.0 42.0 13.0 re f
-0.192 0.180 0.506 rg BT /F2 8 Tf 48 779.5 Td (SORU 32) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 779.5 Td ([Test 4] Toplam 4220 nukleotidli bir DNA molekulunde 623 Adenin varsa kac tane) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 767.3 Td (Guanin nukleotidi bulunur?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 753.1 Td ([ ] A\) 623) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 753.1 Td ([ ] B\) 1507) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 741.1 Td ([ ] C\) 2110) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 741.1 Td ([ ] D\) 1487) Tj ET
-0.980 0.985 0.996 rg 36.0 639.2 523.0 74.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 639.2 523.0 74.4 re S
-0.192 0.180 0.506 rg 36.0 639.2 4.0 74.4 re f
-0.933 0.949 1.000 rg 44.0 695.6 42.0 13.0 re f
-0.192 0.180 0.506 rg BT /F2 8 Tf 48 699.1 Td (SORU 33) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 699.1 Td ([Test 4] Toplam 4240 nukleotidli bir DNA molekulunde 626 Adenin varsa kac tane) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 686.9 Td (Guanin nukleotidi bulunur?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 672.7 Td ([ ] A\) 1494) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 672.7 Td ([ ] B\) 626) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 660.7 Td ([ ] C\) 1514) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 660.7 Td ([ ] D\) 2120) Tj ET
-1.000 1.000 1.000 rg 36.0 558.8 523.0 74.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 558.8 523.0 74.4 re S
-0.851 0.467 0.024 rg 36.0 558.8 4.0 74.4 re f
-0.933 0.949 1.000 rg 44.0 615.2 42.0 13.0 re f
-0.192 0.180 0.506 rg BT /F2 8 Tf 48 618.7 Td (SORU 34) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 618.7 Td ([Test 4] Toplam 4260 nukleotidli bir DNA molekulunde 629 Adenin varsa kac tane) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 606.5 Td (Guanin nukleotidi bulunur?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 592.3 Td ([ ] A\) 629) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 592.3 Td ([ ] B\) 1501) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 580.3 Td ([ ] C\) 1521) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 580.3 Td ([ ] D\) 2130) Tj ET
-0.980 0.985 0.996 rg 36.0 478.4 523.0 74.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 478.4 523.0 74.4 re S
-0.192 0.180 0.506 rg 36.0 478.4 4.0 74.4 re f
-0.933 0.949 1.000 rg 44.0 534.8 42.0 13.0 re f
-0.192 0.180 0.506 rg BT /F2 8 Tf 48 538.3 Td (SORU 35) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 538.3 Td ([Test 4] Toplam 4280 nukleotidli bir DNA molekulunde 632 Adenin varsa kac tane) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 526.1 Td (Guanin nukleotidi bulunur?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 511.9 Td ([ ] A\) 632) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 511.9 Td ([ ] B\) 1528) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 499.9 Td ([ ] C\) 1508) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 499.9 Td ([ ] D\) 2140) Tj ET
-1.000 1.000 1.000 rg 36.0 398.0 523.0 74.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 398.0 523.0 74.4 re S
-0.851 0.467 0.024 rg 36.0 398.0 4.0 74.4 re f
-0.933 0.949 1.000 rg 44.0 454.4 42.0 13.0 re f
-0.192 0.180 0.506 rg BT /F2 8 Tf 48 457.9 Td (SORU 36) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 457.9 Td ([Test 4] Toplam 4300 nukleotidli bir DNA molekulunde 635 Adenin varsa kac tane) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 445.7 Td (Guanin nukleotidi bulunur?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 431.5 Td ([ ] A\) 635) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 431.5 Td ([ ] B\) 1535) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 419.5 Td ([ ] C\) 2150) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 419.5 Td ([ ] D\) 1515) Tj ET
-0.980 0.985 0.996 rg 36.0 317.6 523.0 74.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 317.6 523.0 74.4 re S
-0.192 0.180 0.506 rg 36.0 317.6 4.0 74.4 re f
-0.933 0.949 1.000 rg 44.0 374.0 42.0 13.0 re f
-0.192 0.180 0.506 rg BT /F2 8 Tf 48 377.5 Td (SORU 37) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 377.5 Td ([Test 4] Toplam 4320 nukleotidli bir DNA molekulunde 638 Adenin varsa kac tane) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 365.3 Td (Guanin nukleotidi bulunur?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 351.1 Td ([ ] A\) 1522) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 351.1 Td ([ ] B\) 638) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 339.1 Td ([ ] C\) 1542) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 339.1 Td ([ ] D\) 2160) Tj ET
-1.000 1.000 1.000 rg 36.0 237.2 523.0 74.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 237.2 523.0 74.4 re S
-0.851 0.467 0.024 rg 36.0 237.2 4.0 74.4 re f
-0.933 0.949 1.000 rg 44.0 293.6 42.0 13.0 re f
-0.192 0.180 0.506 rg BT /F2 8 Tf 48 297.1 Td (SORU 38) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 297.1 Td ([Test 4] Toplam 4340 nukleotidli bir DNA molekulunde 641 Adenin varsa kac tane) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 284.9 Td (Guanin nukleotidi bulunur?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 270.7 Td ([ ] A\) 641) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 270.7 Td ([ ] B\) 1529) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 258.7 Td ([ ] C\) 1549) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 258.7 Td ([ ] D\) 2170) Tj ET
-0.980 0.985 0.996 rg 36.0 156.8 523.0 74.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 156.8 523.0 74.4 re S
-0.192 0.180 0.506 rg 36.0 156.8 4.0 74.4 re f
-0.933 0.949 1.000 rg 44.0 213.2 42.0 13.0 re f
-0.192 0.180 0.506 rg BT /F2 8 Tf 48 216.7 Td (SORU 39) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 216.7 Td ([Test 4] Toplam 4360 nukleotidli bir DNA molekulunde 644 Adenin varsa kac tane) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 204.5 Td (Guanin nukleotidi bulunur?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 190.3 Td ([ ] A\) 644) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 190.3 Td ([ ] B\) 1556) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 178.3 Td ([ ] C\) 1536) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 178.3 Td ([ ] D\) 2180) Tj ET
-1.000 1.000 1.000 rg 36.0 76.4 523.0 74.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 76.4 523.0 74.4 re S
-0.851 0.467 0.024 rg 36.0 76.4 4.0 74.4 re f
-0.933 0.949 1.000 rg 44.0 132.8 42.0 13.0 re f
-0.192 0.180 0.506 rg BT /F2 8 Tf 48 136.3 Td (SORU 40) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 136.3 Td ([Test 4] Toplam 4380 nukleotidli bir DNA molekulunde 647 Adenin varsa kac tane) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 124.1 Td (Guanin nukleotidi bulunur?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 109.9 Td ([ ] A\) 647) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 109.9 Td ([ ] B\) 1563) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 97.9 Td ([ ] C\) 2190) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 97.9 Td ([ ] D\) 1543) Tj ET
+1.000 1.000 1.000 rg 36.0 647.6 523.0 146.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 647.6 523.0 146.4 re S
+0.851 0.467 0.024 rg 36.0 647.6 4.0 146.4 re f
+0.933 0.949 1.000 rg 44.0 776.0 62.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 7.4 Tf 47 779.5 Td (S20 | ORTA) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 779.5 Td (Bir ogrenci 'DNA ve Genetik Sifre' sorusunu sinavda hem hizli hem de hatasiz) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 767.3 Td (cozmek istemektedir. Bu ogrenci icin en islevsel cozum teknigi hangisidir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 753.1 Td ([ ] A\) Yalnizca metin disi kisisel on yargilara dayanarak genel gecer hukum) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 741.1 Td (      vermek.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 729.1 Td ([ ] B\) Soru kokundeki kosul veya istisna baglaclarini dikkate almadan ilk) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 717.1 Td (      cumleye gore karar vermek.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 705.1 Td ([ ] C\) Yari Kurali \(A + G = N/2\): Uzun islem yerine toplam nukleotidi hemen) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 693.1 Td (      2'ye bol! 1200/2 = 600; 600'den Adenin'i \(250\) cikar -> Guanin = 350!) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 681.1 Td ([ ] D\) Kavramlar arasindaki temel farki yok sayarak tum ornekleri ayni) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 669.1 Td (      kategoriye dahil etmek.) Tj ET
+0.980 0.985 0.996 rg 36.0 555.0 523.0 86.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 555.0 523.0 86.6 re S
+0.192 0.180 0.506 rg 36.0 555.0 4.0 86.6 re f
+0.933 0.949 1.000 rg 44.0 623.6 62.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 7.4 Tf 47 627.1 Td (S21 | ORTA) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 627.1 Td (A = T arasinda 2'li, G = S arasinda 3'lu zayif hidrojen bagi bulunur. Toplam) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 614.9 Td (800 nukleotidli ve 120 Adenin iceren bir DNA'da toplam kac zayif hidrojen bagi) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 602.7 Td (vardir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 588.5 Td ([ ] A\) 800) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 588.5 Td ([ ] B\) 1080) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 576.5 Td ([ ] C\) 920) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 576.5 Td ([ ] D\) 1180) Tj ET
+1.000 1.000 1.000 rg 36.0 462.4 523.0 86.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 462.4 523.0 86.6 re S
+0.851 0.467 0.024 rg 36.0 462.4 4.0 86.6 re f
+0.933 0.949 1.000 rg 44.0 531.0 62.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 7.4 Tf 47 534.5 Td (S22 | ORTA) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 534.5 Td (A = T arasinda 2'li, G = S arasinda 3'lu zayif hidrojen bagi bulunur. Toplam) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 522.3 Td (800 nukleotidli ve 180 Adenin iceren bir DNA'da toplam kac zayif hidrojen bagi) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 510.1 Td (vardir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 495.9 Td ([ ] A\) 800) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 495.9 Td ([ ] B\) 1020) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 483.9 Td ([ ] C\) 980) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 483.9 Td ([ ] D\) 1120) Tj ET
+0.980 0.985 0.996 rg 36.0 369.8 523.0 86.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 369.8 523.0 86.6 re S
+0.192 0.180 0.506 rg 36.0 369.8 4.0 86.6 re f
+0.933 0.949 1.000 rg 44.0 438.4 62.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 7.4 Tf 47 441.9 Td (S23 | ORTA) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 441.9 Td (A = T arasinda 2'li, G = S arasinda 3'lu zayif hidrojen bagi bulunur. Toplam) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 429.7 Td (2000 nukleotidli ve 80 Adenin iceren bir DNA'da toplam kac zayif hidrojen bagi) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 417.5 Td (vardir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 403.3 Td ([ ] A\) 2000) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 403.3 Td ([ ] B\) 2920) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 391.3 Td ([ ] C\) 2080) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 391.3 Td ([ ] D\) 3020) Tj ET
+1.000 1.000 1.000 rg 36.0 277.2 523.0 86.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 277.2 523.0 86.6 re S
+0.851 0.467 0.024 rg 36.0 277.2 4.0 86.6 re f
+0.933 0.949 1.000 rg 44.0 345.8 62.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 7.4 Tf 47 349.3 Td (S24 | ORTA) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 349.3 Td (A = T arasinda 2'li, G = S arasinda 3'lu zayif hidrojen bagi bulunur. Toplam) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 337.1 Td (1600 nukleotidli ve 200 Adenin iceren bir DNA'da toplam kac zayif hidrojen) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 324.9 Td (bagi vardir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 310.7 Td ([ ] A\) 1600) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 310.7 Td ([ ] B\) 2200) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 298.7 Td ([ ] C\) 1800) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 298.7 Td ([ ] D\) 2300) Tj ET
+0.980 0.985 0.996 rg 36.0 160.6 523.0 110.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 160.6 523.0 110.6 re S
+0.192 0.180 0.506 rg 36.0 160.6 4.0 110.6 re f
+0.933 0.949 1.000 rg 44.0 253.2 62.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 7.4 Tf 47 256.7 Td (S25 | ORTA) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 256.7 Td (Fen Bilimleri dersinde 'DNA ve Genetik Sifre' semasina gore asagidaki ozellik) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 244.5 Td (hangi baslik altinda yer alir?) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 232.3 Td (Ozellik: "Her birinde 1 eski + 1 yeni zincir") Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 218.1 Td ([ ] A\) Kromozom -> DNA -> Gen -> Nukleotid) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 206.1 Td ([ ] B\) 2 Ozdes Yeni DNA) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 194.1 Td ([ ] C\) Fosfat + Deoksiriboz + Baz) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 182.1 Td ([ ] D\) Zayif H Baglari Kopar) Tj ET
+1.000 1.000 1.000 rg 36.0 68.0 523.0 86.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 68.0 523.0 86.6 re S
+0.851 0.467 0.024 rg 36.0 68.0 4.0 86.6 re f
+0.933 0.949 1.000 rg 44.0 136.6 62.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 7.4 Tf 47 140.1 Td (S26 | ORTA) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 140.1 Td (A = T arasinda 2'li, G = S arasinda 3'lu zayif hidrojen bagi bulunur. Toplam) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 127.9 Td (2000 nukleotidli ve 240 Adenin iceren bir DNA'da toplam kac zayif hidrojen) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 115.7 Td (bagi vardir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 101.5 Td ([ ] A\) 2000) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 101.5 Td ([ ] B\) 2760) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 89.5 Td ([ ] C\) 2240) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 89.5 Td ([ ] D\) 2860) Tj ET
 0.851 0.467 0.024 RG 0.8 w 36 38 m 559 38 l S
 0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
-0.192 0.180 0.506 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 5 / 9) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 5 / 12) Tj ET
 endstream
 endobj
 15 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 16 0 R >> endobj
-16 0 obj << /Length 7171 >> stream
+16 0 obj << /Length 6594 >> stream
 0.192 0.180 0.506 rg 36 812 523 3 re f
 0.192 0.180 0.506 rg BT /F2 8.5 Tf 36 820 Td (LGS | Fen Bilimleri - DNA ve Genetik Sifre) Tj ET
 0.851 0.467 0.024 rg BT /F2 8.5 Tf 460 820 Td (TEST 4 - 50 SORU) Tj ET
-0.980 0.985 0.996 rg 36.0 719.6 523.0 74.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 719.6 523.0 74.4 re S
-0.192 0.180 0.506 rg 36.0 719.6 4.0 74.4 re f
-0.933 0.949 1.000 rg 44.0 776.0 42.0 13.0 re f
-0.192 0.180 0.506 rg BT /F2 8 Tf 48 779.5 Td (SORU 41) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 779.5 Td ([Test 4] Toplam 4400 nukleotidli bir DNA molekulunde 650 Adenin varsa kac tane) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 767.3 Td (Guanin nukleotidi bulunur?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 753.1 Td ([ ] A\) 1550) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 753.1 Td ([ ] B\) 650) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 741.1 Td ([ ] C\) 1570) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 741.1 Td ([ ] D\) 2200) Tj ET
-1.000 1.000 1.000 rg 36.0 639.2 523.0 74.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 639.2 523.0 74.4 re S
-0.851 0.467 0.024 rg 36.0 639.2 4.0 74.4 re f
-0.933 0.949 1.000 rg 44.0 695.6 42.0 13.0 re f
-0.192 0.180 0.506 rg BT /F2 8 Tf 48 699.1 Td (SORU 42) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 699.1 Td ([Test 4] Toplam 4420 nukleotidli bir DNA molekulunde 653 Adenin varsa kac tane) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 686.9 Td (Guanin nukleotidi bulunur?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 672.7 Td ([ ] A\) 653) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 672.7 Td ([ ] B\) 1557) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 660.7 Td ([ ] C\) 1577) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 660.7 Td ([ ] D\) 2210) Tj ET
-0.980 0.985 0.996 rg 36.0 558.8 523.0 74.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 558.8 523.0 74.4 re S
-0.192 0.180 0.506 rg 36.0 558.8 4.0 74.4 re f
-0.933 0.949 1.000 rg 44.0 615.2 42.0 13.0 re f
-0.192 0.180 0.506 rg BT /F2 8 Tf 48 618.7 Td (SORU 43) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 618.7 Td ([Test 4] Toplam 4440 nukleotidli bir DNA molekulunde 656 Adenin varsa kac tane) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 606.5 Td (Guanin nukleotidi bulunur?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 592.3 Td ([ ] A\) 656) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 592.3 Td ([ ] B\) 1584) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 580.3 Td ([ ] C\) 1564) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 580.3 Td ([ ] D\) 2220) Tj ET
-1.000 1.000 1.000 rg 36.0 478.4 523.0 74.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 478.4 523.0 74.4 re S
-0.851 0.467 0.024 rg 36.0 478.4 4.0 74.4 re f
-0.933 0.949 1.000 rg 44.0 534.8 42.0 13.0 re f
-0.192 0.180 0.506 rg BT /F2 8 Tf 48 538.3 Td (SORU 44) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 538.3 Td ([Test 4] Toplam 4460 nukleotidli bir DNA molekulunde 659 Adenin varsa kac tane) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 526.1 Td (Guanin nukleotidi bulunur?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 511.9 Td ([ ] A\) 659) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 511.9 Td ([ ] B\) 1591) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 499.9 Td ([ ] C\) 2230) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 499.9 Td ([ ] D\) 1571) Tj ET
-0.980 0.985 0.996 rg 36.0 398.0 523.0 74.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 398.0 523.0 74.4 re S
-0.192 0.180 0.506 rg 36.0 398.0 4.0 74.4 re f
-0.933 0.949 1.000 rg 44.0 454.4 42.0 13.0 re f
-0.192 0.180 0.506 rg BT /F2 8 Tf 48 457.9 Td (SORU 45) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 457.9 Td ([Test 4] Toplam 4480 nukleotidli bir DNA molekulunde 662 Adenin varsa kac tane) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 445.7 Td (Guanin nukleotidi bulunur?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 431.5 Td ([ ] A\) 1578) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 431.5 Td ([ ] B\) 662) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 419.5 Td ([ ] C\) 1598) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 419.5 Td ([ ] D\) 2240) Tj ET
-1.000 1.000 1.000 rg 36.0 317.6 523.0 74.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 317.6 523.0 74.4 re S
-0.851 0.467 0.024 rg 36.0 317.6 4.0 74.4 re f
-0.933 0.949 1.000 rg 44.0 374.0 42.0 13.0 re f
-0.192 0.180 0.506 rg BT /F2 8 Tf 48 377.5 Td (SORU 46) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 377.5 Td ([Test 4] Toplam 4500 nukleotidli bir DNA molekulunde 665 Adenin varsa kac tane) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 365.3 Td (Guanin nukleotidi bulunur?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 351.1 Td ([ ] A\) 665) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 351.1 Td ([ ] B\) 1585) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 339.1 Td ([ ] C\) 1605) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 339.1 Td ([ ] D\) 2250) Tj ET
-0.980 0.985 0.996 rg 36.0 237.2 523.0 74.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 237.2 523.0 74.4 re S
-0.192 0.180 0.506 rg 36.0 237.2 4.0 74.4 re f
-0.933 0.949 1.000 rg 44.0 293.6 42.0 13.0 re f
-0.192 0.180 0.506 rg BT /F2 8 Tf 48 297.1 Td (SORU 47) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 297.1 Td ([Test 4] Toplam 4520 nukleotidli bir DNA molekulunde 668 Adenin varsa kac tane) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 284.9 Td (Guanin nukleotidi bulunur?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 270.7 Td ([ ] A\) 668) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 270.7 Td ([ ] B\) 1612) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 258.7 Td ([ ] C\) 1592) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 258.7 Td ([ ] D\) 2260) Tj ET
-1.000 1.000 1.000 rg 36.0 156.8 523.0 74.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 156.8 523.0 74.4 re S
-0.851 0.467 0.024 rg 36.0 156.8 4.0 74.4 re f
-0.933 0.949 1.000 rg 44.0 213.2 42.0 13.0 re f
-0.192 0.180 0.506 rg BT /F2 8 Tf 48 216.7 Td (SORU 48) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 216.7 Td ([Test 4] Toplam 4540 nukleotidli bir DNA molekulunde 671 Adenin varsa kac tane) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 204.5 Td (Guanin nukleotidi bulunur?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 190.3 Td ([ ] A\) 671) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 190.3 Td ([ ] B\) 1619) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 178.3 Td ([ ] C\) 2270) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 178.3 Td ([ ] D\) 1599) Tj ET
-0.980 0.985 0.996 rg 36.0 76.4 523.0 74.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 76.4 523.0 74.4 re S
-0.192 0.180 0.506 rg 36.0 76.4 4.0 74.4 re f
-0.933 0.949 1.000 rg 44.0 132.8 42.0 13.0 re f
-0.192 0.180 0.506 rg BT /F2 8 Tf 48 136.3 Td (SORU 49) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 136.3 Td ([Test 4] Toplam 4560 nukleotidli bir DNA molekulunde 674 Adenin varsa kac tane) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 124.1 Td (Guanin nukleotidi bulunur?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 109.9 Td ([ ] A\) 1606) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 109.9 Td ([ ] B\) 674) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 97.9 Td ([ ] C\) 1626) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 97.9 Td ([ ] D\) 2280) Tj ET
+0.980 0.985 0.996 rg 36.0 683.4 523.0 110.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 683.4 523.0 110.6 re S
+0.192 0.180 0.506 rg 36.0 683.4 4.0 110.6 re f
+0.933 0.949 1.000 rg 44.0 776.0 62.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 7.4 Tf 47 779.5 Td (S27 | ORTA) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 779.5 Td (Fen Bilimleri dersinde 'DNA ve Genetik Sifre' semasina gore asagidaki ozellik) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 767.3 Td (hangi baslik altinda yer alir?) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 755.1 Td (Ozellik: "A <-> T \(2 bag\), G <-> S \(3 bag\)") Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 740.9 Td ([ ] A\) Kromozom -> DNA -> Gen -> Nukleotid) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 728.9 Td ([ ] B\) Zayif H Baglari Kopar) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 716.9 Td ([ ] C\) 2 Ozdes Yeni DNA) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 704.9 Td ([ ] D\) Fosfat + Deoksiriboz + Baz) Tj ET
+1.000 1.000 1.000 rg 36.0 590.8 523.0 86.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 590.8 523.0 86.6 re S
+0.851 0.467 0.024 rg 36.0 590.8 4.0 86.6 re f
+0.933 0.949 1.000 rg 44.0 659.4 62.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 7.4 Tf 47 662.9 Td (S28 | ORTA) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 662.9 Td (A = T arasinda 2'li, G = S arasinda 3'lu zayif hidrojen bagi bulunur. Toplam) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 650.7 Td (1200 nukleotidli ve 240 Adenin iceren bir DNA'da toplam kac zayif hidrojen) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 638.5 Td (bagi vardir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 624.3 Td ([ ] A\) 1200) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 624.3 Td ([ ] B\) 1560) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 612.3 Td ([ ] C\) 1440) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 612.3 Td ([ ] D\) 1660) Tj ET
+0.980 0.985 0.996 rg 36.0 462.2 523.0 122.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 462.2 523.0 122.6 re S
+0.192 0.180 0.506 rg 36.0 462.2 4.0 122.6 re f
+0.933 0.949 1.000 rg 44.0 566.8 62.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 7.4 Tf 47 570.3 Td (S29 | Y.NESIL) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 570.3 Td (\(2000 nukleotidli DNA\) Bir hucrenin bolunme oncesinde gecirdigi eslenme evresi) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 558.1 Td (grafikle izlenmektedir. Cekirdek ve sitoplazmadaki degisim icin hangisi) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 545.9 Td (dogrudur?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 531.7 Td ([ ] A\) Sitoplazmadaki serbest fosfat sayisi eslenme boyunca surekli artar.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 519.7 Td ([ ] B\) Cekirdekteki toplam nukleotid sayisi sabit kalir.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 507.7 Td ([ ] C\) Cekirdekteki seker ve fosfat sayisi artarken sitoplazmadaki serbest) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 495.7 Td (      nukleotid sayisi azalir.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 483.7 Td ([ ] D\) Olusan iki DNA molekulunun nukleotid dizilimi farklilasir.) Tj ET
+1.000 1.000 1.000 rg 36.0 345.6 523.0 110.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 345.6 523.0 110.6 re S
+0.851 0.467 0.024 rg 36.0 345.6 4.0 110.6 re f
+0.933 0.949 1.000 rg 44.0 438.2 62.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 7.4 Tf 47 441.7 Td (S30 | Y.NESIL) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 441.7 Td (Toplam 1200 nukleotidden olusan bir DNA molekulu arka arkaya 3 kez hatasiz) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 429.5 Td (kendini eslemektedir. Bu surecteki madde alisverisiyle ilgili asagidakilerden) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 417.3 Td (hangisi dogrudur?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 403.1 Td ([ ] A\) Sitoplazmadaki serbest fosfat sayisi 8400 adet artar.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 391.1 Td ([ ] B\) Cekirdekteki toplam nukleotid sayisi yariya duser.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 379.1 Td ([ ] C\) Sitoplazmadan cekirdege toplam 8400 adet deoksiriboz sekeri gecer.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 367.1 Td ([ ] D\) Olusan yeni DNA'larin baz dizilimi birbirinden farkli olur.) Tj ET
+0.980 0.985 0.996 rg 36.0 229.0 523.0 110.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 229.0 523.0 110.6 re S
+0.192 0.180 0.506 rg 36.0 229.0 4.0 110.6 re f
+0.933 0.949 1.000 rg 44.0 321.6 62.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 7.4 Tf 47 325.1 Td (S31 | Y.NESIL) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 325.1 Td (Toplam 800 nukleotidden olusan bir DNA molekulu arka arkaya 1 kez hatasiz) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 312.9 Td (kendini eslemektedir. Bu surecteki madde alisverisiyle ilgili asagidakilerden) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 300.7 Td (hangisi dogrudur?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 286.5 Td ([ ] A\) Sitoplazmadaki serbest fosfat sayisi 800 adet artar.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 274.5 Td ([ ] B\) Cekirdekteki toplam nukleotid sayisi yariya duser.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 262.5 Td ([ ] C\) Sitoplazmadan cekirdege toplam 800 adet deoksiriboz sekeri gecer.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 250.5 Td ([ ] D\) Olusan yeni DNA'larin baz dizilimi birbirinden farkli olur.) Tj ET
+1.000 1.000 1.000 rg 36.0 124.6 523.0 98.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 124.6 523.0 98.4 re S
+0.851 0.467 0.024 rg 36.0 124.6 4.0 98.4 re f
+0.933 0.949 1.000 rg 44.0 205.0 62.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 7.4 Tf 47 208.5 Td (S32 | Y.NESIL) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 208.5 Td (DNA'nin kendini eslemesi sirasinda gerceklesen olaylar icin asagidakilerden) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 196.3 Td (hangisi yanlistir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 182.1 Td ([ ] A\) Iki zincir arasindaki zayif hidrojen baglari fermuar gibi acilir.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 170.1 Td ([ ] B\) Sitoplazmadaki serbest nukleotidler cekirdege girer.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 158.1 Td ([ ] C\) Olusan iki yeni DNA'nin baz dizilimleri birbirinden farklidir.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 146.1 Td ([ ] D\) Her yeni DNA'da bir eski ve bir yeni zincir bulunur.) Tj ET
 0.851 0.467 0.024 RG 0.8 w 36 38 m 559 38 l S
 0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
-0.192 0.180 0.506 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 6 / 9) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 6 / 12) Tj ET
 endstream
 endobj
 17 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 18 0 R >> endobj
-18 0 obj << /Length 1208 >> stream
+18 0 obj << /Length 6960 >> stream
 0.192 0.180 0.506 rg 36 812 523 3 re f
 0.192 0.180 0.506 rg BT /F2 8.5 Tf 36 820 Td (LGS | Fen Bilimleri - DNA ve Genetik Sifre) Tj ET
 0.851 0.467 0.024 rg BT /F2 8.5 Tf 460 820 Td (TEST 4 - 50 SORU) Tj ET
-1.000 1.000 1.000 rg 36.0 719.6 523.0 74.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 719.6 523.0 74.4 re S
-0.851 0.467 0.024 rg 36.0 719.6 4.0 74.4 re f
-0.933 0.949 1.000 rg 44.0 776.0 42.0 13.0 re f
-0.192 0.180 0.506 rg BT /F2 8 Tf 48 779.5 Td (SORU 50) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 779.5 Td ([Test 4] Toplam 4580 nukleotidli bir DNA molekulunde 677 Adenin varsa kac tane) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 767.3 Td (Guanin nukleotidi bulunur?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 753.1 Td ([ ] A\) 677) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 753.1 Td ([ ] B\) 1613) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 741.1 Td ([ ] C\) 1633) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 741.1 Td ([ ] D\) 2290) Tj ET
+0.980 0.985 0.996 rg 36.0 695.6 523.0 98.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 695.6 523.0 98.4 re S
+0.192 0.180 0.506 rg 36.0 695.6 4.0 98.4 re f
+0.933 0.949 1.000 rg 44.0 776.0 62.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 7.4 Tf 47 779.5 Td (S33 | Y.NESIL) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 779.5 Td (Canlilarin birbirinden farkli kalitsal ozelliklere sahip olmasinin temel) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 767.3 Td (nedeni asagidakilerden hangisidir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 753.1 Td ([ ] A\) Nukleotidlerdeki fosfat ve seker cesitlerinin farkli olmasi) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 741.1 Td ([ ] B\) Organik baz cesitlerinin canli turune gore degismesi) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 729.1 Td ([ ] C\) DNA'daki nukleotidlerin sayi ve dizilislerinin farkli olmasi) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 717.1 Td ([ ] D\) DNA'nin sadece cift sarmal yapida bulunmasi) Tj ET
+1.000 1.000 1.000 rg 36.0 579.0 523.0 110.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 579.0 523.0 110.6 re S
+0.851 0.467 0.024 rg 36.0 579.0 4.0 110.6 re f
+0.933 0.949 1.000 rg 44.0 671.6 62.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 7.4 Tf 47 675.1 Td (S34 | Y.NESIL) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 675.1 Td (Toplam 800 nukleotidden olusan bir DNA molekulu arka arkaya 2 kez hatasiz) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 662.9 Td (kendini eslemektedir. Bu surecteki madde alisverisiyle ilgili asagidakilerden) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 650.7 Td (hangisi dogrudur?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 636.5 Td ([ ] A\) Sitoplazmadaki serbest fosfat sayisi 2400 adet artar.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 624.5 Td ([ ] B\) Cekirdekteki toplam nukleotid sayisi yariya duser.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 612.5 Td ([ ] C\) Sitoplazmadan cekirdege toplam 2400 adet deoksiriboz sekeri gecer.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 600.5 Td ([ ] D\) Olusan yeni DNA'larin baz dizilimi birbirinden farkli olur.) Tj ET
+0.980 0.985 0.996 rg 36.0 462.4 523.0 110.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 462.4 523.0 110.6 re S
+0.192 0.180 0.506 rg 36.0 462.4 4.0 110.6 re f
+0.933 0.949 1.000 rg 44.0 555.0 62.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 7.4 Tf 47 558.5 Td (S35 | Y.NESIL) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 558.5 Td (Toplam 600 nukleotidden olusan bir DNA molekulu arka arkaya 3 kez hatasiz) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 546.3 Td (kendini eslemektedir. Bu surecteki madde alisverisiyle ilgili asagidakilerden) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 534.1 Td (hangisi dogrudur?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 519.9 Td ([ ] A\) Sitoplazmadaki serbest fosfat sayisi 4200 adet artar.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 507.9 Td ([ ] B\) Cekirdekteki toplam nukleotid sayisi yariya duser.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 495.9 Td ([ ] C\) Sitoplazmadan cekirdege toplam 4200 adet deoksiriboz sekeri gecer.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 483.9 Td ([ ] D\) Olusan yeni DNA'larin baz dizilimi birbirinden farkli olur.) Tj ET
+1.000 1.000 1.000 rg 36.0 345.8 523.0 110.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 345.8 523.0 110.6 re S
+0.851 0.467 0.024 rg 36.0 345.8 4.0 110.6 re f
+0.933 0.949 1.000 rg 44.0 438.4 62.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 7.4 Tf 47 441.9 Td (S36 | Y.NESIL) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 441.9 Td (Toplam 2000 nukleotidden olusan bir DNA molekulu arka arkaya 3 kez hatasiz) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 429.7 Td (kendini eslemektedir. Bu surecteki madde alisverisiyle ilgili asagidakilerden) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 417.5 Td (hangisi dogrudur?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 403.3 Td ([ ] A\) Sitoplazmadaki serbest fosfat sayisi 14000 adet artar.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 391.3 Td ([ ] B\) Cekirdekteki toplam nukleotid sayisi yariya duser.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 379.3 Td ([ ] C\) Sitoplazmadan cekirdege toplam 14000 adet deoksiriboz sekeri gecer.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 367.3 Td ([ ] D\) Olusan yeni DNA'larin baz dizilimi birbirinden farkli olur.) Tj ET
+0.980 0.985 0.996 rg 36.0 229.2 523.0 110.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 229.2 523.0 110.6 re S
+0.192 0.180 0.506 rg 36.0 229.2 4.0 110.6 re f
+0.933 0.949 1.000 rg 44.0 321.8 62.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 7.4 Tf 47 325.3 Td (S37 | Y.NESIL) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 325.3 Td (Toplam 800 nukleotidden olusan bir DNA molekulu arka arkaya 3 kez hatasiz) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 313.1 Td (kendini eslemektedir. Bu surecteki madde alisverisiyle ilgili asagidakilerden) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 300.9 Td (hangisi dogrudur?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 286.7 Td ([ ] A\) Sitoplazmadaki serbest fosfat sayisi 5600 adet artar.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 274.7 Td ([ ] B\) Cekirdekteki toplam nukleotid sayisi yariya duser.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 262.7 Td ([ ] C\) Sitoplazmadan cekirdege toplam 5600 adet deoksiriboz sekeri gecer.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 250.7 Td ([ ] D\) Olusan yeni DNA'larin baz dizilimi birbirinden farkli olur.) Tj ET
+1.000 1.000 1.000 rg 36.0 100.6 523.0 122.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 100.6 523.0 122.6 re S
+0.851 0.467 0.024 rg 36.0 100.6 4.0 122.6 re f
+0.933 0.949 1.000 rg 44.0 205.2 62.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 7.4 Tf 47 208.7 Td (S38 | Y.NESIL) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 208.7 Td (\(600 nukleotidli DNA\) Bir hucrenin bolunme oncesinde gecirdigi eslenme evresi) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 196.5 Td (grafikle izlenmektedir. Cekirdek ve sitoplazmadaki degisim icin hangisi) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 184.3 Td (dogrudur?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 170.1 Td ([ ] A\) Sitoplazmadaki serbest fosfat sayisi eslenme boyunca surekli artar.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 158.1 Td ([ ] B\) Cekirdekteki toplam nukleotid sayisi sabit kalir.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 146.1 Td ([ ] C\) Cekirdekteki seker ve fosfat sayisi artarken sitoplazmadaki serbest) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 134.1 Td (      nukleotid sayisi azalir.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 122.1 Td ([ ] D\) Olusan iki DNA molekulunun nukleotid dizilimi farklilasir.) Tj ET
 0.851 0.467 0.024 RG 0.8 w 36 38 m 559 38 l S
 0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
-0.192 0.180 0.506 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 7 / 9) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 7 / 12) Tj ET
 endstream
 endobj
 19 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 20 0 R >> endobj
-20 0 obj << /Length 8035 >> stream
+20 0 obj << /Length 5802 >> stream
+0.192 0.180 0.506 rg 36 812 523 3 re f
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 36 820 Td (LGS | Fen Bilimleri - DNA ve Genetik Sifre) Tj ET
+0.851 0.467 0.024 rg BT /F2 8.5 Tf 460 820 Td (TEST 4 - 50 SORU) Tj ET
+0.980 0.985 0.996 rg 36.0 683.4 523.0 110.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 683.4 523.0 110.6 re S
+0.192 0.180 0.506 rg 36.0 683.4 4.0 110.6 re f
+0.933 0.949 1.000 rg 44.0 776.0 62.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 7.4 Tf 47 779.5 Td (S39 | Y.NESIL) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 779.5 Td (Toplam 1600 nukleotidden olusan bir DNA molekulu arka arkaya 2 kez hatasiz) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 767.3 Td (kendini eslemektedir. Bu surecteki madde alisverisiyle ilgili asagidakilerden) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 755.1 Td (hangisi dogrudur?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 740.9 Td ([ ] A\) Sitoplazmadaki serbest fosfat sayisi 4800 adet artar.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 728.9 Td ([ ] B\) Cekirdekteki toplam nukleotid sayisi yariya duser.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 716.9 Td ([ ] C\) Sitoplazmadan cekirdege toplam 4800 adet deoksiriboz sekeri gecer.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 704.9 Td ([ ] D\) Olusan yeni DNA'larin baz dizilimi birbirinden farkli olur.) Tj ET
+1.000 1.000 1.000 rg 36.0 517.6 523.0 159.8 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 517.6 523.0 159.8 re S
+0.851 0.467 0.024 rg 36.0 517.6 4.0 159.8 re f
+0.933 0.949 1.000 rg 44.0 659.4 62.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 7.4 Tf 47 662.9 Td (S40 | Y.NESIL) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 662.9 Td (\(1\) 'DNA ve Genetik Sifre' konusunu tekrar eden uc ogrencinin yaptigi) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 650.7 Td (cikarimlar soyledir:) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 638.5 Td (* Elif: "Kalitsal Yapilarin Siralamasi: Buyukten kucuge 'KeDiGeN' kodlamasiyla) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 626.3 Td (Kromozom > DNA > Gen > Nukleotid seklindedir.") Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 614.1 Td (* Kerem: "Yalnizca metin disi kisisel on yargilara dayanarak genel gecer hukum) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 601.9 Td (vermek.") Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 589.7 Td (* Arda: "Soru kokundeki kosul veya istisna baglaclarini dikkate almadan ilk) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 577.5 Td (cumleye gore karar vermek.") Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 565.3 Td (Buna gore hangi ogrencinin yorumu bilimsel/akademik acidan dogrudur?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 551.1 Td ([ ] A\) Yalniz Elif) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 551.1 Td ([ ] B\) Yalniz Kerem) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 539.1 Td ([ ] C\) Yalniz Arda) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 539.1 Td ([ ] D\) Elif ve Kerem) Tj ET
+0.980 0.985 0.996 rg 36.0 389.0 523.0 122.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 389.0 523.0 122.6 re S
+0.192 0.180 0.506 rg 36.0 389.0 4.0 122.6 re f
+0.933 0.949 1.000 rg 44.0 493.6 62.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 7.4 Tf 47 497.1 Td (S41 | Y.NESIL) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 497.1 Td (\(1200 nukleotidli DNA\) Bir hucrenin bolunme oncesinde gecirdigi eslenme evresi) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 484.9 Td (grafikle izlenmektedir. Cekirdek ve sitoplazmadaki degisim icin hangisi) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 472.7 Td (dogrudur?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 458.5 Td ([ ] A\) Sitoplazmadaki serbest fosfat sayisi eslenme boyunca surekli artar.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 446.5 Td ([ ] B\) Cekirdekteki toplam nukleotid sayisi sabit kalir.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 434.5 Td ([ ] C\) Cekirdekteki seker ve fosfat sayisi artarken sitoplazmadaki serbest) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 422.5 Td (      nukleotid sayisi azalir.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 410.5 Td ([ ] D\) Olusan iki DNA molekulunun nukleotid dizilimi farklilasir.) Tj ET
+1.000 1.000 1.000 rg 36.0 223.2 523.0 159.8 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 223.2 523.0 159.8 re S
+0.851 0.467 0.024 rg 36.0 223.2 4.0 159.8 re f
+0.933 0.949 1.000 rg 44.0 365.0 62.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 7.4 Tf 47 368.5 Td (S42 | ZOR) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 368.5 Td (Bir DNA parcasinin zincirlerinde 'T-A-?-G / A-?-S-?' dizilimi tespit ediliyor) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 356.3 Td (\(? isareti kopmus nukleotidleri, toplam uzunluk 1200 nukleotidi) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 344.1 Td (gostermektedir\).) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 331.9 Td (Buna gore:) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 319.7 Td (I. Karsiligi bulunan tek zincir bosluklari hatasiz onarilabilir.) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 307.5 Td (II. Tum tek zincir bosluklari kesinlikle mutasyona donusur ve onarilamaz.) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 295.3 Td (III. Saglikli bir DNA'da 1. zincirdeki Adenin sayisi ile 2. zincirdeki Timin) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 283.1 Td (sayisi esittir.) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 270.9 Td (yargilarindan hangileri dogrudur?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 256.7 Td ([ ] A\) Yalniz I) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 256.7 Td ([ ] B\) Yalniz II) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 244.7 Td ([ ] C\) II ve III) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 244.7 Td ([ ] D\) I ve III) Tj ET
+0.851 0.467 0.024 RG 0.8 w 36 38 m 559 38 l S
+0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 8 / 12) Tj ET
+endstream
+endobj
+21 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 22 0 R >> endobj
+22 0 obj << /Length 6477 >> stream
+0.192 0.180 0.506 rg 36 812 523 3 re f
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 36 820 Td (LGS | Fen Bilimleri - DNA ve Genetik Sifre) Tj ET
+0.851 0.467 0.024 rg BT /F2 8.5 Tf 460 820 Td (TEST 4 - 50 SORU) Tj ET
+0.980 0.985 0.996 rg 36.0 634.2 523.0 159.8 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 634.2 523.0 159.8 re S
+0.192 0.180 0.506 rg 36.0 634.2 4.0 159.8 re f
+0.933 0.949 1.000 rg 44.0 776.0 62.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 7.4 Tf 47 779.5 Td (S43 | ZOR) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 779.5 Td (Bir DNA parcasinin zincirlerinde 'A-G-?-T / T-?-A-?' dizilimi tespit ediliyor) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 767.3 Td (\(? isareti kopmus nukleotidleri, toplam uzunluk 1000 nukleotidi) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 755.1 Td (gostermektedir\).) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 742.9 Td (Buna gore:) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 730.7 Td (I. Karsiligi bulunan tek zincir bosluklari hatasiz onarilabilir.) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 718.5 Td (II. Tum tek zincir bosluklari kesinlikle mutasyona donusur ve onarilamaz.) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 706.3 Td (III. Saglikli bir DNA'da 1. zincirdeki Adenin sayisi ile 2. zincirdeki Timin) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 694.1 Td (sayisi esittir.) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 681.9 Td (yargilarindan hangileri dogrudur?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 667.7 Td ([ ] A\) Yalniz I) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 667.7 Td ([ ] B\) Yalniz II) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 655.7 Td ([ ] C\) II ve III) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 655.7 Td ([ ] D\) I ve III) Tj ET
+1.000 1.000 1.000 rg 36.0 468.4 523.0 159.8 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 468.4 523.0 159.8 re S
+0.851 0.467 0.024 rg 36.0 468.4 4.0 159.8 re f
+0.933 0.949 1.000 rg 44.0 610.2 62.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 7.4 Tf 47 613.7 Td (S44 | ZOR) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 613.7 Td (Bir DNA parcasinin zincirlerinde 'T-A-?-G / A-?-S-?' dizilimi tespit ediliyor) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 601.5 Td (\(? isareti kopmus nukleotidleri, toplam uzunluk 2000 nukleotidi) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 589.3 Td (gostermektedir\).) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 577.1 Td (Buna gore:) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 564.9 Td (I. Karsiligi bulunan tek zincir bosluklari hatasiz onarilabilir.) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 552.7 Td (II. Tum tek zincir bosluklari kesinlikle mutasyona donusur ve onarilamaz.) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 540.5 Td (III. Saglikli bir DNA'da 1. zincirdeki Adenin sayisi ile 2. zincirdeki Timin) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 528.3 Td (sayisi esittir.) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 516.1 Td (yargilarindan hangileri dogrudur?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 501.9 Td ([ ] A\) Yalniz I) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 501.9 Td ([ ] B\) Yalniz II) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 489.9 Td ([ ] C\) II ve III) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 489.9 Td ([ ] D\) I ve III) Tj ET
+0.980 0.985 0.996 rg 36.0 302.6 523.0 159.8 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 302.6 523.0 159.8 re S
+0.192 0.180 0.506 rg 36.0 302.6 4.0 159.8 re f
+0.933 0.949 1.000 rg 44.0 444.4 62.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 7.4 Tf 47 447.9 Td (S45 | ZOR) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 447.9 Td (Bir DNA parcasinin zincirlerinde 'G-?-S-A / ?-T-G-T' dizilimi tespit ediliyor) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 435.7 Td (\(? isareti kopmus nukleotidleri, toplam uzunluk 800 nukleotidi) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 423.5 Td (gostermektedir\).) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 411.3 Td (Buna gore:) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 399.1 Td (I. Karsiligi bulunan tek zincir bosluklari hatasiz onarilabilir.) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 386.9 Td (II. Tum tek zincir bosluklari kesinlikle mutasyona donusur ve onarilamaz.) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 374.7 Td (III. Saglikli bir DNA'da 1. zincirdeki Adenin sayisi ile 2. zincirdeki Timin) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 362.5 Td (sayisi esittir.) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 350.3 Td (yargilarindan hangileri dogrudur?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 336.1 Td ([ ] A\) Yalniz I) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 336.1 Td ([ ] B\) Yalniz II) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 324.1 Td ([ ] C\) II ve III) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 324.1 Td ([ ] D\) I ve III) Tj ET
+1.000 1.000 1.000 rg 36.0 136.8 523.0 159.8 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 136.8 523.0 159.8 re S
+0.851 0.467 0.024 rg 36.0 136.8 4.0 159.8 re f
+0.933 0.949 1.000 rg 44.0 278.6 62.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 7.4 Tf 47 282.1 Td (S46 | ZOR) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 282.1 Td (Bir DNA parcasinin zincirlerinde 'A-G-?-T / T-?-A-?' dizilimi tespit ediliyor) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 269.9 Td (\(? isareti kopmus nukleotidleri, toplam uzunluk 800 nukleotidi) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 257.7 Td (gostermektedir\).) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 245.5 Td (Buna gore:) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 233.3 Td (I. Karsiligi bulunan tek zincir bosluklari hatasiz onarilabilir.) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 221.1 Td (II. Tum tek zincir bosluklari kesinlikle mutasyona donusur ve onarilamaz.) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 208.9 Td (III. Saglikli bir DNA'da 1. zincirdeki Adenin sayisi ile 2. zincirdeki Timin) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 196.7 Td (sayisi esittir.) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 184.5 Td (yargilarindan hangileri dogrudur?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 170.3 Td ([ ] A\) Yalniz I) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 170.3 Td ([ ] B\) Yalniz II) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 158.3 Td ([ ] C\) II ve III) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 158.3 Td ([ ] D\) I ve III) Tj ET
+0.851 0.467 0.024 RG 0.8 w 36 38 m 559 38 l S
+0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 9 / 12) Tj ET
+endstream
+endobj
+23 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 24 0 R >> endobj
+24 0 obj << /Length 6477 >> stream
+0.192 0.180 0.506 rg 36 812 523 3 re f
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 36 820 Td (LGS | Fen Bilimleri - DNA ve Genetik Sifre) Tj ET
+0.851 0.467 0.024 rg BT /F2 8.5 Tf 460 820 Td (TEST 4 - 50 SORU) Tj ET
+0.980 0.985 0.996 rg 36.0 634.2 523.0 159.8 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 634.2 523.0 159.8 re S
+0.192 0.180 0.506 rg 36.0 634.2 4.0 159.8 re f
+0.933 0.949 1.000 rg 44.0 776.0 62.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 7.4 Tf 47 779.5 Td (S47 | ZOR) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 779.5 Td (Bir DNA parcasinin zincirlerinde 'A-G-?-T / T-?-A-?' dizilimi tespit ediliyor) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 767.3 Td (\(? isareti kopmus nukleotidleri, toplam uzunluk 600 nukleotidi) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 755.1 Td (gostermektedir\).) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 742.9 Td (Buna gore:) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 730.7 Td (I. Karsiligi bulunan tek zincir bosluklari hatasiz onarilabilir.) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 718.5 Td (II. Tum tek zincir bosluklari kesinlikle mutasyona donusur ve onarilamaz.) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 706.3 Td (III. Saglikli bir DNA'da 1. zincirdeki Adenin sayisi ile 2. zincirdeki Timin) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 694.1 Td (sayisi esittir.) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 681.9 Td (yargilarindan hangileri dogrudur?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 667.7 Td ([ ] A\) Yalniz I) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 667.7 Td ([ ] B\) Yalniz II) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 655.7 Td ([ ] C\) II ve III) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 655.7 Td ([ ] D\) I ve III) Tj ET
+1.000 1.000 1.000 rg 36.0 468.4 523.0 159.8 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 468.4 523.0 159.8 re S
+0.851 0.467 0.024 rg 36.0 468.4 4.0 159.8 re f
+0.933 0.949 1.000 rg 44.0 610.2 62.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 7.4 Tf 47 613.7 Td (S48 | ZOR) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 613.7 Td (Bir DNA parcasinin zincirlerinde 'T-A-?-G / A-?-S-?' dizilimi tespit ediliyor) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 601.5 Td (\(? isareti kopmus nukleotidleri, toplam uzunluk 800 nukleotidi) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 589.3 Td (gostermektedir\).) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 577.1 Td (Buna gore:) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 564.9 Td (I. Karsiligi bulunan tek zincir bosluklari hatasiz onarilabilir.) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 552.7 Td (II. Tum tek zincir bosluklari kesinlikle mutasyona donusur ve onarilamaz.) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 540.5 Td (III. Saglikli bir DNA'da 1. zincirdeki Adenin sayisi ile 2. zincirdeki Timin) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 528.3 Td (sayisi esittir.) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 516.1 Td (yargilarindan hangileri dogrudur?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 501.9 Td ([ ] A\) Yalniz I) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 501.9 Td ([ ] B\) Yalniz II) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 489.9 Td ([ ] C\) II ve III) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 489.9 Td ([ ] D\) I ve III) Tj ET
+0.980 0.985 0.996 rg 36.0 302.6 523.0 159.8 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 302.6 523.0 159.8 re S
+0.192 0.180 0.506 rg 36.0 302.6 4.0 159.8 re f
+0.933 0.949 1.000 rg 44.0 444.4 62.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 7.4 Tf 47 447.9 Td (S49 | ZOR) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 447.9 Td (Bir DNA parcasinin zincirlerinde 'T-A-?-G / A-?-S-?' dizilimi tespit ediliyor) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 435.7 Td (\(? isareti kopmus nukleotidleri, toplam uzunluk 400 nukleotidi) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 423.5 Td (gostermektedir\).) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 411.3 Td (Buna gore:) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 399.1 Td (I. Karsiligi bulunan tek zincir bosluklari hatasiz onarilabilir.) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 386.9 Td (II. Tum tek zincir bosluklari kesinlikle mutasyona donusur ve onarilamaz.) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 374.7 Td (III. Saglikli bir DNA'da 1. zincirdeki Adenin sayisi ile 2. zincirdeki Timin) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 362.5 Td (sayisi esittir.) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 350.3 Td (yargilarindan hangileri dogrudur?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 336.1 Td ([ ] A\) Yalniz I) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 336.1 Td ([ ] B\) Yalniz II) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 324.1 Td ([ ] C\) II ve III) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 324.1 Td ([ ] D\) I ve III) Tj ET
+1.000 1.000 1.000 rg 36.0 136.8 523.0 159.8 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 136.8 523.0 159.8 re S
+0.851 0.467 0.024 rg 36.0 136.8 4.0 159.8 re f
+0.933 0.949 1.000 rg 44.0 278.6 62.0 13.0 re f
+0.192 0.180 0.506 rg BT /F2 7.4 Tf 47 282.1 Td (S50 | ZOR) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 282.1 Td (Bir DNA parcasinin zincirlerinde 'A-G-?-T / T-?-A-?' dizilimi tespit ediliyor) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 269.9 Td (\(? isareti kopmus nukleotidleri, toplam uzunluk 1600 nukleotidi) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 257.7 Td (gostermektedir\).) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 245.5 Td (Buna gore:) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 233.3 Td (I. Karsiligi bulunan tek zincir bosluklari hatasiz onarilabilir.) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 221.1 Td (II. Tum tek zincir bosluklari kesinlikle mutasyona donusur ve onarilamaz.) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 208.9 Td (III. Saglikli bir DNA'da 1. zincirdeki Adenin sayisi ile 2. zincirdeki Timin) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 196.7 Td (sayisi esittir.) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 184.5 Td (yargilarindan hangileri dogrudur?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 170.3 Td ([ ] A\) Yalniz I) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 170.3 Td ([ ] B\) Yalniz II) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 158.3 Td ([ ] C\) II ve III) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 158.3 Td ([ ] D\) I ve III) Tj ET
+0.851 0.467 0.024 RG 0.8 w 36 38 m 559 38 l S
+0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 10 / 12) Tj ET
+endstream
+endobj
+25 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 26 0 R >> endobj
+26 0 obj << /Length 8672 >> stream
 0.192 0.180 0.506 rg 36 812 523 3 re f
 0.192 0.180 0.506 rg BT /F2 8.5 Tf 36 820 Td (LGS | Fen Bilimleri - DNA ve Genetik Sifre) Tj ET
 0.851 0.467 0.024 rg BT /F2 8.5 Tf 460 820 Td (TEST 4 - 50 SORU) Tj ET
@@ -664,146 +857,192 @@ endobj
 0.780 0.820 0.990 RG 0.75 w 36.0 607.0 523.0 151.0 re S
 0.851 0.467 0.024 rg 36.0 607.0 4.0 151.0 re f
 0.192 0.180 0.506 rg BT /F2 8.5 Tf 50.0 744.0 Td (S1: A) Tj ET
-0.192 0.180 0.506 rg BT /F2 8.5 Tf 152.0 744.0 Td (S11: C) Tj ET
-0.192 0.180 0.506 rg BT /F2 8.5 Tf 254.0 744.0 Td (S21: A) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 152.0 744.0 Td (S11: D) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 254.0 744.0 Td (S21: B) Tj ET
 0.192 0.180 0.506 rg BT /F2 8.5 Tf 356.0 744.0 Td (S31: C) Tj ET
-0.192 0.180 0.506 rg BT /F2 8.5 Tf 458.0 744.0 Td (S41: A) Tj ET
-0.192 0.180 0.506 rg BT /F2 8.5 Tf 50.0 730.5 Td (S2: B) Tj ET
-0.192 0.180 0.506 rg BT /F2 8.5 Tf 152.0 730.5 Td (S12: D) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 458.0 744.0 Td (S41: C) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 50.0 730.5 Td (S2: A) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 152.0 730.5 Td (S12: B) Tj ET
 0.192 0.180 0.506 rg BT /F2 8.5 Tf 254.0 730.5 Td (S22: B) Tj ET
-0.192 0.180 0.506 rg BT /F2 8.5 Tf 356.0 730.5 Td (S32: D) Tj ET
-0.192 0.180 0.506 rg BT /F2 8.5 Tf 458.0 730.5 Td (S42: B) Tj ET
-0.192 0.180 0.506 rg BT /F2 8.5 Tf 50.0 717.0 Td (S3: C) Tj ET
-0.192 0.180 0.506 rg BT /F2 8.5 Tf 152.0 717.0 Td (S13: A) Tj ET
-0.192 0.180 0.506 rg BT /F2 8.5 Tf 254.0 717.0 Td (S23: C) Tj ET
-0.192 0.180 0.506 rg BT /F2 8.5 Tf 356.0 717.0 Td (S33: A) Tj ET
-0.192 0.180 0.506 rg BT /F2 8.5 Tf 458.0 717.0 Td (S43: C) Tj ET
-0.192 0.180 0.506 rg BT /F2 8.5 Tf 50.0 703.5 Td (S4: D) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 356.0 730.5 Td (S32: C) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 458.0 730.5 Td (S42: D) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 50.0 717.0 Td (S3: A) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 152.0 717.0 Td (S13: B) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 254.0 717.0 Td (S23: B) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 356.0 717.0 Td (S33: C) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 458.0 717.0 Td (S43: D) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 50.0 703.5 Td (S4: A) Tj ET
 0.192 0.180 0.506 rg BT /F2 8.5 Tf 152.0 703.5 Td (S14: B) Tj ET
-0.192 0.180 0.506 rg BT /F2 8.5 Tf 254.0 703.5 Td (S24: D) Tj ET
-0.192 0.180 0.506 rg BT /F2 8.5 Tf 356.0 703.5 Td (S34: B) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 254.0 703.5 Td (S24: B) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 356.0 703.5 Td (S34: C) Tj ET
 0.192 0.180 0.506 rg BT /F2 8.5 Tf 458.0 703.5 Td (S44: D) Tj ET
-0.192 0.180 0.506 rg BT /F2 8.5 Tf 50.0 690.0 Td (S5: A) Tj ET
-0.192 0.180 0.506 rg BT /F2 8.5 Tf 152.0 690.0 Td (S15: C) Tj ET
-0.192 0.180 0.506 rg BT /F2 8.5 Tf 254.0 690.0 Td (S25: A) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 50.0 690.0 Td (S5: C) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 152.0 690.0 Td (S15: B) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 254.0 690.0 Td (S25: B) Tj ET
 0.192 0.180 0.506 rg BT /F2 8.5 Tf 356.0 690.0 Td (S35: C) Tj ET
-0.192 0.180 0.506 rg BT /F2 8.5 Tf 458.0 690.0 Td (S45: A) Tj ET
-0.192 0.180 0.506 rg BT /F2 8.5 Tf 50.0 676.5 Td (S6: B) Tj ET
-0.192 0.180 0.506 rg BT /F2 8.5 Tf 152.0 676.5 Td (S16: D) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 458.0 690.0 Td (S45: D) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 50.0 676.5 Td (S6: A) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 152.0 676.5 Td (S16: B) Tj ET
 0.192 0.180 0.506 rg BT /F2 8.5 Tf 254.0 676.5 Td (S26: B) Tj ET
-0.192 0.180 0.506 rg BT /F2 8.5 Tf 356.0 676.5 Td (S36: D) Tj ET
-0.192 0.180 0.506 rg BT /F2 8.5 Tf 458.0 676.5 Td (S46: B) Tj ET
-0.192 0.180 0.506 rg BT /F2 8.5 Tf 50.0 663.0 Td (S7: C) Tj ET
-0.192 0.180 0.506 rg BT /F2 8.5 Tf 152.0 663.0 Td (S17: A) Tj ET
-0.192 0.180 0.506 rg BT /F2 8.5 Tf 254.0 663.0 Td (S27: C) Tj ET
-0.192 0.180 0.506 rg BT /F2 8.5 Tf 356.0 663.0 Td (S37: A) Tj ET
-0.192 0.180 0.506 rg BT /F2 8.5 Tf 458.0 663.0 Td (S47: C) Tj ET
-0.192 0.180 0.506 rg BT /F2 8.5 Tf 50.0 649.5 Td (S8: D) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 356.0 676.5 Td (S36: C) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 458.0 676.5 Td (S46: D) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 50.0 663.0 Td (S7: A) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 152.0 663.0 Td (S17: B) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 254.0 663.0 Td (S27: D) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 356.0 663.0 Td (S37: C) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 458.0 663.0 Td (S47: D) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 50.0 649.5 Td (S8: A) Tj ET
 0.192 0.180 0.506 rg BT /F2 8.5 Tf 152.0 649.5 Td (S18: B) Tj ET
-0.192 0.180 0.506 rg BT /F2 8.5 Tf 254.0 649.5 Td (S28: D) Tj ET
-0.192 0.180 0.506 rg BT /F2 8.5 Tf 356.0 649.5 Td (S38: B) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 254.0 649.5 Td (S28: B) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 356.0 649.5 Td (S38: C) Tj ET
 0.192 0.180 0.506 rg BT /F2 8.5 Tf 458.0 649.5 Td (S48: D) Tj ET
 0.192 0.180 0.506 rg BT /F2 8.5 Tf 50.0 636.0 Td (S9: A) Tj ET
-0.192 0.180 0.506 rg BT /F2 8.5 Tf 152.0 636.0 Td (S19: C) Tj ET
-0.192 0.180 0.506 rg BT /F2 8.5 Tf 254.0 636.0 Td (S29: A) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 152.0 636.0 Td (S19: B) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 254.0 636.0 Td (S29: C) Tj ET
 0.192 0.180 0.506 rg BT /F2 8.5 Tf 356.0 636.0 Td (S39: C) Tj ET
-0.192 0.180 0.506 rg BT /F2 8.5 Tf 458.0 636.0 Td (S49: A) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 458.0 636.0 Td (S49: D) Tj ET
 0.192 0.180 0.506 rg BT /F2 8.5 Tf 50.0 622.5 Td (S10: B) Tj ET
-0.192 0.180 0.506 rg BT /F2 8.5 Tf 152.0 622.5 Td (S20: D) Tj ET
-0.192 0.180 0.506 rg BT /F2 8.5 Tf 254.0 622.5 Td (S30: B) Tj ET
-0.192 0.180 0.506 rg BT /F2 8.5 Tf 356.0 622.5 Td (S40: D) Tj ET
-0.192 0.180 0.506 rg BT /F2 8.5 Tf 458.0 622.5 Td (S50: B) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 595.0 Td (S1 [A]: A + G = 3600/2 = 1800; G = 1800 - 530 = 1270.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 581.0 Td (S2 [B]: A + G = 3620/2 = 1810; G = 1810 - 533 = 1277.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 567.0 Td (S3 [C]: A + G = 3640/2 = 1820; G = 1820 - 536 = 1284.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 553.0 Td (S4 [D]: A + G = 3660/2 = 1830; G = 1830 - 539 = 1291.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 539.0 Td (S5 [A]: A + G = 3680/2 = 1840; G = 1840 - 542 = 1298.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 525.0 Td (S6 [B]: A + G = 3700/2 = 1850; G = 1850 - 545 = 1305.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 511.0 Td (S7 [C]: A + G = 3720/2 = 1860; G = 1860 - 548 = 1312.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 497.0 Td (S8 [D]: A + G = 3740/2 = 1870; G = 1870 - 551 = 1319.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 483.0 Td (S9 [A]: A + G = 3760/2 = 1880; G = 1880 - 554 = 1326.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 469.0 Td (S10 [B]: A + G = 3780/2 = 1890; G = 1890 - 557 = 1333.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 455.0 Td (S11 [C]: A + G = 3800/2 = 1900; G = 1900 - 560 = 1340.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 441.0 Td (S12 [D]: A + G = 3820/2 = 1910; G = 1910 - 563 = 1347.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 427.0 Td (S13 [A]: A + G = 3840/2 = 1920; G = 1920 - 566 = 1354.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 413.0 Td (S14 [B]: A + G = 3860/2 = 1930; G = 1930 - 569 = 1361.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 399.0 Td (S15 [C]: A + G = 3880/2 = 1940; G = 1940 - 572 = 1368.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 385.0 Td (S16 [D]: A + G = 3900/2 = 1950; G = 1950 - 575 = 1375.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 371.0 Td (S17 [A]: A + G = 3920/2 = 1960; G = 1960 - 578 = 1382.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 357.0 Td (S18 [B]: A + G = 3940/2 = 1970; G = 1970 - 581 = 1389.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 343.0 Td (S19 [C]: A + G = 3960/2 = 1980; G = 1980 - 584 = 1396.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 329.0 Td (S20 [D]: A + G = 3980/2 = 1990; G = 1990 - 587 = 1403.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 315.0 Td (S21 [A]: A + G = 4000/2 = 2000; G = 2000 - 590 = 1410.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 301.0 Td (S22 [B]: A + G = 4020/2 = 2010; G = 2010 - 593 = 1417.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 287.0 Td (S23 [C]: A + G = 4040/2 = 2020; G = 2020 - 596 = 1424.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 273.0 Td (S24 [D]: A + G = 4060/2 = 2030; G = 2030 - 599 = 1431.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 259.0 Td (S25 [A]: A + G = 4080/2 = 2040; G = 2040 - 602 = 1438.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 245.0 Td (S26 [B]: A + G = 4100/2 = 2050; G = 2050 - 605 = 1445.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 231.0 Td (S27 [C]: A + G = 4120/2 = 2060; G = 2060 - 608 = 1452.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 217.0 Td (S28 [D]: A + G = 4140/2 = 2070; G = 2070 - 611 = 1459.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 203.0 Td (S29 [A]: A + G = 4160/2 = 2080; G = 2080 - 614 = 1466.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 189.0 Td (S30 [B]: A + G = 4180/2 = 2090; G = 2090 - 617 = 1473.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 175.0 Td (S31 [C]: A + G = 4200/2 = 2100; G = 2100 - 620 = 1480.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 161.0 Td (S32 [D]: A + G = 4220/2 = 2110; G = 2110 - 623 = 1487.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 147.0 Td (S33 [A]: A + G = 4240/2 = 2120; G = 2120 - 626 = 1494.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 133.0 Td (S34 [B]: A + G = 4260/2 = 2130; G = 2130 - 629 = 1501.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 119.0 Td (S35 [C]: A + G = 4280/2 = 2140; G = 2140 - 632 = 1508.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 105.0 Td (S36 [D]: A + G = 4300/2 = 2150; G = 2150 - 635 = 1515.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 91.0 Td (S37 [A]: A + G = 4320/2 = 2160; G = 2160 - 638 = 1522.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 77.0 Td (S38 [B]: A + G = 4340/2 = 2170; G = 2170 - 641 = 1529.) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 152.0 622.5 Td (S20: C) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 254.0 622.5 Td (S30: C) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 356.0 622.5 Td (S40: A) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.5 Tf 458.0 622.5 Td (S50: D) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 595.0 Td (S1 [A]: Seker = Toplam Nukleotid = 1000. A + G = 1000/2 = 500 => G = 500 - 180 = 320.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 581.0 Td (S2 [A]: Seker = Toplam Nukleotid = 400. A + G = 400/2 = 200 => G = 200 - 150 = 50.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 567.0 Td (S3 [A]: Seker = Toplam Nukleotid = 600. A + G = 600/2 = 300 => G = 300 - 120 = 180.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 553.0 Td (S4 [A]: Seker = Toplam Nukleotid = 1200. A + G = 1200/2 = 600 => G = 600 - 150 = 450.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 539.0 Td (S5 [C]: DNA'nin Kendini Eslemesi: Hucre bolunmesi oncesi cekirdekteki DNA fermuar gibi) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 527.5 Td (acilir, sitoplazmadan gelen serbest nukleotidlerle iki ozdes DNA \(1 eski + 1 yeni) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 516.0 Td (zincir\) olusur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 502.0 Td (S6 [A]: Seker = Toplam Nukleotid = 1000. A + G = 1000/2 = 500 => G = 500 - 200 = 300.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 488.0 Td (S7 [A]: Seker = Toplam Nukleotid = 400. A + G = 400/2 = 200 => G = 200 - 100 = 100.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 474.0 Td (S8 [A]: Seker = Toplam Nukleotid = 600. A + G = 600/2 = 300 => G = 300 - 180 = 120.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 460.0 Td (S9 [A]: Seker = Toplam Nukleotid = 1000. A + G = 1000/2 = 500 => G = 500 - 120 = 380.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 446.0 Td (S10 [B]: Sayisal Esitlikler: Bir DNA molekulunde Toplam Nukleotid = Toplam Seker =) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 434.5 Td (Toplam Fosfat = A + T + G + S ve A = T, G = S'dir.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 420.5 Td (S11 [D]: Kromozom: DNA'nin ozel proteinlerle \(histon\) sarilip kisalip kalinlasmasiyla) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 409.0 Td (olusan yapidir. Saglikli insan vucut hucresinde 46 kromozom bulunur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 395.0 Td (S12 [B]: Nukleotid Yapisi: DNA'nin en kucuk yapi birimi olup 1 Fosfat \(P\) + 1) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 383.5 Td (Deoksiriboz Sekeri \(D\) + 1 Organik Baz'dan \(A, T, G veya S/C\) olusur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 369.5 Td (S13 [B]: KeDiGeN kodlamasiyla: Kromozom > DNA > Gen > Nukleotid.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 355.5 Td (S14 [B]: A = 200, G = 100. Toplam H bagi = 2*200 + 3*100 = 700.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 341.5 Td (S15 [B]: A = 180, G = 620. Toplam H bagi = 2*180 + 3*620 = 2220.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 327.5 Td (S16 [B]: A = 150, G = 250. Toplam H bagi = 2*150 + 3*250 = 1050.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 313.5 Td (S17 [B]: A = 240, G = 560. Toplam H bagi = 2*240 + 3*560 = 2160.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 299.5 Td (S18 [B]: A = 120, G = 480. Toplam H bagi = 2*120 + 3*480 = 1680.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 285.5 Td (S19 [B]: A = 100, G = 100. Toplam H bagi = 2*100 + 3*100 = 500.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 271.5 Td (S20 [C]: Sinav pratiginde onerilen teknik: Yari Kurali \(A + G = N/2\): Uzun islem) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 260.0 Td (yerine toplam nukleotidi hemen 2'ye bol! 1200/2 = 600; 600'den Adenin'i \(250\) cikar ->) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 248.5 Td (Guanin = 350!) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 234.5 Td (S21 [B]: A = 120, G = 280. Toplam H bagi = 2*120 + 3*280 = 1080.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 220.5 Td (S22 [B]: A = 180, G = 220. Toplam H bagi = 2*180 + 3*220 = 1020.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 206.5 Td (S23 [B]: A = 80, G = 920. Toplam H bagi = 2*80 + 3*920 = 2920.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 192.5 Td (S24 [B]: A = 200, G = 600. Toplam H bagi = 2*200 + 3*600 = 2200.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 178.5 Td (S25 [B]: Sema yapisinda 'Her birinde 1 eski + 1 yeni zincir' bilgisi '2 Ozdes Yeni) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 167.0 Td (DNA' basligina aittir.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 153.0 Td (S26 [B]: A = 240, G = 760. Toplam H bagi = 2*240 + 3*760 = 2760.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 139.0 Td (S27 [D]: Sema yapisinda 'A <-> T \(2 bag\), G <-> S \(3 bag\)' bilgisi 'Fosfat +) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 127.5 Td (Deoksiriboz + Baz' basligina aittir.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 113.5 Td (S28 [B]: A = 240, G = 360. Toplam H bagi = 2*240 + 3*360 = 1560.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 99.5 Td (S29 [C]: Serbest nukleotidler sitoplazmadan cekirdege tasinir; sitoplazmada azalir,) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 88.0 Td (cekirdekte artar.) Tj ET
 0.851 0.467 0.024 RG 0.8 w 36 38 m 559 38 l S
 0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
-0.192 0.180 0.506 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 8 / 9) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 11 / 12) Tj ET
 endstream
 endobj
-21 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 22 0 R >> endobj
-22 0 obj << /Length 1746 >> stream
+27 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 28 0 R >> endobj
+28 0 obj << /Length 6409 >> stream
 0.192 0.180 0.506 rg 36 812 523 3 re f
 0.192 0.180 0.506 rg BT /F2 8.5 Tf 36 820 Td (LGS | Fen Bilimleri - DNA ve Genetik Sifre) Tj ET
 0.851 0.467 0.024 rg BT /F2 8.5 Tf 460 820 Td (TEST 4 - 50 SORU) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 794.0 Td (S39 [C]: A + G = 4360/2 = 2180; G = 2180 - 644 = 1536.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 780.0 Td (S40 [D]: A + G = 4380/2 = 2190; G = 2190 - 647 = 1543.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 766.0 Td (S41 [A]: A + G = 4400/2 = 2200; G = 2200 - 650 = 1550.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 752.0 Td (S42 [B]: A + G = 4420/2 = 2210; G = 2210 - 653 = 1557.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 738.0 Td (S43 [C]: A + G = 4440/2 = 2220; G = 2220 - 656 = 1564.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 724.0 Td (S44 [D]: A + G = 4460/2 = 2230; G = 2230 - 659 = 1571.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 710.0 Td (S45 [A]: A + G = 4480/2 = 2240; G = 2240 - 662 = 1578.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 696.0 Td (S46 [B]: A + G = 4500/2 = 2250; G = 2250 - 665 = 1585.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 682.0 Td (S47 [C]: A + G = 4520/2 = 2260; G = 2260 - 668 = 1592.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 668.0 Td (S48 [D]: A + G = 4540/2 = 2270; G = 2270 - 671 = 1599.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 654.0 Td (S49 [A]: A + G = 4560/2 = 2280; G = 2280 - 674 = 1606.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 640.0 Td (S50 [B]: A + G = 4580/2 = 2290; G = 2290 - 677 = 1613.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 794.0 Td (S30 [C]: 3 eslenme sonucu 8 DNA olusur; yani 7 yeni DNA kadar \(8400 adet\)) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 782.5 Td (seker/fosfat/nukleotid sitoplazmadan cekirdege girer.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 768.5 Td (S31 [C]: 1 eslenme sonucu 2 DNA olusur; yani 1 yeni DNA kadar \(800 adet\)) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 757.0 Td (seker/fosfat/nukleotid sitoplazmadan cekirdege girer.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 743.0 Td (S32 [C]: Saglikli eslenme sonucunda ana DNA ile birebir ayni genetik dizilime sahip) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 731.5 Td (iki yeni DNA olusur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 717.5 Td (S33 [C]: Tum canlilarda ayni 4 baz \(A, T, G, S\), seker ve fosfat bulunur; farkliligi) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 706.0 Td (yaratan nukleotidlerin sayi ve dizilisidir.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 692.0 Td (S34 [C]: 2 eslenme sonucu 4 DNA olusur; yani 3 yeni DNA kadar \(2400 adet\)) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 680.5 Td (seker/fosfat/nukleotid sitoplazmadan cekirdege girer.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 666.5 Td (S35 [C]: 3 eslenme sonucu 8 DNA olusur; yani 7 yeni DNA kadar \(4200 adet\)) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 655.0 Td (seker/fosfat/nukleotid sitoplazmadan cekirdege girer.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 641.0 Td (S36 [C]: 3 eslenme sonucu 8 DNA olusur; yani 7 yeni DNA kadar \(14000 adet\)) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 629.5 Td (seker/fosfat/nukleotid sitoplazmadan cekirdege girer.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 615.5 Td (S37 [C]: 3 eslenme sonucu 8 DNA olusur; yani 7 yeni DNA kadar \(5600 adet\)) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 604.0 Td (seker/fosfat/nukleotid sitoplazmadan cekirdege girer.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 590.0 Td (S38 [C]: Serbest nukleotidler sitoplazmadan cekirdege tasinir; sitoplazmada azalir,) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 578.5 Td (cekirdekte artar.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 564.5 Td (S39 [C]: 2 eslenme sonucu 4 DNA olusur; yani 3 yeni DNA kadar \(4800 adet\)) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 553.0 Td (seker/fosfat/nukleotid sitoplazmadan cekirdege girer.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 539.0 Td (S40 [A]: Elif'in ifadesi dogru ilkeyi yansitmaktadir: Kalitsal Yapilarin Siralamasi:) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 527.5 Td (Buyukten kucuge 'KeDiGeN' kodlamasiyla Kromozom > DNA > Gen > Nukleotid seklindedir.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 513.5 Td (S41 [C]: Serbest nukleotidler sitoplazmadan cekirdege tasinir; sitoplazmada azalir,) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 502.0 Td (cekirdekte artar.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 488.0 Td (S42 [D]: Tek zincirde karsiligi bulunan hatalar onarilabilir \(I dogru\), karsilikli iki) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 476.5 Td (zincir bos degilse kalici mutasyon olmaz \(II yanlis\). Ayrica 1. zincir A = 2. zincir) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 465.0 Td (T'dir \(III dogru\).) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 451.0 Td (S43 [D]: Tek zincirde karsiligi bulunan hatalar onarilabilir \(I dogru\), karsilikli iki) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 439.5 Td (zincir bos degilse kalici mutasyon olmaz \(II yanlis\). Ayrica 1. zincir A = 2. zincir) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 428.0 Td (T'dir \(III dogru\).) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 414.0 Td (S44 [D]: Tek zincirde karsiligi bulunan hatalar onarilabilir \(I dogru\), karsilikli iki) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 402.5 Td (zincir bos degilse kalici mutasyon olmaz \(II yanlis\). Ayrica 1. zincir A = 2. zincir) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 391.0 Td (T'dir \(III dogru\).) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 377.0 Td (S45 [D]: Tek zincirde karsiligi bulunan hatalar onarilabilir \(I dogru\), karsilikli iki) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 365.5 Td (zincir bos degilse kalici mutasyon olmaz \(II yanlis\). Ayrica 1. zincir A = 2. zincir) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 354.0 Td (T'dir \(III dogru\).) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 340.0 Td (S46 [D]: Tek zincirde karsiligi bulunan hatalar onarilabilir \(I dogru\), karsilikli iki) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 328.5 Td (zincir bos degilse kalici mutasyon olmaz \(II yanlis\). Ayrica 1. zincir A = 2. zincir) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 317.0 Td (T'dir \(III dogru\).) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 303.0 Td (S47 [D]: Tek zincirde karsiligi bulunan hatalar onarilabilir \(I dogru\), karsilikli iki) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 291.5 Td (zincir bos degilse kalici mutasyon olmaz \(II yanlis\). Ayrica 1. zincir A = 2. zincir) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 280.0 Td (T'dir \(III dogru\).) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 266.0 Td (S48 [D]: Tek zincirde karsiligi bulunan hatalar onarilabilir \(I dogru\), karsilikli iki) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 254.5 Td (zincir bos degilse kalici mutasyon olmaz \(II yanlis\). Ayrica 1. zincir A = 2. zincir) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 243.0 Td (T'dir \(III dogru\).) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 229.0 Td (S49 [D]: Tek zincirde karsiligi bulunan hatalar onarilabilir \(I dogru\), karsilikli iki) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 217.5 Td (zincir bos degilse kalici mutasyon olmaz \(II yanlis\). Ayrica 1. zincir A = 2. zincir) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 206.0 Td (T'dir \(III dogru\).) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 192.0 Td (S50 [D]: Tek zincirde karsiligi bulunan hatalar onarilabilir \(I dogru\), karsilikli iki) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 180.5 Td (zincir bos degilse kalici mutasyon olmaz \(II yanlis\). Ayrica 1. zincir A = 2. zincir) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 169.0 Td (T'dir \(III dogru\).) Tj ET
 0.851 0.467 0.024 RG 0.8 w 36 38 m 559 38 l S
 0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
-0.192 0.180 0.506 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 9 / 9) Tj ET
+0.192 0.180 0.506 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 12 / 12) Tj ET
 endstream
 endobj
 xref
-0 23
+0 29
 0000000000 65535 f 
 0000000009 00000 n 
 0000000058 00000 n 
-0000000169 00000 n 
-0000000239 00000 n 
-0000000314 00000 n 
-0000000450 00000 n 
-0000006574 00000 n 
-0000006710 00000 n 
-0000013928 00000 n 
-0000014065 00000 n 
-0000021289 00000 n 
-0000021427 00000 n 
-0000028651 00000 n 
-0000028789 00000 n 
-0000036013 00000 n 
-0000036151 00000 n 
-0000043375 00000 n 
-0000043513 00000 n 
-0000044774 00000 n 
-0000044912 00000 n 
-0000053000 00000 n 
-0000053138 00000 n 
-trailer << /Size 23 /Root 1 0 R >>
+0000000191 00000 n 
+0000000261 00000 n 
+0000000336 00000 n 
+0000000472 00000 n 
+0000007555 00000 n 
+0000007691 00000 n 
+0000014657 00000 n 
+0000014794 00000 n 
+0000021922 00000 n 
+0000022060 00000 n 
+0000028686 00000 n 
+0000028824 00000 n 
+0000036037 00000 n 
+0000036175 00000 n 
+0000042822 00000 n 
+0000042960 00000 n 
+0000049973 00000 n 
+0000050111 00000 n 
+0000055966 00000 n 
+0000056104 00000 n 
+0000062634 00000 n 
+0000062772 00000 n 
+0000069302 00000 n 
+0000069440 00000 n 
+0000078165 00000 n 
+0000078303 00000 n 
+trailer << /Size 29 /Root 1 0 R >>
 startxref
-54937
+84765
 %%EOF

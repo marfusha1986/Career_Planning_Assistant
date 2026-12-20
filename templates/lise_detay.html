@@ -11,8 +11,13 @@
     <div class="header-content">
       <h1>{{ lise.ad }}</h1>
       <span class="badge-pill">{{ lise.il }} / {{ lise.ilce }} • #{{ lise.id }}</span>
+      {% include '_ogrenci_header_badge.html' %}
     </div>
-    <a href="/lise-secimi?ogrenci_id={{ ogrenci_id }}" class="back-link">← Lise Listesine Dön</a>
+    {% if obp_modu %}
+      <a href="/obp-liseler?ogrenci_id={{ ogrenci_id }}" class="back-link">← OBP Lise Listesine Dön</a>
+    {% else %}
+      <a href="/lise-secimi?ogrenci_id={{ ogrenci_id }}" class="back-link">← Lise Listesine Dön</a>
+    {% endif %}
   </header>
 
   <main class="page-wrap">
@@ -24,6 +29,16 @@
     <section class="panel-card">
       <h3>Okul &amp; Yerleşim Profili</h3>
       <div class="grid-3">
+        {% if obp_modu %}
+        <div class="detay-kutu">
+          <div class="detay-etiket">Taban OBP Puanı</div>
+          <div class="detay-deger">{{ "%.2f"|format(lise.obp_puan) }}</div>
+        </div>
+        <div class="detay-kutu">
+          <div class="detay-etiket">OBP Puan Farkı</div>
+          <div class="detay-deger">{{ ("%+.2f"|format(lise.obp_farki)) if lise.obp_farki is not none else "-" }}</div>
+        </div>
+        {% else %}
         <div class="detay-kutu">
           <div class="detay-etiket">Ortalama / Taban Puan</div>
           <div class="detay-deger">{{ lise.ortalama_puan }}</div>
@@ -32,6 +47,7 @@
           <div class="detay-etiket">Yerleşim Dilimi</div>
           <div class="detay-deger">%{{ lise.yerlesim_dilimi }}</div>
         </div>
+        {% endif %}
         <div class="detay-kutu">
           <div class="detay-etiket">Öğrenci Sayısı</div>
           <div class="detay-deger">{{ lise.ogrenci_sayisi }} Öğrenci</div>
@@ -64,7 +80,11 @@
 
     <section class="panel-card">
       <div class="nav-actions">
-        <a href="/lise-secimi?ogrenci_id={{ ogrenci_id }}" class="btn-nav-primary">← Tüm Nitelikli Liseler</a>
+        {% if obp_modu %}
+          <a href="/obp-liseler?ogrenci_id={{ ogrenci_id }}" class="btn-nav-primary">← Tüm OBP Liseleri</a>
+        {% else %}
+          <a href="/lise-secimi?ogrenci_id={{ ogrenci_id }}" class="btn-nav-primary">← Tüm Nitelikli Liseler</a>
+        {% endif %}
         <a href="/skill-gaps?ogrenci_id={{ ogrenci_id }}" class="btn-nav-secondary">AI Eksik Tamamlama &amp; Skill Gaps</a>
         <a href="/ders_programi?ogrenci_id={{ ogrenci_id }}" class="btn-nav-secondary">Ders Programı</a>
       </div>

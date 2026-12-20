@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Öğrenci Paneli — İlerleyişim ve İnteraktif Testler</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/ogrenci_portali.css') }}" />
+</head>
+<body class="ogrenci-sayfa">
+  <header class="ogrenci-header">
+    <div class="ogrenci-header-baslik">
+      <h1>Öğrenci Gelişim &amp; Çözüm Portalı</h1>
+      <p>
+        {% if ogrenci %}{{ ogrenci.ad_soyad }}{% else %}Öğrenci{% endif %} • Kademe: {{ ogrenci_turu }}
+      </p>
+    </div>
+    <div class="ogrenci-header-aksiyon">
+      {% include '_ogrenci_header_badge.html' %}
+      <a href="{{ url_for('ogrenci_portali_bp.ogrenci_konu_coz_sayfasi') }}" class="nav-pill">📝 Hızlı Konu Testi</a>
+      <a href="{{ url_for('ogrenci_portali_bp.ogrenci_cikis') }}" class="nav-pill cikis">Çıkış Yap</a>
+    </div>
+  </header>
+
+  <main class="portal-wrap">
+    {% with msgs = get_flashed_messages() %}
+      {% if msgs %}
+        {% for m in msgs %}
+          <div class="flash-kutusu">{{ m }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <section class="hero-ogrenci">
+      <div>
+        <h2>Hoş Geldin, {{ ogrenci.ad_soyad if ogrenci else 'Öğrenci' }}!</h2>
+        <p>
+          Puanını, yüzdelik dilimini, ilerleme durumunu ve eksik konularını buradan takip edebilir;
+          denemeleri ve konu testlerini <strong>hem PDF olarak indirebilir hem de doğrudan ekranda çözebilirsin</strong>.
+          Çözdüğün her test rehber öğretmeninin ekranına da otomatik işlenir.
+        </p>
+      </div>
+      <span class="tur-rozet">{{ ogrenci_turu }} Öğrencisi</span>
+    </section>
+
+    {% if analiz and analiz.veri_var_mi %}
+      {% set son_deneme = analiz.denemeler[-1] %}
+      <section class="kpi-grid">
+        <div class="kpi-kart">
+          <div class="kpi-baslik">Son Puanın</div>
+          <div class="kpi-deger">{{ son_deneme.puan }}</div>
+          <div class="kpi-alt">{{ son_deneme.deneme_adi }}</div>
+        </div>
+        <div class="kpi-kart">
+          <div class="kpi-baslik">Yüzdelik Dilimin</div>
+          <div class="kpi-deger">
+            {% if son_deneme.yuzdelik_dilim is not none %}%{{ son_deneme.yuzdelik_dilim }}{% else %}-{% endif %}
+          </div>
+          <div class="kpi-alt">Son Net: {{ son_deneme.ana_net }}</div>
+        </div>
+        <div class="kpi-kart {{ 'yukselis' if analiz.yol_ozeti.net_farki > 0 else ('dusus' if analiz.yol_ozeti.net_farki < 0 else '') }}">
+          <div class="kpi-baslik">İlerleme ({{ analiz.deneme_sayisi }} Deneme)</div>
+          <div class="kpi-deger">{{ "%+.2f"|format(analiz.yol_ozeti.net_farki) }} Net</div>
+          <div class="kpi-alt">{{ analiz.trend.etiket }}</div>
+        </div>
+        <div class="kpi-kart {{ 'uyari' if analiz.kronik_konular|length > 0 else 'yukselis' }}">
+          <div class="kpi-baslik">Çalışma &amp; Beklenti</div>
+          <div class="kpi-deger">{{ analiz.beklenti.tam_caba_puan }} Puan</div>
+          <div class="kpi-alt">{{ analiz.caba_teshisi.baslik }}</div>
+        </div>
+      </section>
+
+      <div class="iki-sutun">
+        <section class="panel-kart">
+          <h3>Gelişim Grafiğin</h3>
+          {% if analiz.grafik and analiz.grafik.noktalar %}
+            <div class="grafik-kutu">
+              <svg viewBox="0 0 {{ analiz.grafik.width }} {{ analiz.grafik.height }}" role="img" aria-label="Öğrenci Net Gelişim Grafiği">
+                {% for g in analiz.grafik.yatay_izgiler %}
+                  <line x1="{{ analiz.grafik.pad_l }}" y1="{{ g.y }}" x2="{{ analiz.grafik.width - analiz.grafik.pad_r }}" y2="{{ g.y }}" stroke="#e2e8f0" stroke-dasharray="3,3" />
+                  <text x="6" y="{{ g.y + 4 }}" font-size="10" fill="#64748b">{{ g.val }}</text>
+                {% endfor %}
+                <polygon fill="rgba(14, 165, 233, 0.12)" points="{{ analiz.grafik.area }}" />
+                <polyline
+                  fill="none"
+                  stroke="#0f4c81"
+                  stroke-width="3"
+                  points="{{ analiz.grafik.polyline }}"
+                />
+                {% for p in analiz.grafik.noktalar %}
+                  <circle cx="{{ p.x }}" cy="{{ p.y }}" r="5" fill="#0ea5e9" stroke="#ffffff" stroke-width="2" />
+                  <text x="{{ p.x }}" y="{{ p.y - 10 }}" text-anchor="middle" font-size="11" fill="#093258" font-weight="bold">{{ p.net }}</text>
+                {% endfor %}
+              </svg>
+            </div>
+            <p class="oge-alt" style="margin-bottom: 0;">{{ analiz.trend.aciklama }}</p>
+          {% else %}
+            <p class="oge-alt">Grafik için en az 1 deneme sonucu gereklidir.</p>
+          {% endif %}
+        </section>
+
+        <section class="panel-kart">
+          <h3>Eksik Olduğun Konular — Hemen Telafi Et</h3>
+          {% if analiz.kronik_konular %}
+            <div class="liste-grid">
+              {% for k in analiz.kronik_konular[:6] %}
+                {% set e_tur = 'AYT' if k.ders_adi.startswith('AYT ') else ('LGS' if ogrenci_turu == 'LGS' else 'TYT') %}
+                <div class="oge-kart eksik">
+                  <div>
+                    <div class="oge-baslik">{{ k.ders_adi }} — {{ k.konu_adi }}</div>
+                    <div class="oge-alt">
+                      Tekrar: {{ k.tekrar_sayisi }} • Yanlış: {{ k.toplam_yanlis }} • Boş: {{ k.toplam_bos }}
+                    </div>
+                  </div>
+                  <div class="buton-grup">
+                    <a
+                      href="{{ url_for('ogrenci_portali_bp.ogrenci_konu_coz_sayfasi', sinav_turu=e_tur, ders=k.ders_adi, konu=k.konu_adi, test_no=1) }}"
+                      class="btn-portal btn-ana"
+                    >🖥️ İnteraktif Çöz</a>
+                    <a
+                      href="/konu-calisma/pdf?ders={{ k.ders_adi|urlencode }}&konu={{ k.konu_adi|urlencode }}&sinav_turu={{ e_tur }}&test_no=1&ogrenci_id={{ ogrenci_id }}"
+                      class="btn-portal btn-acik"
+                      target="_blank"
+                    >⬇ PDF İndir</a>
+                  </div>
+                </div>
+              {% endfor %}
+            </div>
+          {% else %}
+            <p class="oge-alt">Şu an kritik konu eksiğin görünmüyor! Aşağıdaki denemelerden veya konu testlerinden pratik yapabilirsin.</p>
+          {% endif %}
+        </section>
+      </div>
+    {% else %}
+      <section class="panel-kart">
+        <h3>Henüz Kayıtlı Deneme Sonucun Yok</h3>
+        <p class="oge-alt">
+          Aşağıdaki <strong>İnteraktif Denemelerden</strong> birini şimdi çözdüğünde puanın, yüzdelik dilimin ve konu analizlerin anında oluşur; rehber öğretmenin de gelişimini görebilir.
+        </p>
+      </section>
+    {% endif %}
+
+    <section class="panel-kart">
+      <h3>
+        <span>Hazır Deneme Sınavları (Tıkla Çöz veya PDF İndir)</span>
+        <span class="tur-etiket">{{ hazir_denemeler|length }} Deneme</span>
+      </h3>
+      {% if hazir_denemeler %}
+        <div class="liste-grid">
+          {% for d in hazir_denemeler %}
+            <div class="oge-kart">
+              <div>
+                <div class="oge-baslik">{{ d.baslik }}</div>
+                <div class="oge-alt">{{ d.sinav_turu }} • {{ d.soru_sayisi }} Soru • {{ d.sure_bilgi }}</div>
+              </div>
+              <div class="buton-grup">
+                <a
+                  href="{{ url_for('ogrenci_portali_bp.ogrenci_deneme_coz_sayfasi', sinav_turu=d.sinav_turu, deneme_no=d.deneme_no) }}"
+                  class="btn-portal btn-ana"
+                >🖥️ Ekranda Çöz</a>
+                <a
+                  href="/deneme-arsivi/pdf/{{ d.sinav_turu }}/{{ d.deneme_no }}"
+                  class="btn-portal btn-acik"
+                  target="_blank"
+                >⬇ PDF</a>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="oge-alt">Bu kademe için henüz hazır deneme PDF'i oluşturulmamış.</p>
+      {% endif %}
+
+      {% if sistem_denemeleri %}
+        <h3 style="margin-top: 22px;">Rehber Öğretmeninin Eklediği Denemeler</h3>
+        <div class="liste-grid">
+          {% for sd in sistem_denemeleri %}
+            <div class="oge-kart">
+              <div>
+                <div class="oge-baslik">{{ sd.deneme_adi }}</div>
+                <div class="oge-alt">{{ sd.sinav_turu }} • {{ sd.toplam_soru }} Soru</div>
+              </div>
+              <div class="buton-grup">
+                <a
+                  href="{{ url_for('ogrenci_portali_bp.ogrenci_sistem_deneme_coz_sayfasi', deneme_id=sd.deneme_id) }}"
+                  class="btn-portal btn-yesil"
+                >🖥️ İnteraktif Çöz</a>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </section>
+
+    <section class="panel-kart">
+      <h3>
+        <span>Çözdüğüm İnteraktif Deneme &amp; Konu Testi Geçmişi</span>
+        <span class="tur-etiket">{{ cozum_gecmisi|length }} Kayıt</span>
+      </h3>
+      {% if cozum_gecmisi %}
+        {% if interaktif_grafik and interaktif_grafik.barlar %}
+          <div class="sonuc-grafik-kart" style="margin-bottom: 16px;">
+            <h4>İnteraktif Deneme &amp; Konu Testi Başarı Grafiği (%)</h4>
+            <div class="grafik-kutu">
+              <svg viewBox="0 0 {{ interaktif_grafik.width }} {{ interaktif_grafik.height }}" role="img" aria-label="İnteraktif Çözüm Başarı Grafiği">
+                {% for g in interaktif_grafik.yatay_izgiler %}
+                  <line x1="{{ interaktif_grafik.pad_l }}" y1="{{ g.y }}" x2="{{ interaktif_grafik.width - interaktif_grafik.pad_r }}" y2="{{ g.y }}" stroke="#e2e8f0" stroke-dasharray="3,3" />
+                  <text x="6" y="{{ g.y + 4 }}" font-size="10" fill="#64748b">{{ g.val }}</text>
+                {% endfor %}
+                {% for b in interaktif_grafik.barlar %}
+                  <rect x="{{ b.x }}" y="{{ b.y }}" width="{{ b.bar_w }}" height="{{ b.bar_h }}" rx="6" fill="{{ b.renk }}" />
+                  <text x="{{ b.cx }}" y="{{ b.y - 5 }}" text-anchor="middle" font-size="10" font-weight="700" fill="#093258">%{{ b.basari }}</text>
+                  <text x="{{ b.cx }}" y="{{ interaktif_grafik.taban_y + 15 }}" text-anchor="middle" font-size="9.5" fill="#334155">{{ b.kisa_ad }}</text>
+                  <text x="{{ b.cx }}" y="{{ interaktif_grafik.taban_y + 28 }}" text-anchor="middle" font-size="9" font-weight="700" fill="#0f4c81">{{ b.net }}N</text>
+                {% endfor %}
+              </svg>
+            </div>
+          </div>
+        {% endif %}
+        <div class="gecmis-kart-listesi">
+          {% for c in cozum_gecmisi %}
+            <div class="gecmis-kart">
+              <div class="gecmis-ust">
+                <strong>{{ c.baslik }}</strong>
+                <span class="tur-etiket {{ 'konu' if c.cozum_turu == 'KONU' else '' }}">{{ c.cozum_turu }}</span>
+              </div>
+              <div class="oge-alt">{{ c.sinav_turu }} • {{ c.tarih }}</div>
+              <div class="metrik-satir">
+                <div class="metrik-kutu"><span>Doğru / Yanlış</span><strong>{{ c.dogru }}D / {{ c.yanlis }}Y</strong></div>
+                <div class="metrik-kutu"><span>Net</span><strong>{{ c.net }}</strong></div>
+                <div class="metrik-kutu"><span>Başarı</span><strong>%{{ c.basari_yuzde }}</strong></div>
+              </div>
+              {% if c.puan is not none %}
+                <div class="oge-alt" style="margin-top: 8px; font-weight: 700; color: #093258;">
+                  Puan: {{ c.puan }}{% if c.dilim is not none %} • Dilim: %{{ c.dilim }}{% endif %}
+                </div>
+              {% endif %}
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="oge-alt">Henüz portaldan interaktif test çözmedin. Yukarıdan bir konu testi veya deneme seçerek başlayabilirsin.</p>
+      {% endif %}
+    </section>
+  </main>
+</body>
+</html>

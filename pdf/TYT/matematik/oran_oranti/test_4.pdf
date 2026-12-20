@@ -1,708 +1,864 @@
 %PDF-1.4
 1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
-2 0 obj << /Type /Pages /Kids [5 0 R 7 0 R 9 0 R 11 0 R 13 0 R 15 0 R 17 0 R 19 0 R 21 0 R] /Count 9 >> endobj
+2 0 obj << /Type /Pages /Kids [5 0 R 7 0 R 9 0 R 11 0 R 13 0 R 15 0 R 17 0 R 19 0 R 21 0 R 23 0 R 25 0 R 27 0 R] /Count 12 >> endobj
 3 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
 4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >> endobj
 5 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >> endobj
-6 0 obj << /Length 5977 >> stream
+6 0 obj << /Length 7023 >> stream
 0.118 0.227 0.541 rg 36.0 756.0 523.0 56.0 re f
 0.020 0.588 0.412 rg 36 756 523 4 re f
 1 1 1 rg BT /F2 13 Tf 50 790 Td (TYT | Matematik - Oran-Oranti) Tj ET
 0.93 0.95 1.0 rg BT /F2 9.2 Tf 50 770 Td (Test 4 - Sinav Provasi  *  50 SORU  *  ODAK CALISMA KAGIDI) Tj ET
-1.000 0.973 0.878 rg 36.0 695.0 523.0 49.0 re f
-0.988 0.827 0.302 RG 0.75 w 36.0 695.0 523.0 49.0 re S
-0.961 0.620 0.043 rg 36.0 695.0 4.0 49.0 re f
-0.573 0.251 0.055 rg BT /F2 9.5 Tf 48 730.0 Td (ODAK NOKTASI & SINAV IPUCU) Tj ET
-0.471 0.208 0.059 rg BT /F1 8.8 Tf 48 716.0 Td (Yas ve yuzde sorularinda bilinmeyen olarak 'x' yerine '100x' veya paydalarin) Tj ET
-0.471 0.208 0.059 rg BT /F1 8.8 Tf 48 703.5 Td (EKOK'unu kullanmak hiz kazandirir.) Tj ET
-0.973 0.980 0.988 rg 36.0 591.0 523.0 96.0 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 591.0 523.0 96.0 re S
-0.118 0.227 0.541 rg 36.0 591.0 4.0 96.0 re f
-0.118 0.227 0.541 rg BT /F2 9.5 Tf 48 673.0 Td (KONU TEKRARI OZETI) Tj ET
-0.15 0.20 0.28 rg BT /F1 8.6 Tf 48 659.0 Td (* Dogru Oranti: y/x = k \(bolum sabit\); Ters Oranti: x * y = k \(carpim sabit\).) Tj ET
-0.15 0.20 0.28 rg BT /F1 8.6 Tf 48 647.0 Td (* Yuzde / Kar-Zarar: Maliyeti 100x almak kesirlerle ugrasmayi onler. %20 kar =>) Tj ET
-0.15 0.20 0.28 rg BT /F1 8.6 Tf 48 635.0 Td (120x; %25 indirim => 90x.) Tj ET
-0.15 0.20 0.28 rg BT /F1 8.6 Tf 48 623.0 Td (* Hareket Problemleri: Yol = Hiz x Zaman \(X = V * t\). Ayni yonlu hareketlerde hizlar) Tj ET
-0.15 0.20 0.28 rg BT /F1 8.6 Tf 48 611.0 Td (cikarilir \(V1 - V2\), zit yonlude toplanir \(V1 + V2\).) Tj ET
-0.15 0.20 0.28 rg BT /F1 8.6 Tf 48 599.0 Td (* Yas Problemleri: Iki kisinin yaslari farki yillar gecse de SABITTIR!) Tj ET
-0.925 0.992 0.961 rg 36.0 511.0 523.0 72.0 re f
-0.655 0.953 0.816 RG 0.75 w 36.0 511.0 523.0 72.0 re S
-0.063 0.725 0.506 rg 36.0 511.0 4.0 72.0 re f
-0.024 0.373 0.275 rg BT /F2 9.5 Tf 48 569.0 Td (COZUMLU ORNEK) Tj ET
-0.024 0.306 0.231 rg BT /F1 8.6 Tf 48 555.0 Td (Soru: Bir urun %20 kar ile satilirken satis fiyati uzerinden %10 indirim yapiliyor.) Tj ET
-0.024 0.306 0.231 rg BT /F1 8.6 Tf 48 543.0 Td (Son durumdaki kar orani yuzde kactir?) Tj ET
-0.024 0.306 0.231 rg BT /F1 8.6 Tf 48 531.0 Td (Cozum: Maliyet = 100 TL olsun. %20 karla satis = 120 TL. 120'nin %10 indirimi = 12) Tj ET
-0.024 0.306 0.231 rg BT /F1 8.6 Tf 48 519.0 Td (TL => yeni satis = 108 TL. Kar = %8.) Tj ET
-0.937 0.965 1.000 rg 36.0 477.0 523.0 22.0 re f
-0.020 0.588 0.412 rg 36.0 477.0 4.0 22.0 re f
-0.118 0.227 0.541 rg BT /F2 10 Tf 48 484.0 Td (PEKISTIRME TESTI - 50 SORU | SIKLARI ISARETLEYEREK COZUN) Tj ET
-0.980 0.985 0.996 rg 36.0 382.6 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 382.6 523.0 86.4 re S
-0.118 0.227 0.541 rg 36.0 382.6 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 451.0 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 454.5 Td (SORU 1) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 454.5 Td ([Test 4] 'Oran-Oranti' pratigi: Bir kural f\(n\) = 6n - 11 ile tanimlandigina) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 442.3 Td (gore f\(7\) degeri kactir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 428.1 Td ([ ] A\) 31) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 428.1 Td ([ ] B\) 37) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 416.1 Td ([ ] C\) 29) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 416.1 Td ([ ] D\) 36) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 404.1 Td ([ ] E\) 34) Tj ET
-1.000 1.000 1.000 rg 36.0 290.2 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 290.2 523.0 86.4 re S
-0.020 0.588 0.412 rg 36.0 290.2 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 358.6 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 362.1 Td (SORU 2) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 362.1 Td ([Test 4] 'Oran-Oranti' uygulamasi: 7x + 12 = 61 esitligini saglayan x degeri) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 349.9 Td (kactir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 335.7 Td ([ ] A\) 8) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 335.7 Td ([ ] B\) 7) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 323.7 Td ([ ] C\) 9) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 323.7 Td ([ ] D\) 6) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 311.7 Td ([ ] E\) 10) Tj ET
-0.980 0.985 0.996 rg 36.0 197.8 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 197.8 523.0 86.4 re S
-0.118 0.227 0.541 rg 36.0 197.8 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 266.2 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 269.7 Td (SORU 3) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 269.7 Td ([Test 4] 'Oran-Oranti' pratigi: Bir kural f\(n\) = 2n - 4 ile tanimlandigina) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 257.5 Td (gore f\(9\) degeri kactir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 243.3 Td ([ ] A\) 16) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 243.3 Td ([ ] B\) 12) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 231.3 Td ([ ] C\) 14) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 231.3 Td ([ ] D\) 17) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 219.3 Td ([ ] E\) Alternatif deger \(1\)) Tj ET
-1.000 1.000 1.000 rg 36.0 105.4 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 105.4 523.0 86.4 re S
-0.020 0.588 0.412 rg 36.0 105.4 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 173.8 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 177.3 Td (SORU 4) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 177.3 Td ([Test 4] 'Oran-Oranti' uygulamasi: 3x + 5 = 32 esitligini saglayan x degeri) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 165.1 Td (kactir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 150.9 Td ([ ] A\) 10) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 150.9 Td ([ ] B\) 11) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 138.9 Td ([ ] C\) 8) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 138.9 Td ([ ] D\) 9) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 126.9 Td ([ ] E\) 12) Tj ET
+0.973 0.980 0.988 rg 36.0 539.0 523.0 205.0 re f
+0.820 0.855 0.910 RG 0.75 w 36.0 539.0 523.0 205.0 re S
+0.118 0.227 0.541 rg 36.0 539.0 4.0 205.0 re f
+0.118 0.227 0.541 rg BT /F2 9.4 Tf 48 730.0 Td (KONU TEKRARI OZETI \(GENISLETILMIS\)) Tj ET
+0.120 0.160 0.240 rg BT /F2 8.4 Tf 48 716.0 Td (* Oran ve Oranti: Dogru orantida bolum sabittir \(y/x = k; biri artarken digeri ayni) Tj ET
+0.120 0.160 0.240 rg BT /F1 8.4 Tf 48 704.2 Td (oranda artar\). Ters orantida carpim sabittir \(x*y = k; biri artarken digeri azalir\).) Tj ET
+0.120 0.160 0.240 rg BT /F2 8.4 Tf 48 692.4 Td (* Sayi & Kesir Problemleri: Paydalarin EKOK'u cinsinden degisken secmek \(or. 1/3 ve) Tj ET
+0.120 0.160 0.240 rg BT /F1 8.4 Tf 48 680.6 Td (1/4 geciyorsa butune 12x demek\) kesir hatalarini sifirlar.) Tj ET
+0.120 0.160 0.240 rg BT /F2 8.4 Tf 48 668.8 Td (* Yas Problemleri: Iki kisinin yaslari farki yillar gecse de SABITTIR; t yil sonra) Tj ET
+0.120 0.160 0.240 rg BT /F1 8.4 Tf 48 657.0 Td (her bireyin yasi t artar \(n kisinin yas toplami n*t artar\).) Tj ET
+0.120 0.160 0.240 rg BT /F2 8.4 Tf 48 645.2 Td (* Yuzde ve Kar-Zarar: Maliyete 100x demek islem hizini katlar. Aksi belirtilmedikce) Tj ET
+0.120 0.160 0.240 rg BT /F1 8.4 Tf 48 633.4 Td (kar ve zarar MALIYET uzerinden, indirim ve zam ise ETIKET \(satis\) fiyati uzerinden) Tj ET
+0.120 0.160 0.240 rg BT /F1 8.4 Tf 48 621.6 Td (hesaplanir.) Tj ET
+0.120 0.160 0.240 rg BT /F2 8.4 Tf 48 609.8 Td (* Karisim Problemleri: \(Madde1*%1 + Madde2*%2\) = \(Toplam*%son\). Saf su eklenirse tuz) Tj ET
+0.120 0.160 0.240 rg BT /F1 8.4 Tf 48 598.0 Td (yuzdesi %0, saf tuz eklenirse %100 alinir.) Tj ET
+0.120 0.160 0.240 rg BT /F2 8.4 Tf 48 586.2 Td (* Hareket Problemleri: Yol = Hiz x Zaman \(X = V * t\). Zit yonde hizlar toplanir) Tj ET
+0.120 0.160 0.240 rg BT /F1 8.4 Tf 48 574.4 Td (\(V1+V2\), ayni yonde birbirini yakalamada hizlar cikarilir \(V1-V2\).) Tj ET
+0.120 0.160 0.240 rg BT /F2 8.4 Tf 48 562.6 Td (* Isci Problemleri: Bir isin tamamini t saatte yapan isci 1 saatte isin 1/t'sini) Tj ET
+0.120 0.160 0.240 rg BT /F1 8.4 Tf 48 550.8 Td (yapar; birlikte 1 saatte \(1/t1 + 1/t2\) kadarini bitirirler.) Tj ET
+0.937 0.965 1.000 rg 36.0 408.6 523.0 122.4 re f
+0.749 0.859 0.996 RG 0.75 w 36.0 408.6 523.0 122.4 re S
+0.145 0.388 0.922 rg 36.0 408.6 4.0 122.4 re f
+0.118 0.251 0.686 rg BT /F2 9.4 Tf 48 517.0 Td (KONU SEMASI: Problem Turleri & Kilit Denklem Haritasi) Tj ET
+0.094 0.173 0.365 rg BT /F2 8.4 Tf 48 503.0 Td ([Oranti & Isci] Dogru: a/b = k  |  Ters: a*b = k  |  Isci: 1/t1 + 1/t2 = 1/T) Tj ET
+0.094 0.173 0.365 rg BT /F1 8.4 Tf 48 491.2 Td (    -> Birim zamanda yapilan is miktarini topla) Tj ET
+0.094 0.173 0.365 rg BT /F2 8.4 Tf 48 479.4 Td ([Yuzde & Kar] Maliyet = 100x  =>  %k kar = \(100+k\)x) Tj ET
+0.094 0.173 0.365 rg BT /F1 8.4 Tf 48 467.6 Td (    -> Indirim satistan, kar maliyetten hesaplanir) Tj ET
+0.094 0.173 0.365 rg BT /F2 8.4 Tf 48 455.8 Td ([Karisim] m1*\(%1\) + m2*\(%2\) = \(m1+m2\)*\(%son\)) Tj ET
+0.094 0.173 0.365 rg BT /F1 8.4 Tf 48 444.0 Td (    -> Saf su = %0, saf tuz/seker = %100) Tj ET
+0.094 0.173 0.365 rg BT /F2 8.4 Tf 48 432.2 Td ([Hareket & Ortalama Hiz] X = V*t  |  V_ort = Toplam Yol / Toplam Zaman) Tj ET
+0.094 0.173 0.365 rg BT /F1 8.4 Tf 48 420.4 Td (    -> Ortalama hizda asla hizlarin aritmetik ortalamasini alma!) Tj ET
+0.925 0.992 0.961 rg 36.0 231.0 523.0 169.6 re f
+0.655 0.953 0.816 RG 0.75 w 36.0 231.0 523.0 169.6 re S
+0.063 0.725 0.506 rg 36.0 231.0 4.0 169.6 re f
+0.024 0.373 0.275 rg BT /F2 9.4 Tf 48 386.6 Td (COZUMLU ORNEK \(ADIM ADIM ANLATIM\)) Tj ET
+0.024 0.275 0.205 rg BT /F2 8.4 Tf 48 372.6 Td (Soru: Bir magaza %20 kar ile etiketledigi bir urune satislar artmayinca etiket) Tj ET
+0.024 0.275 0.205 rg BT /F1 8.4 Tf 48 360.8 Td (fiyati uzerinden %10 indirim yapiyor. Bu durumda magazanin son kar orani yuzde kac) Tj ET
+0.024 0.275 0.205 rg BT /F1 8.4 Tf 48 349.0 Td (olur ve etiket fiyati 240 TL iken maliyeti kac TL'dir?) Tj ET
+0.024 0.275 0.205 rg BT /F2 8.4 Tf 48 337.2 Td (  1. Maliyete 100x Diyerek Basla: Yuzde sorularinda x yerine 100x \(veya direkt 100\)) Tj ET
+0.024 0.275 0.205 rg BT /F1 8.4 Tf 48 325.4 Td (almak kesirleri yok eder. Maliyet = 100 TL olsun.) Tj ET
+0.024 0.275 0.205 rg BT /F2 8.4 Tf 48 313.6 Td (  2. Ilk Satis \(Etiket\) Fiyatini Bul: %20 kar ile etiket fiyati = 100 + 20 = 120 TL) Tj ET
+0.024 0.275 0.205 rg BT /F1 8.4 Tf 48 301.8 Td (olur.) Tj ET
+0.024 0.275 0.205 rg BT /F2 8.4 Tf 48 290.0 Td (  3. Etiket Uzerinden %10 Indirim Uygula: 120'nin %10'u = 120 x \(10/100\) = 12) Tj ET
+0.024 0.275 0.205 rg BT /F1 8.4 Tf 48 278.2 Td (TL'dir. Indirimli satis = 120 - 12 = 108 TL.) Tj ET
+0.024 0.275 0.205 rg BT /F2 8.4 Tf 48 266.4 Td (  4. Son Kar Oranini ve Gercek Maliyeti Bul: Maliyet 100 TL, son satis 108 TL) Tj ET
+0.024 0.275 0.205 rg BT /F1 8.4 Tf 48 254.6 Td (oldugundan kar = %8'dir. Gercek etiket 240 TL ise \(120x = 240 => x = 2\) => Gercek) Tj ET
+0.024 0.275 0.205 rg BT /F1 8.4 Tf 48 242.8 Td (Maliyet = 100 x 2 = 200 TL.) Tj ET
+1.000 0.973 0.878 rg 36.0 65.2 523.0 157.8 re f
+0.988 0.827 0.302 RG 0.75 w 36.0 65.2 523.0 157.8 re S
+0.961 0.620 0.043 rg 36.0 65.2 4.0 157.8 re f
+0.573 0.251 0.055 rg BT /F2 9.4 Tf 48 209.0 Td (SINAV IPUCU: PUF NOKTALAR & HIZLI COZUM TURETME) Tj ET
+0.420 0.190 0.050 rg BT /F2 8.4 Tf 48 195.0 Td (PUF NOKTALAR & KRITIK AYRIMLAR:) Tj ET
+0.420 0.190 0.050 rg BT /F1 8.4 Tf 48 183.2 Td (  * Bir araca gidiste V1, donuste V2 hizla ayni yolu aldiysa ortalama hiz \(V1+V2\)/2) Tj ET
+0.420 0.190 0.050 rg BT /F1 8.4 Tf 48 171.4 Td (DEGILDIR; Toplam Yol / Toplam Zaman = 2V1V2 / \(V1+V2\) olur.) Tj ET
+0.420 0.190 0.050 rg BT /F1 8.4 Tf 48 159.6 Td (  * Karisimda su buharlastirilirsa toplam kutle azalir ama tuz kutlesi ayni kalir) Tj ET
+0.420 0.190 0.050 rg BT /F1 8.4 Tf 48 147.8 Td (\(tuz yuzdesi %0 cikarilir\).) Tj ET
+0.420 0.190 0.050 rg BT /F1 8.4 Tf 48 136.0 Td (  * Bir sayiya 'kalaninin 1/3'u' diyorsa zincirleme kesir vardir: Kalan uzerinden) Tj ET
+0.420 0.190 0.050 rg BT /F1 8.4 Tf 48 124.2 Td (devam et \(100'den veya 12x'ten duserek git\).) Tj ET
+0.420 0.190 0.050 rg BT /F1 8.4 Tf 48 112.4 Td (  * Yas problemlerinde 'ben senin bugunku yasindayken' cumlesinde iki kisinin yas) Tj ET
+0.420 0.190 0.050 rg BT /F1 8.4 Tf 48 100.6 Td (farkini sabit tutup zaman kaymasini \(+d veya -d\) iki kisiye de uygula.) Tj ET
+0.420 0.190 0.050 rg BT /F1 8.4 Tf 48 88.8 Td (  * Birim donusumune dikkat: Hiz km/sa, sure dakika verilirse dakikayi mutlaka 60'a) Tj ET
+0.420 0.190 0.050 rg BT /F1 8.4 Tf 48 77.0 Td (bolerek saate cevir!) Tj ET
 0.020 0.588 0.412 RG 0.8 w 36 38 m 559 38 l S
 0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 1 / 9) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 1 / 12) Tj ET
 endstream
 endobj
 7 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >> endobj
-8 0 obj << /Length 6770 >> stream
+8 0 obj << /Length 7238 >> stream
 0.118 0.227 0.541 rg 36 812 523 3 re f
 0.118 0.227 0.541 rg BT /F2 8.5 Tf 36 820 Td (TYT | Matematik - Oran-Oranti) Tj ET
 0.020 0.588 0.412 rg BT /F2 8.5 Tf 460 820 Td (TEST 4 - 50 SORU) Tj ET
-0.980 0.985 0.996 rg 36.0 707.6 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 707.6 523.0 86.4 re S
-0.118 0.227 0.541 rg 36.0 707.6 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 776.0 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 779.5 Td (SORU 5) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 779.5 Td ([Test 4] 'Oran-Oranti' pratigi: Bir kural f\(n\) = 4n - 6 ile tanimlandigina) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 767.3 Td (gore f\(11\) degeri kactir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 753.1 Td ([ ] A\) 42) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 753.1 Td ([ ] B\) 36) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 741.1 Td ([ ] C\) 40) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 741.1 Td ([ ] D\) 41) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 729.1 Td ([ ] E\) 38) Tj ET
-1.000 1.000 1.000 rg 36.0 615.2 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 615.2 523.0 86.4 re S
-0.020 0.588 0.412 rg 36.0 615.2 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 683.6 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 687.1 Td (SORU 6) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 687.1 Td ([Test 4] 'Oran-Oranti' uygulamasi: 5x + 7 = 62 esitligini saglayan x degeri) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 674.9 Td (kactir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 660.7 Td ([ ] A\) 11) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 660.7 Td ([ ] B\) 12) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 648.7 Td ([ ] C\) 13) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 648.7 Td ([ ] D\) 10) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 636.7 Td ([ ] E\) 14) Tj ET
-0.980 0.985 0.996 rg 36.0 522.8 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 522.8 523.0 86.4 re S
-0.118 0.227 0.541 rg 36.0 522.8 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 591.2 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 594.7 Td (SORU 7) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 594.7 Td ([Test 4] 'Oran-Oranti' pratigi: Bir kural f\(n\) = 6n - 8 ile tanimlandigina) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 582.5 Td (gore f\(13\) degeri kactir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 568.3 Td ([ ] A\) 76) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 568.3 Td ([ ] B\) 70) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 556.3 Td ([ ] C\) 68) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 556.3 Td ([ ] D\) 72) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 544.3 Td ([ ] E\) 73) Tj ET
-1.000 1.000 1.000 rg 36.0 430.4 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 430.4 523.0 86.4 re S
-0.020 0.588 0.412 rg 36.0 430.4 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 498.8 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 502.3 Td (SORU 8) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 502.3 Td ([Test 4] 'Oran-Oranti' uygulamasi: 7x + 9 = 100 esitligini saglayan x degeri) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 490.1 Td (kactir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 475.9 Td ([ ] A\) 14) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 475.9 Td ([ ] B\) 15) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 463.9 Td ([ ] C\) 13) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 463.9 Td ([ ] D\) 12) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 451.9 Td ([ ] E\) 16) Tj ET
-0.980 0.985 0.996 rg 36.0 338.0 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 338.0 523.0 86.4 re S
-0.118 0.227 0.541 rg 36.0 338.0 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 406.4 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 409.9 Td (SORU 9) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 409.9 Td ([Test 4] 'Oran-Oranti' pratigi: Bir kural f\(n\) = 2n - 10 ile tanimlandigina) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 397.7 Td (gore f\(7\) degeri kactir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 383.5 Td ([ ] A\) 6) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 383.5 Td ([ ] B\) 2) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 371.5 Td ([ ] C\) 12) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 371.5 Td ([ ] D\) 4) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 359.5 Td ([ ] E\) 7) Tj ET
-1.000 1.000 1.000 rg 36.0 245.6 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 245.6 523.0 86.4 re S
-0.020 0.588 0.412 rg 36.0 245.6 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 314.0 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 317.5 Td (SORU 10) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 317.5 Td ([Test 4] 'Oran-Oranti' uygulamasi: 3x + 11 = 32 esitligini saglayan x degeri) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 305.3 Td (kactir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 291.1 Td ([ ] A\) 8) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 291.1 Td ([ ] B\) 9) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 279.1 Td ([ ] C\) 6) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 279.1 Td ([ ] D\) 10) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 267.1 Td ([ ] E\) 7) Tj ET
-0.980 0.985 0.996 rg 36.0 153.2 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 153.2 523.0 86.4 re S
-0.118 0.227 0.541 rg 36.0 153.2 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 221.6 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 225.1 Td (SORU 11) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 225.1 Td ([Test 4] 'Oran-Oranti' pratigi: Bir kural f\(n\) = 4n - 12 ile tanimlandigina) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 212.9 Td (gore f\(9\) degeri kactir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 198.7 Td ([ ] A\) 24) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 198.7 Td ([ ] B\) 28) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 186.7 Td ([ ] C\) 22) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 186.7 Td ([ ] D\) 32) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 174.7 Td ([ ] E\) 27) Tj ET
-1.000 1.000 1.000 rg 36.0 60.8 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 60.8 523.0 86.4 re S
-0.020 0.588 0.412 rg 36.0 60.8 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 129.2 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 132.7 Td (SORU 12) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 132.7 Td ([Test 4] 'Oran-Oranti' uygulamasi: 5x + 4 = 49 esitligini saglayan x degeri) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 120.5 Td (kactir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 106.3 Td ([ ] A\) 10) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 106.3 Td ([ ] B\) 9) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 94.3 Td ([ ] C\) 11) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 94.3 Td ([ ] D\) 8) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 82.3 Td ([ ] E\) 12) Tj ET
+1.000 0.973 0.878 rg 36.0 624.4 523.0 169.6 re f
+0.988 0.827 0.302 RG 0.75 w 36.0 624.4 523.0 169.6 re S
+0.961 0.620 0.043 rg 36.0 624.4 4.0 169.6 re f
+0.573 0.251 0.055 rg BT /F2 9.4 Tf 48 780.0 Td (SINAV IPUCU: PUF NOKTALAR & HIZLI COZUM TURETME \(Devam\)) Tj ET
+0.420 0.190 0.050 rg BT /F2 8.4 Tf 48 766.0 Td (HIZLI COZUM TURETME NOKTALARI:) Tj ET
+0.420 0.190 0.050 rg BT /F1 8.4 Tf 48 754.2 Td (  > Ardisik Indirim/Zam Formulu: %a ve %b degisimlerde 100'den git veya \(1 +/-) Tj ET
+0.420 0.190 0.050 rg BT /F1 8.4 Tf 48 742.4 Td (a/100\)*\(1 +/- b/100\) carp! Or. %20 kar sonra %10 indirim = 1,2 * 0,9 = 1,08 => +%8!) Tj ET
+0.420 0.190 0.050 rg BT /F1 8.4 Tf 48 730.6 Td (  > 100x Yerine 10x/100 Teknigi: Oran veya yuzde sorusunda hic TL/adet miktari) Tj ET
+0.420 0.190 0.050 rg BT /F1 8.4 Tf 48 718.8 Td (sorulmuyorsa x bile yazma, dogrudan 100 veya 10 al!) Tj ET
+0.420 0.190 0.050 rg BT /F1 8.4 Tf 48 707.0 Td (  > Karisimda Agirlikli Denge: Esit miktarda iki karisim karistiriliyorsa yeni yuzde) Tj ET
+0.420 0.190 0.050 rg BT /F1 8.4 Tf 48 695.2 Td (tam ortalamadir \(%20 ve %40 esitse -> %30\); hangisinden cok konursa oran ona kayar.) Tj ET
+0.420 0.190 0.050 rg BT /F1 8.4 Tf 48 683.4 Td (  > Isci & Havuz Kisa Yolu: Ayni isi tek basina A gunde ve B gunde bitirenler) Tj ET
+0.420 0.190 0.050 rg BT /F1 8.4 Tf 48 671.6 Td (birlikte \(A*B\)/\(A+B\) gunde bitirir \(or. 6 ve 12 gun => 72/18 = 4 gun!\).) Tj ET
+0.420 0.190 0.050 rg BT /F2 8.4 Tf 48 659.8 Td (SINAV TUZAGI: Tuzak: '%20 karla satilan urune %20 indirim yapilirsa basa bas \(ne kar) Tj ET
+0.420 0.190 0.050 rg BT /F1 8.4 Tf 48 648.0 Td (ne zarar\) olur' demek YANLISTIR! 120'nin %20 indirimi 24 duser ve 96'ya gelir \(%4) Tj ET
+0.420 0.190 0.050 rg BT /F1 8.4 Tf 48 636.2 Td (ZARAR!\).) Tj ET
+0.937 0.965 1.000 rg 36.0 594.4 523.0 22.0 re f
+0.020 0.588 0.412 rg 36.0 594.4 4.0 22.0 re f
+0.118 0.227 0.541 rg BT /F2 10 Tf 48 601.4 Td (PEKISTIRME TESTI - 50 SORU | SIKLARI ISARETLEYEREK COZUN) Tj ET
+0.980 0.985 0.996 rg 36.0 512.2 523.0 74.2 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 512.2 523.0 74.2 re S
+0.118 0.227 0.541 rg 36.0 512.2 4.0 74.2 re f
+0.937 0.965 1.000 rg 44.0 568.4 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 571.9 Td (S1 | KOLAY) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 571.9 Td (3x + 2 = 11 dogrusal denklemini saglayan x degeri kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 557.7 Td ([ ] A\) 4) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 557.7 Td ([ ] B\) 5) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 545.7 Td ([ ] C\) 3) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 545.7 Td ([ ] D\) 2) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 533.7 Td ([ ] E\) 6) Tj ET
+1.000 1.000 1.000 rg 36.0 432.0 523.0 74.2 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 432.0 523.0 74.2 re S
+0.020 0.588 0.412 rg 36.0 432.0 4.0 74.2 re f
+0.937 0.965 1.000 rg 44.0 488.2 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 491.7 Td (S2 | KOLAY) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 491.7 Td (2x + 2 = 18 dogrusal denklemini saglayan x degeri kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 477.5 Td ([ ] A\) 9) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 477.5 Td ([ ] B\) 8) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 465.5 Td ([ ] C\) 10) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 465.5 Td ([ ] D\) 7) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 453.5 Td ([ ] E\) 11) Tj ET
+0.980 0.985 0.996 rg 36.0 351.8 523.0 74.2 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 351.8 523.0 74.2 re S
+0.118 0.227 0.541 rg 36.0 351.8 4.0 74.2 re f
+0.937 0.965 1.000 rg 44.0 408.0 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 411.5 Td (S3 | KOLAY) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 411.5 Td (4x + 3 = 39 dogrusal denklemini saglayan x degeri kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 397.3 Td ([ ] A\) 10) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 397.3 Td ([ ] B\) 11) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 385.3 Td ([ ] C\) 8) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 385.3 Td ([ ] D\) 12) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 373.3 Td ([ ] E\) 9) Tj ET
+1.000 1.000 1.000 rg 36.0 151.4 523.0 194.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 151.4 523.0 194.4 re S
+0.020 0.588 0.412 rg 36.0 151.4 4.0 194.4 re f
+0.937 0.965 1.000 rg 44.0 327.8 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 331.3 Td (S4 | KOLAY) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 331.3 Td ('Oran-Oranti' konusunda yer alan 'Yas Problemleri' kavrami veya ilkesi) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 319.1 Td (asagidakilerden hangisiyle dogru aciklanmistir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 304.9 Td ([ ] A\) Dogru orantida bolum sabittir \(y/x = k; biri artarken digeri ayni) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 292.9 Td (      oranda artar\). Ters orantida carpim sabittir \(x*y = k; biri artarken digeri) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 280.9 Td (      azalir\).) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 268.9 Td ([ ] B\) Paydalarin EKOK'u cinsinden degisken secmek \(or. 1/3 ve 1/4 geciyorsa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 256.9 Td (      butune 12x demek\) kesir hatalarini sifirlar.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 244.9 Td ([ ] C\) Iki kisinin yaslari farki yillar gecse de SABITTIR; t yil sonra her) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 232.9 Td (      bireyin yasi t artar \(n kisinin yas toplami n*t artar\).) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 220.9 Td ([ ] D\) Maliyete 100x demek islem hizini katlar. Aksi belirtilmedikce kar ve) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 208.9 Td (      zarar MALIYET uzerinden, indirim ve zam ise ETIKET \(satis\) fiyati uzerinden) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 196.9 Td (      hesaplanir.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 184.9 Td ([ ] E\) \(Madde1*%1 + Madde2*%2\) = \(Toplam*%son\). Saf su eklenirse tuz yuzdesi) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 172.9 Td (      %0, saf tuz eklenirse %100 alinir.) Tj ET
+0.980 0.985 0.996 rg 36.0 59.0 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 59.0 523.0 86.4 re S
+0.118 0.227 0.541 rg 36.0 59.0 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 127.4 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 130.9 Td (S5 | KOLAY) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 130.9 Td (Ali'nin yasi Can'in yasinin 3 katidir. 6 yil sonra Ali'nin yasi Can'in yasinin) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 118.7 Td (2 kati olacagina gore Can bugun kac yasindadir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 104.5 Td ([ ] A\) 4) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 104.5 Td ([ ] B\) 6) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 92.5 Td ([ ] C\) 8) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 92.5 Td ([ ] D\) 10) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 80.5 Td ([ ] E\) 12) Tj ET
 0.020 0.588 0.412 RG 0.8 w 36 38 m 559 38 l S
 0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 2 / 9) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 2 / 12) Tj ET
 endstream
 endobj
 9 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >> endobj
-10 0 obj << /Length 6778 >> stream
+10 0 obj << /Length 6560 >> stream
 0.118 0.227 0.541 rg 36 812 523 3 re f
 0.118 0.227 0.541 rg BT /F2 8.5 Tf 36 820 Td (TYT | Matematik - Oran-Oranti) Tj ET
 0.020 0.588 0.412 rg BT /F2 8.5 Tf 460 820 Td (TEST 4 - 50 SORU) Tj ET
-0.980 0.985 0.996 rg 36.0 707.6 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 707.6 523.0 86.4 re S
-0.118 0.227 0.541 rg 36.0 707.6 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 776.0 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 779.5 Td (SORU 13) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 779.5 Td ([Test 4] 'Oran-Oranti' pratigi: Bir kural f\(n\) = 6n - 5 ile tanimlandigina) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 767.3 Td (gore f\(11\) degeri kactir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 753.1 Td ([ ] A\) 67) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 753.1 Td ([ ] B\) 59) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 741.1 Td ([ ] C\) 61) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 741.1 Td ([ ] D\) 60) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 729.1 Td ([ ] E\) 64) Tj ET
-1.000 1.000 1.000 rg 36.0 615.2 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 615.2 523.0 86.4 re S
-0.020 0.588 0.412 rg 36.0 615.2 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 683.6 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 687.1 Td (SORU 14) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 687.1 Td ([Test 4] 'Oran-Oranti' uygulamasi: 7x + 6 = 83 esitligini saglayan x degeri) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 674.9 Td (kactir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 660.7 Td ([ ] A\) 12) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 660.7 Td ([ ] B\) 13) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 648.7 Td ([ ] C\) 10) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 648.7 Td ([ ] D\) 11) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 636.7 Td ([ ] E\) 14) Tj ET
-0.980 0.985 0.996 rg 36.0 522.8 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 522.8 523.0 86.4 re S
-0.118 0.227 0.541 rg 36.0 522.8 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 591.2 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 594.7 Td (SORU 15) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 594.7 Td ([Test 4] 'Oran-Oranti' pratigi: Bir kural f\(n\) = 2n - 7 ile tanimlandigina) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 582.5 Td (gore f\(13\) degeri kactir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 568.3 Td ([ ] A\) 21) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 568.3 Td ([ ] B\) 17) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 556.3 Td ([ ] C\) 24) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 556.3 Td ([ ] D\) 22) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 544.3 Td ([ ] E\) 19) Tj ET
-1.000 1.000 1.000 rg 36.0 430.4 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 430.4 523.0 86.4 re S
-0.020 0.588 0.412 rg 36.0 430.4 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 498.8 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 502.3 Td (SORU 16) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 502.3 Td ([Test 4] 'Oran-Oranti' uygulamasi: 3x + 8 = 47 esitligini saglayan x degeri) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 490.1 Td (kactir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 475.9 Td ([ ] A\) 13) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 475.9 Td ([ ] B\) 14) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 463.9 Td ([ ] C\) 15) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 463.9 Td ([ ] D\) 12) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 451.9 Td ([ ] E\) 16) Tj ET
-0.980 0.985 0.996 rg 36.0 338.0 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 338.0 523.0 86.4 re S
-0.118 0.227 0.541 rg 36.0 338.0 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 406.4 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 409.9 Td (SORU 17) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 409.9 Td ([Test 4] 'Oran-Oranti' pratigi: Bir kural f\(n\) = 4n - 9 ile tanimlandigina) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 397.7 Td (gore f\(7\) degeri kactir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 383.5 Td ([ ] A\) 23) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 383.5 Td ([ ] B\) 19) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 371.5 Td ([ ] C\) 17) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 371.5 Td ([ ] D\) 24) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 359.5 Td ([ ] E\) 22) Tj ET
-1.000 1.000 1.000 rg 36.0 245.6 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 245.6 523.0 86.4 re S
-0.020 0.588 0.412 rg 36.0 245.6 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 314.0 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 317.5 Td (SORU 18) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 317.5 Td ([Test 4] 'Oran-Oranti' uygulamasi: 5x + 10 = 45 esitligini saglayan x degeri) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 305.3 Td (kactir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 291.1 Td ([ ] A\) 8) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 291.1 Td ([ ] B\) 9) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 279.1 Td ([ ] C\) 7) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 279.1 Td ([ ] D\) 6) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 267.1 Td ([ ] E\) 10) Tj ET
-0.980 0.985 0.996 rg 36.0 153.2 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 153.2 523.0 86.4 re S
-0.118 0.227 0.541 rg 36.0 153.2 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 221.6 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 225.1 Td (SORU 19) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 225.1 Td ([Test 4] 'Oran-Oranti' pratigi: Bir kural f\(n\) = 6n - 11 ile tanimlandigina) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 212.9 Td (gore f\(9\) degeri kactir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 198.7 Td ([ ] A\) 49) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 198.7 Td ([ ] B\) 41) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 186.7 Td ([ ] C\) 48) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 186.7 Td ([ ] D\) 43) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 174.7 Td ([ ] E\) 46) Tj ET
-1.000 1.000 1.000 rg 36.0 60.8 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 60.8 523.0 86.4 re S
-0.020 0.588 0.412 rg 36.0 60.8 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 129.2 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 132.7 Td (SORU 20) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 132.7 Td ([Test 4] 'Oran-Oranti' uygulamasi: 7x + 12 = 75 esitligini saglayan x degeri) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 120.5 Td (kactir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 106.3 Td ([ ] A\) 10) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 106.3 Td ([ ] B\) 11) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 94.3 Td ([ ] C\) 8) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 94.3 Td ([ ] D\) 12) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 82.3 Td ([ ] E\) 9) Tj ET
+1.000 1.000 1.000 rg 36.0 719.8 523.0 74.2 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 719.8 523.0 74.2 re S
+0.020 0.588 0.412 rg 36.0 719.8 4.0 74.2 re f
+0.937 0.965 1.000 rg 44.0 776.0 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 779.5 Td (S6 | KOLAY) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 779.5 Td (4x + 9 = 41 dogrusal denklemini saglayan x degeri kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 765.3 Td ([ ] A\) 9) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 765.3 Td ([ ] B\) 10) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 753.3 Td ([ ] C\) 7) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 753.3 Td ([ ] D\) 11) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 741.3 Td ([ ] E\) 8) Tj ET
+0.980 0.985 0.996 rg 36.0 639.6 523.0 74.2 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 639.6 523.0 74.2 re S
+0.118 0.227 0.541 rg 36.0 639.6 4.0 74.2 re f
+0.937 0.965 1.000 rg 44.0 695.8 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 699.3 Td (S7 | KOLAY) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 699.3 Td (2x + 3 = 19 dogrusal denklemini saglayan x degeri kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 685.1 Td ([ ] A\) 9) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 685.1 Td ([ ] B\) 10) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 673.1 Td ([ ] C\) 7) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 673.1 Td ([ ] D\) 11) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 661.1 Td ([ ] E\) 8) Tj ET
+1.000 1.000 1.000 rg 36.0 559.4 523.0 74.2 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 559.4 523.0 74.2 re S
+0.020 0.588 0.412 rg 36.0 559.4 4.0 74.2 re f
+0.937 0.965 1.000 rg 44.0 615.6 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 619.1 Td (S8 | KOLAY) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 619.1 Td (6x + 11 = 65 dogrusal denklemini saglayan x degeri kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 604.9 Td ([ ] A\) 10) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 604.9 Td ([ ] B\) 11) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 592.9 Td ([ ] C\) 8) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 592.9 Td ([ ] D\) 9) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 580.9 Td ([ ] E\) 12) Tj ET
+0.980 0.985 0.996 rg 36.0 479.2 523.0 74.2 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 479.2 523.0 74.2 re S
+0.118 0.227 0.541 rg 36.0 479.2 4.0 74.2 re f
+0.937 0.965 1.000 rg 44.0 535.4 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 538.9 Td (S9 | KOLAY) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 538.9 Td (2x + 5 = 17 dogrusal denklemini saglayan x degeri kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 524.7 Td ([ ] A\) 6) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 524.7 Td ([ ] B\) 7) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 512.7 Td ([ ] C\) 8) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 512.7 Td ([ ] D\) 5) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 500.7 Td ([ ] E\) 9) Tj ET
+1.000 1.000 1.000 rg 36.0 399.0 523.0 74.2 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 399.0 523.0 74.2 re S
+0.020 0.588 0.412 rg 36.0 399.0 4.0 74.2 re f
+0.937 0.965 1.000 rg 44.0 455.2 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 458.7 Td (S10 | KOLAY) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 458.7 Td (5x + 4 = 39 dogrusal denklemini saglayan x degeri kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 444.5 Td ([ ] A\) 8) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 444.5 Td ([ ] B\) 9) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 432.5 Td ([ ] C\) 6) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 432.5 Td ([ ] D\) 7) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 420.5 Td ([ ] E\) 10) Tj ET
+0.980 0.985 0.996 rg 36.0 318.8 523.0 74.2 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 318.8 523.0 74.2 re S
+0.118 0.227 0.541 rg 36.0 318.8 4.0 74.2 re f
+0.937 0.965 1.000 rg 44.0 375.0 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 378.5 Td (S11 | KOLAY) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 378.5 Td (5x + 4 = 19 dogrusal denklemini saglayan x degeri kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 364.3 Td ([ ] A\) 4) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 364.3 Td ([ ] B\) 5) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 352.3 Td ([ ] C\) 2) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 352.3 Td ([ ] D\) 3) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 340.3 Td ([ ] E\) 6) Tj ET
+1.000 1.000 1.000 rg 36.0 118.4 523.0 194.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 118.4 523.0 194.4 re S
+0.020 0.588 0.412 rg 36.0 118.4 4.0 194.4 re f
+0.937 0.965 1.000 rg 44.0 294.8 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 298.3 Td (S12 | KOLAY) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 298.3 Td ('Oran-Oranti' konusunda yer alan 'Yuzde ve Kar-Zarar' kavrami veya ilkesi) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 286.1 Td (asagidakilerden hangisiyle dogru aciklanmistir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 271.9 Td ([ ] A\) Dogru orantida bolum sabittir \(y/x = k; biri artarken digeri ayni) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 259.9 Td (      oranda artar\). Ters orantida carpim sabittir \(x*y = k; biri artarken digeri) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 247.9 Td (      azalir\).) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 235.9 Td ([ ] B\) Paydalarin EKOK'u cinsinden degisken secmek \(or. 1/3 ve 1/4 geciyorsa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 223.9 Td (      butune 12x demek\) kesir hatalarini sifirlar.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 211.9 Td ([ ] C\) Iki kisinin yaslari farki yillar gecse de SABITTIR; t yil sonra her) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 199.9 Td (      bireyin yasi t artar \(n kisinin yas toplami n*t artar\).) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 187.9 Td ([ ] D\) Maliyete 100x demek islem hizini katlar. Aksi belirtilmedikce kar ve) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 175.9 Td (      zarar MALIYET uzerinden, indirim ve zam ise ETIKET \(satis\) fiyati uzerinden) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 163.9 Td (      hesaplanir.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 151.9 Td ([ ] E\) \(Madde1*%1 + Madde2*%2\) = \(Toplam*%son\). Saf su eklenirse tuz yuzdesi) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 139.9 Td (      %0, saf tuz eklenirse %100 alinir.) Tj ET
 0.020 0.588 0.412 RG 0.8 w 36 38 m 559 38 l S
 0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 3 / 9) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 3 / 12) Tj ET
 endstream
 endobj
 11 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 12 0 R >> endobj
-12 0 obj << /Length 6795 >> stream
+12 0 obj << /Length 6653 >> stream
 0.118 0.227 0.541 rg 36 812 523 3 re f
 0.118 0.227 0.541 rg BT /F2 8.5 Tf 36 820 Td (TYT | Matematik - Oran-Oranti) Tj ET
 0.020 0.588 0.412 rg BT /F2 8.5 Tf 460 820 Td (TEST 4 - 50 SORU) Tj ET
-0.980 0.985 0.996 rg 36.0 707.6 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 707.6 523.0 86.4 re S
-0.118 0.227 0.541 rg 36.0 707.6 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 776.0 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 779.5 Td (SORU 21) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 779.5 Td ([Test 4] 'Oran-Oranti' pratigi: Bir kural f\(n\) = 2n - 4 ile tanimlandigina) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 767.3 Td (gore f\(11\) degeri kactir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 753.1 Td ([ ] A\) 18) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 753.1 Td ([ ] B\) 20) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 741.1 Td ([ ] C\) 16) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 741.1 Td ([ ] D\) 21) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 729.1 Td ([ ] E\) Alternatif deger \(1\)) Tj ET
-1.000 1.000 1.000 rg 36.0 615.2 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 615.2 523.0 86.4 re S
-0.020 0.588 0.412 rg 36.0 615.2 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 683.6 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 687.1 Td (SORU 22) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 687.1 Td ([Test 4] 'Oran-Oranti' uygulamasi: 3x + 5 = 38 esitligini saglayan x degeri) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 674.9 Td (kactir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 660.7 Td ([ ] A\) 12) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 660.7 Td ([ ] B\) 11) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 648.7 Td ([ ] C\) 13) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 648.7 Td ([ ] D\) 10) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 636.7 Td ([ ] E\) 14) Tj ET
-0.980 0.985 0.996 rg 36.0 522.8 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 522.8 523.0 86.4 re S
-0.118 0.227 0.541 rg 36.0 522.8 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 591.2 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 594.7 Td (SORU 23) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 594.7 Td ([Test 4] 'Oran-Oranti' pratigi: Bir kural f\(n\) = 4n - 6 ile tanimlandigina) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 582.5 Td (gore f\(13\) degeri kactir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 568.3 Td ([ ] A\) 50) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 568.3 Td ([ ] B\) 44) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 556.3 Td ([ ] C\) 46) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 556.3 Td ([ ] D\) 48) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 544.3 Td ([ ] E\) 49) Tj ET
-1.000 1.000 1.000 rg 36.0 430.4 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 430.4 523.0 86.4 re S
-0.020 0.588 0.412 rg 36.0 430.4 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 498.8 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 502.3 Td (SORU 24) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 502.3 Td ([Test 4] 'Oran-Oranti' uygulamasi: 5x + 7 = 72 esitligini saglayan x degeri) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 490.1 Td (kactir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 475.9 Td ([ ] A\) 14) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 475.9 Td ([ ] B\) 15) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 463.9 Td ([ ] C\) 12) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 463.9 Td ([ ] D\) 13) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 451.9 Td ([ ] E\) 16) Tj ET
-0.980 0.985 0.996 rg 36.0 338.0 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 338.0 523.0 86.4 re S
-0.118 0.227 0.541 rg 36.0 338.0 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 406.4 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 409.9 Td (SORU 25) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 409.9 Td ([Test 4] 'Oran-Oranti' pratigi: Bir kural f\(n\) = 6n - 8 ile tanimlandigina) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 397.7 Td (gore f\(7\) degeri kactir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 383.5 Td ([ ] A\) 40) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 383.5 Td ([ ] B\) 32) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 371.5 Td ([ ] C\) 36) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 371.5 Td ([ ] D\) 37) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 359.5 Td ([ ] E\) 34) Tj ET
-1.000 1.000 1.000 rg 36.0 245.6 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 245.6 523.0 86.4 re S
-0.020 0.588 0.412 rg 36.0 245.6 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 314.0 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 317.5 Td (SORU 26) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 317.5 Td ([Test 4] 'Oran-Oranti' uygulamasi: 7x + 9 = 58 esitligini saglayan x degeri) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 305.3 Td (kactir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 291.1 Td ([ ] A\) 7) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 291.1 Td ([ ] B\) 8) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 279.1 Td ([ ] C\) 9) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 279.1 Td ([ ] D\) 6) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 267.1 Td ([ ] E\) 10) Tj ET
-0.980 0.985 0.996 rg 36.0 153.2 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 153.2 523.0 86.4 re S
-0.118 0.227 0.541 rg 36.0 153.2 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 221.6 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 225.1 Td (SORU 27) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 225.1 Td ([Test 4] 'Oran-Oranti' pratigi: Bir kural f\(n\) = 2n - 10 ile tanimlandigina) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 212.9 Td (gore f\(9\) degeri kactir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 198.7 Td ([ ] A\) 10) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 198.7 Td ([ ] B\) 8) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 186.7 Td ([ ] C\) 6) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 186.7 Td ([ ] D\) 16) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 174.7 Td ([ ] E\) 11) Tj ET
-1.000 1.000 1.000 rg 36.0 60.8 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 60.8 523.0 86.4 re S
-0.020 0.588 0.412 rg 36.0 60.8 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 129.2 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 132.7 Td (SORU 28) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 132.7 Td ([Test 4] 'Oran-Oranti' uygulamasi: 3x + 11 = 38 esitligini saglayan x degeri) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 120.5 Td (kactir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 106.3 Td ([ ] A\) 10) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 106.3 Td ([ ] B\) 11) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 94.3 Td ([ ] C\) 9) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 94.3 Td ([ ] D\) 8) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 82.3 Td ([ ] E\) 12) Tj ET
+0.980 0.985 0.996 rg 36.0 719.8 523.0 74.2 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 719.8 523.0 74.2 re S
+0.118 0.227 0.541 rg 36.0 719.8 4.0 74.2 re f
+0.937 0.965 1.000 rg 44.0 776.0 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 779.5 Td (S13 | KOLAY) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 779.5 Td (3x + 4 = 28 dogrusal denklemini saglayan x degeri kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 765.3 Td ([ ] A\) 9) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 765.3 Td ([ ] B\) 10) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 753.3 Td ([ ] C\) 8) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 753.3 Td ([ ] D\) 7) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 741.3 Td ([ ] E\) 11) Tj ET
+1.000 1.000 1.000 rg 36.0 519.4 523.0 194.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 519.4 523.0 194.4 re S
+0.020 0.588 0.412 rg 36.0 519.4 4.0 194.4 re f
+0.937 0.965 1.000 rg 44.0 695.8 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 699.3 Td (S14 | KOLAY) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 699.3 Td ('Oran-Oranti' konusunda yer alan 'Sayi & Kesir Problemleri' kavrami veya) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 687.1 Td (ilkesi asagidakilerden hangisiyle dogru aciklanmistir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 672.9 Td ([ ] A\) Dogru orantida bolum sabittir \(y/x = k; biri artarken digeri ayni) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 660.9 Td (      oranda artar\). Ters orantida carpim sabittir \(x*y = k; biri artarken digeri) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 648.9 Td (      azalir\).) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 636.9 Td ([ ] B\) Paydalarin EKOK'u cinsinden degisken secmek \(or. 1/3 ve 1/4 geciyorsa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 624.9 Td (      butune 12x demek\) kesir hatalarini sifirlar.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 612.9 Td ([ ] C\) Iki kisinin yaslari farki yillar gecse de SABITTIR; t yil sonra her) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 600.9 Td (      bireyin yasi t artar \(n kisinin yas toplami n*t artar\).) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 588.9 Td ([ ] D\) Maliyete 100x demek islem hizini katlar. Aksi belirtilmedikce kar ve) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 576.9 Td (      zarar MALIYET uzerinden, indirim ve zam ise ETIKET \(satis\) fiyati uzerinden) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 564.9 Td (      hesaplanir.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 552.9 Td ([ ] E\) \(Madde1*%1 + Madde2*%2\) = \(Toplam*%son\). Saf su eklenirse tuz yuzdesi) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 540.9 Td (      %0, saf tuz eklenirse %100 alinir.) Tj ET
+0.980 0.985 0.996 rg 36.0 319.0 523.0 194.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 319.0 523.0 194.4 re S
+0.118 0.227 0.541 rg 36.0 319.0 4.0 194.4 re f
+0.937 0.965 1.000 rg 44.0 495.4 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 498.9 Td (S15 | KOLAY) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 498.9 Td ('Oran-Oranti' konusunda yer alan 'Karisim Problemleri' kavrami veya ilkesi) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 486.7 Td (asagidakilerden hangisiyle dogru aciklanmistir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 472.5 Td ([ ] A\) Dogru orantida bolum sabittir \(y/x = k; biri artarken digeri ayni) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 460.5 Td (      oranda artar\). Ters orantida carpim sabittir \(x*y = k; biri artarken digeri) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 448.5 Td (      azalir\).) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 436.5 Td ([ ] B\) Paydalarin EKOK'u cinsinden degisken secmek \(or. 1/3 ve 1/4 geciyorsa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 424.5 Td (      butune 12x demek\) kesir hatalarini sifirlar.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 412.5 Td ([ ] C\) Iki kisinin yaslari farki yillar gecse de SABITTIR; t yil sonra her) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 400.5 Td (      bireyin yasi t artar \(n kisinin yas toplami n*t artar\).) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 388.5 Td ([ ] D\) Maliyete 100x demek islem hizini katlar. Aksi belirtilmedikce kar ve) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 376.5 Td (      zarar MALIYET uzerinden, indirim ve zam ise ETIKET \(satis\) fiyati uzerinden) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 364.5 Td (      hesaplanir.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 352.5 Td ([ ] E\) \(Madde1*%1 + Madde2*%2\) = \(Toplam*%son\). Saf su eklenirse tuz yuzdesi) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 340.5 Td (      %0, saf tuz eklenirse %100 alinir.) Tj ET
+1.000 1.000 1.000 rg 36.0 130.6 523.0 182.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 130.6 523.0 182.4 re S
+0.020 0.588 0.412 rg 36.0 130.6 4.0 182.4 re f
+0.937 0.965 1.000 rg 44.0 295.0 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 298.5 Td (S16 | ORTA) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 298.5 Td (Bir ogrenci 'Oran-Oranti' sorusunu sinavda hem hizli hem de hatasiz cozmek) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 286.3 Td (istemektedir. Bu ogrenci icin en islevsel cozum teknigi hangisidir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 272.1 Td ([ ] A\) Ardisik Indirim/Zam Formulu: %a ve %b degisimlerde 100'den git veya \(1) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 260.1 Td (      +/- a/100\)*\(1 +/- b/100\) carp! Or. %20 kar sonra %10 indirim = 1,2 * 0,9 =) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 248.1 Td (      1,08 => +%8!) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 236.1 Td ([ ] B\) Yalnizca metin disi kisisel on yargilara dayanarak genel gecer hukum) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 224.1 Td (      vermek.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 212.1 Td ([ ] C\) Soru kokundeki kosul veya istisna baglaclarini dikkate almadan ilk) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 200.1 Td (      cumleye gore karar vermek.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 188.1 Td ([ ] D\) Kavramlar arasindaki temel farki yok sayarak tum ornekleri ayni) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 176.1 Td (      kategoriye dahil etmek.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 164.1 Td ([ ] E\) Neden ve sonuc iliskilerini ters cevirerek on kosulu sonuc gibi) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 152.1 Td (      degerlendirmek.) Tj ET
 0.020 0.588 0.412 RG 0.8 w 36 38 m 559 38 l S
 0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 4 / 9) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 4 / 12) Tj ET
 endstream
 endobj
 13 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 14 0 R >> endobj
-14 0 obj << /Length 6774 >> stream
+14 0 obj << /Length 7042 >> stream
 0.118 0.227 0.541 rg 36 812 523 3 re f
 0.118 0.227 0.541 rg BT /F2 8.5 Tf 36 820 Td (TYT | Matematik - Oran-Oranti) Tj ET
 0.020 0.588 0.412 rg BT /F2 8.5 Tf 460 820 Td (TEST 4 - 50 SORU) Tj ET
-0.980 0.985 0.996 rg 36.0 707.6 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 707.6 523.0 86.4 re S
-0.118 0.227 0.541 rg 36.0 707.6 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 776.0 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 779.5 Td (SORU 29) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 779.5 Td ([Test 4] 'Oran-Oranti' pratigi: Bir kural f\(n\) = 4n - 12 ile tanimlandigina) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 767.3 Td (gore f\(11\) degeri kactir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 753.1 Td ([ ] A\) 36) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 753.1 Td ([ ] B\) 30) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 741.1 Td ([ ] C\) 40) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 741.1 Td ([ ] D\) 32) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 729.1 Td ([ ] E\) 35) Tj ET
-1.000 1.000 1.000 rg 36.0 615.2 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 615.2 523.0 86.4 re S
-0.020 0.588 0.412 rg 36.0 615.2 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 683.6 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 687.1 Td (SORU 30) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 687.1 Td ([Test 4] 'Oran-Oranti' uygulamasi: 5x + 4 = 59 esitligini saglayan x degeri) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 674.9 Td (kactir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 660.7 Td ([ ] A\) 12) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 660.7 Td ([ ] B\) 13) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 648.7 Td ([ ] C\) 10) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 648.7 Td ([ ] D\) 14) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 636.7 Td ([ ] E\) 11) Tj ET
-0.980 0.985 0.996 rg 36.0 522.8 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 522.8 523.0 86.4 re S
-0.118 0.227 0.541 rg 36.0 522.8 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 591.2 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 594.7 Td (SORU 31) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 594.7 Td ([Test 4] 'Oran-Oranti' pratigi: Bir kural f\(n\) = 6n - 5 ile tanimlandigina) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 582.5 Td (gore f\(13\) degeri kactir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 568.3 Td ([ ] A\) 73) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 568.3 Td ([ ] B\) 79) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 556.3 Td ([ ] C\) 71) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 556.3 Td ([ ] D\) 72) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 544.3 Td ([ ] E\) 76) Tj ET
-1.000 1.000 1.000 rg 36.0 430.4 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 430.4 523.0 86.4 re S
-0.020 0.588 0.412 rg 36.0 430.4 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 498.8 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 502.3 Td (SORU 32) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 502.3 Td ([Test 4] 'Oran-Oranti' uygulamasi: 7x + 6 = 97 esitligini saglayan x degeri) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 490.1 Td (kactir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 475.9 Td ([ ] A\) 14) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 475.9 Td ([ ] B\) 13) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 463.9 Td ([ ] C\) 15) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 463.9 Td ([ ] D\) 12) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 451.9 Td ([ ] E\) 16) Tj ET
-0.980 0.985 0.996 rg 36.0 338.0 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 338.0 523.0 86.4 re S
-0.118 0.227 0.541 rg 36.0 338.0 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 406.4 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 409.9 Td (SORU 33) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 409.9 Td ([Test 4] 'Oran-Oranti' pratigi: Bir kural f\(n\) = 2n - 7 ile tanimlandigina) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 397.7 Td (gore f\(7\) degeri kactir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 383.5 Td ([ ] A\) 9) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 383.5 Td ([ ] B\) 5) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 371.5 Td ([ ] C\) 7) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 371.5 Td ([ ] D\) 12) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 359.5 Td ([ ] E\) 10) Tj ET
-1.000 1.000 1.000 rg 36.0 245.6 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 245.6 523.0 86.4 re S
-0.020 0.588 0.412 rg 36.0 245.6 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 314.0 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 317.5 Td (SORU 34) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 317.5 Td ([Test 4] 'Oran-Oranti' uygulamasi: 3x + 8 = 29 esitligini saglayan x degeri) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 305.3 Td (kactir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 291.1 Td ([ ] A\) 8) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 291.1 Td ([ ] B\) 9) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 279.1 Td ([ ] C\) 6) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 279.1 Td ([ ] D\) 7) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 267.1 Td ([ ] E\) 10) Tj ET
-0.980 0.985 0.996 rg 36.0 153.2 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 153.2 523.0 86.4 re S
-0.118 0.227 0.541 rg 36.0 153.2 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 221.6 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 225.1 Td (SORU 35) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 225.1 Td ([Test 4] 'Oran-Oranti' pratigi: Bir kural f\(n\) = 4n - 9 ile tanimlandigina) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 212.9 Td (gore f\(9\) degeri kactir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 198.7 Td ([ ] A\) 31) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 198.7 Td ([ ] B\) 25) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 186.7 Td ([ ] C\) 32) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 186.7 Td ([ ] D\) 30) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 174.7 Td ([ ] E\) 27) Tj ET
-1.000 1.000 1.000 rg 36.0 60.8 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 60.8 523.0 86.4 re S
-0.020 0.588 0.412 rg 36.0 60.8 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 129.2 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 132.7 Td (SORU 36) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 132.7 Td ([Test 4] 'Oran-Oranti' uygulamasi: 5x + 10 = 55 esitligini saglayan x degeri) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 120.5 Td (kactir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 106.3 Td ([ ] A\) 9) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 106.3 Td ([ ] B\) 10) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 94.3 Td ([ ] C\) 11) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 94.3 Td ([ ] D\) 8) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 82.3 Td ([ ] E\) 12) Tj ET
+0.980 0.985 0.996 rg 36.0 695.4 523.0 98.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 695.4 523.0 98.6 re S
+0.118 0.227 0.541 rg 36.0 695.4 4.0 98.6 re f
+0.937 0.965 1.000 rg 44.0 776.0 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 779.5 Td (S17 | ORTA) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 779.5 Td (Maliyeti 100 TL olan bir urune %30 kar eklenerek etiket fiyati belirleniyor,) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 767.3 Td (ardindan etiket uzerinden %10 indirim yapiliyor. Urunun son satis fiyati kac) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 755.1 Td (TL'dir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 740.9 Td ([ ] A\) 117 TL) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 740.9 Td ([ ] B\) 130 TL) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 728.9 Td ([ ] C\) 132 TL) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 728.9 Td ([ ] D\) 120 TL) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 716.9 Td ([ ] E\) 97 TL) Tj ET
+1.000 1.000 1.000 rg 36.0 590.8 523.0 98.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 590.8 523.0 98.6 re S
+0.020 0.588 0.412 rg 36.0 590.8 4.0 98.6 re f
+0.937 0.965 1.000 rg 44.0 671.4 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 674.9 Td (S18 | ORTA) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 674.9 Td (Maliyeti 200 TL olan bir urune %30 kar eklenerek etiket fiyati belirleniyor,) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 662.7 Td (ardindan etiket uzerinden %10 indirim yapiliyor. Urunun son satis fiyati kac) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 650.5 Td (TL'dir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 636.3 Td ([ ] A\) 260 TL) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 636.3 Td ([ ] B\) 234 TL) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 624.3 Td ([ ] C\) 249 TL) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 624.3 Td ([ ] D\) 220 TL) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 612.3 Td ([ ] E\) 214 TL) Tj ET
+0.980 0.985 0.996 rg 36.0 486.2 523.0 98.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 486.2 523.0 98.6 re S
+0.118 0.227 0.541 rg 36.0 486.2 4.0 98.6 re f
+0.937 0.965 1.000 rg 44.0 566.8 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 570.3 Td (S19 | ORTA) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 570.3 Td (Maliyeti 100 TL olan bir urune %20 kar eklenerek etiket fiyati belirleniyor,) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 558.1 Td (ardindan etiket uzerinden %20 indirim yapiliyor. Urunun son satis fiyati kac) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 545.9 Td (TL'dir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 531.7 Td ([ ] A\) 120 TL) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 531.7 Td ([ ] B\) 111 TL) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 519.7 Td ([ ] C\) 100 TL) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 519.7 Td ([ ] D\) 96 TL) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 507.7 Td ([ ] E\) 76 TL) Tj ET
+1.000 1.000 1.000 rg 36.0 381.6 523.0 98.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 381.6 523.0 98.6 re S
+0.020 0.588 0.412 rg 36.0 381.6 4.0 98.6 re f
+0.937 0.965 1.000 rg 44.0 462.2 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 465.7 Td (S20 | ORTA) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 465.7 Td (Maliyeti 400 TL olan bir urune %40 kar eklenerek etiket fiyati belirleniyor,) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 453.5 Td (ardindan etiket uzerinden %10 indirim yapiliyor. Urunun son satis fiyati kac) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 441.3 Td (TL'dir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 427.1 Td ([ ] A\) 560 TL) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 427.1 Td ([ ] B\) 519 TL) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 415.1 Td ([ ] C\) 430 TL) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 415.1 Td ([ ] D\) 484 TL) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 403.1 Td ([ ] E\) 504 TL) Tj ET
+0.980 0.985 0.996 rg 36.0 277.0 523.0 98.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 277.0 523.0 98.6 re S
+0.118 0.227 0.541 rg 36.0 277.0 4.0 98.6 re f
+0.937 0.965 1.000 rg 44.0 357.6 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 361.1 Td (S21 | ORTA) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 361.1 Td (Maliyeti 100 TL olan bir urune %20 kar eklenerek etiket fiyati belirleniyor,) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 348.9 Td (ardindan etiket uzerinden %10 indirim yapiliyor. Urunun son satis fiyati kac) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 336.7 Td (TL'dir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 322.5 Td ([ ] A\) 120 TL) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 322.5 Td ([ ] B\) 123 TL) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 310.5 Td ([ ] C\) 108 TL) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 310.5 Td ([ ] D\) 110 TL) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 298.5 Td ([ ] E\) 88 TL) Tj ET
+1.000 1.000 1.000 rg 36.0 172.4 523.0 98.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 172.4 523.0 98.6 re S
+0.020 0.588 0.412 rg 36.0 172.4 4.0 98.6 re f
+0.937 0.965 1.000 rg 44.0 253.0 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 256.5 Td (S22 | ORTA) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 256.5 Td (Maliyeti 100 TL olan bir urune %40 kar eklenerek etiket fiyati belirleniyor,) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 244.3 Td (ardindan etiket uzerinden %20 indirim yapiliyor. Urunun son satis fiyati kac) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 232.1 Td (TL'dir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 217.9 Td ([ ] A\) 112 TL) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 217.9 Td ([ ] B\) 140 TL) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 205.9 Td ([ ] C\) 127 TL) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 205.9 Td ([ ] D\) 120 TL) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 193.9 Td ([ ] E\) 92 TL) Tj ET
+0.980 0.985 0.996 rg 36.0 67.8 523.0 98.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 67.8 523.0 98.6 re S
+0.118 0.227 0.541 rg 36.0 67.8 4.0 98.6 re f
+0.937 0.965 1.000 rg 44.0 148.4 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 151.9 Td (S23 | ORTA) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 151.9 Td (Maliyeti 300 TL olan bir urune %30 kar eklenerek etiket fiyati belirleniyor,) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 139.7 Td (ardindan etiket uzerinden %10 indirim yapiliyor. Urunun son satis fiyati kac) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 127.5 Td (TL'dir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 113.3 Td ([ ] A\) 390 TL) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 113.3 Td ([ ] B\) 351 TL) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 101.3 Td ([ ] C\) 366 TL) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 101.3 Td ([ ] D\) 320 TL) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 89.3 Td ([ ] E\) 331 TL) Tj ET
 0.020 0.588 0.412 RG 0.8 w 36 38 m 559 38 l S
 0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 5 / 9) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 5 / 12) Tj ET
 endstream
 endobj
 15 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 16 0 R >> endobj
-16 0 obj << /Length 6797 >> stream
+16 0 obj << /Length 6108 >> stream
 0.118 0.227 0.541 rg 36 812 523 3 re f
 0.118 0.227 0.541 rg BT /F2 8.5 Tf 36 820 Td (TYT | Matematik - Oran-Oranti) Tj ET
 0.020 0.588 0.412 rg BT /F2 8.5 Tf 460 820 Td (TEST 4 - 50 SORU) Tj ET
-0.980 0.985 0.996 rg 36.0 707.6 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 707.6 523.0 86.4 re S
-0.118 0.227 0.541 rg 36.0 707.6 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 776.0 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 779.5 Td (SORU 37) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 779.5 Td ([Test 4] 'Oran-Oranti' pratigi: Bir kural f\(n\) = 6n - 11 ile tanimlandigina) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 767.3 Td (gore f\(11\) degeri kactir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 753.1 Td ([ ] A\) 61) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 753.1 Td ([ ] B\) 55) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 741.1 Td ([ ] C\) 53) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 741.1 Td ([ ] D\) 60) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 729.1 Td ([ ] E\) 58) Tj ET
-1.000 1.000 1.000 rg 36.0 615.2 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 615.2 523.0 86.4 re S
-0.020 0.588 0.412 rg 36.0 615.2 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 683.6 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 687.1 Td (SORU 38) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 687.1 Td ([Test 4] 'Oran-Oranti' uygulamasi: 7x + 12 = 89 esitligini saglayan x degeri) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 674.9 Td (kactir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 660.7 Td ([ ] A\) 12) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 660.7 Td ([ ] B\) 13) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 648.7 Td ([ ] C\) 11) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 648.7 Td ([ ] D\) 10) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 636.7 Td ([ ] E\) 14) Tj ET
-0.980 0.985 0.996 rg 36.0 522.8 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 522.8 523.0 86.4 re S
-0.118 0.227 0.541 rg 36.0 522.8 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 591.2 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 594.7 Td (SORU 39) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 594.7 Td ([Test 4] 'Oran-Oranti' pratigi: Bir kural f\(n\) = 2n - 4 ile tanimlandigina) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 582.5 Td (gore f\(13\) degeri kactir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 568.3 Td ([ ] A\) 24) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 568.3 Td ([ ] B\) 20) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 556.3 Td ([ ] C\) 25) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 556.3 Td ([ ] D\) 22) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 544.3 Td ([ ] E\) Alternatif deger \(1\)) Tj ET
-1.000 1.000 1.000 rg 36.0 430.4 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 430.4 523.0 86.4 re S
-0.020 0.588 0.412 rg 36.0 430.4 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 498.8 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 502.3 Td (SORU 40) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 502.3 Td ([Test 4] 'Oran-Oranti' uygulamasi: 3x + 5 = 44 esitligini saglayan x degeri) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 490.1 Td (kactir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 475.9 Td ([ ] A\) 14) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 475.9 Td ([ ] B\) 15) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 463.9 Td ([ ] C\) 12) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 463.9 Td ([ ] D\) 16) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 451.9 Td ([ ] E\) 13) Tj ET
-0.980 0.985 0.996 rg 36.0 338.0 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 338.0 523.0 86.4 re S
-0.118 0.227 0.541 rg 36.0 338.0 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 406.4 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 409.9 Td (SORU 41) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 409.9 Td ([Test 4] 'Oran-Oranti' pratigi: Bir kural f\(n\) = 4n - 6 ile tanimlandigina) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 397.7 Td (gore f\(7\) degeri kactir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 383.5 Td ([ ] A\) 22) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 383.5 Td ([ ] B\) 26) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 371.5 Td ([ ] C\) 20) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 371.5 Td ([ ] D\) 24) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 359.5 Td ([ ] E\) 25) Tj ET
-1.000 1.000 1.000 rg 36.0 245.6 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 245.6 523.0 86.4 re S
-0.020 0.588 0.412 rg 36.0 245.6 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 314.0 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 317.5 Td (SORU 42) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 317.5 Td ([Test 4] 'Oran-Oranti' uygulamasi: 5x + 7 = 42 esitligini saglayan x degeri) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 305.3 Td (kactir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 291.1 Td ([ ] A\) 8) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 291.1 Td ([ ] B\) 7) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 279.1 Td ([ ] C\) 9) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 279.1 Td ([ ] D\) 6) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 267.1 Td ([ ] E\) 10) Tj ET
-0.980 0.985 0.996 rg 36.0 153.2 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 153.2 523.0 86.4 re S
-0.118 0.227 0.541 rg 36.0 153.2 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 221.6 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 225.1 Td (SORU 43) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 225.1 Td ([Test 4] 'Oran-Oranti' pratigi: Bir kural f\(n\) = 6n - 8 ile tanimlandigina) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 212.9 Td (gore f\(9\) degeri kactir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 198.7 Td ([ ] A\) 52) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 198.7 Td ([ ] B\) 44) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 186.7 Td ([ ] C\) 46) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 186.7 Td ([ ] D\) 48) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 174.7 Td ([ ] E\) 49) Tj ET
-1.000 1.000 1.000 rg 36.0 60.8 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 60.8 523.0 86.4 re S
-0.020 0.588 0.412 rg 36.0 60.8 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 129.2 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 132.7 Td (SORU 44) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 132.7 Td ([Test 4] 'Oran-Oranti' uygulamasi: 7x + 9 = 72 esitligini saglayan x degeri) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 120.5 Td (kactir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 106.3 Td ([ ] A\) 10) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 106.3 Td ([ ] B\) 11) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 94.3 Td ([ ] C\) 8) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 94.3 Td ([ ] D\) 9) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 82.3 Td ([ ] E\) 12) Tj ET
+1.000 1.000 1.000 rg 36.0 695.4 523.0 98.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 695.4 523.0 98.6 re S
+0.020 0.588 0.412 rg 36.0 695.4 4.0 98.6 re f
+0.937 0.965 1.000 rg 44.0 776.0 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 779.5 Td (S24 | ORTA) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 779.5 Td (Maliyeti 300 TL olan bir urune %20 kar eklenerek etiket fiyati belirleniyor,) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 767.3 Td (ardindan etiket uzerinden %10 indirim yapiliyor. Urunun son satis fiyati kac) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 755.1 Td (TL'dir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 740.9 Td ([ ] A\) 360 TL) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 740.9 Td ([ ] B\) 339 TL) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 728.9 Td ([ ] C\) 324 TL) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 728.9 Td ([ ] D\) 310 TL) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 716.9 Td ([ ] E\) 304 TL) Tj ET
+0.980 0.985 0.996 rg 36.0 590.8 523.0 98.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 590.8 523.0 98.6 re S
+0.118 0.227 0.541 rg 36.0 590.8 4.0 98.6 re f
+0.937 0.965 1.000 rg 44.0 671.4 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 674.9 Td (S25 | ORTA) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 674.9 Td (Maliyeti 300 TL olan bir urune %40 kar eklenerek etiket fiyati belirleniyor,) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 662.7 Td (ardindan etiket uzerinden %20 indirim yapiliyor. Urunun son satis fiyati kac) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 650.5 Td (TL'dir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 636.3 Td ([ ] A\) 420 TL) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 636.3 Td ([ ] B\) 351 TL) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 624.3 Td ([ ] C\) 320 TL) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 624.3 Td ([ ] D\) 336 TL) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 612.3 Td ([ ] E\) 316 TL) Tj ET
+1.000 1.000 1.000 rg 36.0 486.2 523.0 98.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 486.2 523.0 98.6 re S
+0.020 0.588 0.412 rg 36.0 486.2 4.0 98.6 re f
+0.937 0.965 1.000 rg 44.0 566.8 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 570.3 Td (S26 | ORTA) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 570.3 Td (Maliyeti 400 TL olan bir urune %25 kar eklenerek etiket fiyati belirleniyor,) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 558.1 Td (ardindan etiket uzerinden %20 indirim yapiliyor. Urunun son satis fiyati kac) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 545.9 Td (TL'dir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 531.7 Td ([ ] A\) 400 TL) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 531.7 Td ([ ] B\) 500 TL) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 519.7 Td ([ ] C\) 415 TL) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 519.7 Td ([ ] D\) 405 TL) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 507.7 Td ([ ] E\) 380 TL) Tj ET
+0.980 0.985 0.996 rg 36.0 381.6 523.0 98.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 381.6 523.0 98.6 re S
+0.118 0.227 0.541 rg 36.0 381.6 4.0 98.6 re f
+0.937 0.965 1.000 rg 44.0 462.2 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 465.7 Td (S27 | ORTA) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 465.7 Td (Maliyeti 400 TL olan bir urune %20 kar eklenerek etiket fiyati belirleniyor,) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 453.5 Td (ardindan etiket uzerinden %10 indirim yapiliyor. Urunun son satis fiyati kac) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 441.3 Td (TL'dir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 427.1 Td ([ ] A\) 480 TL) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 427.1 Td ([ ] B\) 432 TL) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 415.1 Td ([ ] C\) 447 TL) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 415.1 Td ([ ] D\) 410 TL) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 403.1 Td ([ ] E\) 412 TL) Tj ET
+1.000 1.000 1.000 rg 36.0 277.0 523.0 98.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 277.0 523.0 98.6 re S
+0.020 0.588 0.412 rg 36.0 277.0 4.0 98.6 re f
+0.937 0.965 1.000 rg 44.0 357.6 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 361.1 Td (S28 | ORTA) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 361.1 Td (Saatteki hizlari 70 km ve 50 km olan iki arac A ve B sehirlerinden ayni anda) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 348.9 Td (birbirine dogru hareket edip 4 saat sonra karsilasiyor. A ile B arasi kac) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 336.7 Td (km'dir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 322.5 Td ([ ] A\) 240) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 322.5 Td ([ ] B\) 360) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 310.5 Td ([ ] C\) 420) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 310.5 Td ([ ] D\) 480) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 298.5 Td ([ ] E\) 520) Tj ET
+0.980 0.985 0.996 rg 36.0 172.4 523.0 98.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 172.4 523.0 98.6 re S
+0.118 0.227 0.541 rg 36.0 172.4 4.0 98.6 re f
+0.937 0.965 1.000 rg 44.0 253.0 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 256.5 Td (S29 | Y.NESIL) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 256.5 Td (Engelli erisim yonetmeligine gore bir rampanin egimi en fazla %20 olmalidir.) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 244.3 Td (Yatay uzunlugu 25 m olan bir girise yapilacak rampanin ulasabilecegi en buyuk) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 232.1 Td (dikey yukseklik kac metre olabilir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 217.9 Td ([ ] A\) 6 m) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 217.9 Td ([ ] B\) 7 m) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 205.9 Td ([ ] C\) 5 m) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 205.9 Td ([ ] D\) 4 m) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 193.9 Td ([ ] E\) 12 m) Tj ET
 0.020 0.588 0.412 RG 0.8 w 36 38 m 559 38 l S
 0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 6 / 9) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 6 / 12) Tj ET
 endstream
 endobj
 17 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 18 0 R >> endobj
-18 0 obj << /Length 5202 >> stream
+18 0 obj << /Length 6782 >> stream
+0.118 0.227 0.541 rg 36 812 523 3 re f
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 36 820 Td (TYT | Matematik - Oran-Oranti) Tj ET
+0.020 0.588 0.412 rg BT /F2 8.5 Tf 460 820 Td (TEST 4 - 50 SORU) Tj ET
+1.000 1.000 1.000 rg 36.0 623.6 523.0 170.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 623.6 523.0 170.4 re S
+0.020 0.588 0.412 rg 36.0 623.6 4.0 170.4 re f
+0.937 0.965 1.000 rg 44.0 776.0 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 779.5 Td (S30 | Y.NESIL) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 779.5 Td ('Oran-Oranti' konusunu \(Zeynep ve arkadaslari icin\) ozetleyen bir calisma) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 767.3 Td (kagidindaki yargilardan hangisi dogru bir cikarim DEGILDIR?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 753.1 Td ([ ] A\) Karisim Problemleri: \(Madde1*%1 + Madde2*%2\) = \(Toplam*%son\). Saf su) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 741.1 Td (      eklenirse tuz yuzdesi %0, saf tuz eklenirse %100 alinir.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 729.1 Td ([ ] B\) Hareket Problemleri: Yol = Hiz x Zaman \(X = V * t\). Zit yonde hizlar) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 717.1 Td (      toplanir \(V1+V2\), ayni yonde birbirini yakalamada hizlar cikarilir \(V1-V2\).) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 705.1 Td ([ ] C\) Isci Problemleri: Bir isin tamamini t saatte yapan isci 1 saatte isin) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 693.1 Td (      1/t'sini yapar; birlikte 1 saatte \(1/t1 + 1/t2\) kadarini bitirirler.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 681.1 Td ([ ] D\) Bir araca gidiste V1, donuste V2 hizla ayni yolu aldiysa ortalama hiz) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 669.1 Td (      \(V1+V2\)/2 DEGILDIR; Toplam Yol / Toplam Zaman = 2V1V2 / \(V1+V2\) olur.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 657.1 Td ([ ] E\) Yalnizca metin disi kisisel on yargilara dayanarak genel gecer hukum) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 645.1 Td (      vermek.) Tj ET
+0.980 0.985 0.996 rg 36.0 531.2 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 531.2 523.0 86.4 re S
+0.118 0.227 0.541 rg 36.0 531.2 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 599.6 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 603.1 Td (S31 | Y.NESIL) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 603.1 Td (Bir siniftaki ogrencilerin %40'i erkektir. Sinifta 18 kiz ogrenci olduguna) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 590.9 Td (gore sinif mevcudu kactir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 576.7 Td ([ ] A\) 24) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 576.7 Td ([ ] B\) 28) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 564.7 Td ([ ] C\) 30) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 564.7 Td ([ ] D\) 32) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 552.7 Td ([ ] E\) 36) Tj ET
+1.000 1.000 1.000 rg 36.0 341.2 523.0 184.0 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 341.2 523.0 184.0 re S
+0.020 0.588 0.412 rg 36.0 341.2 4.0 184.0 re f
+0.937 0.965 1.000 rg 44.0 507.2 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 510.7 Td (S32 | Y.NESIL) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 510.7 Td (\(4\) 'Oran-Oranti' konusunu tekrar eden uc ogrencinin yaptigi cikarimlar) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 498.5 Td (soyledir:) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 486.3 Td (* Zeynep: "Yuzde ve Kar-Zarar: Maliyete 100x demek islem hizini katlar. Aksi) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 474.1 Td (belirtilmedikce kar ve zarar MALIYET uzerinden, indirim ve zam ise ETIKET) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 461.9 Td (\(satis\) fiyati uzerinden hesaplanir.") Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 449.7 Td (* Mert: "Neden ve sonuc iliskilerini ters cevirerek on kosulu sonuc gibi) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 437.5 Td (degerlendirmek.") Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 425.3 Td (* Defne: "Metinde yer almayan abartili ve mutlak \('daima, hicbir zaman'\)) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 413.1 Td (cikarimlari dogru kabul etmek.") Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 400.9 Td (Buna gore hangi ogrencinin yorumu bilimsel/akademik acidan dogrudur?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 386.7 Td ([ ] A\) Yalniz Mert) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 386.7 Td ([ ] B\) Yalniz Defne) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 374.7 Td ([ ] C\) Zeynep ve Mert) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 374.7 Td ([ ] D\) Yalniz Zeynep) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 362.7 Td ([ ] E\) Mert ve Defne) Tj ET
+0.980 0.985 0.996 rg 36.0 212.6 523.0 122.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 212.6 523.0 122.6 re S
+0.118 0.227 0.541 rg 36.0 212.6 4.0 122.6 re f
+0.937 0.965 1.000 rg 44.0 317.2 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 320.7 Td (S33 | Y.NESIL) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 320.7 Td (Engelli erisim yonetmeligine gore bir rampanin egimi en fazla %40 olmalidir.) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 308.5 Td (Yatay uzunlugu 15 m olan bir girise yapilacak rampanin ulasabilecegi en buyuk) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 296.3 Td (dikey yukseklik kac metre olabilir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 282.1 Td ([ ] A\) 7 m) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 270.1 Td ([ ] B\) 8 m) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 258.1 Td ([ ] C\) 6 m) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 246.1 Td ([ ] D\) 5 m) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 234.1 Td ([ ] E\) Yukaridakilerden farkli bir deger \(1\)) Tj ET
+1.000 1.000 1.000 rg 36.0 84.0 523.0 122.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 84.0 523.0 122.6 re S
+0.020 0.588 0.412 rg 36.0 84.0 4.0 122.6 re f
+0.937 0.965 1.000 rg 44.0 188.6 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 192.1 Td (S34 | Y.NESIL) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 192.1 Td (Engelli erisim yonetmeligine gore bir rampanin egimi en fazla %40 olmalidir.) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 179.9 Td (Yatay uzunlugu 12 m olan bir girise yapilacak rampanin ulasabilecegi en buyuk) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 167.7 Td (dikey yukseklik kac metre olabilir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 153.5 Td ([ ] A\) 4 m) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 141.5 Td ([ ] B\) 5 m) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 129.5 Td ([ ] C\) 6 m) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 117.5 Td ([ ] D\) 3 m) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 105.5 Td ([ ] E\) Yukaridakilerden farkli bir deger \(1\)) Tj ET
+0.020 0.588 0.412 RG 0.8 w 36 38 m 559 38 l S
+0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 7 / 12) Tj ET
+endstream
+endobj
+19 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 20 0 R >> endobj
+20 0 obj << /Length 7115 >> stream
+0.118 0.227 0.541 rg 36 812 523 3 re f
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 36 820 Td (TYT | Matematik - Oran-Oranti) Tj ET
+0.020 0.588 0.412 rg BT /F2 8.5 Tf 460 820 Td (TEST 4 - 50 SORU) Tj ET
+0.980 0.985 0.996 rg 36.0 599.6 523.0 194.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 599.6 523.0 194.4 re S
+0.118 0.227 0.541 rg 36.0 599.6 4.0 194.4 re f
+0.937 0.965 1.000 rg 44.0 776.0 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 779.5 Td (S35 | Y.NESIL) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 779.5 Td ('Oran-Oranti' konusunu \(Elif ve arkadaslari icin\) ozetleyen bir calisma) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 767.3 Td (kagidindaki yargilardan hangisi dogru bir cikarim DEGILDIR?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 753.1 Td ([ ] A\) Sayi & Kesir Problemleri: Paydalarin EKOK'u cinsinden degisken secmek) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 741.1 Td (      \(or. 1/3 ve 1/4 geciyorsa butune 12x demek\) kesir hatalarini sifirlar.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 729.1 Td ([ ] B\) Tuzak: '%20 karla satilan urune %20 indirim yapilirsa basa bas \(ne kar) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 717.1 Td (      ne zarar\) olur' demek YANLISTIR! 120'nin %20 indirimi 24 duser ve 96'ya gelir) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 705.1 Td (      \(%4 ZARAR!\).) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 693.1 Td ([ ] C\) Yas Problemleri: Iki kisinin yaslari farki yillar gecse de SABITTIR; t) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 681.1 Td (      yil sonra her bireyin yasi t artar \(n kisinin yas toplami n*t artar\).) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 669.1 Td ([ ] D\) Yuzde ve Kar-Zarar: Maliyete 100x demek islem hizini katlar. Aksi) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 657.1 Td (      belirtilmedikce kar ve zarar MALIYET uzerinden, indirim ve zam ise ETIKET) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 645.1 Td (      \(satis\) fiyati uzerinden hesaplanir.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 633.1 Td ([ ] E\) Karisim Problemleri: \(Madde1*%1 + Madde2*%2\) = \(Toplam*%son\). Saf su) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 621.1 Td (      eklenirse tuz yuzdesi %0, saf tuz eklenirse %100 alinir.) Tj ET
+1.000 1.000 1.000 rg 36.0 409.6 523.0 184.0 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 409.6 523.0 184.0 re S
+0.020 0.588 0.412 rg 36.0 409.6 4.0 184.0 re f
+0.937 0.965 1.000 rg 44.0 575.6 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 579.1 Td (S36 | Y.NESIL) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 579.1 Td (\(1\) 'Oran-Oranti' konusunu tekrar eden uc ogrencinin yaptigi cikarimlar) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 566.9 Td (soyledir:) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 554.7 Td (* Elif: "Oran ve Oranti: Dogru orantida bolum sabittir \(y/x = k; biri artarken) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 542.5 Td (digeri ayni oranda artar\). Ters orantida carpim sabittir \(x*y = k; biri) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 530.3 Td (artarken digeri azalir\).") Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 518.1 Td (* Kerem: "Yalnizca metin disi kisisel on yargilara dayanarak genel gecer hukum) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 505.9 Td (vermek.") Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 493.7 Td (* Arda: "Soru kokundeki kosul veya istisna baglaclarini dikkate almadan ilk) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 481.5 Td (cumleye gore karar vermek.") Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 469.3 Td (Buna gore hangi ogrencinin yorumu bilimsel/akademik acidan dogrudur?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 455.1 Td ([ ] A\) Yalniz Elif) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 455.1 Td ([ ] B\) Yalniz Kerem) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 443.1 Td ([ ] C\) Yalniz Arda) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 443.1 Td ([ ] D\) Elif ve Kerem) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 431.1 Td ([ ] E\) Kerem ve Arda) Tj ET
+0.980 0.985 0.996 rg 36.0 305.0 523.0 98.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 305.0 523.0 98.6 re S
+0.118 0.227 0.541 rg 36.0 305.0 4.0 98.6 re f
+0.937 0.965 1.000 rg 44.0 385.6 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 389.1 Td (S37 | Y.NESIL) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 389.1 Td (Engelli erisim yonetmeligine gore bir rampanin egimi en fazla %20 olmalidir.) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 376.9 Td (Yatay uzunlugu 20 m olan bir girise yapilacak rampanin ulasabilecegi en buyuk) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 364.7 Td (dikey yukseklik kac metre olabilir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 350.5 Td ([ ] A\) 5 m) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 350.5 Td ([ ] B\) 6 m) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 338.5 Td ([ ] C\) 3 m) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 338.5 Td ([ ] D\) 10 m) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 326.5 Td ([ ] E\) 4 m) Tj ET
+1.000 1.000 1.000 rg 36.0 200.4 523.0 98.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 200.4 523.0 98.6 re S
+0.020 0.588 0.412 rg 36.0 200.4 4.0 98.6 re f
+0.937 0.965 1.000 rg 44.0 281.0 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 284.5 Td (S38 | Y.NESIL) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 284.5 Td (Engelli erisim yonetmeligine gore bir rampanin egimi en fazla %25 olmalidir.) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 272.3 Td (Yatay uzunlugu 15 m olan bir girise yapilacak rampanin ulasabilecegi en buyuk) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 260.1 Td (dikey yukseklik kac metre olabilir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 245.9 Td ([ ] A\) 4 m) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 245.9 Td ([ ] B\) 5 m) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 233.9 Td ([ ] C\) 2 m) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 233.9 Td ([ ] D\) 7 m) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 221.9 Td ([ ] E\) 3 m) Tj ET
+0.980 0.985 0.996 rg 36.0 71.8 523.0 122.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 71.8 523.0 122.6 re S
+0.118 0.227 0.541 rg 36.0 71.8 4.0 122.6 re f
+0.937 0.965 1.000 rg 44.0 176.4 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 179.9 Td (S39 | Y.NESIL) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 179.9 Td (Engelli erisim yonetmeligine gore bir rampanin egimi en fazla %40 olmalidir.) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 167.7 Td (Yatay uzunlugu 20 m olan bir girise yapilacak rampanin ulasabilecegi en buyuk) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 155.5 Td (dikey yukseklik kac metre olabilir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 141.3 Td ([ ] A\) 9 m) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 129.3 Td ([ ] B\) 8 m) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 117.3 Td ([ ] C\) 10 m) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 105.3 Td ([ ] D\) 7 m) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 93.3 Td ([ ] E\) Yukaridakilerden farkli bir deger \(1\)) Tj ET
+0.020 0.588 0.412 RG 0.8 w 36 38 m 559 38 l S
+0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 8 / 12) Tj ET
+endstream
+endobj
+21 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 22 0 R >> endobj
+22 0 obj << /Length 6629 >> stream
+0.118 0.227 0.541 rg 36 812 523 3 re f
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 36 820 Td (TYT | Matematik - Oran-Oranti) Tj ET
+0.020 0.588 0.412 rg BT /F2 8.5 Tf 460 820 Td (TEST 4 - 50 SORU) Tj ET
+1.000 1.000 1.000 rg 36.0 695.4 523.0 98.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 695.4 523.0 98.6 re S
+0.020 0.588 0.412 rg 36.0 695.4 4.0 98.6 re f
+0.937 0.965 1.000 rg 44.0 776.0 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 779.5 Td (S40 | Y.NESIL) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 779.5 Td (Engelli erisim yonetmeligine gore bir rampanin egimi en fazla %25 olmalidir.) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 767.3 Td (Yatay uzunlugu 12 m olan bir girise yapilacak rampanin ulasabilecegi en buyuk) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 755.1 Td (dikey yukseklik kac metre olabilir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 740.9 Td ([ ] A\) 4 m) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 740.9 Td ([ ] B\) 3 m) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 728.9 Td ([ ] C\) 5 m) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 728.9 Td ([ ] D\) 2 m) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 716.9 Td ([ ] E\) 6 m) Tj ET
+0.980 0.985 0.996 rg 36.0 590.8 523.0 98.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 590.8 523.0 98.6 re S
+0.118 0.227 0.541 rg 36.0 590.8 4.0 98.6 re f
+0.937 0.965 1.000 rg 44.0 671.4 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 674.9 Td (S41 | Y.NESIL) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 674.9 Td (Engelli erisim yonetmeligine gore bir rampanin egimi en fazla %30 olmalidir.) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 662.7 Td (Yatay uzunlugu 12 m olan bir girise yapilacak rampanin ulasabilecegi en buyuk) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 650.5 Td (dikey yukseklik kac metre olabilir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 636.3 Td ([ ] A\) 4 m) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 636.3 Td ([ ] B\) 5 m) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 624.3 Td ([ ] C\) 3 m) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 624.3 Td ([ ] D\) 2 m) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 612.3 Td ([ ] E\) 6 m) Tj ET
+1.000 1.000 1.000 rg 36.0 498.4 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 498.4 523.0 86.4 re S
+0.020 0.588 0.412 rg 36.0 498.4 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 566.8 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 570.3 Td (S42 | ZOR) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 570.3 Td (Bir ogrenci -3x + 5 <= 20 esitsizligini cozerken her iki tarafi -3'e) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 558.1 Td (bolmustur. Dogru cozum kumesi asagidakilerden hangisidir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 543.9 Td ([ ] A\) x <= -5) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 543.9 Td ([ ] B\) x >= 5) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 531.9 Td ([ ] C\) x < -5) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 531.9 Td ([ ] D\) x >= -5) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 519.9 Td ([ ] E\) x <= 5) Tj ET
+0.980 0.985 0.996 rg 36.0 406.0 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 406.0 523.0 86.4 re S
+0.118 0.227 0.541 rg 36.0 406.0 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 474.4 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 477.9 Td (S43 | ZOR) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 477.9 Td (Bir ogrenci -5x + 3 <= 23 esitsizligini cozerken her iki tarafi -5'e) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 465.7 Td (bolmustur. Dogru cozum kumesi asagidakilerden hangisidir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 451.5 Td ([ ] A\) x <= -4) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 451.5 Td ([ ] B\) x >= 4) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 439.5 Td ([ ] C\) x >= -4) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 439.5 Td ([ ] D\) x < -4) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 427.5 Td ([ ] E\) x <= 4) Tj ET
+1.000 1.000 1.000 rg 36.0 313.6 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 313.6 523.0 86.4 re S
+0.020 0.588 0.412 rg 36.0 313.6 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 382.0 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 385.5 Td (S44 | ZOR) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 385.5 Td (Bir ogrenci -4x + 5 <= 17 esitsizligini cozerken her iki tarafi -4'e) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 373.3 Td (bolmustur. Dogru cozum kumesi asagidakilerden hangisidir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 359.1 Td ([ ] A\) x <= -3) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 359.1 Td ([ ] B\) x >= 3) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 347.1 Td ([ ] C\) x < -3) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 347.1 Td ([ ] D\) x >= -3) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 335.1 Td ([ ] E\) x <= 3) Tj ET
+0.980 0.985 0.996 rg 36.0 221.2 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 221.2 523.0 86.4 re S
+0.118 0.227 0.541 rg 36.0 221.2 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 289.6 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 293.1 Td (S45 | ZOR) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 293.1 Td (Bir ogrenci -2x + 5 <= 9 esitsizligini cozerken her iki tarafi -2'e bolmustur.) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 280.9 Td (Dogru cozum kumesi asagidakilerden hangisidir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 266.7 Td ([ ] A\) x <= -2) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 266.7 Td ([ ] B\) x >= -2) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 254.7 Td ([ ] C\) x >= 2) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 254.7 Td ([ ] D\) x < -2) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 242.7 Td ([ ] E\) x <= 2) Tj ET
+1.000 1.000 1.000 rg 36.0 128.8 523.0 86.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 128.8 523.0 86.4 re S
+0.020 0.588 0.412 rg 36.0 128.8 4.0 86.4 re f
+0.937 0.965 1.000 rg 44.0 197.2 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 200.7 Td (S46 | ZOR) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 200.7 Td (Bir ogrenci -4x + 8 <= 20 esitsizligini cozerken her iki tarafi -4'e) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 188.5 Td (bolmustur. Dogru cozum kumesi asagidakilerden hangisidir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 174.3 Td ([ ] A\) x >= -3) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 174.3 Td ([ ] B\) x <= -3) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 162.3 Td ([ ] C\) x >= 3) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 162.3 Td ([ ] D\) x < -3) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 150.3 Td ([ ] E\) x <= 3) Tj ET
+0.020 0.588 0.412 RG 0.8 w 36 38 m 559 38 l S
+0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 9 / 12) Tj ET
+endstream
+endobj
+23 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 24 0 R >> endobj
+24 0 obj << /Length 3858 >> stream
 0.118 0.227 0.541 rg 36 812 523 3 re f
 0.118 0.227 0.541 rg BT /F2 8.5 Tf 36 820 Td (TYT | Matematik - Oran-Oranti) Tj ET
 0.020 0.588 0.412 rg BT /F2 8.5 Tf 460 820 Td (TEST 4 - 50 SORU) Tj ET
 0.980 0.985 0.996 rg 36.0 707.6 523.0 86.4 re f
 0.886 0.910 0.941 RG 0.75 w 36.0 707.6 523.0 86.4 re S
 0.118 0.227 0.541 rg 36.0 707.6 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 776.0 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 779.5 Td (SORU 45) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 779.5 Td ([Test 4] 'Oran-Oranti' pratigi: Bir kural f\(n\) = 2n - 10 ile tanimlandigina) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 767.3 Td (gore f\(11\) degeri kactir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 753.1 Td ([ ] A\) 14) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 753.1 Td ([ ] B\) 10) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 741.1 Td ([ ] C\) 20) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 741.1 Td ([ ] D\) 15) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 729.1 Td ([ ] E\) 12) Tj ET
+0.937 0.965 1.000 rg 44.0 776.0 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 779.5 Td (S47 | ZOR) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 779.5 Td (Bir ogrenci -5x + 8 <= 18 esitsizligini cozerken her iki tarafi -5'e) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 767.3 Td (bolmustur. Dogru cozum kumesi asagidakilerden hangisidir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 753.1 Td ([ ] A\) x <= -2) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 753.1 Td ([ ] B\) x >= 2) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 741.1 Td ([ ] C\) x < -2) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 741.1 Td ([ ] D\) x >= -2) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 729.1 Td ([ ] E\) x <= 2) Tj ET
 1.000 1.000 1.000 rg 36.0 615.2 523.0 86.4 re f
 0.886 0.910 0.941 RG 0.75 w 36.0 615.2 523.0 86.4 re S
 0.020 0.588 0.412 rg 36.0 615.2 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 683.6 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 687.1 Td (SORU 46) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 687.1 Td ([Test 4] 'Oran-Oranti' uygulamasi: 3x + 11 = 44 esitligini saglayan x degeri) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 674.9 Td (kactir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 660.7 Td ([ ] A\) 11) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 660.7 Td ([ ] B\) 12) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 648.7 Td ([ ] C\) 13) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 648.7 Td ([ ] D\) 10) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 636.7 Td ([ ] E\) 14) Tj ET
+0.937 0.965 1.000 rg 44.0 683.6 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 687.1 Td (S48 | ZOR) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 687.1 Td (Bir ogrenci -2x + 6 <= 8 esitsizligini cozerken her iki tarafi -2'e bolmustur.) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 674.9 Td (Dogru cozum kumesi asagidakilerden hangisidir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 660.7 Td ([ ] A\) x >= -1) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 660.7 Td ([ ] B\) x <= -1) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 648.7 Td ([ ] C\) x >= 1) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 648.7 Td ([ ] D\) x < -1) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 636.7 Td ([ ] E\) x <= 1) Tj ET
 0.980 0.985 0.996 rg 36.0 522.8 523.0 86.4 re f
 0.886 0.910 0.941 RG 0.75 w 36.0 522.8 523.0 86.4 re S
 0.118 0.227 0.541 rg 36.0 522.8 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 591.2 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 594.7 Td (SORU 47) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 594.7 Td ([Test 4] 'Oran-Oranti' pratigi: Bir kural f\(n\) = 4n - 12 ile tanimlandigina) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 582.5 Td (gore f\(13\) degeri kactir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 568.3 Td ([ ] A\) 44) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 568.3 Td ([ ] B\) 40) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 556.3 Td ([ ] C\) 38) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 556.3 Td ([ ] D\) 48) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 544.3 Td ([ ] E\) 43) Tj ET
+0.937 0.965 1.000 rg 44.0 591.2 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 594.7 Td (S49 | ZOR) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 594.7 Td (Bir ogrenci -4x + 8 <= 16 esitsizligini cozerken her iki tarafi -4'e) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 582.5 Td (bolmustur. Dogru cozum kumesi asagidakilerden hangisidir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 568.3 Td ([ ] A\) x <= -2) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 568.3 Td ([ ] B\) x >= 2) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 556.3 Td ([ ] C\) x < -2) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 556.3 Td ([ ] D\) x <= 2) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 544.3 Td ([ ] E\) x >= -2) Tj ET
 1.000 1.000 1.000 rg 36.0 430.4 523.0 86.4 re f
 0.886 0.910 0.941 RG 0.75 w 36.0 430.4 523.0 86.4 re S
 0.020 0.588 0.412 rg 36.0 430.4 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 498.8 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 502.3 Td (SORU 48) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 502.3 Td ([Test 4] 'Oran-Oranti' uygulamasi: 5x + 4 = 69 esitligini saglayan x degeri) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 490.1 Td (kactir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 475.9 Td ([ ] A\) 14) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 475.9 Td ([ ] B\) 15) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 463.9 Td ([ ] C\) 13) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 463.9 Td ([ ] D\) 12) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 451.9 Td ([ ] E\) 16) Tj ET
-0.980 0.985 0.996 rg 36.0 338.0 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 338.0 523.0 86.4 re S
-0.118 0.227 0.541 rg 36.0 338.0 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 406.4 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 409.9 Td (SORU 49) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 409.9 Td ([Test 4] 'Oran-Oranti' pratigi: Bir kural f\(n\) = 6n - 5 ile tanimlandigina) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 397.7 Td (gore f\(7\) degeri kactir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 383.5 Td ([ ] A\) 43) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 383.5 Td ([ ] B\) 35) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 371.5 Td ([ ] C\) 36) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 371.5 Td ([ ] D\) 37) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 359.5 Td ([ ] E\) 40) Tj ET
-1.000 1.000 1.000 rg 36.0 245.6 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 245.6 523.0 86.4 re S
-0.020 0.588 0.412 rg 36.0 245.6 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 314.0 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 317.5 Td (SORU 50) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 317.5 Td ([Test 4] 'Oran-Oranti' uygulamasi: 7x + 6 = 55 esitligini saglayan x degeri) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 305.3 Td (kactir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 291.1 Td ([ ] A\) 8) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 291.1 Td ([ ] B\) 9) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 279.1 Td ([ ] C\) 6) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 279.1 Td ([ ] D\) 10) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 267.1 Td ([ ] E\) 7) Tj ET
+0.937 0.965 1.000 rg 44.0 498.8 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 502.3 Td (S50 | ZOR) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 502.3 Td (Bir ogrenci -4x + 9 <= 29 esitsizligini cozerken her iki tarafi -4'e) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 490.1 Td (bolmustur. Dogru cozum kumesi asagidakilerden hangisidir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 475.9 Td ([ ] A\) x <= -5) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 475.9 Td ([ ] B\) x >= 5) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 463.9 Td ([ ] C\) x >= -5) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 463.9 Td ([ ] D\) x < -5) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 451.9 Td ([ ] E\) x <= 5) Tj ET
 0.020 0.588 0.412 RG 0.8 w 36 38 m 559 38 l S
 0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 7 / 9) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 10 / 12) Tj ET
 endstream
 endobj
-19 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 20 0 R >> endobj
-20 0 obj << /Length 7909 >> stream
+25 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 26 0 R >> endobj
+26 0 obj << /Length 8581 >> stream
 0.118 0.227 0.541 rg 36 812 523 3 re f
 0.118 0.227 0.541 rg BT /F2 8.5 Tf 36 820 Td (TYT | Matematik - Oran-Oranti) Tj ET
 0.020 0.588 0.412 rg BT /F2 8.5 Tf 460 820 Td (TEST 4 - 50 SORU) Tj ET
@@ -711,147 +867,176 @@ endobj
 0.937 0.965 1.000 rg 36.0 607.0 523.0 151.0 re f
 0.780 0.820 0.990 RG 0.75 w 36.0 607.0 523.0 151.0 re S
 0.020 0.588 0.412 rg 36.0 607.0 4.0 151.0 re f
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 50.0 744.0 Td (S1: A) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 152.0 744.0 Td (S11: A) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 254.0 744.0 Td (S21: A) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 356.0 744.0 Td (S31: A) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 458.0 744.0 Td (S41: A) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 50.0 744.0 Td (S1: C) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 152.0 744.0 Td (S11: D) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 254.0 744.0 Td (S21: C) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 356.0 744.0 Td (S31: C) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 458.0 744.0 Td (S41: C) Tj ET
 0.118 0.227 0.541 rg BT /F2 8.5 Tf 50.0 730.5 Td (S2: B) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 152.0 730.5 Td (S12: B) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 254.0 730.5 Td (S22: B) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 356.0 730.5 Td (S32: B) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 458.0 730.5 Td (S42: B) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 50.0 717.0 Td (S3: C) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 152.0 730.5 Td (S12: D) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 254.0 730.5 Td (S22: A) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 356.0 730.5 Td (S32: D) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 458.0 730.5 Td (S42: D) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 50.0 717.0 Td (S3: E) Tj ET
 0.118 0.227 0.541 rg BT /F2 8.5 Tf 152.0 717.0 Td (S13: C) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 254.0 717.0 Td (S23: C) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 254.0 717.0 Td (S23: B) Tj ET
 0.118 0.227 0.541 rg BT /F2 8.5 Tf 356.0 717.0 Td (S33: C) Tj ET
 0.118 0.227 0.541 rg BT /F2 8.5 Tf 458.0 717.0 Td (S43: C) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 50.0 703.5 Td (S4: D) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 152.0 703.5 Td (S14: D) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 254.0 703.5 Td (S24: D) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 356.0 703.5 Td (S34: D) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 50.0 703.5 Td (S4: C) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 152.0 703.5 Td (S14: B) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 254.0 703.5 Td (S24: C) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 356.0 703.5 Td (S34: A) Tj ET
 0.118 0.227 0.541 rg BT /F2 8.5 Tf 458.0 703.5 Td (S44: D) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 50.0 690.0 Td (S5: E) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 50.0 690.0 Td (S5: B) Tj ET
 0.118 0.227 0.541 rg BT /F2 8.5 Tf 152.0 690.0 Td (S15: E) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 254.0 690.0 Td (S25: E) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 356.0 690.0 Td (S35: E) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 458.0 690.0 Td (S45: E) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 50.0 676.5 Td (S6: A) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 254.0 690.0 Td (S25: D) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 356.0 690.0 Td (S35: B) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 458.0 690.0 Td (S45: B) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 50.0 676.5 Td (S6: E) Tj ET
 0.118 0.227 0.541 rg BT /F2 8.5 Tf 152.0 676.5 Td (S16: A) Tj ET
 0.118 0.227 0.541 rg BT /F2 8.5 Tf 254.0 676.5 Td (S26: A) Tj ET
 0.118 0.227 0.541 rg BT /F2 8.5 Tf 356.0 676.5 Td (S36: A) Tj ET
 0.118 0.227 0.541 rg BT /F2 8.5 Tf 458.0 676.5 Td (S46: A) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 50.0 663.0 Td (S7: B) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 152.0 663.0 Td (S17: B) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 50.0 663.0 Td (S7: E) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 152.0 663.0 Td (S17: A) Tj ET
 0.118 0.227 0.541 rg BT /F2 8.5 Tf 254.0 663.0 Td (S27: B) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 356.0 663.0 Td (S37: B) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 458.0 663.0 Td (S47: B) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 50.0 649.5 Td (S8: C) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 152.0 649.5 Td (S18: C) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 254.0 649.5 Td (S28: C) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 356.0 649.5 Td (S38: C) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 458.0 649.5 Td (S48: C) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 50.0 636.0 Td (S9: D) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 356.0 663.0 Td (S37: E) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 458.0 663.0 Td (S47: D) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 50.0 649.5 Td (S8: D) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 152.0 649.5 Td (S18: B) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 254.0 649.5 Td (S28: D) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 356.0 649.5 Td (S38: E) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 458.0 649.5 Td (S48: A) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 50.0 636.0 Td (S9: A) Tj ET
 0.118 0.227 0.541 rg BT /F2 8.5 Tf 152.0 636.0 Td (S19: D) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 254.0 636.0 Td (S29: D) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 356.0 636.0 Td (S39: D) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 458.0 636.0 Td (S49: D) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 50.0 622.5 Td (S10: E) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 254.0 636.0 Td (S29: C) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 356.0 636.0 Td (S39: B) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 458.0 636.0 Td (S49: E) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 50.0 622.5 Td (S10: D) Tj ET
 0.118 0.227 0.541 rg BT /F2 8.5 Tf 152.0 622.5 Td (S20: E) Tj ET
 0.118 0.227 0.541 rg BT /F2 8.5 Tf 254.0 622.5 Td (S30: E) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 356.0 622.5 Td (S40: E) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 458.0 622.5 Td (S50: E) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 595.0 Td (S1 [A]: n = 7 yerine konursa 6*\(7\) - 11 = 31 olur.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 581.0 Td (S2 [B]: 7x = 61 - 12 = 49 buradan x = 7 bulunur.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 567.0 Td (S3 [C]: n = 9 yerine konursa 2*\(9\) - 4 = 14 olur.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 553.0 Td (S4 [D]: 3x = 32 - 5 = 27 buradan x = 9 bulunur.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 539.0 Td (S5 [E]: n = 11 yerine konursa 4*\(11\) - 6 = 38 olur.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 525.0 Td (S6 [A]: 5x = 62 - 7 = 55 buradan x = 11 bulunur.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 511.0 Td (S7 [B]: n = 13 yerine konursa 6*\(13\) - 8 = 70 olur.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 497.0 Td (S8 [C]: 7x = 100 - 9 = 91 buradan x = 13 bulunur.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 483.0 Td (S9 [D]: n = 7 yerine konursa 2*\(7\) - 10 = 4 olur.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 469.0 Td (S10 [E]: 3x = 32 - 11 = 21 buradan x = 7 bulunur.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 455.0 Td (S11 [A]: n = 9 yerine konursa 4*\(9\) - 12 = 24 olur.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 441.0 Td (S12 [B]: 5x = 49 - 4 = 45 buradan x = 9 bulunur.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 427.0 Td (S13 [C]: n = 11 yerine konursa 6*\(11\) - 5 = 61 olur.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 413.0 Td (S14 [D]: 7x = 83 - 6 = 77 buradan x = 11 bulunur.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 399.0 Td (S15 [E]: n = 13 yerine konursa 2*\(13\) - 7 = 19 olur.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 385.0 Td (S16 [A]: 3x = 47 - 8 = 39 buradan x = 13 bulunur.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 371.0 Td (S17 [B]: n = 7 yerine konursa 4*\(7\) - 9 = 19 olur.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 357.0 Td (S18 [C]: 5x = 45 - 10 = 35 buradan x = 7 bulunur.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 343.0 Td (S19 [D]: n = 9 yerine konursa 6*\(9\) - 11 = 43 olur.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 329.0 Td (S20 [E]: 7x = 75 - 12 = 63 buradan x = 9 bulunur.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 315.0 Td (S21 [A]: n = 11 yerine konursa 2*\(11\) - 4 = 18 olur.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 301.0 Td (S22 [B]: 3x = 38 - 5 = 33 buradan x = 11 bulunur.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 287.0 Td (S23 [C]: n = 13 yerine konursa 4*\(13\) - 6 = 46 olur.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 273.0 Td (S24 [D]: 5x = 72 - 7 = 65 buradan x = 13 bulunur.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 259.0 Td (S25 [E]: n = 7 yerine konursa 6*\(7\) - 8 = 34 olur.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 245.0 Td (S26 [A]: 7x = 58 - 9 = 49 buradan x = 7 bulunur.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 231.0 Td (S27 [B]: n = 9 yerine konursa 2*\(9\) - 10 = 8 olur.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 217.0 Td (S28 [C]: 3x = 38 - 11 = 27 buradan x = 9 bulunur.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 203.0 Td (S29 [D]: n = 11 yerine konursa 4*\(11\) - 12 = 32 olur.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 189.0 Td (S30 [E]: 5x = 59 - 4 = 55 buradan x = 11 bulunur.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 175.0 Td (S31 [A]: n = 13 yerine konursa 6*\(13\) - 5 = 73 olur.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 161.0 Td (S32 [B]: 7x = 97 - 6 = 91 buradan x = 13 bulunur.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 147.0 Td (S33 [C]: n = 7 yerine konursa 2*\(7\) - 7 = 7 olur.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 133.0 Td (S34 [D]: 3x = 29 - 8 = 21 buradan x = 7 bulunur.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 119.0 Td (S35 [E]: n = 9 yerine konursa 4*\(9\) - 9 = 27 olur.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 105.0 Td (S36 [A]: 5x = 55 - 10 = 45 buradan x = 9 bulunur.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 91.0 Td (S37 [B]: n = 11 yerine konursa 6*\(11\) - 11 = 55 olur.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 77.0 Td (S38 [C]: 7x = 89 - 12 = 77 buradan x = 11 bulunur.) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 356.0 622.5 Td (S40: B) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 458.0 622.5 Td (S50: C) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 595.0 Td (S1 [C]: 3x = 11 - 2 = 9 => x = 3.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 581.0 Td (S2 [B]: 2x = 18 - 2 = 16 => x = 8.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 567.0 Td (S3 [E]: 4x = 39 - 3 = 36 => x = 9.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 553.0 Td (S4 [C]: Yas Problemleri: Iki kisinin yaslari farki yillar gecse de SABITTIR; t yil) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 541.5 Td (sonra her bireyin yasi t artar \(n kisinin yas toplami n*t artar\).) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 527.5 Td (S5 [B]: Can = x, Ali = 3x olsun. 3x + 6 = 2\(x + 6\) => 3x + 6 = 2x + 12 => x = 6.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 513.5 Td (S6 [E]: 4x = 41 - 9 = 32 => x = 8.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 499.5 Td (S7 [E]: 2x = 19 - 3 = 16 => x = 8.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 485.5 Td (S8 [D]: 6x = 65 - 11 = 54 => x = 9.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 471.5 Td (S9 [A]: 2x = 17 - 5 = 12 => x = 6.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 457.5 Td (S10 [D]: 5x = 39 - 4 = 35 => x = 7.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 443.5 Td (S11 [D]: 5x = 19 - 4 = 15 => x = 3.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 429.5 Td (S12 [D]: Yuzde ve Kar-Zarar: Maliyete 100x demek islem hizini katlar. Aksi) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 418.0 Td (belirtilmedikce kar ve zarar MALIYET uzerinden, indirim ve zam ise ETIKET \(satis\)) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 406.5 Td (fiyati uzerinden hesaplanir.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 392.5 Td (S13 [C]: 3x = 28 - 4 = 24 => x = 8.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 378.5 Td (S14 [B]: Sayi & Kesir Problemleri: Paydalarin EKOK'u cinsinden degisken secmek \(or.) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 367.0 Td (1/3 ve 1/4 geciyorsa butune 12x demek\) kesir hatalarini sifirlar.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 353.0 Td (S15 [E]: Karisim Problemleri: \(Madde1*%1 + Madde2*%2\) = \(Toplam*%son\). Saf su) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 341.5 Td (eklenirse tuz yuzdesi %0, saf tuz eklenirse %100 alinir.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 327.5 Td (S16 [A]: Sinav pratiginde onerilen teknik: Ardisik Indirim/Zam Formulu: %a ve %b) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 316.0 Td (degisimlerde 100'den git veya \(1 +/- a/100\)*\(1 +/- b/100\) carp! Or. %20 kar sonra %10) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 304.5 Td (indirim = 1,2 * 0,9 = 1,08 => +%8!) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 290.5 Td (S17 [A]: Etiket = 100 * \(1+30/100\) = 130 TL. %10 indirimle 130 * \(1-10/100\) = 117 TL.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 276.5 Td (S18 [B]: Etiket = 200 * \(1+30/100\) = 260 TL. %10 indirimle 260 * \(1-10/100\) = 234 TL.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 262.5 Td (S19 [D]: Etiket = 100 * \(1+20/100\) = 120 TL. %20 indirimle 120 * \(1-20/100\) = 96 TL.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 248.5 Td (S20 [E]: Etiket = 400 * \(1+40/100\) = 560 TL. %10 indirimle 560 * \(1-10/100\) = 504 TL.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 234.5 Td (S21 [C]: Etiket = 100 * \(1+20/100\) = 120 TL. %10 indirimle 120 * \(1-10/100\) = 108 TL.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 220.5 Td (S22 [A]: Etiket = 100 * \(1+40/100\) = 140 TL. %20 indirimle 140 * \(1-20/100\) = 112 TL.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 206.5 Td (S23 [B]: Etiket = 300 * \(1+30/100\) = 390 TL. %10 indirimle 390 * \(1-10/100\) = 351 TL.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 192.5 Td (S24 [C]: Etiket = 300 * \(1+20/100\) = 360 TL. %10 indirimle 360 * \(1-10/100\) = 324 TL.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 178.5 Td (S25 [D]: Etiket = 300 * \(1+40/100\) = 420 TL. %20 indirimle 420 * \(1-20/100\) = 336 TL.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 164.5 Td (S26 [A]: Etiket = 400 * \(1+25/100\) = 500 TL. %20 indirimle 500 * \(1-20/100\) = 400 TL.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 150.5 Td (S27 [B]: Etiket = 400 * \(1+20/100\) = 480 TL. %10 indirimle 480 * \(1-10/100\) = 432 TL.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 136.5 Td (S28 [D]: Zit yonlu hareket: Yol = \(70 + 50\) x 4 = 120 x 4 = 480 km.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 122.5 Td (S29 [C]: Egim = Dikey / Yatay <= 20/100 => Dikey <= 25 * 20/100 = 5 m.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 108.5 Td (S30 [E]: Dogru yargilar disinda kalan 'Yalnizca metin disi kisisel on yargilara) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 97.0 Td (dayanarak genel gecer hukum vermek.' ifadesi hatalidir.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 83.0 Td (S31 [C]: %60'i kizdir. 0,60 * M = 18 => M = 30.) Tj ET
 0.020 0.588 0.412 RG 0.8 w 36 38 m 559 38 l S
 0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 8 / 9) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 11 / 12) Tj ET
 endstream
 endobj
-21 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 22 0 R >> endobj
-22 0 obj << /Length 1697 >> stream
+27 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 28 0 R >> endobj
+28 0 obj << /Length 4226 >> stream
 0.118 0.227 0.541 rg 36 812 523 3 re f
 0.118 0.227 0.541 rg BT /F2 8.5 Tf 36 820 Td (TYT | Matematik - Oran-Oranti) Tj ET
 0.020 0.588 0.412 rg BT /F2 8.5 Tf 460 820 Td (TEST 4 - 50 SORU) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 794.0 Td (S39 [D]: n = 13 yerine konursa 2*\(13\) - 4 = 22 olur.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 780.0 Td (S40 [E]: 3x = 44 - 5 = 39 buradan x = 13 bulunur.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 766.0 Td (S41 [A]: n = 7 yerine konursa 4*\(7\) - 6 = 22 olur.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 752.0 Td (S42 [B]: 5x = 42 - 7 = 35 buradan x = 7 bulunur.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 738.0 Td (S43 [C]: n = 9 yerine konursa 6*\(9\) - 8 = 46 olur.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 724.0 Td (S44 [D]: 7x = 72 - 9 = 63 buradan x = 9 bulunur.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 710.0 Td (S45 [E]: n = 11 yerine konursa 2*\(11\) - 10 = 12 olur.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 696.0 Td (S46 [A]: 3x = 44 - 11 = 33 buradan x = 11 bulunur.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 682.0 Td (S47 [B]: n = 13 yerine konursa 4*\(13\) - 12 = 40 olur.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 668.0 Td (S48 [C]: 5x = 69 - 4 = 65 buradan x = 13 bulunur.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 654.0 Td (S49 [D]: n = 7 yerine konursa 6*\(7\) - 5 = 37 olur.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 640.0 Td (S50 [E]: 7x = 55 - 6 = 49 buradan x = 7 bulunur.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 794.0 Td (S32 [D]: Zeynep'in ifadesi dogru ilkeyi yansitmaktadir: Yuzde ve Kar-Zarar: Maliyete) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 782.5 Td (100x demek islem hizini katlar. Aksi belirtilmedikce kar ve zarar MALIYET uzerinden,) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 771.0 Td (indirim ve zam ise ETIKET \(satis\) fiyati uzerinden hesaplanir.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 757.0 Td (S33 [C]: Egim = Dikey / Yatay <= 40/100 => Dikey <= 15 * 40/100 = 6 m.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 743.0 Td (S34 [A]: Egim = Dikey / Yatay <= 40/100 => Dikey <= 12 * 40/100 = 4 m.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 729.0 Td (S35 [B]: Dogru yargilar disinda kalan 'Tuzak: '%20 karla satilan urune %20 indirim) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 717.5 Td (yapilirsa basa bas \(ne kar ne zarar\) olur' demek YANLISTIR! 120'nin %20 indirimi 24) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 706.0 Td (duser ve 96'ya gelir \(%4 ZARAR!\).' ifadesi hatalidir.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 692.0 Td (S36 [A]: Elif'in ifadesi dogru ilkeyi yansitmaktadir: Oran ve Oranti: Dogru orantida) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 680.5 Td (bolum sabittir \(y/x = k; biri artarken digeri ayni oranda artar\). Ters orantida carpim) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 669.0 Td (sabittir \(x*y = k; biri artarken digeri azalir\).) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 655.0 Td (S37 [E]: Egim = Dikey / Yatay <= 20/100 => Dikey <= 20 * 20/100 = 4 m.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 641.0 Td (S38 [E]: Egim = Dikey / Yatay <= 25/100 => Dikey <= 15 * 25/100 = 3 m.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 627.0 Td (S39 [B]: Egim = Dikey / Yatay <= 40/100 => Dikey <= 20 * 40/100 = 8 m.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 613.0 Td (S40 [B]: Egim = Dikey / Yatay <= 25/100 => Dikey <= 12 * 25/100 = 3 m.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 599.0 Td (S41 [C]: Egim = Dikey / Yatay <= 30/100 => Dikey <= 12 * 30/100 = 3 m.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 585.0 Td (S42 [D]: -3x <= 15. Negatif sayi olan -3'e bolundugunde esitsizlik yon degistirir: x) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 573.5 Td (>= -5.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 559.5 Td (S43 [C]: -5x <= 20. Negatif sayi olan -5'e bolundugunde esitsizlik yon degistirir: x) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 548.0 Td (>= -4.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 534.0 Td (S44 [D]: -4x <= 12. Negatif sayi olan -4'e bolundugunde esitsizlik yon degistirir: x) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 522.5 Td (>= -3.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 508.5 Td (S45 [B]: -2x <= 4. Negatif sayi olan -2'e bolundugunde esitsizlik yon degistirir: x >=) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 497.0 Td (-2.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 483.0 Td (S46 [A]: -4x <= 12. Negatif sayi olan -4'e bolundugunde esitsizlik yon degistirir: x) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 471.5 Td (>= -3.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 457.5 Td (S47 [D]: -5x <= 10. Negatif sayi olan -5'e bolundugunde esitsizlik yon degistirir: x) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 446.0 Td (>= -2.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 432.0 Td (S48 [A]: -2x <= 2. Negatif sayi olan -2'e bolundugunde esitsizlik yon degistirir: x >=) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 420.5 Td (-1.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 406.5 Td (S49 [E]: -4x <= 8. Negatif sayi olan -4'e bolundugunde esitsizlik yon degistirir: x >=) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 395.0 Td (-2.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 381.0 Td (S50 [C]: -4x <= 20. Negatif sayi olan -4'e bolundugunde esitsizlik yon degistirir: x) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 369.5 Td (>= -5.) Tj ET
 0.020 0.588 0.412 RG 0.8 w 36 38 m 559 38 l S
 0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 9 / 9) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 12 / 12) Tj ET
 endstream
 endobj
 xref
-0 23
+0 29
 0000000000 65535 f 
 0000000009 00000 n 
 0000000058 00000 n 
-0000000169 00000 n 
-0000000239 00000 n 
-0000000314 00000 n 
-0000000450 00000 n 
-0000006479 00000 n 
-0000006615 00000 n 
-0000013437 00000 n 
-0000013574 00000 n 
-0000020405 00000 n 
-0000020543 00000 n 
-0000027391 00000 n 
-0000027529 00000 n 
-0000034356 00000 n 
-0000034494 00000 n 
-0000041344 00000 n 
-0000041482 00000 n 
-0000046737 00000 n 
-0000046875 00000 n 
-0000054837 00000 n 
-0000054975 00000 n 
-trailer << /Size 23 /Root 1 0 R >>
+0000000191 00000 n 
+0000000261 00000 n 
+0000000336 00000 n 
+0000000472 00000 n 
+0000007547 00000 n 
+0000007683 00000 n 
+0000014973 00000 n 
+0000015110 00000 n 
+0000021723 00000 n 
+0000021861 00000 n 
+0000028567 00000 n 
+0000028705 00000 n 
+0000035800 00000 n 
+0000035938 00000 n 
+0000042099 00000 n 
+0000042237 00000 n 
+0000049072 00000 n 
+0000049210 00000 n 
+0000056378 00000 n 
+0000056516 00000 n 
+0000063198 00000 n 
+0000063336 00000 n 
+0000067247 00000 n 
+0000067385 00000 n 
+0000076019 00000 n 
+0000076157 00000 n 
+trailer << /Size 29 /Root 1 0 R >>
 startxref
-56725
+80436
 %%EOF

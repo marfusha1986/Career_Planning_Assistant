@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ ders_adi }} — {{ konu_adi }} (Test {{ test_no }})</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/ogrenci_portali.css') }}" />
+</head>
+<body class="ogrenci-sayfa">
+  <header class="ogrenci-header">
+    <div class="ogrenci-header-baslik">
+      <h1>{{ ders_adi }} — {{ konu_adi }}</h1>
+      <p>{{ sinav_turu }} • Test {{ test_no }} ({{ paket.sorular|length }} Soru)</p>
+    </div>
+    <div class="ogrenci-header-aksiyon">
+      <a href="{{ url_for('ogrenci_portali_bp.ogrenci_panel_sayfasi') }}" class="nav-pill">← Öğrenci Paneline Dön</a>
+      <a href="/konu-calisma/pdf?ders={{ ders_adi|urlencode }}&konu={{ konu_adi|urlencode }}&sinav_turu={{ sinav_turu }}&test_no={{ test_no }}&ogrenci_id={{ ogrenci_id }}" class="nav-pill" target="_blank">⬇ PDF İndir</a>
+      <a href="{{ url_for('ogrenci_portali_bp.ogrenci_cikis') }}" class="nav-pill cikis">Çıkış</a>
+    </div>
+  </header>
+
+  <main class="portal-wrap">
+    <section class="panel-kart" id="hizli-konu-testi">
+      <h3>
+        <span>Tüm Sınıflar — Ders ve Konu Seçimi (LGS • TYT • AYT)</span>
+        <span class="tur-etiket">{{ toplam_ders_sayisi }} Ders • {{ toplam_konu_sayisi }} Konu</span>
+      </h3>
+      <form class="form-secim-satir" method="GET" action="{{ url_for('ogrenci_portali_bp.ogrenci_konu_coz_sayfasi') }}" id="konuSecimForm">
+        <div class="alan-kutu">
+          <label for="sec-kademe">Sınıf / Kademe</label>
+          <select id="sec-kademe" onchange="dersleriGuncelle()">
+            <option value="TUMU" selected>Tüm Sınıflar (LGS + TYT + AYT)</option>
+            <option value="LGS">LGS (Ortaokul / 8. Sınıf)</option>
+            <option value="TYT">TYT (9-10. Sınıf / Temel Lise)</option>
+            <option value="AYT">AYT (11-12. Sınıf / Alan Lise)</option>
+          </select>
+        </div>
+        <div class="alan-kutu">
+          <label for="sec-ders">Ders Seç</label>
+          <select id="sec-ders" onchange="konulariGuncelle()">
+            {% for kademe_ad, ders_map in tum_konu_katalogu.items() %}
+              {% for d_ad in ders_map.keys() %}
+                <option value="{{ kademe_ad }}|{{ d_ad }}" {{ 'selected' if kademe_ad == sinav_turu and d_ad == ders_adi else '' }}>[{{ kademe_ad }}] {{ d_ad }}</option>
+              {% endfor %}
+            {% endfor %}
+          </select>
+        </div>
+        <div class="alan-kutu">
+          <label for="sec-konu">Konu Seç</label>
+          <select id="sec-konu" name="konu"></select>
+        </div>
+        <div class="alan-kutu">
+          <label for="sec-test-no">Test No (Kolaydan Zora 1–20)</label>
+          <select id="sec-test-no" name="test_no">
+            {% for t_i in range(1, 21) %}
+              <option value="{{ t_i }}" {{ 'selected' if test_no == t_i else '' }}>
+                {{ test_seviyeleri.get(t_i, 'Test ' ~ t_i) if test_seviyeleri else 'Test ' ~ t_i }}
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+        <input type="hidden" name="ders" id="sec-ders-gercek" value="{{ ders_adi }}" />
+        <input type="hidden" name="sinav_turu" id="sec-sinav-turu" value="{{ sinav_turu }}" />
+        <div class="buton-grup">
+          <button type="submit" class="btn-portal btn-yesil">🖥️ Testi Getir</button>
+          <button type="button" class="btn-portal btn-acik" onclick="konuPdfAc()">⬇ PDF</button>
+        </div>
+      </form>
+    </section>
+
+    <details class="konu-ozet-detay" {{ 'open' if not sonuc else '' }}>
+      <summary>📘 Konu Özeti, Şema, Çözümlü Örnek ve Sınav İpuçları (Aç / Kapat)</summary>
+      <div style="margin-top: 12px;">
+        <h4>{{ paket.baslik }}</h4>
+        {% if paket.ozet_maddeleri %}
+          <ul>
+            {% for m in paket.ozet_maddeleri %}
+              <li>{{ m }}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+
+        {% if paket.sema and paket.sema.tip %}
+          <div style="margin: 12px 0; padding: 12px; border-radius: 10px; background: #ffffff; border: 1px solid #cbd5e1;">
+            <strong>Konu Şeması — {{ paket.sema.baslik }}</strong>
+            {% if paket.sema.tip == 'akis' %}
+              <ul style="margin: 8px 0 0;">
+                {% for ad in paket.sema.adimlar %}
+                  <li><strong>{{ ad.adim }} — {{ ad.baslik }}:</strong> {{ ad.detay }}</li>
+                {% endfor %}
+              </ul>
+            {% elif paket.sema.tip == 'hiyerarsi' %}
+              <p style="margin: 6px 0;"><strong>{{ paket.sema.kok }}</strong></p>
+              <div class="liste-grid">
+                {% for dal in paket.sema.dallar %}
+                  <div class="oge-kart">
+                    <div class="oge-baslik">{{ dal.baslik }}{% if dal.etiket %} ({{ dal.etiket }}){% endif %}</div>
+                    <ul style="margin: 4px 0 0; padding-left: 18px; font-size: 0.85rem;">
+                      {% for item in dal.maddeler %}<li>{{ item }}</li>{% endfor %}
+                    </ul>
+                  </div>
+                {% endfor %}
+              </div>
+            {% elif paket.sema.tip == 'karsilastirma' %}
+              <div style="overflow-x: auto; margin-top: 8px;">
+                <table style="width: 100%; border-collapse: collapse; font-size: 0.86rem;">
+                  <thead>
+                    <tr>
+                      {% for s in paket.sema.sutunlar %}
+                        <th style="border: 1px solid #cbd5e1; padding: 6px 8px; background: #f1f5f9;">{{ s }}</th>
+                      {% endfor %}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% for satir in paket.sema.satirlar %}
+                      <tr>
+                        {% for h in satir %}
+                          <td style="border: 1px solid #cbd5e1; padding: 6px 8px;">{{ h }}</td>
+                        {% endfor %}
+                      </tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+            {% elif paket.sema.tip == 'formul' %}
+              <div class="liste-grid" style="margin-top: 8px;">
+                {% for kart in paket.sema.kartlar %}
+                  <div class="oge-kart">
+                    <div class="oge-baslik">{{ kart.baslik }}</div>
+                    <code>{{ kart.formul }}</code>
+                    <div class="oge-alt">{{ kart.aciklama }}</div>
+                  </div>
+                {% endfor %}
+              </div>
+            {% endif %}
+          </div>
+        {% endif %}
+
+        {% if paket.ornek_soru %}
+          <div style="margin: 10px 0; padding: 12px; border-radius: 10px; background: #fffbeb; border: 1px solid #fde68a;">
+            <strong>Çözümlü Örnek:</strong> {{ paket.ornek_soru }}
+            {% if paket.ornek_adimlari %}
+              <ul style="margin: 6px 0 0;">
+                {% for adim in paket.ornek_adimlari %}
+                  <li>{{ adim }}</li>
+                {% endfor %}
+              </ul>
+            {% elif paket.ornek_cozum %}
+              <div style="margin-top: 6px;"><strong>Çözüm:</strong> {{ paket.ornek_cozum }}</div>
+            {% endif %}
+          </div>
+        {% endif %}
+
+        {% if paket.puf_noktalar or paket.hizli_cozum_taktikleri or paket.ipucu %}
+          <div style="margin-top: 10px; padding: 12px; border-radius: 10px; background: #ecfdf5; border: 1px solid #a7f3d0;">
+            <strong>Sınav İpucu &amp; Hızlı Çözüm Taktikleri</strong>
+            {% if paket.ipucu %}<p style="margin: 6px 0;">{{ paket.ipucu }}</p>{% endif %}
+            {% if paket.puf_noktalar %}
+              <ul style="margin: 4px 0;">
+                {% for p in paket.puf_noktalar %}<li>{{ p }}</li>{% endfor %}
+              </ul>
+            {% endif %}
+            {% if paket.hizli_cozum_taktikleri %}
+              <ul style="margin: 4px 0;">
+                {% for h in paket.hizli_cozum_taktikleri %}<li>{{ h }}</li>{% endfor %}
+              </ul>
+            {% endif %}
+          </div>
+        {% endif %}
+      </div>
+    </details>
+
+    {% if sonuc %}
+      <section class="panel-kart" id="konu-sonuc">
+        <h3>
+          <span>Konu Testi Sonucun</span>
+          <span class="tur-etiket">Rehber Sistemine İşlendi ✓</span>
+        </h3>
+        <div class="kpi-grid">
+          <div class="kpi-kart {{ 'yukselis' if sonuc.basari_yuzde >= 70 else ('uyari' if sonuc.basari_yuzde >= 50 else 'dusus') }}">
+            <div class="kpi-baslik">Başarı Yüzdesi</div>
+            <div class="kpi-deger">%{{ sonuc.basari_yuzde }}</div>
+            <div class="kpi-alt">{{ sonuc.toplam_soru }} Soru</div>
+          </div>
+          <div class="kpi-kart">
+            <div class="kpi-baslik">Netin</div>
+            <div class="kpi-deger">{{ sonuc.net }}</div>
+            <div class="kpi-alt">{{ ders_adi }}</div>
+          </div>
+          <div class="kpi-kart">
+            <div class="kpi-baslik">Doğru / Yanlış</div>
+            <div class="kpi-deger">{{ sonuc.dogru }}D / {{ sonuc.yanlis }}Y</div>
+            <div class="kpi-alt">Boş: {{ sonuc.bos }}</div>
+          </div>
+          <div class="kpi-kart">
+            <div class="kpi-baslik">Durum Değerlendirmesi</div>
+            <div class="kpi-deger">{{ 'İYİ' if sonuc.basari_yuzde >= 75 else ('ORTA' if sonuc.basari_yuzde >= 50 else 'EKSİK') }}</div>
+            <div class="kpi-alt">Rehber profilinde güncellendi</div>
+          </div>
+        </div>
+
+        {% if sonuc.grafik %}
+          <div class="sonuc-grafik-kart" style="margin-bottom: 16px;">
+            <h4>Konu Testi Doğru / Yanlış / Boş Grafiği</h4>
+            <div class="donut-duzen">
+              <svg class="donut-svg" viewBox="0 0 180 180" role="img" aria-label="Konu Testi Dağılım Halkası">
+                <circle cx="90" cy="90" r="68" fill="none" stroke="#e2e8f0" stroke-width="20" />
+                {% if sonuc.grafik.donut.d_len > 0 %}
+                  <circle cx="90" cy="90" r="68" fill="none" stroke="#0f9d58" stroke-width="20"
+                    stroke-dasharray="{{ sonuc.grafik.donut.d_len }} {{ sonuc.grafik.donut.cevre }}"
+                    stroke-dashoffset="{{ sonuc.grafik.donut.d_offset }}"
+                    transform="rotate(-90 90 90)" />
+                {% endif %}
+                {% if sonuc.grafik.donut.y_len > 0 %}
+                  <circle cx="90" cy="90" r="68" fill="none" stroke="#dc2626" stroke-width="20"
+                    stroke-dasharray="{{ sonuc.grafik.donut.y_len }} {{ sonuc.grafik.donut.cevre }}"
+                    stroke-dashoffset="{{ sonuc.grafik.donut.y_offset }}"
+                    transform="rotate(-90 90 90)" />
+                {% endif %}
+                {% if sonuc.grafik.donut.b_len > 0 %}
+                  <circle cx="90" cy="90" r="68" fill="none" stroke="#94a3b8" stroke-width="20"
+                    stroke-dasharray="{{ sonuc.grafik.donut.b_len }} {{ sonuc.grafik.donut.cevre }}"
+                    stroke-dashoffset="{{ sonuc.grafik.donut.b_offset }}"
+                    transform="rotate(-90 90 90)" />
+                {% endif %}
+                <text x="90" y="84" text-anchor="middle" font-size="22" font-weight="800" fill="#093258">%{{ sonuc.basari_yuzde }}</text>
+                <text x="90" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="#486581">{{ sonuc.net }} Net</text>
+              </svg>
+              <div class="lejant-liste">
+                <div class="lejant-oge"><span class="lejant-nokta" style="background:#0f9d58;"></span><strong>Doğru:</strong> {{ sonuc.dogru }} (%{{ sonuc.grafik.donut.d_yuzde }})</div>
+                <div class="lejant-oge"><span class="lejant-nokta" style="background:#dc2626;"></span><strong>Yanlış:</strong> {{ sonuc.yanlis }} (%{{ sonuc.grafik.donut.y_yuzde }})</div>
+                <div class="lejant-oge"><span class="lejant-nokta" style="background:#94a3b8;"></span><strong>Boş:</strong> {{ sonuc.bos }} (%{{ sonuc.grafik.donut.b_yuzde }})</div>
+              </div>
+            </div>
+          </div>
+        {% endif %}
+
+        <div class="buton-grup" style="margin-bottom: 16px;">
+          <a href="{{ url_for('ogrenci_portali_bp.ogrenci_panel_sayfasi') }}" class="btn-portal btn-yesil">← Öğrenci Paneline Dön</a>
+          <a href="{{ url_for('ogrenci_portali_bp.ogrenci_konu_coz_sayfasi', sinav_turu=sinav_turu, ders=ders_adi, konu=konu_adi, test_no=(test_no % 20) + 1) }}" class="btn-portal btn-ana">Sonraki Testi Çöz (Test {{ (test_no % 20) + 1 }}) →</a>
+        </div>
+
+        {% for d in sonuc.detaylar %}
+          <div class="soru-kart {{ 'sonuc-dogru' if d.durum == 'DOGRU' else ('sonuc-yanlis' if d.durum == 'YANLIS' else 'sonuc-bos') }}">
+            <div class="soru-ust">
+              <span class="soru-no-rozet">Soru {{ d.soru_no }} • {{ d.durum }}</span>
+              {% if d.zorluk_etiket %}<span class="soru-konu-rozet">{{ d.zorluk_etiket }}</span>{% endif %}
+            </div>
+            <div class="soru-metni">{{ d.soru }}</div>
+            <div class="oge-alt">
+              Senin Cevabın: <strong>{{ d.ogrenci_cevap }}</strong> • Doğru Cevap: <strong>{{ d.dogru_cevap }}</strong>
+              {% if d.siklar and d.dogru_cevap in d.siklar %}
+                ({{ d.siklar[d.dogru_cevap] }})
+              {% endif %}
+            </div>
+            {% if d.aciklama %}
+              <div class="cozum-aciklama"><strong>Çözüm:</strong> {{ d.aciklama }}</div>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </section>
+    {% else %}
+      <form method="POST" action="{{ url_for('ogrenci_portali_bp.ogrenci_konu_coz_sayfasi') }}">
+        <input type="hidden" name="paket_anahtar" value="{{ paket_anahtar }}" />
+        <input type="hidden" name="sinav_turu" value="{{ sinav_turu }}" />
+        <input type="hidden" name="ders" value="{{ ders_adi }}" />
+        <input type="hidden" name="konu" value="{{ konu_adi }}" />
+        <input type="hidden" name="test_no" value="{{ test_no }}" />
+
+        {% for s in paket.sorular %}
+          {% set soru_idx = loop.index %}
+          <article class="soru-kart">
+            <div class="soru-ust">
+              <span class="soru-no-rozet">Soru {{ soru_idx }}</span>
+              <span class="soru-konu-rozet">{{ s.zorluk_etiket or 'Konu Sorusu' }}{% if s.kaynak_etiket %} • {{ s.kaynak_etiket }}{% endif %}</span>
+            </div>
+            <div class="soru-metni">{{ s.soru }}</div>
+            <div class="siklar-grid">
+              {% for harf, metin in s.siklar.items() %}
+                <label class="sik-label">
+                  <input type="radio" name="cevap_{{ soru_idx }}" value="{{ harf }}" />
+                  <span><strong>{{ harf }})</strong> {{ metin }}</span>
+                </label>
+              {% endfor %}
+              <label class="sik-label">
+                <input type="radio" name="cevap_{{ soru_idx }}" value="BOS" checked />
+                <span><strong>Boş Bırak</strong></span>
+              </label>
+            </div>
+          </article>
+        {% endfor %}
+
+        <div class="gonder-cubugu">
+          <span><strong>{{ paket.sorular|length }} soru</strong> • Cevapların rehber sistemindeki konu durumuna işlenir.</span>
+          <button type="submit" class="btn-portal btn-yesil">Testi Bitir &amp; Değerlendir ✓</button>
+        </div>
+      </form>
+    {% endif %}
+  </main>
+
+  <script>
+    var TUM_KATALOG = {{ tum_konu_katalogu | tojson }};
+    var KADEME_SIRASI = ['LGS', 'TYT', 'AYT'];
+    var AKTIF_TUR = {{ sinav_turu | tojson }};
+    var AKTIF_DERS = {{ ders_adi | tojson }};
+    var AKTIF_KONU = {{ konu_adi | tojson }};
+
+    function seciliDersVeTur() {
+      var val = document.getElementById('sec-ders').value || '';
+      var parca = val.split('|');
+      if (parca.length >= 2) {
+        return { tur: parca[0], ders: parca.slice(1).join('|') };
+      }
+      return { tur: AKTIF_TUR || 'LGS', ders: val || AKTIF_DERS };
+    }
+
+    function dersleriGuncelle(baslangicMi) {
+      var kademeSecim = document.getElementById('sec-kademe').value || 'TUMU';
+      var dEl = document.getElementById('sec-ders');
+      dEl.innerHTML = '';
+
+      var kademeler = (kademeSecim === 'TUMU') ? KADEME_SIRASI : [kademeSecim];
+      var hedefDeger = AKTIF_TUR + '|' + AKTIF_DERS;
+      kademeler.forEach(function (kad) {
+        var dersMap = TUM_KATALOG[kad] || {};
+        Object.keys(dersMap).forEach(function (dAd) {
+          var opt = document.createElement('option');
+          opt.value = kad + '|' + dAd;
+          opt.textContent = (kademeSecim === 'TUMU') ? ('[' + kad + '] ' + dAd) : dAd;
+          if (baslangicMi && opt.value === hedefDeger) {
+            opt.selected = true;
+          }
+          dEl.appendChild(opt);
+        });
+      });
+
+      konulariGuncelle(baslangicMi);
+    }
+
+    function konulariGuncelle(baslangicMi) {
+      var bilgi = seciliDersVeTur();
+      var kEl = document.getElementById('sec-konu');
+      var turInput = document.getElementById('sec-sinav-turu');
+      var dersInput = document.getElementById('sec-ders-gercek');
+      var konular = (TUM_KATALOG[bilgi.tur] && TUM_KATALOG[bilgi.tur][bilgi.ders]) ? TUM_KATALOG[bilgi.tur][bilgi.ders] : [];
+      kEl.innerHTML = '';
+      konular.forEach(function (k) {
+        var opt = document.createElement('option');
+        opt.value = k;
+        opt.textContent = k;
+        if (baslangicMi && k === AKTIF_KONU) {
+          opt.selected = true;
+        }
+        kEl.appendChild(opt);
+      });
+      turInput.value = bilgi.tur;
+      dersInput.value = bilgi.ders;
+    }
+
+    document.getElementById('konuSecimForm').addEventListener('submit', function () {
+      var bilgi = seciliDersVeTur();
+      document.getElementById('sec-ders-gercek').value = bilgi.ders;
+      document.getElementById('sec-sinav-turu').value = bilgi.tur;
+    });
+
+    function konuPdfAc() {
+      var bilgi = seciliDersVeTur();
+      var konu = document.getElementById('sec-konu').value || '';
+      var testNo = document.getElementById('sec-test-no').value || '1';
+      var url = '/konu-calisma/pdf?ders=' + encodeURIComponent(bilgi.ders)
+        + '&konu=' + encodeURIComponent(konu)
+        + '&sinav_turu=' + encodeURIComponent(bilgi.tur)
+        + '&test_no=' + encodeURIComponent(testNo)
+        + '&ogrenci_id={{ ogrenci_id }}';
+      window.open(url, '_blank');
+    }
+
+    dersleriGuncelle(true);
+  </script>
+</body>
+</html>

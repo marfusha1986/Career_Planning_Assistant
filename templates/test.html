@@ -6,11 +6,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>160 Soruluk Kapsamlı Mesleki Eğilim Envanteri - Kariyer Asistani</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-    <!--<style>
-        .category-section { border: 1px solid #E2E8F0; border-radius: 0.75rem; margin-bottom: 1rem; background: #FFFFFF; overflow: hidden; } .category-header { background: #F8FAFC; padding: 1rem 1.25rem; font-weight: 600; color: #1E293B; cursor: pointer; display:
-        flex; justify-content: space-between; align-items: center; } .category-header:hover { background: #F1F5F9; } .category-content { padding: 1.25rem; display: none; border-top: 1px solid #E2E8F0; max-height: 400px; overflow-y: auto; } .category-section.active
-        .category-content { display: block; } .question-item { display: flex; align-items: flex-start; gap: 0.75rem; margin-bottom: 0.75rem; color: #475569; font-size: 0.95rem; cursor: pointer; }
-        </style>-->
 </head>
 
 <body class="test-body">
@@ -19,8 +14,9 @@
         <div class="header-content">
             <span class="badge-pill" style="background: #EEF2FF; color: #4F46E5;">🎯 Modül 02</span>
             <h1>160 Soruluk Kapsamlı Mesleki Eğilim Envanteri</h1>
+            {% include '_ogrenci_header_badge.html' %}
         </div>
-        <a href="/" class="back-link">← Ana Sayfa</a>
+        <a href="/exam_score?ogrenci_id={{ ogrenci_id or (aktif_ogrenci.ogrenci_id if aktif_ogrenci else 1) }}" class="back-link">← Deneme Girişine Dön</a>
     </header>
 
     <main class="test-container" style="max-width: 52rem;">
@@ -31,6 +27,7 @@
             </p>
 
             <form action="/sonuclar" method="GET">
+                <input type="hidden" name="ogrenci_id" value="{{ ogrenci_id or (aktif_ogrenci.ogrenci_id if aktif_ogrenci else 1) }}" />
 
                 <!-- 1. Kategori: Teknik / Sayısal / Mühendislik -->
                 <div class="category-section" id="cat-sayisal">

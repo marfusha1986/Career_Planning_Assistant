@@ -7,16 +7,81 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='css/exam_score.css') }}" />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/ogrenci_kayit.css') }}" />
 </head>
-<body class="kampus-bg">
+<body class="kampus-bg kampus-sayfa">
   <header class="test-header">
     <div class="header-content">
-      <h1>Öğrenci Kayıt Ekranı</h1>
+      <h1>Rehber Öğrenci Paneli</h1>
+      {% if rehber %}
+        <span class="badge-pill" style="background: #ECFDF5; color: #065F46; border: 1px solid #A7F3D0;">
+          🎓 {{ rehber.ad_soyad }} • {{ rehber.sorumlu_turu_etiket }}
+        </span>
+      {% endif %}
     </div>
-    <a href="/exam_score" class="to_back-link">Deneme Girişine Geç →</a>
+    <div style="display:flex; gap:0.6rem; align-items:center; flex-wrap:wrap;">
+      {% if ogrenciler %}
+        <a href="/exam_score" class="to_back-link">Deneme Girişine Geç →</a>
+      {% endif %}
+      <a href="/rehber-cikis" class="to_back-link">Rehber Çıkışı</a>
+    </div>
   </header>
 
   <main class="page-wrap">
-    <section class="panel-card">
+    <section class="panel-card liste-kart">
+      <h3>Sorumlu Olduğum Öğrenciler ({{ ogrenciler | length }})</h3>
+      <p style="color: #E2E8F0; font-size: 0.88rem; margin-bottom: 0.65rem;">
+        Bu listede yalnızca size atanan ve sorumluluk alanınızdaki (<strong>{{ rehber.sorumlu_turu_etiket if rehber else '' }}</strong>) öğrenciler görünür.
+      </p>
+
+      {% with flashes = get_flashed_messages() %}
+        {% if flashes %}
+          {% for f_msg in flashes %}
+            <div class="msg-box">{{ f_msg }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      {% if ogrenciler %}
+        <div class="table-wrap">
+          <table class="ogr-tablo">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Ad Soyad</th>
+                <th>TC Kimlik No</th>
+                <th>Öğrenci Türü</th>
+                <th>İşlem</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for ogr in ogrenciler %}
+                <tr>
+                  <td data-label="ID">#{{ ogr.ogrenci_id }}</td>
+                  <td data-label="Ad Soyad"><strong>{{ ogr.ad }} {{ ogr.soyad }}</strong></td>
+                  <td data-label="TC Kimlik No">{{ ogr.tc_kimlik or '-' }}</td>
+                  <td data-label="Tür">
+                    <span class="badge-pill">{{ ogr.ogrenci_turu or 'Belirsiz' }}</span>
+                  </td>
+                  <td class="ogr-islem-hucre">
+                    <div class="ogr-islem-grup">
+                      <a href="/exam_score?ogrenci_id={{ ogr.ogrenci_id }}" class="sec-btn">
+                        Seç &amp; Deneme →
+                      </a>
+                      <a href="/ogrenci-profili?ogrenci_id={{ ogr.ogrenci_id }}" class="sec-btn sec-btn-profil">
+                        📊 Profil &amp; Analiz
+                      </a>
+                    </div>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <div class="msg-box">Henüz listenize kayıtlı öğrenci bulunmuyor. Aşağıdan yeni öğrenci ekleyebilirsiniz.</div>
+      {% endif %}
+    </section>
+
+    <section class="panel-card liste-kart">
       <h3>Yeni Öğrenci Ekle / Kayıtlı Öğrenci Girişi</h3>
 
       {% if mesaj %}
@@ -55,20 +120,26 @@
         <div class="field-group">
           <label>Öğrenci Türü</label>
           <div class="tur-secim">
+            {% if 'LGS' in izinli_turler %}
             <label class="tur-secenek">
-              <input type="radio" name="ogrenci_turu" value="LGS" required />
+              <input type="radio" name="ogrenci_turu" value="LGS" {% if izinli_turler|length == 1 %}checked{% endif %} required />
               LGS (8. Sınıf)
             </label>
+            {% endif %}
+            {% if 'YKS' in izinli_turler %}
             <label class="tur-secenek">
-              <input type="radio" name="ogrenci_turu" value="YKS" required />
+              <input type="radio" name="ogrenci_turu" value="YKS" {% if izinli_turler|length == 1 %}checked{% endif %} required />
               YKS (Lise)
             </label>
+            {% endif %}
+            {% if 'ARA' in izinli_turler %}
             <label class="tur-secenek">
-              <input type="radio" name="ogrenci_turu" value="ARA" required />
+              <input type="radio" name="ogrenci_turu" value="ARA" {% if izinli_turler|length == 1 %}checked{% endif %} required />
               Ara Sınıf (9-12. Sınıf • Hedef Geliştirme)
             </label>
+            {% endif %}
           </div>
-          <small style="color: #64748B;">LGS kayıtlıda YKS butonu, YKS kayıtlıda LGS butonu hiç görünmez; ara sınıflar hedef testine yönlendirilir.</small>
+          <small style="color: #E2E8F0;">Eklediğiniz öğrenci doğrudan sizin rehber hesabınıza atanır ve diğer rehberlerin listesinde görünmez.</small>
         </div>
 
         <button
@@ -85,6 +156,7 @@
           id="btn_giris"
           class="btn-nav-secondary"
           style="margin-top: 10px; width: 100%;"
+          formnovalidate
           onclick="document.getElementById('islem_modu').value='giris'"
         >
           Kayıtlı Öğrenci Girişi
@@ -116,6 +188,12 @@
           if (!adInput.value.trim() || !soyadInput.value.trim()) {
             e.preventDefault();
             alert("Yeni kayıt için Ad ve Soyad alanlarını doldurun.");
+            return;
+          }
+          const seciliTur = form.querySelector('input[name="ogrenci_turu"]:checked');
+          if (!seciliTur) {
+            e.preventDefault();
+            alert("Lütfen öğrenci türünü seçin.");
           }
         }
       });

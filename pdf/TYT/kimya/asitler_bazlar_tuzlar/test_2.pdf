@@ -1,712 +1,971 @@
 %PDF-1.4
 1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
-2 0 obj << /Type /Pages /Kids [5 0 R 7 0 R 9 0 R 11 0 R 13 0 R 15 0 R 17 0 R 19 0 R 21 0 R] /Count 9 >> endobj
+2 0 obj << /Type /Pages /Kids [5 0 R 7 0 R 9 0 R 11 0 R 13 0 R 15 0 R 17 0 R 19 0 R 21 0 R 23 0 R 25 0 R 27 0 R 29 0 R 31 0 R] /Count 14 >> endobj
 3 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
 4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >> endobj
 5 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >> endobj
-6 0 obj << /Length 5855 >> stream
+6 0 obj << /Length 6775 >> stream
 0.118 0.227 0.541 rg 36.0 756.0 523.0 56.0 re f
 0.020 0.588 0.412 rg 36 756 523 4 re f
 1 1 1 rg BT /F2 13 Tf 50 790 Td (TYT | Kimya - Asitler-Bazlar-Tuzlar) Tj ET
 0.93 0.95 1.0 rg BT /F2 9.2 Tf 50 770 Td (Test 2 - Uygulama ve Pekistirme  *  50 SORU  *  ODAK CALISMA KAGIDI) Tj ET
-1.000 0.973 0.878 rg 36.0 695.0 523.0 49.0 re f
-0.988 0.827 0.302 RG 0.75 w 36.0 695.0 523.0 49.0 re S
-0.961 0.620 0.043 rg 36.0 695.0 4.0 49.0 re f
-0.573 0.251 0.055 rg BT /F2 9.5 Tf 48 730.0 Td (ODAK NOKTASI & SINAV IPUCU) Tj ET
-0.471 0.208 0.059 rg BT /F1 8.8 Tf 48 716.0 Td (Kimyasal tepkime sorularinda girenlerin toplam kutlesi = urunlerin toplam kutlesi) Tj ET
-0.471 0.208 0.059 rg BT /F1 8.8 Tf 48 703.5 Td (esitligini \(Kutlenin Korunumu\) mutlaka kontrol et.) Tj ET
-0.973 0.980 0.988 rg 36.0 543.0 523.0 144.0 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 543.0 523.0 144.0 re S
-0.118 0.227 0.541 rg 36.0 543.0 4.0 144.0 re f
-0.118 0.227 0.541 rg BT /F2 9.5 Tf 48 673.0 Td (KONU TEKRARI OZETI) Tj ET
-0.15 0.20 0.28 rg BT /F1 8.6 Tf 48 659.0 Td (* Periyodik Sistem: Yatay siralara 'periyot' \(7 adet\), dikey sutunlara 'grup' \(18) Tj ET
-0.15 0.20 0.28 rg BT /F1 8.6 Tf 48 647.0 Td (adet\) denir. Elementler artan atom numarasina gore siralanir.) Tj ET
-0.15 0.20 0.28 rg BT /F1 8.6 Tf 48 635.0 Td (* Metaller parlak ve iletkendir; Ametaller mat ve kirilgandir; Yari metaller her iki) Tj ET
-0.15 0.20 0.28 rg BT /F1 8.6 Tf 48 623.0 Td (ozelligi de kismen tasir.) Tj ET
-0.15 0.20 0.28 rg BT /F1 8.6 Tf 48 611.0 Td (* Fiziksel Degisim: Maddenin sadece dis gorunumu ve hali degisir \(erime, kesilme\).) Tj ET
-0.15 0.20 0.28 rg BT /F1 8.6 Tf 48 599.0 Td (Kimyasal Degisim: Ic yapisi degisir, yeni madde olusur \(yanma, paslanma, mayalanma\).) Tj ET
-0.15 0.20 0.28 rg BT /F1 8.6 Tf 48 587.0 Td (* Kimyasal Tepkimelerde toplam kutle, atom sayisi ve atom cinsi korunur; molekul) Tj ET
-0.15 0.20 0.28 rg BT /F1 8.6 Tf 48 575.0 Td (sayisi degisebilir.) Tj ET
-0.15 0.20 0.28 rg BT /F1 8.6 Tf 48 563.0 Td (* pH Olcegi: 0-7 arasi Asit \(H+ iyonu, mavi turnusolu kirmiziya cevirir\), 7 Notr,) Tj ET
-0.15 0.20 0.28 rg BT /F1 8.6 Tf 48 551.0 Td (7-14 arasi Baz \(OH- iyonu, kirmizi turnusolu maviye cevirir\).) Tj ET
-0.925 0.992 0.961 rg 36.0 463.0 523.0 72.0 re f
-0.655 0.953 0.816 RG 0.75 w 36.0 463.0 523.0 72.0 re S
-0.063 0.725 0.506 rg 36.0 463.0 4.0 72.0 re f
-0.024 0.373 0.275 rg BT /F2 9.5 Tf 48 521.0 Td (COZUMLU ORNEK) Tj ET
-0.024 0.306 0.231 rg BT /F1 8.6 Tf 48 507.0 Td (Soru: pH degeri 3 olan X sivisi ile pH degeri 11 olan Y sivisi karistirildiginda) Tj ET
-0.024 0.306 0.231 rg BT /F1 8.6 Tf 48 495.0 Td (gerceklesen olay ve pH degisimi hakkinda ne soylenebilir?) Tj ET
-0.024 0.306 0.231 rg BT /F1 8.6 Tf 48 483.0 Td (Cozum: X asit \(pH<7\), Y baz \(pH>7\) oldugundan aralarinda notrallesme tepkimesi) Tj ET
-0.024 0.306 0.231 rg BT /F1 8.6 Tf 48 471.0 Td (gerceklesir; tuz ve su olusur.) Tj ET
-0.937 0.965 1.000 rg 36.0 429.0 523.0 22.0 re f
-0.020 0.588 0.412 rg 36.0 429.0 4.0 22.0 re f
-0.118 0.227 0.541 rg BT /F2 10 Tf 48 436.0 Td (PEKISTIRME TESTI - 50 SORU | SIKLARI ISARETLEYEREK COZUN) Tj ET
-0.980 0.985 0.996 rg 36.0 334.6 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 334.6 523.0 86.4 re S
-0.118 0.227 0.541 rg 36.0 334.6 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 403.0 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 406.5 Td (SORU 1) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 406.5 Td ([Test 2] Kapali kapta 66 g X ile 23 g Y maddesi artansiz tepkimeye girerek 14) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 394.3 Td (g Z ve bir miktar T olusturuyor. Olusan T maddesi kac gramdir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 380.1 Td ([ ] A\) 79 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 380.1 Td ([ ] B\) 72 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 368.1 Td ([ ] C\) 89 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 368.1 Td ([ ] D\) 16 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 356.1 Td ([ ] E\) 75 g) Tj ET
-1.000 1.000 1.000 rg 36.0 242.2 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 242.2 523.0 86.4 re S
-0.020 0.588 0.412 rg 36.0 242.2 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 310.6 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 314.1 Td (SORU 2) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 314.1 Td ([Test 2 * #2] Laboratuvar olcumunde pH = 12 olarak belirlenen cozeltinin) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 301.9 Td (karakteri nedir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 287.7 Td ([ ] A\) Kuvvetli baz) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 287.7 Td ([ ] B\) Asit) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 275.7 Td ([ ] C\) Notr cozelti) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 275.7 Td ([ ] D\) Zayif asit) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 263.7 Td ([ ] E\) Asidik tuz) Tj ET
-0.980 0.985 0.996 rg 36.0 149.8 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 149.8 523.0 86.4 re S
-0.118 0.227 0.541 rg 36.0 149.8 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 218.2 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 221.7 Td (SORU 3) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 221.7 Td ([Test 2] Kapali kapta 68 g X ile 18 g Y maddesi artansiz tepkimeye girerek 11) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 209.5 Td (g Z ve bir miktar T olusturuyor. Olusan T maddesi kac gramdir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 195.3 Td ([ ] A\) 79 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 195.3 Td ([ ] B\) 75 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 183.3 Td ([ ] C\) 72 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 183.3 Td ([ ] D\) 86 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 171.3 Td ([ ] E\) 13 g) Tj ET
+0.973 0.980 0.988 rg 36.0 515.4 523.0 228.6 re f
+0.820 0.855 0.910 RG 0.75 w 36.0 515.4 523.0 228.6 re S
+0.118 0.227 0.541 rg 36.0 515.4 4.0 228.6 re f
+0.118 0.227 0.541 rg BT /F2 9.4 Tf 48 730.0 Td (KONU TEKRARI OZETI \(GENISLETILMIS\)) Tj ET
+0.120 0.160 0.240 rg BT /F2 8.4 Tf 48 716.0 Td (* Periyodik Sistem: Yatay siralara periyot \(7 adet, katman sayisini verir\), dikey) Tj ET
+0.120 0.160 0.240 rg BT /F1 8.4 Tf 48 704.2 Td (sutunlara grup \(18 adet, son katmandaki elektron sayisina gore kimyasal benzerligi) Tj ET
+0.120 0.160 0.240 rg BT /F1 8.4 Tf 48 692.4 Td (verir\) denir.) Tj ET
+0.120 0.160 0.240 rg BT /F2 8.4 Tf 48 680.6 Td (* Element Siniflari: Metaller \(sol taraf - parlak, tel-levha olur, isi/elektrigi) Tj ET
+0.120 0.160 0.240 rg BT /F1 8.4 Tf 48 668.8 Td (iletir\), Ametaller \(sag taraf - mat, kirilgan, iletmez\), Yari Metaller \(merdiven) Tj ET
+0.120 0.160 0.240 rg BT /F1 8.4 Tf 48 657.0 Td (siniri\), Soygazlar \(8A - kararli\).) Tj ET
+0.120 0.160 0.240 rg BT /F2 8.4 Tf 48 645.2 Td (* Fiziksel Degisim: Maddenin sadece dis gorunumu, sekli veya hali degisir; molekul) Tj ET
+0.120 0.160 0.240 rg BT /F1 8.4 Tf 48 633.4 Td (kimligi korunur \(erime, cozunme, yirtilma, kirilma\).) Tj ET
+0.120 0.160 0.240 rg BT /F2 8.4 Tf 48 621.6 Td (* Kimyasal Degisim: Maddenin ic yapisi degisir ve yeni madde olusur; gaz cikisi,) Tj ET
+0.120 0.160 0.240 rg BT /F1 8.4 Tf 48 609.8 Td (renk degisimi, cokelek veya isi-isik eslik edebilir \(yanma, paslanma, mayalanma,) Tj ET
+0.120 0.160 0.240 rg BT /F1 8.4 Tf 48 598.0 Td (kuflenme\).) Tj ET
+0.120 0.160 0.240 rg BT /F2 8.4 Tf 48 586.2 Td (* Kimyasal Tepkimelerde Korunum: Toplam kutle, atom sayisi ve atom cinsi DAIMA) Tj ET
+0.120 0.160 0.240 rg BT /F1 8.4 Tf 48 574.4 Td (korunur; molekul sayisi ve toplam hacim degisebilir.) Tj ET
+0.120 0.160 0.240 rg BT /F2 8.4 Tf 48 562.6 Td (* Asitler \(pH 0-7\): Sulu cozeltiye H+ iyonu verir, eksidir, mavi turnusolu kirmiziya) Tj ET
+0.120 0.160 0.240 rg BT /F1 8.4 Tf 48 550.8 Td (cevirir, metallerle tepkimeye girip H2 gazi cikarir.) Tj ET
+0.120 0.160 0.240 rg BT /F2 8.4 Tf 48 539.0 Td (* Bazlar \(pH 7-14\): Sulu cozeltiye OH- iyonu verir, acidir, ele kayganlik verir,) Tj ET
+0.120 0.160 0.240 rg BT /F1 8.4 Tf 48 527.2 Td (kirmizi turnusolu maviye cevirir; asit + baz -> tuz + su \(notrallesme\).) Tj ET
+0.937 0.965 1.000 rg 36.0 326.0 523.0 181.4 re f
+0.749 0.859 0.996 RG 0.75 w 36.0 326.0 523.0 181.4 re S
+0.145 0.388 0.922 rg 36.0 326.0 4.0 181.4 re f
+0.118 0.251 0.686 rg BT /F2 9.4 Tf 48 493.4 Td (KONU SEMASI: Periyodik Tablo, Degisimler ve pH Haritasi) Tj ET
+0.094 0.173 0.365 rg BT /F2 8.4 Tf 48 479.4 Td (MERKEZ: MADDE VE ENDUSTRI) Tj ET
+0.094 0.173 0.365 rg BT /F2 8.4 Tf 48 467.6 Td (  + Periyodik Sistem \(Atom No Artar ->\):) Tj ET
+0.094 0.173 0.365 rg BT /F1 8.4 Tf 48 455.8 Td (      - Katman sayisi = Periyot No) Tj ET
+0.094 0.173 0.365 rg BT /F1 8.4 Tf 48 444.0 Td (      - Son katman e- = Grup No \(He haric: 2e- ama 8A\)) Tj ET
+0.094 0.173 0.365 rg BT /F1 8.4 Tf 48 432.2 Td (      - Ayni grupta kimyasal ozellik benzer) Tj ET
+0.094 0.173 0.365 rg BT /F2 8.4 Tf 48 420.4 Td (  + Degisim & Tepkime \(Baglar\):) Tj ET
+0.094 0.173 0.365 rg BT /F1 8.4 Tf 48 408.6 Td (      - Fiziksel: Bag kopmaz, kimlik ayni) Tj ET
+0.094 0.173 0.365 rg BT /F1 8.4 Tf 48 396.8 Td (      - Kimyasal: Bag kirilir/olusur, yeni madde) Tj ET
+0.094 0.173 0.365 rg BT /F1 8.4 Tf 48 385.0 Td (      - Korunanlar: Kutle + Atom Cinsi + Atom Sayisi) Tj ET
+0.094 0.173 0.365 rg BT /F2 8.4 Tf 48 373.2 Td (  + Asit - Baz - Notr \(pH \(0 - 14\)\):) Tj ET
+0.094 0.173 0.365 rg BT /F1 8.4 Tf 48 361.4 Td (      - 0-7 Asit \(H+\): Mavi turnusol -> Kirmizi) Tj ET
+0.094 0.173 0.365 rg BT /F1 8.4 Tf 48 349.6 Td (      - 7 Notr: Saf su, tuz) Tj ET
+0.094 0.173 0.365 rg BT /F1 8.4 Tf 48 337.8 Td (      - 7-14 Baz \(OH-\): Kirmizi turnusol -> Mavi) Tj ET
+0.925 0.992 0.961 rg 36.0 160.2 523.0 157.8 re f
+0.655 0.953 0.816 RG 0.75 w 36.0 160.2 523.0 157.8 re S
+0.063 0.725 0.506 rg 36.0 160.2 4.0 157.8 re f
+0.024 0.373 0.275 rg BT /F2 9.4 Tf 48 304.0 Td (COZUMLU ORNEK \(ADIM ADIM ANLATIM\)) Tj ET
+0.024 0.275 0.205 rg BT /F2 8.4 Tf 48 290.0 Td (Soru: Kapali bir kapta gerceklesen X + 2Y -> Z + T tepkimesinde baslangicta 24 g X) Tj ET
+0.024 0.275 0.205 rg BT /F1 8.4 Tf 48 278.2 Td (ve 40 g Y bulunmaktadir. Tepkime sonunda kapta 4 g X arttigi, 36 g Z olustugu) Tj ET
+0.024 0.275 0.205 rg BT /F1 8.4 Tf 48 266.4 Td (olculuyor. Buna gore olusan T maddesi kac gramdir?) Tj ET
+0.024 0.275 0.205 rg BT /F2 8.4 Tf 48 254.6 Td (  1. Harcanan Giren Miktarini Bul: Baslangictaki 24 g X'in 4 g'i tepkimeye girmeden) Tj ET
+0.024 0.275 0.205 rg BT /F1 8.4 Tf 48 242.8 Td (artmis. Demek ki harcanan X = 24 - 4 = 20 g. Y'den artan yok; harcanan Y = 40 g.) Tj ET
+0.024 0.275 0.205 rg BT /F2 8.4 Tf 48 231.0 Td (  2. Kutlenin Korunumu Denklemini Kur: \(Harcanan Girenler Toplami\) = \(Olusan Urunler) Tj ET
+0.024 0.275 0.205 rg BT /F1 8.4 Tf 48 219.2 Td (Toplami\) => 20 + 40 = 60 g.) Tj ET
+0.024 0.275 0.205 rg BT /F2 8.4 Tf 48 207.4 Td (  3. Olusan T'yi Hesapla: Toplam urun 60 g ve Z = 36 g oldugundan T = 60 - 36 = 24) Tj ET
+0.024 0.275 0.205 rg BT /F1 8.4 Tf 48 195.6 Td (g.) Tj ET
+0.024 0.275 0.205 rg BT /F2 8.4 Tf 48 183.8 Td (  4. Kontrol: Tepkime sonu kapta toplam kutle = Artan X \(4\) + Z \(36\) + T \(24\) = 64 g) Tj ET
+0.024 0.275 0.205 rg BT /F1 8.4 Tf 48 172.0 Td (\(Baslangictaki 24 + 40 = 64 g ile ayni!\).) Tj ET
+1.000 0.973 0.878 rg 36.0 65.2 523.0 87.0 re f
+0.988 0.827 0.302 RG 0.75 w 36.0 65.2 523.0 87.0 re S
+0.961 0.620 0.043 rg 36.0 65.2 4.0 87.0 re f
+0.573 0.251 0.055 rg BT /F2 9.4 Tf 48 138.2 Td (SINAV IPUCU: PUF NOKTALAR & HIZLI COZUM TURETME) Tj ET
+0.420 0.190 0.050 rg BT /F2 8.4 Tf 48 124.2 Td (PUF NOKTALAR & KRITIK AYRIMLAR:) Tj ET
+0.420 0.190 0.050 rg BT /F1 8.4 Tf 48 112.4 Td (  * Helyum \(He\) atom numarasi 2 oldugu icin son katmaninda 2 elektron tasir ama) Tj ET
+0.420 0.190 0.050 rg BT /F1 8.4 Tf 48 100.6 Td (2A'da degil 8A Soygazlar grubundadir!) Tj ET
+0.420 0.190 0.050 rg BT /F1 8.4 Tf 48 88.8 Td (  * Hidrojen \(H\) 1A grubunun tepesinde yer almasina ragmen metal DEGIL ametaldir.) Tj ET
+0.420 0.190 0.050 rg BT /F1 8.4 Tf 48 77.0 Td (  * Kutlenin Korunumu'nda 'baslangic kutlesi' degil, 'TEPKIMEYE GIREN kutle') Tj ET
 0.020 0.588 0.412 RG 0.8 w 36 38 m 559 38 l S
 0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 1 / 9) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 1 / 14) Tj ET
 endstream
 endobj
 7 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >> endobj
-8 0 obj << /Length 7117 >> stream
+8 0 obj << /Length 6889 >> stream
 0.118 0.227 0.541 rg 36 812 523 3 re f
 0.118 0.227 0.541 rg BT /F2 8.5 Tf 36 820 Td (TYT | Kimya - Asitler-Bazlar-Tuzlar) Tj ET
 0.020 0.588 0.412 rg BT /F2 8.5 Tf 460 820 Td (TEST 2 - 50 SORU) Tj ET
-1.000 1.000 1.000 rg 36.0 707.6 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 707.6 523.0 86.4 re S
-0.020 0.588 0.412 rg 36.0 707.6 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 776.0 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 779.5 Td (SORU 4) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 779.5 Td ([Test 2 * #4] Laboratuvar olcumunde pH = 2 olarak belirlenen cozeltinin) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 767.3 Td (karakteri nedir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 753.1 Td ([ ] A\) Baz) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 753.1 Td ([ ] B\) Notr tuz) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 741.1 Td ([ ] C\) Kuvvetli asit) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 741.1 Td ([ ] D\) Saf su) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 729.1 Td ([ ] E\) Alkali) Tj ET
-0.980 0.985 0.996 rg 36.0 615.2 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 615.2 523.0 86.4 re S
-0.118 0.227 0.541 rg 36.0 615.2 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 683.6 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 687.1 Td (SORU 5) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 687.1 Td ([Test 2] Kapali kapta 70 g X ile 20 g Y maddesi artansiz tepkimeye girerek 13) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 674.9 Td (g Z ve bir miktar T olusturuyor. Olusan T maddesi kac gramdir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 660.7 Td ([ ] A\) 81 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 660.7 Td ([ ] B\) 74 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 648.7 Td ([ ] C\) 90 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 648.7 Td ([ ] D\) 77 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 636.7 Td ([ ] E\) 15 g) Tj ET
-1.000 1.000 1.000 rg 36.0 522.8 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 522.8 523.0 86.4 re S
-0.020 0.588 0.412 rg 36.0 522.8 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 591.2 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 594.7 Td (SORU 6) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 594.7 Td ([Test 2 * #6] Laboratuvar olcumunde pH = 7 olarak belirlenen cozeltinin) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 582.5 Td (karakteri nedir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 568.3 Td ([ ] A\) Kuvvetli asit) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 568.3 Td ([ ] B\) Kuvvetli baz) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 556.3 Td ([ ] C\) Zayif asit) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 556.3 Td ([ ] D\) Zayif baz) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 544.3 Td ([ ] E\) Notr) Tj ET
-0.980 0.985 0.996 rg 36.0 430.4 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 430.4 523.0 86.4 re S
-0.118 0.227 0.541 rg 36.0 430.4 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 498.8 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 502.3 Td (SORU 7) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 502.3 Td ([Test 2] Kapali kapta 72 g X ile 22 g Y maddesi artansiz tepkimeye girerek 10) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 490.1 Td (g Z ve bir miktar T olusturuyor. Olusan T maddesi kac gramdir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 475.9 Td ([ ] A\) 84 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 475.9 Td ([ ] B\) 88 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 463.9 Td ([ ] C\) 81 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 463.9 Td ([ ] D\) 94 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 451.9 Td ([ ] E\) 12 g) Tj ET
-1.000 1.000 1.000 rg 36.0 338.0 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 338.0 523.0 86.4 re S
-0.020 0.588 0.412 rg 36.0 338.0 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 406.4 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 409.9 Td (SORU 8) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 409.9 Td ([Test 2 * #8] Laboratuvar olcumunde pH = 12 olarak belirlenen cozeltinin) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 397.7 Td (karakteri nedir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 383.5 Td ([ ] A\) Asit) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 383.5 Td ([ ] B\) Kuvvetli baz) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 371.5 Td ([ ] C\) Notr cozelti) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 371.5 Td ([ ] D\) Zayif asit) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 359.5 Td ([ ] E\) Asidik tuz) Tj ET
-0.980 0.985 0.996 rg 36.0 245.6 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 245.6 523.0 86.4 re S
-0.118 0.227 0.541 rg 36.0 245.6 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 314.0 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 317.5 Td (SORU 9) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 317.5 Td ([Test 2] Kapali kapta 74 g X ile 24 g Y maddesi artansiz tepkimeye girerek 12) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 305.3 Td (g Z ve bir miktar T olusturuyor. Olusan T maddesi kac gramdir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 291.1 Td ([ ] A\) 90 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 291.1 Td ([ ] B\) 83 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 279.1 Td ([ ] C\) 86 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 279.1 Td ([ ] D\) 98 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 267.1 Td ([ ] E\) 14 g) Tj ET
-1.000 1.000 1.000 rg 36.0 153.2 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 153.2 523.0 86.4 re S
-0.020 0.588 0.412 rg 36.0 153.2 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 221.6 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 225.1 Td (SORU 10) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 225.1 Td ([Test 2 * #10] Laboratuvar olcumunde pH = 2 olarak belirlenen cozeltinin) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 212.9 Td (karakteri nedir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 198.7 Td ([ ] A\) Baz) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 198.7 Td ([ ] B\) Notr tuz) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 186.7 Td ([ ] C\) Saf su) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 186.7 Td ([ ] D\) Kuvvetli asit) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 174.7 Td ([ ] E\) Alkali) Tj ET
-0.980 0.985 0.996 rg 36.0 60.8 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 60.8 523.0 86.4 re S
-0.118 0.227 0.541 rg 36.0 60.8 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 129.2 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 132.7 Td (SORU 11) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 132.7 Td ([Test 2] Kapali kapta 76 g X ile 19 g Y maddesi artansiz tepkimeye girerek 14) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 120.5 Td (g Z ve bir miktar T olusturuyor. Olusan T maddesi kac gramdir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 106.3 Td ([ ] A\) 85 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 106.3 Td ([ ] B\) 78 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 94.3 Td ([ ] C\) 95 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 94.3 Td ([ ] D\) 16 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 82.3 Td ([ ] E\) 81 g) Tj ET
+1.000 0.973 0.878 rg 36.0 565.4 523.0 228.6 re f
+0.988 0.827 0.302 RG 0.75 w 36.0 565.4 523.0 228.6 re S
+0.961 0.620 0.043 rg 36.0 565.4 4.0 228.6 re f
+0.573 0.251 0.055 rg BT /F2 9.4 Tf 48 780.0 Td (SINAV IPUCU: PUF NOKTALAR & HIZLI COZUM TURETME \(Devam\)) Tj ET
+0.420 0.190 0.050 rg BT /F1 8.4 Tf 48 766.0 Td (urunlerin toplam kutlesine esittir \(artan maddeyi dus!\).) Tj ET
+0.420 0.190 0.050 rg BT /F1 8.4 Tf 48 754.2 Td (  * Cozunme \(seker/tuzun suda erimesi\) ve hal degisimleri \(sublimlesme, yogusma\)) Tj ET
+0.420 0.190 0.050 rg BT /F1 8.4 Tf 48 742.4 Td (kesinlikle FIZIKSEL degisimdir.) Tj ET
+0.420 0.190 0.050 rg BT /F1 8.4 Tf 48 730.6 Td (  * Asit yagmurlari \(SO2, NO2, CO2 gazlarinin su buhariyla birlesmesi\) mermer) Tj ET
+0.420 0.190 0.050 rg BT /F1 8.4 Tf 48 718.8 Td (heykellere ve metal yuzeylere asindirici zarar verir.) Tj ET
+0.420 0.190 0.050 rg BT /F2 8.4 Tf 48 707.0 Td (HIZLI COZUM TURETME NOKTALARI:) Tj ET
+0.420 0.190 0.050 rg BT /F1 8.4 Tf 48 695.2 Td (  > Turnusol Kodlamasi \('AKB'\): Asitler Kizartir \(kirmizi\), Bazlar) Tj ET
+0.420 0.190 0.050 rg BT /F1 8.4 Tf 48 683.4 Td (Morartir/Mavilestirir!) Tj ET
+0.420 0.190 0.050 rg BT /F1 8.4 Tf 48 671.6 Td (  > pH Guc Kurali: pH 0'a yaklastikca ASITLIK artar; 14'e yaklastikca BAZLIK artar.) Tj ET
+0.420 0.190 0.050 rg BT /F1 8.4 Tf 48 659.8 Td (pH 1, pH 5'ten cok daha kuvvetli asittir.) Tj ET
+0.420 0.190 0.050 rg BT /F1 8.4 Tf 48 648.0 Td (  > Grafikten Tepkime Yazma: Asagi dogru inen egrileri okun soluna \(Giren\), sifirdan) Tj ET
+0.420 0.190 0.050 rg BT /F1 8.4 Tf 48 636.2 Td (yukari cikanlari okun sagina \(Urun\) yaz, azalan miktarlari topla -> urun toplamina) Tj ET
+0.420 0.190 0.050 rg BT /F1 8.4 Tf 48 624.4 Td (esitle!) Tj ET
+0.420 0.190 0.050 rg BT /F1 8.4 Tf 48 612.6 Td (  > Katman Hizli Bulma: Ilk 18 elementte 2-8-8 dizilimini kullan: Son sayi grup,) Tj ET
+0.420 0.190 0.050 rg BT /F1 8.4 Tf 48 600.8 Td (parca sayisi periyot \(or. 12Mg -> 2-8-2 => 3. Periyot, 2A\).) Tj ET
+0.420 0.190 0.050 rg BT /F2 8.4 Tf 48 589.0 Td (SINAV TUZAGI: Tuzak: 'Elektroliz' veya 'sutten yogurt/peynir yapimi' fiziksel) Tj ET
+0.420 0.190 0.050 rg BT /F1 8.4 Tf 48 577.2 Td (sanilabiliyor - ikisi de ic yapi degistigi icin KIMYASAL degisimdir!) Tj ET
+0.937 0.965 1.000 rg 36.0 535.4 523.0 22.0 re f
+0.020 0.588 0.412 rg 36.0 535.4 4.0 22.0 re f
+0.118 0.227 0.541 rg BT /F2 10 Tf 48 542.4 Td (PEKISTIRME TESTI - 50 SORU | SIKLARI ISARETLEYEREK COZUN) Tj ET
+0.980 0.985 0.996 rg 36.0 417.0 523.0 110.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 417.0 523.0 110.4 re S
+0.118 0.227 0.541 rg 36.0 417.0 4.0 110.4 re f
+0.937 0.965 1.000 rg 44.0 509.4 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 512.9 Td (S1 | KOLAY) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 512.9 Td (Laboratuvarda pH metresi ile olculen bir X sulu cozeltisinin pH degeri 12) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 500.7 Td (olarak okunmustur. X cozeltisi ile ilgili hangisi dogrudur?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 486.5 Td ([ ] A\) Notr saf su) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 474.5 Td ([ ] B\) pH degeri 7 olan tuz cozeltisi) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 462.5 Td ([ ] C\) Kuvvetli baz \(kirmizi turnusolu maviye cevirir\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 450.5 Td ([ ] D\) Kuvvetli asit \(kirmizi turnusolu maviye cevirir\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 438.5 Td ([ ] E\) Tamponsuz notr karisim) Tj ET
+1.000 1.000 1.000 rg 36.0 300.6 523.0 110.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 300.6 523.0 110.4 re S
+0.020 0.588 0.412 rg 36.0 300.6 4.0 110.4 re f
+0.937 0.965 1.000 rg 44.0 393.0 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 396.5 Td (S2 | KOLAY) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 396.5 Td (Laboratuvarda pH metresi ile olculen bir X sulu cozeltisinin pH degeri 1) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 384.3 Td (olarak okunmustur. X cozeltisi ile ilgili hangisi dogrudur?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 370.1 Td ([ ] A\) Notr saf su) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 358.1 Td ([ ] B\) Kuvvetli asit \(mavi turnusolu kirmiziya cevirir\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 346.1 Td ([ ] C\) pH degeri 7 olan tuz cozeltisi) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 334.1 Td ([ ] D\) Kuvvetli baz \(mavi turnusolu kirmiziya cevirir\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 322.1 Td ([ ] E\) Tamponsuz notr karisim) Tj ET
+0.980 0.985 0.996 rg 36.0 88.2 523.0 206.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 88.2 523.0 206.4 re S
+0.118 0.227 0.541 rg 36.0 88.2 4.0 206.4 re f
+0.937 0.965 1.000 rg 44.0 276.6 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 280.1 Td (S3 | KOLAY) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 280.1 Td ('Asitler-Bazlar-Tuzlar' konusunda yer alan 'Fiziksel Degisim' kavrami veya) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 267.9 Td (ilkesi asagidakilerden hangisiyle dogru aciklanmistir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 253.7 Td ([ ] A\) Yatay siralara periyot \(7 adet, katman sayisini verir\), dikey sutunlara) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 241.7 Td (      grup \(18 adet, son katmandaki elektron sayisina gore kimyasal benzerligi) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 229.7 Td (      verir\) denir.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 217.7 Td ([ ] B\) Metaller \(sol taraf - parlak, tel-levha olur, isi/elektrigi iletir\),) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 205.7 Td (      Ametaller \(sag taraf - mat, kirilgan, iletmez\), Yari Metaller \(merdiven) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 193.7 Td (      siniri\), Soygazlar \(8A - kararli\).) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 181.7 Td ([ ] C\) Maddenin sadece dis gorunumu, sekli veya hali degisir; molekul kimligi) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 169.7 Td (      korunur \(erime, cozunme, yirtilma, kirilma\).) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 157.7 Td ([ ] D\) Maddenin ic yapisi degisir ve yeni madde olusur; gaz cikisi, renk) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 145.7 Td (      degisimi, cokelek veya isi-isik eslik edebilir \(yanma, paslanma, mayalanma,) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 133.7 Td (      kuflenme\).) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 121.7 Td ([ ] E\) Toplam kutle, atom sayisi ve atom cinsi DAIMA korunur; molekul sayisi) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 109.7 Td (      ve toplam hacim degisebilir.) Tj ET
 0.020 0.588 0.412 RG 0.8 w 36 38 m 559 38 l S
 0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 2 / 9) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 2 / 14) Tj ET
 endstream
 endobj
 9 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >> endobj
-10 0 obj << /Length 7141 >> stream
+10 0 obj << /Length 5506 >> stream
 0.118 0.227 0.541 rg 36 812 523 3 re f
 0.118 0.227 0.541 rg BT /F2 8.5 Tf 36 820 Td (TYT | Kimya - Asitler-Bazlar-Tuzlar) Tj ET
 0.020 0.588 0.412 rg BT /F2 8.5 Tf 460 820 Td (TEST 2 - 50 SORU) Tj ET
-1.000 1.000 1.000 rg 36.0 707.6 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 707.6 523.0 86.4 re S
-0.020 0.588 0.412 rg 36.0 707.6 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 776.0 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 779.5 Td (SORU 12) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 779.5 Td ([Test 2 * #12] Laboratuvar olcumunde pH = 7 olarak belirlenen cozeltinin) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 767.3 Td (karakteri nedir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 753.1 Td ([ ] A\) Notr) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 753.1 Td ([ ] B\) Kuvvetli asit) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 741.1 Td ([ ] C\) Kuvvetli baz) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 741.1 Td ([ ] D\) Zayif asit) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 729.1 Td ([ ] E\) Zayif baz) Tj ET
-0.980 0.985 0.996 rg 36.0 615.2 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 615.2 523.0 86.4 re S
-0.118 0.227 0.541 rg 36.0 615.2 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 683.6 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 687.1 Td (SORU 13) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 687.1 Td ([Test 2] Kapali kapta 78 g X ile 21 g Y maddesi artansiz tepkimeye girerek 11) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 674.9 Td (g Z ve bir miktar T olusturuyor. Olusan T maddesi kac gramdir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 660.7 Td ([ ] A\) 92 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 660.7 Td ([ ] B\) 88 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 648.7 Td ([ ] C\) 85 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 648.7 Td ([ ] D\) 99 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 636.7 Td ([ ] E\) 13 g) Tj ET
-1.000 1.000 1.000 rg 36.0 522.8 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 522.8 523.0 86.4 re S
-0.020 0.588 0.412 rg 36.0 522.8 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 591.2 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 594.7 Td (SORU 14) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 594.7 Td ([Test 2 * #14] Laboratuvar olcumunde pH = 12 olarak belirlenen cozeltinin) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 582.5 Td (karakteri nedir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 568.3 Td ([ ] A\) Asit) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 568.3 Td ([ ] B\) Notr cozelti) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 556.3 Td ([ ] C\) Kuvvetli baz) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 556.3 Td ([ ] D\) Zayif asit) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 544.3 Td ([ ] E\) Asidik tuz) Tj ET
-0.980 0.985 0.996 rg 36.0 430.4 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 430.4 523.0 86.4 re S
-0.118 0.227 0.541 rg 36.0 430.4 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 498.8 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 502.3 Td (SORU 15) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 502.3 Td ([Test 2] Kapali kapta 80 g X ile 23 g Y maddesi artansiz tepkimeye girerek 13) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 490.1 Td (g Z ve bir miktar T olusturuyor. Olusan T maddesi kac gramdir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 475.9 Td ([ ] A\) 94 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 475.9 Td ([ ] B\) 87 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 463.9 Td ([ ] C\) 103 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 463.9 Td ([ ] D\) 90 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 451.9 Td ([ ] E\) 15 g) Tj ET
-1.000 1.000 1.000 rg 36.0 338.0 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 338.0 523.0 86.4 re S
-0.020 0.588 0.412 rg 36.0 338.0 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 406.4 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 409.9 Td (SORU 16) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 409.9 Td ([Test 2 * #16] Laboratuvar olcumunde pH = 2 olarak belirlenen cozeltinin) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 397.7 Td (karakteri nedir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 383.5 Td ([ ] A\) Baz) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 383.5 Td ([ ] B\) Notr tuz) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 371.5 Td ([ ] C\) Saf su) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 371.5 Td ([ ] D\) Alkali) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 359.5 Td ([ ] E\) Kuvvetli asit) Tj ET
-0.980 0.985 0.996 rg 36.0 245.6 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 245.6 523.0 86.4 re S
-0.118 0.227 0.541 rg 36.0 245.6 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 314.0 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 317.5 Td (SORU 17) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 317.5 Td ([Test 2] Kapali kapta 82 g X ile 18 g Y maddesi artansiz tepkimeye girerek 10) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 305.3 Td (g Z ve bir miktar T olusturuyor. Olusan T maddesi kac gramdir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 291.1 Td ([ ] A\) 90 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 291.1 Td ([ ] B\) 94 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 279.1 Td ([ ] C\) 87 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 279.1 Td ([ ] D\) 100 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 267.1 Td ([ ] E\) 12 g) Tj ET
-1.000 1.000 1.000 rg 36.0 153.2 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 153.2 523.0 86.4 re S
-0.020 0.588 0.412 rg 36.0 153.2 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 221.6 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 225.1 Td (SORU 18) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 225.1 Td ([Test 2 * #18] Laboratuvar olcumunde pH = 7 olarak belirlenen cozeltinin) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 212.9 Td (karakteri nedir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 198.7 Td ([ ] A\) Kuvvetli asit) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 198.7 Td ([ ] B\) Notr) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 186.7 Td ([ ] C\) Kuvvetli baz) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 186.7 Td ([ ] D\) Zayif asit) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 174.7 Td ([ ] E\) Zayif baz) Tj ET
-0.980 0.985 0.996 rg 36.0 60.8 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 60.8 523.0 86.4 re S
-0.118 0.227 0.541 rg 36.0 60.8 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 129.2 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 132.7 Td (SORU 19) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 132.7 Td ([Test 2] Kapali kapta 84 g X ile 20 g Y maddesi artansiz tepkimeye girerek 12) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 120.5 Td (g Z ve bir miktar T olusturuyor. Olusan T maddesi kac gramdir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 106.3 Td ([ ] A\) 96 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 106.3 Td ([ ] B\) 89 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 94.3 Td ([ ] C\) 92 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 94.3 Td ([ ] D\) 104 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 82.3 Td ([ ] E\) 14 g) Tj ET
+1.000 1.000 1.000 rg 36.0 683.6 523.0 110.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 683.6 523.0 110.4 re S
+0.020 0.588 0.412 rg 36.0 683.6 4.0 110.4 re f
+0.937 0.965 1.000 rg 44.0 776.0 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 779.5 Td (S4 | KOLAY) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 779.5 Td (Laboratuvarda pH metresi ile olculen bir X sulu cozeltisinin pH degeri 13) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 767.3 Td (olarak okunmustur. X cozeltisi ile ilgili hangisi dogrudur?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 753.1 Td ([ ] A\) Kuvvetli baz \(kirmizi turnusolu maviye cevirir\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 741.1 Td ([ ] B\) Notr saf su) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 729.1 Td ([ ] C\) pH degeri 7 olan tuz cozeltisi) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 717.1 Td ([ ] D\) Kuvvetli asit \(kirmizi turnusolu maviye cevirir\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 705.1 Td ([ ] E\) Tamponsuz notr karisim) Tj ET
+0.980 0.985 0.996 rg 36.0 471.2 523.0 206.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 471.2 523.0 206.4 re S
+0.118 0.227 0.541 rg 36.0 471.2 4.0 206.4 re f
+0.937 0.965 1.000 rg 44.0 659.6 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 663.1 Td (S5 | KOLAY) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 663.1 Td ('Asitler-Bazlar-Tuzlar' konusunda yer alan 'Asitler \(pH 0-7\)' kavrami veya) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 650.9 Td (ilkesi asagidakilerden hangisiyle dogru aciklanmistir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 636.7 Td ([ ] A\) Sulu cozeltiye H+ iyonu verir, eksidir, mavi turnusolu kirmiziya) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 624.7 Td (      cevirir, metallerle tepkimeye girip H2 gazi cikarir.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 612.7 Td ([ ] B\) Yatay siralara periyot \(7 adet, katman sayisini verir\), dikey sutunlara) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 600.7 Td (      grup \(18 adet, son katmandaki elektron sayisina gore kimyasal benzerligi) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 588.7 Td (      verir\) denir.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 576.7 Td ([ ] C\) Metaller \(sol taraf - parlak, tel-levha olur, isi/elektrigi iletir\),) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 564.7 Td (      Ametaller \(sag taraf - mat, kirilgan, iletmez\), Yari Metaller \(merdiven) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 552.7 Td (      siniri\), Soygazlar \(8A - kararli\).) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 540.7 Td ([ ] D\) Maddenin sadece dis gorunumu, sekli veya hali degisir; molekul kimligi) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 528.7 Td (      korunur \(erime, cozunme, yirtilma, kirilma\).) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 516.7 Td ([ ] E\) Maddenin ic yapisi degisir ve yeni madde olusur; gaz cikisi, renk) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 504.7 Td (      degisimi, cokelek veya isi-isik eslik edebilir \(yanma, paslanma, mayalanma,) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 492.7 Td (      kuflenme\).) Tj ET
+1.000 1.000 1.000 rg 36.0 258.8 523.0 206.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 258.8 523.0 206.4 re S
+0.020 0.588 0.412 rg 36.0 258.8 4.0 206.4 re f
+0.937 0.965 1.000 rg 44.0 447.2 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 450.7 Td (S6 | KOLAY) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 450.7 Td ('Asitler-Bazlar-Tuzlar' konusunda yer alan 'Kimyasal Degisim' kavrami veya) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 438.5 Td (ilkesi asagidakilerden hangisiyle dogru aciklanmistir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 424.3 Td ([ ] A\) Yatay siralara periyot \(7 adet, katman sayisini verir\), dikey sutunlara) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 412.3 Td (      grup \(18 adet, son katmandaki elektron sayisina gore kimyasal benzerligi) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 400.3 Td (      verir\) denir.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 388.3 Td ([ ] B\) Metaller \(sol taraf - parlak, tel-levha olur, isi/elektrigi iletir\),) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 376.3 Td (      Ametaller \(sag taraf - mat, kirilgan, iletmez\), Yari Metaller \(merdiven) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 364.3 Td (      siniri\), Soygazlar \(8A - kararli\).) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 352.3 Td ([ ] C\) Maddenin sadece dis gorunumu, sekli veya hali degisir; molekul kimligi) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 340.3 Td (      korunur \(erime, cozunme, yirtilma, kirilma\).) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 328.3 Td ([ ] D\) Maddenin ic yapisi degisir ve yeni madde olusur; gaz cikisi, renk) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 316.3 Td (      degisimi, cokelek veya isi-isik eslik edebilir \(yanma, paslanma, mayalanma,) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 304.3 Td (      kuflenme\).) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 292.3 Td ([ ] E\) Toplam kutle, atom sayisi ve atom cinsi DAIMA korunur; molekul sayisi) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 280.3 Td (      ve toplam hacim degisebilir.) Tj ET
 0.020 0.588 0.412 RG 0.8 w 36 38 m 559 38 l S
 0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 3 / 9) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 3 / 14) Tj ET
 endstream
 endobj
 11 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 12 0 R >> endobj
-12 0 obj << /Length 7149 >> stream
+12 0 obj << /Length 6476 >> stream
 0.118 0.227 0.541 rg 36 812 523 3 re f
 0.118 0.227 0.541 rg BT /F2 8.5 Tf 36 820 Td (TYT | Kimya - Asitler-Bazlar-Tuzlar) Tj ET
 0.020 0.588 0.412 rg BT /F2 8.5 Tf 460 820 Td (TEST 2 - 50 SORU) Tj ET
-1.000 1.000 1.000 rg 36.0 707.6 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 707.6 523.0 86.4 re S
-0.020 0.588 0.412 rg 36.0 707.6 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 776.0 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 779.5 Td (SORU 20) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 779.5 Td ([Test 2 * #20] Laboratuvar olcumunde pH = 12 olarak belirlenen cozeltinin) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 767.3 Td (karakteri nedir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 753.1 Td ([ ] A\) Asit) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 753.1 Td ([ ] B\) Notr cozelti) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 741.1 Td ([ ] C\) Zayif asit) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 741.1 Td ([ ] D\) Kuvvetli baz) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 729.1 Td ([ ] E\) Asidik tuz) Tj ET
-0.980 0.985 0.996 rg 36.0 615.2 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 615.2 523.0 86.4 re S
-0.118 0.227 0.541 rg 36.0 615.2 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 683.6 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 687.1 Td (SORU 21) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 687.1 Td ([Test 2] Kapali kapta 86 g X ile 22 g Y maddesi artansiz tepkimeye girerek 14) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 674.9 Td (g Z ve bir miktar T olusturuyor. Olusan T maddesi kac gramdir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 660.7 Td ([ ] A\) 98 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 660.7 Td ([ ] B\) 91 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 648.7 Td ([ ] C\) 108 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 648.7 Td ([ ] D\) 16 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 636.7 Td ([ ] E\) 94 g) Tj ET
-1.000 1.000 1.000 rg 36.0 522.8 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 522.8 523.0 86.4 re S
-0.020 0.588 0.412 rg 36.0 522.8 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 591.2 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 594.7 Td (SORU 22) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 594.7 Td ([Test 2 * #22] Laboratuvar olcumunde pH = 2 olarak belirlenen cozeltinin) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 582.5 Td (karakteri nedir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 568.3 Td ([ ] A\) Kuvvetli asit) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 568.3 Td ([ ] B\) Baz) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 556.3 Td ([ ] C\) Notr tuz) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 556.3 Td ([ ] D\) Saf su) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 544.3 Td ([ ] E\) Alkali) Tj ET
-0.980 0.985 0.996 rg 36.0 430.4 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 430.4 523.0 86.4 re S
-0.118 0.227 0.541 rg 36.0 430.4 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 498.8 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 502.3 Td (SORU 23) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 502.3 Td ([Test 2] Kapali kapta 88 g X ile 24 g Y maddesi artansiz tepkimeye girerek 11) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 490.1 Td (g Z ve bir miktar T olusturuyor. Olusan T maddesi kac gramdir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 475.9 Td ([ ] A\) 105 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 475.9 Td ([ ] B\) 101 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 463.9 Td ([ ] C\) 98 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 463.9 Td ([ ] D\) 112 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 451.9 Td ([ ] E\) 13 g) Tj ET
-1.000 1.000 1.000 rg 36.0 338.0 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 338.0 523.0 86.4 re S
-0.020 0.588 0.412 rg 36.0 338.0 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 406.4 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 409.9 Td (SORU 24) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 409.9 Td ([Test 2 * #24] Laboratuvar olcumunde pH = 7 olarak belirlenen cozeltinin) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 397.7 Td (karakteri nedir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 383.5 Td ([ ] A\) Kuvvetli asit) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 383.5 Td ([ ] B\) Kuvvetli baz) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 371.5 Td ([ ] C\) Notr) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 371.5 Td ([ ] D\) Zayif asit) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 359.5 Td ([ ] E\) Zayif baz) Tj ET
-0.980 0.985 0.996 rg 36.0 245.6 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 245.6 523.0 86.4 re S
-0.118 0.227 0.541 rg 36.0 245.6 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 314.0 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 317.5 Td (SORU 25) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 317.5 Td ([Test 2] Kapali kapta 90 g X ile 19 g Y maddesi artansiz tepkimeye girerek 13) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 305.3 Td (g Z ve bir miktar T olusturuyor. Olusan T maddesi kac gramdir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 291.1 Td ([ ] A\) 100 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 291.1 Td ([ ] B\) 93 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 279.1 Td ([ ] C\) 109 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 279.1 Td ([ ] D\) 96 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 267.1 Td ([ ] E\) 15 g) Tj ET
-1.000 1.000 1.000 rg 36.0 153.2 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 153.2 523.0 86.4 re S
-0.020 0.588 0.412 rg 36.0 153.2 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 221.6 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 225.1 Td (SORU 26) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 225.1 Td ([Test 2 * #26] Laboratuvar olcumunde pH = 12 olarak belirlenen cozeltinin) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 212.9 Td (karakteri nedir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 198.7 Td ([ ] A\) Asit) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 198.7 Td ([ ] B\) Notr cozelti) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 186.7 Td ([ ] C\) Zayif asit) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 186.7 Td ([ ] D\) Asidik tuz) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 174.7 Td ([ ] E\) Kuvvetli baz) Tj ET
-0.980 0.985 0.996 rg 36.0 60.8 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 60.8 523.0 86.4 re S
-0.118 0.227 0.541 rg 36.0 60.8 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 129.2 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 132.7 Td (SORU 27) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 132.7 Td ([Test 2] Kapali kapta 92 g X ile 21 g Y maddesi artansiz tepkimeye girerek 10) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 120.5 Td (g Z ve bir miktar T olusturuyor. Olusan T maddesi kac gramdir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 106.3 Td ([ ] A\) 103 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 106.3 Td ([ ] B\) 107 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 94.3 Td ([ ] C\) 100 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 94.3 Td ([ ] D\) 113 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 82.3 Td ([ ] E\) 12 g) Tj ET
+0.980 0.985 0.996 rg 36.0 587.6 523.0 206.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 587.6 523.0 206.4 re S
+0.118 0.227 0.541 rg 36.0 587.6 4.0 206.4 re f
+0.937 0.965 1.000 rg 44.0 776.0 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 779.5 Td (S7 | KOLAY) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 779.5 Td ('Asitler-Bazlar-Tuzlar' konusunda yer alan 'Periyodik Sistem' kavrami veya) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 767.3 Td (ilkesi asagidakilerden hangisiyle dogru aciklanmistir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 753.1 Td ([ ] A\) Yatay siralara periyot \(7 adet, katman sayisini verir\), dikey sutunlara) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 741.1 Td (      grup \(18 adet, son katmandaki elektron sayisina gore kimyasal benzerligi) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 729.1 Td (      verir\) denir.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 717.1 Td ([ ] B\) Metaller \(sol taraf - parlak, tel-levha olur, isi/elektrigi iletir\),) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 705.1 Td (      Ametaller \(sag taraf - mat, kirilgan, iletmez\), Yari Metaller \(merdiven) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 693.1 Td (      siniri\), Soygazlar \(8A - kararli\).) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 681.1 Td ([ ] C\) Maddenin sadece dis gorunumu, sekli veya hali degisir; molekul kimligi) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 669.1 Td (      korunur \(erime, cozunme, yirtilma, kirilma\).) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 657.1 Td ([ ] D\) Maddenin ic yapisi degisir ve yeni madde olusur; gaz cikisi, renk) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 645.1 Td (      degisimi, cokelek veya isi-isik eslik edebilir \(yanma, paslanma, mayalanma,) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 633.1 Td (      kuflenme\).) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 621.1 Td ([ ] E\) Toplam kutle, atom sayisi ve atom cinsi DAIMA korunur; molekul sayisi) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 609.1 Td (      ve toplam hacim degisebilir.) Tj ET
+1.000 1.000 1.000 rg 36.0 471.2 523.0 110.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 471.2 523.0 110.4 re S
+0.020 0.588 0.412 rg 36.0 471.2 4.0 110.4 re f
+0.937 0.965 1.000 rg 44.0 563.6 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 567.1 Td (S8 | KOLAY) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 567.1 Td (Laboratuvarda pH metresi ile olculen bir X sulu cozeltisinin pH degeri 2) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 554.9 Td (olarak okunmustur. X cozeltisi ile ilgili hangisi dogrudur?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 540.7 Td ([ ] A\) Notr saf su) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 528.7 Td ([ ] B\) pH degeri 7 olan tuz cozeltisi) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 516.7 Td ([ ] C\) Kuvvetli baz \(mavi turnusolu kirmiziya cevirir\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 504.7 Td ([ ] D\) Kuvvetli asit \(mavi turnusolu kirmiziya cevirir\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 492.7 Td ([ ] E\) Tamponsuz notr karisim) Tj ET
+0.980 0.985 0.996 rg 36.0 354.8 523.0 110.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 354.8 523.0 110.4 re S
+0.118 0.227 0.541 rg 36.0 354.8 4.0 110.4 re f
+0.937 0.965 1.000 rg 44.0 447.2 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 450.7 Td (S9 | KOLAY) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 450.7 Td (Laboratuvarda pH metresi ile olculen bir X sulu cozeltisinin pH degeri 3) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 438.5 Td (olarak okunmustur. X cozeltisi ile ilgili hangisi dogrudur?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 424.3 Td ([ ] A\) Kuvvetli asit \(mavi turnusolu kirmiziya cevirir\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 412.3 Td ([ ] B\) Notr saf su) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 400.3 Td ([ ] C\) pH degeri 7 olan tuz cozeltisi) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 388.3 Td ([ ] D\) Kuvvetli baz \(mavi turnusolu kirmiziya cevirir\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 376.3 Td ([ ] E\) Tamponsuz notr karisim) Tj ET
+1.000 1.000 1.000 rg 36.0 142.4 523.0 206.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 142.4 523.0 206.4 re S
+0.020 0.588 0.412 rg 36.0 142.4 4.0 206.4 re f
+0.937 0.965 1.000 rg 44.0 330.8 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 334.3 Td (S10 | KOLAY) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 334.3 Td ('Asitler-Bazlar-Tuzlar' konusunda yer alan 'Element Siniflari' kavrami veya) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 322.1 Td (ilkesi asagidakilerden hangisiyle dogru aciklanmistir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 307.9 Td ([ ] A\) Yatay siralara periyot \(7 adet, katman sayisini verir\), dikey sutunlara) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 295.9 Td (      grup \(18 adet, son katmandaki elektron sayisina gore kimyasal benzerligi) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 283.9 Td (      verir\) denir.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 271.9 Td ([ ] B\) Metaller \(sol taraf - parlak, tel-levha olur, isi/elektrigi iletir\),) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 259.9 Td (      Ametaller \(sag taraf - mat, kirilgan, iletmez\), Yari Metaller \(merdiven) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 247.9 Td (      siniri\), Soygazlar \(8A - kararli\).) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 235.9 Td ([ ] C\) Maddenin sadece dis gorunumu, sekli veya hali degisir; molekul kimligi) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 223.9 Td (      korunur \(erime, cozunme, yirtilma, kirilma\).) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 211.9 Td ([ ] D\) Maddenin ic yapisi degisir ve yeni madde olusur; gaz cikisi, renk) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 199.9 Td (      degisimi, cokelek veya isi-isik eslik edebilir \(yanma, paslanma, mayalanma,) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 187.9 Td (      kuflenme\).) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 175.9 Td ([ ] E\) Toplam kutle, atom sayisi ve atom cinsi DAIMA korunur; molekul sayisi) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 163.9 Td (      ve toplam hacim degisebilir.) Tj ET
 0.020 0.588 0.412 RG 0.8 w 36 38 m 559 38 l S
 0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 4 / 9) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 4 / 14) Tj ET
 endstream
 endobj
 13 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 14 0 R >> endobj
-14 0 obj << /Length 7142 >> stream
+14 0 obj << /Length 7243 >> stream
 0.118 0.227 0.541 rg 36 812 523 3 re f
 0.118 0.227 0.541 rg BT /F2 8.5 Tf 36 820 Td (TYT | Kimya - Asitler-Bazlar-Tuzlar) Tj ET
 0.020 0.588 0.412 rg BT /F2 8.5 Tf 460 820 Td (TEST 2 - 50 SORU) Tj ET
-1.000 1.000 1.000 rg 36.0 707.6 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 707.6 523.0 86.4 re S
-0.020 0.588 0.412 rg 36.0 707.6 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 776.0 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 779.5 Td (SORU 28) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 779.5 Td ([Test 2 * #28] Laboratuvar olcumunde pH = 2 olarak belirlenen cozeltinin) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 767.3 Td (karakteri nedir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 753.1 Td ([ ] A\) Baz) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 753.1 Td ([ ] B\) Kuvvetli asit) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 741.1 Td ([ ] C\) Notr tuz) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 741.1 Td ([ ] D\) Saf su) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 729.1 Td ([ ] E\) Alkali) Tj ET
-0.980 0.985 0.996 rg 36.0 615.2 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 615.2 523.0 86.4 re S
-0.118 0.227 0.541 rg 36.0 615.2 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 683.6 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 687.1 Td (SORU 29) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 687.1 Td ([Test 2] Kapali kapta 94 g X ile 23 g Y maddesi artansiz tepkimeye girerek 12) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 674.9 Td (g Z ve bir miktar T olusturuyor. Olusan T maddesi kac gramdir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 660.7 Td ([ ] A\) 109 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 660.7 Td ([ ] B\) 102 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 648.7 Td ([ ] C\) 105 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 648.7 Td ([ ] D\) 117 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 636.7 Td ([ ] E\) 14 g) Tj ET
-1.000 1.000 1.000 rg 36.0 522.8 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 522.8 523.0 86.4 re S
-0.020 0.588 0.412 rg 36.0 522.8 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 591.2 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 594.7 Td (SORU 30) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 594.7 Td ([Test 2 * #30] Laboratuvar olcumunde pH = 7 olarak belirlenen cozeltinin) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 582.5 Td (karakteri nedir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 568.3 Td ([ ] A\) Kuvvetli asit) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 568.3 Td ([ ] B\) Kuvvetli baz) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 556.3 Td ([ ] C\) Zayif asit) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 556.3 Td ([ ] D\) Notr) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 544.3 Td ([ ] E\) Zayif baz) Tj ET
-0.980 0.985 0.996 rg 36.0 430.4 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 430.4 523.0 86.4 re S
-0.118 0.227 0.541 rg 36.0 430.4 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 498.8 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 502.3 Td (SORU 31) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 502.3 Td ([Test 2] Kapali kapta 96 g X ile 18 g Y maddesi artansiz tepkimeye girerek 14) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 490.1 Td (g Z ve bir miktar T olusturuyor. Olusan T maddesi kac gramdir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 475.9 Td ([ ] A\) 104 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 475.9 Td ([ ] B\) 97 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 463.9 Td ([ ] C\) 114 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 463.9 Td ([ ] D\) 16 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 451.9 Td ([ ] E\) 100 g) Tj ET
-1.000 1.000 1.000 rg 36.0 338.0 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 338.0 523.0 86.4 re S
-0.020 0.588 0.412 rg 36.0 338.0 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 406.4 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 409.9 Td (SORU 32) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 409.9 Td ([Test 2 * #32] Laboratuvar olcumunde pH = 12 olarak belirlenen cozeltinin) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 397.7 Td (karakteri nedir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 383.5 Td ([ ] A\) Kuvvetli baz) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 383.5 Td ([ ] B\) Asit) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 371.5 Td ([ ] C\) Notr cozelti) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 371.5 Td ([ ] D\) Zayif asit) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 359.5 Td ([ ] E\) Asidik tuz) Tj ET
-0.980 0.985 0.996 rg 36.0 245.6 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 245.6 523.0 86.4 re S
-0.118 0.227 0.541 rg 36.0 245.6 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 314.0 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 317.5 Td (SORU 33) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 317.5 Td ([Test 2] Kapali kapta 98 g X ile 20 g Y maddesi artansiz tepkimeye girerek 11) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 305.3 Td (g Z ve bir miktar T olusturuyor. Olusan T maddesi kac gramdir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 291.1 Td ([ ] A\) 111 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 291.1 Td ([ ] B\) 107 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 279.1 Td ([ ] C\) 104 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 279.1 Td ([ ] D\) 118 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 267.1 Td ([ ] E\) 13 g) Tj ET
-1.000 1.000 1.000 rg 36.0 153.2 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 153.2 523.0 86.4 re S
-0.020 0.588 0.412 rg 36.0 153.2 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 221.6 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 225.1 Td (SORU 34) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 225.1 Td ([Test 2 * #34] Laboratuvar olcumunde pH = 2 olarak belirlenen cozeltinin) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 212.9 Td (karakteri nedir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 198.7 Td ([ ] A\) Baz) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 198.7 Td ([ ] B\) Notr tuz) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 186.7 Td ([ ] C\) Kuvvetli asit) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 186.7 Td ([ ] D\) Saf su) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 174.7 Td ([ ] E\) Alkali) Tj ET
-0.980 0.985 0.996 rg 36.0 60.8 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 60.8 523.0 86.4 re S
-0.118 0.227 0.541 rg 36.0 60.8 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 129.2 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 132.7 Td (SORU 35) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 132.7 Td ([Test 2] Kapali kapta 100 g X ile 22 g Y maddesi artansiz tepkimeye girerek 13) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 120.5 Td (g Z ve bir miktar T olusturuyor. Olusan T maddesi kac gramdir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 106.3 Td ([ ] A\) 113 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 106.3 Td ([ ] B\) 106 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 94.3 Td ([ ] C\) 122 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 94.3 Td ([ ] D\) 109 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 82.3 Td ([ ] E\) 15 g) Tj ET
+0.980 0.985 0.996 rg 36.0 683.6 523.0 110.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 683.6 523.0 110.4 re S
+0.118 0.227 0.541 rg 36.0 683.6 4.0 110.4 re f
+0.937 0.965 1.000 rg 44.0 776.0 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 779.5 Td (S11 | KOLAY) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 779.5 Td (Laboratuvarda pH metresi ile olculen bir X sulu cozeltisinin pH degeri 10) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 767.3 Td (olarak okunmustur. X cozeltisi ile ilgili hangisi dogrudur?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 753.1 Td ([ ] A\) Notr saf su) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 741.1 Td ([ ] B\) pH degeri 7 olan tuz cozeltisi) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 729.1 Td ([ ] C\) Kuvvetli asit \(kirmizi turnusolu maviye cevirir\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 717.1 Td ([ ] D\) Kuvvetli baz \(kirmizi turnusolu maviye cevirir\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 705.1 Td ([ ] E\) Tamponsuz notr karisim) Tj ET
+1.000 1.000 1.000 rg 36.0 471.2 523.0 206.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 471.2 523.0 206.4 re S
+0.020 0.588 0.412 rg 36.0 471.2 4.0 206.4 re f
+0.937 0.965 1.000 rg 44.0 659.6 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 663.1 Td (S12 | KOLAY) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 663.1 Td ('Asitler-Bazlar-Tuzlar' konusunda yer alan 'Kimyasal Tepkimelerde Korunum') Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 650.9 Td (kavrami veya ilkesi asagidakilerden hangisiyle dogru aciklanmistir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 636.7 Td ([ ] A\) Yatay siralara periyot \(7 adet, katman sayisini verir\), dikey sutunlara) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 624.7 Td (      grup \(18 adet, son katmandaki elektron sayisina gore kimyasal benzerligi) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 612.7 Td (      verir\) denir.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 600.7 Td ([ ] B\) Metaller \(sol taraf - parlak, tel-levha olur, isi/elektrigi iletir\),) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 588.7 Td (      Ametaller \(sag taraf - mat, kirilgan, iletmez\), Yari Metaller \(merdiven) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 576.7 Td (      siniri\), Soygazlar \(8A - kararli\).) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 564.7 Td ([ ] C\) Maddenin sadece dis gorunumu, sekli veya hali degisir; molekul kimligi) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 552.7 Td (      korunur \(erime, cozunme, yirtilma, kirilma\).) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 540.7 Td ([ ] D\) Maddenin ic yapisi degisir ve yeni madde olusur; gaz cikisi, renk) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 528.7 Td (      degisimi, cokelek veya isi-isik eslik edebilir \(yanma, paslanma, mayalanma,) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 516.7 Td (      kuflenme\).) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 504.7 Td ([ ] E\) Toplam kutle, atom sayisi ve atom cinsi DAIMA korunur; molekul sayisi) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 492.7 Td (      ve toplam hacim degisebilir.) Tj ET
+0.980 0.985 0.996 rg 36.0 403.0 523.0 62.2 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 403.0 523.0 62.2 re S
+0.118 0.227 0.541 rg 36.0 403.0 4.0 62.2 re f
+0.937 0.965 1.000 rg 44.0 447.2 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 450.7 Td (S13 | KOLAY) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 450.7 Td (Asagidaki olaylardan hangisi kimyasal degisime ornektir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 436.5 Td ([ ] A\) Buzun eriyerek suya donusmesi) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 436.5 Td ([ ] B\) Sekerin suda cozunmesi) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 424.5 Td ([ ] C\) Ekmegin kuflenmesi) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 424.5 Td ([ ] D\) Camin kirilmasi) Tj ET
+1.000 1.000 1.000 rg 36.0 286.6 523.0 110.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 286.6 523.0 110.4 re S
+0.020 0.588 0.412 rg 36.0 286.6 4.0 110.4 re f
+0.937 0.965 1.000 rg 44.0 379.0 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 382.5 Td (S14 | KOLAY) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 382.5 Td (Laboratuvarda pH metresi ile olculen bir X sulu cozeltisinin pH degeri 11) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 370.3 Td (olarak okunmustur. X cozeltisi ile ilgili hangisi dogrudur?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 356.1 Td ([ ] A\) Notr saf su) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 344.1 Td ([ ] B\) pH degeri 7 olan tuz cozeltisi) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 332.1 Td ([ ] C\) Kuvvetli asit \(kirmizi turnusolu maviye cevirir\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 320.1 Td ([ ] D\) Tamponsuz notr karisim) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 308.1 Td ([ ] E\) Kuvvetli baz \(kirmizi turnusolu maviye cevirir\)) Tj ET
+0.980 0.985 0.996 rg 36.0 74.2 523.0 206.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 74.2 523.0 206.4 re S
+0.118 0.227 0.541 rg 36.0 74.2 4.0 206.4 re f
+0.937 0.965 1.000 rg 44.0 262.6 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 266.1 Td (S15 | KOLAY) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 266.1 Td ('Asitler-Bazlar-Tuzlar' konusunda yer alan 'Bazlar \(pH 7-14\)' kavrami veya) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 253.9 Td (ilkesi asagidakilerden hangisiyle dogru aciklanmistir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 239.7 Td ([ ] A\) Yatay siralara periyot \(7 adet, katman sayisini verir\), dikey sutunlara) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 227.7 Td (      grup \(18 adet, son katmandaki elektron sayisina gore kimyasal benzerligi) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 215.7 Td (      verir\) denir.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 203.7 Td ([ ] B\) Sulu cozeltiye OH- iyonu verir, acidir, ele kayganlik verir, kirmizi) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 191.7 Td (      turnusolu maviye cevirir; asit + baz -> tuz + su \(notrallesme\).) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 179.7 Td ([ ] C\) Metaller \(sol taraf - parlak, tel-levha olur, isi/elektrigi iletir\),) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 167.7 Td (      Ametaller \(sag taraf - mat, kirilgan, iletmez\), Yari Metaller \(merdiven) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 155.7 Td (      siniri\), Soygazlar \(8A - kararli\).) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 143.7 Td ([ ] D\) Maddenin sadece dis gorunumu, sekli veya hali degisir; molekul kimligi) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 131.7 Td (      korunur \(erime, cozunme, yirtilma, kirilma\).) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 119.7 Td ([ ] E\) Maddenin ic yapisi degisir ve yeni madde olusur; gaz cikisi, renk) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 107.7 Td (      degisimi, cokelek veya isi-isik eslik edebilir \(yanma, paslanma, mayalanma,) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 95.7 Td (      kuflenme\).) Tj ET
 0.020 0.588 0.412 RG 0.8 w 36 38 m 559 38 l S
 0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 5 / 9) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 5 / 14) Tj ET
 endstream
 endobj
 15 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 16 0 R >> endobj
-16 0 obj << /Length 7158 >> stream
+16 0 obj << /Length 7159 >> stream
 0.118 0.227 0.541 rg 36 812 523 3 re f
 0.118 0.227 0.541 rg BT /F2 8.5 Tf 36 820 Td (TYT | Kimya - Asitler-Bazlar-Tuzlar) Tj ET
 0.020 0.588 0.412 rg BT /F2 8.5 Tf 460 820 Td (TEST 2 - 50 SORU) Tj ET
-1.000 1.000 1.000 rg 36.0 707.6 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 707.6 523.0 86.4 re S
-0.020 0.588 0.412 rg 36.0 707.6 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 776.0 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 779.5 Td (SORU 36) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 779.5 Td ([Test 2 * #36] Laboratuvar olcumunde pH = 7 olarak belirlenen cozeltinin) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 767.3 Td (karakteri nedir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 753.1 Td ([ ] A\) Kuvvetli asit) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 753.1 Td ([ ] B\) Kuvvetli baz) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 741.1 Td ([ ] C\) Zayif asit) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 741.1 Td ([ ] D\) Zayif baz) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 729.1 Td ([ ] E\) Notr) Tj ET
-0.980 0.985 0.996 rg 36.0 615.2 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 615.2 523.0 86.4 re S
-0.118 0.227 0.541 rg 36.0 615.2 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 683.6 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 687.1 Td (SORU 37) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 687.1 Td ([Test 2] Kapali kapta 102 g X ile 24 g Y maddesi artansiz tepkimeye girerek 10) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 674.9 Td (g Z ve bir miktar T olusturuyor. Olusan T maddesi kac gramdir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 660.7 Td ([ ] A\) 116 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 660.7 Td ([ ] B\) 120 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 648.7 Td ([ ] C\) 113 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 648.7 Td ([ ] D\) 126 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 636.7 Td ([ ] E\) 12 g) Tj ET
-1.000 1.000 1.000 rg 36.0 522.8 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 522.8 523.0 86.4 re S
-0.020 0.588 0.412 rg 36.0 522.8 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 591.2 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 594.7 Td (SORU 38) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 594.7 Td ([Test 2 * #38] Laboratuvar olcumunde pH = 12 olarak belirlenen cozeltinin) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 582.5 Td (karakteri nedir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 568.3 Td ([ ] A\) Asit) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 568.3 Td ([ ] B\) Kuvvetli baz) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 556.3 Td ([ ] C\) Notr cozelti) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 556.3 Td ([ ] D\) Zayif asit) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 544.3 Td ([ ] E\) Asidik tuz) Tj ET
-0.980 0.985 0.996 rg 36.0 430.4 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 430.4 523.0 86.4 re S
-0.118 0.227 0.541 rg 36.0 430.4 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 498.8 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 502.3 Td (SORU 39) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 502.3 Td ([Test 2] Kapali kapta 104 g X ile 19 g Y maddesi artansiz tepkimeye girerek 12) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 490.1 Td (g Z ve bir miktar T olusturuyor. Olusan T maddesi kac gramdir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 475.9 Td ([ ] A\) 115 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 475.9 Td ([ ] B\) 108 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 463.9 Td ([ ] C\) 111 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 463.9 Td ([ ] D\) 123 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 451.9 Td ([ ] E\) 14 g) Tj ET
-1.000 1.000 1.000 rg 36.0 338.0 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 338.0 523.0 86.4 re S
-0.020 0.588 0.412 rg 36.0 338.0 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 406.4 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 409.9 Td (SORU 40) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 409.9 Td ([Test 2 * #40] Laboratuvar olcumunde pH = 2 olarak belirlenen cozeltinin) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 397.7 Td (karakteri nedir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 383.5 Td ([ ] A\) Baz) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 383.5 Td ([ ] B\) Notr tuz) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 371.5 Td ([ ] C\) Saf su) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 371.5 Td ([ ] D\) Kuvvetli asit) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 359.5 Td ([ ] E\) Alkali) Tj ET
-0.980 0.985 0.996 rg 36.0 245.6 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 245.6 523.0 86.4 re S
-0.118 0.227 0.541 rg 36.0 245.6 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 314.0 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 317.5 Td (SORU 41) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 317.5 Td ([Test 2] Kapali kapta 106 g X ile 21 g Y maddesi artansiz tepkimeye girerek 14) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 305.3 Td (g Z ve bir miktar T olusturuyor. Olusan T maddesi kac gramdir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 291.1 Td ([ ] A\) 117 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 291.1 Td ([ ] B\) 110 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 279.1 Td ([ ] C\) 127 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 279.1 Td ([ ] D\) 16 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 267.1 Td ([ ] E\) 113 g) Tj ET
-1.000 1.000 1.000 rg 36.0 153.2 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 153.2 523.0 86.4 re S
-0.020 0.588 0.412 rg 36.0 153.2 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 221.6 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 225.1 Td (SORU 42) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 225.1 Td ([Test 2 * #42] Laboratuvar olcumunde pH = 7 olarak belirlenen cozeltinin) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 212.9 Td (karakteri nedir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 198.7 Td ([ ] A\) Notr) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 198.7 Td ([ ] B\) Kuvvetli asit) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 186.7 Td ([ ] C\) Kuvvetli baz) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 186.7 Td ([ ] D\) Zayif asit) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 174.7 Td ([ ] E\) Zayif baz) Tj ET
-0.980 0.985 0.996 rg 36.0 60.8 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 60.8 523.0 86.4 re S
-0.118 0.227 0.541 rg 36.0 60.8 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 129.2 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 132.7 Td (SORU 43) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 132.7 Td ([Test 2] Kapali kapta 108 g X ile 23 g Y maddesi artansiz tepkimeye girerek 11) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 120.5 Td (g Z ve bir miktar T olusturuyor. Olusan T maddesi kac gramdir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 106.3 Td ([ ] A\) 124 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 106.3 Td ([ ] B\) 120 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 94.3 Td ([ ] C\) 117 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 94.3 Td ([ ] D\) 131 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 82.3 Td ([ ] E\) 13 g) Tj ET
+1.000 1.000 1.000 rg 36.0 683.6 523.0 110.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 683.6 523.0 110.4 re S
+0.020 0.588 0.412 rg 36.0 683.6 4.0 110.4 re f
+0.937 0.965 1.000 rg 44.0 776.0 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 779.5 Td (S16 | KOLAY) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 779.5 Td (Laboratuvarda pH metresi ile olculen bir X sulu cozeltisinin pH degeri 4) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 767.3 Td (olarak okunmustur. X cozeltisi ile ilgili hangisi dogrudur?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 753.1 Td ([ ] A\) Notr saf su) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 741.1 Td ([ ] B\) pH degeri 7 olan tuz cozeltisi) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 729.1 Td ([ ] C\) Kuvvetli baz \(mavi turnusolu kirmiziya cevirir\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 717.1 Td ([ ] D\) Tamponsuz notr karisim) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 705.1 Td ([ ] E\) Kuvvetli asit \(mavi turnusolu kirmiziya cevirir\)) Tj ET
+0.980 0.985 0.996 rg 36.0 579.0 523.0 98.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 579.0 523.0 98.6 re S
+0.118 0.227 0.541 rg 36.0 579.0 4.0 98.6 re f
+0.937 0.965 1.000 rg 44.0 659.6 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 663.1 Td (S17 | ORTA) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 663.1 Td (Zemine yaptigi basinc 70 Pa olan 350 N agirligindaki bir sandik, agirligi) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 650.9 Td (degistirilmeden taban alani 10 m^2 olan baska bir yuzeyi uzerine yatirilirsa) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 638.7 Td (zemine yaptigi yeni basinc kac Pa olur?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 624.5 Td ([ ] A\) 140 Pa \(2 katina cikar\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 624.5 Td ([ ] B\) 70 Pa \(Degismez\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 612.5 Td ([ ] C\) 280 Pa \(4 katina cikar\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 612.5 Td ([ ] D\) 35 Pa \(Yariya iner\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 600.5 Td ([ ] E\) 17 Pa) Tj ET
+1.000 1.000 1.000 rg 36.0 474.4 523.0 98.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 474.4 523.0 98.6 re S
+0.020 0.588 0.412 rg 36.0 474.4 4.0 98.6 re f
+0.937 0.965 1.000 rg 44.0 555.0 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 558.5 Td (S18 | ORTA) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 558.5 Td (Zemine yaptigi basinc 90 Pa olan 90 N agirligindaki bir sandik, agirligi) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 546.3 Td (degistirilmeden taban alani 2 m^2 olan baska bir yuzeyi uzerine yatirilirsa) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 534.1 Td (zemine yaptigi yeni basinc kac Pa olur?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 519.9 Td ([ ] A\) 45 Pa \(Yariya iner\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 519.9 Td ([ ] B\) 180 Pa \(2 katina cikar\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 507.9 Td ([ ] C\) 90 Pa \(Degismez\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 507.9 Td ([ ] D\) 360 Pa \(4 katina cikar\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 495.9 Td ([ ] E\) 22 Pa) Tj ET
+0.980 0.985 0.996 rg 36.0 369.8 523.0 98.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 369.8 523.0 98.6 re S
+0.118 0.227 0.541 rg 36.0 369.8 4.0 98.6 re f
+0.937 0.965 1.000 rg 44.0 450.4 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 453.9 Td (S19 | ORTA) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 453.9 Td (Zemine yaptigi basinc 70 Pa olan 140 N agirligindaki bir sandik, agirligi) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 441.7 Td (degistirilmeden taban alani 4 m^2 olan baska bir yuzeyi uzerine yatirilirsa) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 429.5 Td (zemine yaptigi yeni basinc kac Pa olur?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 415.3 Td ([ ] A\) 140 Pa \(2 katina cikar\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 415.3 Td ([ ] B\) 70 Pa \(Degismez\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 403.3 Td ([ ] C\) 280 Pa \(4 katina cikar\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 403.3 Td ([ ] D\) 17 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 391.3 Td ([ ] E\) 35 Pa \(Yariya iner\)) Tj ET
+1.000 1.000 1.000 rg 36.0 265.2 523.0 98.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 265.2 523.0 98.6 re S
+0.020 0.588 0.412 rg 36.0 265.2 4.0 98.6 re f
+0.937 0.965 1.000 rg 44.0 345.8 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 349.3 Td (S20 | ORTA) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 349.3 Td (Zemine yaptigi basinc 120 Pa olan 600 N agirligindaki bir sandik, agirligi) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 337.1 Td (degistirilmeden taban alani 10 m^2 olan baska bir yuzeyi uzerine yatirilirsa) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 324.9 Td (zemine yaptigi yeni basinc kac Pa olur?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 310.7 Td ([ ] A\) 240 Pa \(2 katina cikar\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 310.7 Td ([ ] B\) 120 Pa \(Degismez\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 298.7 Td ([ ] C\) 480 Pa \(4 katina cikar\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 298.7 Td ([ ] D\) 60 Pa \(Yariya iner\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 286.7 Td ([ ] E\) 30 Pa) Tj ET
+0.980 0.985 0.996 rg 36.0 88.8 523.0 170.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 88.8 523.0 170.4 re S
+0.118 0.227 0.541 rg 36.0 88.8 4.0 170.4 re f
+0.937 0.965 1.000 rg 44.0 241.2 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 244.7 Td (S21 | ORTA) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 244.7 Td (Bir ogrenci 'Asitler-Bazlar-Tuzlar' sorusunu sinavda hem hizli hem de hatasiz) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 232.5 Td (cozmek istemektedir. Bu ogrenci icin en islevsel cozum teknigi hangisidir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 218.3 Td ([ ] A\) Turnusol Kodlamasi \('AKB'\): Asitler Kizartir \(kirmizi\), Bazlar) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 206.3 Td (      Morartir/Mavilestirir!) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 194.3 Td ([ ] B\) Yalnizca metin disi kisisel on yargilara dayanarak genel gecer hukum) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 182.3 Td (      vermek.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 170.3 Td ([ ] C\) Soru kokundeki kosul veya istisna baglaclarini dikkate almadan ilk) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 158.3 Td (      cumleye gore karar vermek.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 146.3 Td ([ ] D\) Kavramlar arasindaki temel farki yok sayarak tum ornekleri ayni) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 134.3 Td (      kategoriye dahil etmek.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 122.3 Td ([ ] E\) Neden ve sonuc iliskilerini ters cevirerek on kosulu sonuc gibi) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 110.3 Td (      degerlendirmek.) Tj ET
 0.020 0.588 0.412 RG 0.8 w 36 38 m 559 38 l S
 0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 6 / 9) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 6 / 14) Tj ET
 endstream
 endobj
 17 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 18 0 R >> endobj
-18 0 obj << /Length 6311 >> stream
+18 0 obj << /Length 7539 >> stream
 0.118 0.227 0.541 rg 36 812 523 3 re f
 0.118 0.227 0.541 rg BT /F2 8.5 Tf 36 820 Td (TYT | Kimya - Asitler-Bazlar-Tuzlar) Tj ET
 0.020 0.588 0.412 rg BT /F2 8.5 Tf 460 820 Td (TEST 2 - 50 SORU) Tj ET
-1.000 1.000 1.000 rg 36.0 707.6 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 707.6 523.0 86.4 re S
-0.020 0.588 0.412 rg 36.0 707.6 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 776.0 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 779.5 Td (SORU 44) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 779.5 Td ([Test 2 * #44] Laboratuvar olcumunde pH = 12 olarak belirlenen cozeltinin) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 767.3 Td (karakteri nedir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 753.1 Td ([ ] A\) Asit) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 753.1 Td ([ ] B\) Notr cozelti) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 741.1 Td ([ ] C\) Kuvvetli baz) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 741.1 Td ([ ] D\) Zayif asit) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 729.1 Td ([ ] E\) Asidik tuz) Tj ET
-0.980 0.985 0.996 rg 36.0 615.2 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 615.2 523.0 86.4 re S
-0.118 0.227 0.541 rg 36.0 615.2 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 683.6 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 687.1 Td (SORU 45) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 687.1 Td ([Test 2] Kapali kapta 110 g X ile 18 g Y maddesi artansiz tepkimeye girerek 13) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 674.9 Td (g Z ve bir miktar T olusturuyor. Olusan T maddesi kac gramdir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 660.7 Td ([ ] A\) 119 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 660.7 Td ([ ] B\) 112 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 648.7 Td ([ ] C\) 128 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 648.7 Td ([ ] D\) 115 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 636.7 Td ([ ] E\) 15 g) Tj ET
-1.000 1.000 1.000 rg 36.0 522.8 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 522.8 523.0 86.4 re S
-0.020 0.588 0.412 rg 36.0 522.8 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 591.2 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 594.7 Td (SORU 46) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 594.7 Td ([Test 2 * #46] Laboratuvar olcumunde pH = 2 olarak belirlenen cozeltinin) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 582.5 Td (karakteri nedir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 568.3 Td ([ ] A\) Baz) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 568.3 Td ([ ] B\) Notr tuz) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 556.3 Td ([ ] C\) Saf su) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 556.3 Td ([ ] D\) Alkali) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 544.3 Td ([ ] E\) Kuvvetli asit) Tj ET
-0.980 0.985 0.996 rg 36.0 430.4 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 430.4 523.0 86.4 re S
-0.118 0.227 0.541 rg 36.0 430.4 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 498.8 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 502.3 Td (SORU 47) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 502.3 Td ([Test 2] Kapali kapta 112 g X ile 20 g Y maddesi artansiz tepkimeye girerek 10) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 490.1 Td (g Z ve bir miktar T olusturuyor. Olusan T maddesi kac gramdir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 475.9 Td ([ ] A\) 122 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 475.9 Td ([ ] B\) 126 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 463.9 Td ([ ] C\) 119 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 463.9 Td ([ ] D\) 132 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 451.9 Td ([ ] E\) 12 g) Tj ET
-1.000 1.000 1.000 rg 36.0 338.0 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 338.0 523.0 86.4 re S
-0.020 0.588 0.412 rg 36.0 338.0 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 406.4 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 409.9 Td (SORU 48) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 409.9 Td ([Test 2 * #48] Laboratuvar olcumunde pH = 7 olarak belirlenen cozeltinin) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 397.7 Td (karakteri nedir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 383.5 Td ([ ] A\) Kuvvetli asit) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 383.5 Td ([ ] B\) Notr) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 371.5 Td ([ ] C\) Kuvvetli baz) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 371.5 Td ([ ] D\) Zayif asit) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 359.5 Td ([ ] E\) Zayif baz) Tj ET
-0.980 0.985 0.996 rg 36.0 245.6 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 245.6 523.0 86.4 re S
-0.118 0.227 0.541 rg 36.0 245.6 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 314.0 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 317.5 Td (SORU 49) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 317.5 Td ([Test 2] Kapali kapta 114 g X ile 22 g Y maddesi artansiz tepkimeye girerek 12) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 305.3 Td (g Z ve bir miktar T olusturuyor. Olusan T maddesi kac gramdir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 291.1 Td ([ ] A\) 128 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 291.1 Td ([ ] B\) 121 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 279.1 Td ([ ] C\) 124 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 279.1 Td ([ ] D\) 136 g) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 267.1 Td ([ ] E\) 14 g) Tj ET
-1.000 1.000 1.000 rg 36.0 153.2 523.0 86.4 re f
-0.886 0.910 0.941 RG 0.75 w 36.0 153.2 523.0 86.4 re S
-0.020 0.588 0.412 rg 36.0 153.2 4.0 86.4 re f
-0.937 0.965 1.000 rg 44.0 221.6 42.0 13.0 re f
-0.118 0.227 0.541 rg BT /F2 8 Tf 48 225.1 Td (SORU 50) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 92.0 225.1 Td ([Test 2 * #50] Laboratuvar olcumunde pH = 12 olarak belirlenen cozeltinin) Tj ET
-0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 212.9 Td (karakteri nedir?) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 198.7 Td ([ ] A\) Asit) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 198.7 Td ([ ] B\) Notr cozelti) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 186.7 Td ([ ] C\) Zayif asit) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 186.7 Td ([ ] D\) Kuvvetli baz) Tj ET
-0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 174.7 Td ([ ] E\) Asidik tuz) Tj ET
+1.000 1.000 1.000 rg 36.0 695.4 523.0 98.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 695.4 523.0 98.6 re S
+0.020 0.588 0.412 rg 36.0 695.4 4.0 98.6 re f
+0.937 0.965 1.000 rg 44.0 776.0 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 779.5 Td (S22 | ORTA) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 779.5 Td (Zemine yaptigi basinc 70 Pa olan 280 N agirligindaki bir sandik, agirligi) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 767.3 Td (degistirilmeden taban alani 8 m^2 olan baska bir yuzeyi uzerine yatirilirsa) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 755.1 Td (zemine yaptigi yeni basinc kac Pa olur?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 740.9 Td ([ ] A\) 140 Pa \(2 katina cikar\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 740.9 Td ([ ] B\) 35 Pa \(Yariya iner\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 728.9 Td ([ ] C\) 70 Pa \(Degismez\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 728.9 Td ([ ] D\) 280 Pa \(4 katina cikar\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 716.9 Td ([ ] E\) 17 Pa) Tj ET
+0.980 0.985 0.996 rg 36.0 590.8 523.0 98.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 590.8 523.0 98.6 re S
+0.118 0.227 0.541 rg 36.0 590.8 4.0 98.6 re f
+0.937 0.965 1.000 rg 44.0 671.4 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 674.9 Td (S23 | ORTA) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 674.9 Td (Zemine yaptigi basinc 40 Pa olan 40 N agirligindaki bir sandik, agirligi) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 662.7 Td (degistirilmeden taban alani 2 m^2 olan baska bir yuzeyi uzerine yatirilirsa) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 650.5 Td (zemine yaptigi yeni basinc kac Pa olur?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 636.3 Td ([ ] A\) 80 Pa \(2 katina cikar\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 636.3 Td ([ ] B\) 40 Pa \(Degismez\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 624.3 Td ([ ] C\) 160 Pa \(4 katina cikar\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 624.3 Td ([ ] D\) 20 Pa \(Yariya iner\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 612.3 Td ([ ] E\) 10 Pa) Tj ET
+1.000 1.000 1.000 rg 36.0 486.2 523.0 98.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 486.2 523.0 98.6 re S
+0.020 0.588 0.412 rg 36.0 486.2 4.0 98.6 re f
+0.937 0.965 1.000 rg 44.0 566.8 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 570.3 Td (S24 | ORTA) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 570.3 Td (Zemine yaptigi basinc 100 Pa olan 500 N agirligindaki bir sandik, agirligi) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 558.1 Td (degistirilmeden taban alani 10 m^2 olan baska bir yuzeyi uzerine yatirilirsa) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 545.9 Td (zemine yaptigi yeni basinc kac Pa olur?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 531.7 Td ([ ] A\) 200 Pa \(2 katina cikar\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 531.7 Td ([ ] B\) 100 Pa \(Degismez\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 519.7 Td ([ ] C\) 400 Pa \(4 katina cikar\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 519.7 Td ([ ] D\) 25 Pa) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 507.7 Td ([ ] E\) 50 Pa \(Yariya iner\)) Tj ET
+0.980 0.985 0.996 rg 36.0 381.6 523.0 98.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 381.6 523.0 98.6 re S
+0.118 0.227 0.541 rg 36.0 381.6 4.0 98.6 re f
+0.937 0.965 1.000 rg 44.0 462.2 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 465.7 Td (S25 | ORTA) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 465.7 Td (Zemine yaptigi basinc 60 Pa olan 180 N agirligindaki bir sandik, agirligi) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 453.5 Td (degistirilmeden taban alani 6 m^2 olan baska bir yuzeyi uzerine yatirilirsa) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 441.3 Td (zemine yaptigi yeni basinc kac Pa olur?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 427.1 Td ([ ] A\) 120 Pa \(2 katina cikar\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 427.1 Td ([ ] B\) 60 Pa \(Degismez\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 415.1 Td ([ ] C\) 30 Pa \(Yariya iner\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 415.1 Td ([ ] D\) 240 Pa \(4 katina cikar\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 403.1 Td ([ ] E\) 15 Pa) Tj ET
+1.000 1.000 1.000 rg 36.0 277.0 523.0 98.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 277.0 523.0 98.6 re S
+0.020 0.588 0.412 rg 36.0 277.0 4.0 98.6 re f
+0.937 0.965 1.000 rg 44.0 357.6 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 361.1 Td (S26 | ORTA) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 361.1 Td (Zemine yaptigi basinc 120 Pa olan 120 N agirligindaki bir sandik, agirligi) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 348.9 Td (degistirilmeden taban alani 2 m^2 olan baska bir yuzeyi uzerine yatirilirsa) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 336.7 Td (zemine yaptigi yeni basinc kac Pa olur?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 322.5 Td ([ ] A\) 60 Pa \(Yariya iner\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 322.5 Td ([ ] B\) 240 Pa \(2 katina cikar\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 310.5 Td ([ ] C\) 120 Pa \(Degismez\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 310.5 Td ([ ] D\) 480 Pa \(4 katina cikar\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 298.5 Td ([ ] E\) 30 Pa) Tj ET
+0.980 0.985 0.996 rg 36.0 172.6 523.0 98.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 172.6 523.0 98.4 re S
+0.118 0.227 0.541 rg 36.0 172.6 4.0 98.4 re f
+0.937 0.965 1.000 rg 44.0 253.0 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 256.5 Td (S27 | ORTA) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 256.5 Td (Mavi turnusol kagidini kirmiziya ceviren ve tatlari eksi olan maddelerle) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 244.3 Td (ilgili asagidakilerden hangisi dogrudur?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 230.1 Td ([ ] A\) pH degerleri 7'den buyuktur.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 218.1 Td ([ ] B\) Sulu cozeltilerine H+ iyonu verirler \(Asit\).) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 206.1 Td ([ ] C\) Ele kayganlik hissi verirler.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 194.1 Td ([ ] D\) Bazik ozellik gosterirler.) Tj ET
+1.000 1.000 1.000 rg 36.0 68.0 523.0 98.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 68.0 523.0 98.6 re S
+0.020 0.588 0.412 rg 36.0 68.0 4.0 98.6 re f
+0.937 0.965 1.000 rg 44.0 148.6 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 152.1 Td (S28 | ORTA) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 152.1 Td (Zemine yaptigi basinc 110 Pa olan 330 N agirligindaki bir sandik, agirligi) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 139.9 Td (degistirilmeden taban alani 6 m^2 olan baska bir yuzeyi uzerine yatirilirsa) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 127.7 Td (zemine yaptigi yeni basinc kac Pa olur?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 113.5 Td ([ ] A\) 220 Pa \(2 katina cikar\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 113.5 Td ([ ] B\) 55 Pa \(Yariya iner\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 101.5 Td ([ ] C\) 110 Pa \(Degismez\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 101.5 Td ([ ] D\) 440 Pa \(4 katina cikar\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 89.5 Td ([ ] E\) 27 Pa) Tj ET
 0.020 0.588 0.412 RG 0.8 w 36 38 m 559 38 l S
 0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 7 / 9) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 7 / 14) Tj ET
 endstream
 endobj
 19 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 20 0 R >> endobj
-20 0 obj << /Length 8002 >> stream
+20 0 obj << /Length 7134 >> stream
+0.118 0.227 0.541 rg 36 812 523 3 re f
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 36 820 Td (TYT | Kimya - Asitler-Bazlar-Tuzlar) Tj ET
+0.020 0.588 0.412 rg BT /F2 8.5 Tf 460 820 Td (TEST 2 - 50 SORU) Tj ET
+0.980 0.985 0.996 rg 36.0 695.4 523.0 98.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 695.4 523.0 98.6 re S
+0.118 0.227 0.541 rg 36.0 695.4 4.0 98.6 re f
+0.937 0.965 1.000 rg 44.0 776.0 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 779.5 Td (S29 | ORTA) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 779.5 Td (Zemine yaptigi basinc 60 Pa olan 120 N agirligindaki bir sandik, agirligi) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 767.3 Td (degistirilmeden taban alani 4 m^2 olan baska bir yuzeyi uzerine yatirilirsa) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 755.1 Td (zemine yaptigi yeni basinc kac Pa olur?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 740.9 Td ([ ] A\) 120 Pa \(2 katina cikar\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 740.9 Td ([ ] B\) 30 Pa \(Yariya iner\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 728.9 Td ([ ] C\) 60 Pa \(Degismez\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 728.9 Td ([ ] D\) 240 Pa \(4 katina cikar\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 716.9 Td ([ ] E\) 15 Pa) Tj ET
+1.000 1.000 1.000 rg 36.0 590.8 523.0 98.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 590.8 523.0 98.6 re S
+0.020 0.588 0.412 rg 36.0 590.8 4.0 98.6 re f
+0.937 0.965 1.000 rg 44.0 671.4 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 674.9 Td (S30 | ORTA) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 674.9 Td (Zemine yaptigi basinc 110 Pa olan 110 N agirligindaki bir sandik, agirligi) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 662.7 Td (degistirilmeden taban alani 2 m^2 olan baska bir yuzeyi uzerine yatirilirsa) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 650.5 Td (zemine yaptigi yeni basinc kac Pa olur?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 636.3 Td ([ ] A\) 220 Pa \(2 katina cikar\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 636.3 Td ([ ] B\) 110 Pa \(Degismez\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 624.3 Td ([ ] C\) 55 Pa \(Yariya iner\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 624.3 Td ([ ] D\) 440 Pa \(4 katina cikar\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 612.3 Td ([ ] E\) 27 Pa) Tj ET
+0.980 0.985 0.996 rg 36.0 486.2 523.0 98.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 486.2 523.0 98.6 re S
+0.118 0.227 0.541 rg 36.0 486.2 4.0 98.6 re f
+0.937 0.965 1.000 rg 44.0 566.8 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 570.3 Td (S31 | ORTA) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 570.3 Td (Zemine yaptigi basinc 100 Pa olan 100 N agirligindaki bir sandik, agirligi) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 558.1 Td (degistirilmeden taban alani 2 m^2 olan baska bir yuzeyi uzerine yatirilirsa) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 545.9 Td (zemine yaptigi yeni basinc kac Pa olur?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 531.7 Td ([ ] A\) 50 Pa \(Yariya iner\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 531.7 Td ([ ] B\) 200 Pa \(2 katina cikar\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 519.7 Td ([ ] C\) 100 Pa \(Degismez\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 519.7 Td ([ ] D\) 400 Pa \(4 katina cikar\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 507.7 Td ([ ] E\) 25 Pa) Tj ET
+1.000 1.000 1.000 rg 36.0 381.6 523.0 98.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 381.6 523.0 98.6 re S
+0.020 0.588 0.412 rg 36.0 381.6 4.0 98.6 re f
+0.937 0.965 1.000 rg 44.0 462.2 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 465.7 Td (S32 | ORTA) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 465.7 Td (Zemine yaptigi basinc 40 Pa olan 80 N agirligindaki bir sandik, agirligi) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 453.5 Td (degistirilmeden taban alani 4 m^2 olan baska bir yuzeyi uzerine yatirilirsa) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 441.3 Td (zemine yaptigi yeni basinc kac Pa olur?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 427.1 Td ([ ] A\) 80 Pa \(2 katina cikar\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 427.1 Td ([ ] B\) 40 Pa \(Degismez\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 415.1 Td ([ ] C\) 20 Pa \(Yariya iner\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 415.1 Td ([ ] D\) 160 Pa \(4 katina cikar\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 403.1 Td ([ ] E\) 10 Pa) Tj ET
+0.980 0.985 0.996 rg 36.0 301.2 523.0 74.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 301.2 523.0 74.4 re S
+0.118 0.227 0.541 rg 36.0 301.2 4.0 74.4 re f
+0.937 0.965 1.000 rg 44.0 357.6 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 361.1 Td (S33 | Y.NESIL) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 361.1 Td (Kapali bir kapta gerceklesen A + B -> C tepkimesinde 16 g A ve 32 g B tamamen) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 348.9 Td (harcaniyor. Olusan C maddesinin kutlesi kac gramdir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 334.7 Td ([ ] A\) 16 g) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 334.7 Td ([ ] B\) 32 g) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 322.7 Td ([ ] C\) 48 g) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 322.7 Td ([ ] D\) 64 g) Tj ET
+1.000 1.000 1.000 rg 36.0 124.8 523.0 170.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 124.8 523.0 170.4 re S
+0.020 0.588 0.412 rg 36.0 124.8 4.0 170.4 re f
+0.937 0.965 1.000 rg 44.0 277.2 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 280.7 Td (S34 | Y.NESIL) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 280.7 Td ('Asitler-Bazlar-Tuzlar' konusunu \(Zeynep ve arkadaslari icin\) ozetleyen bir) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 268.5 Td (calisma kagidindaki yargilardan hangisi dogru bir cikarim DEGILDIR?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 254.3 Td ([ ] A\) Kimyasal Tepkimelerde Korunum: Toplam kutle, atom sayisi ve atom cinsi) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 242.3 Td (      DAIMA korunur; molekul sayisi ve toplam hacim degisebilir.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 230.3 Td ([ ] B\) Asitler \(pH 0-7\): Sulu cozeltiye H+ iyonu verir, eksidir, mavi) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 218.3 Td (      turnusolu kirmiziya cevirir, metallerle tepkimeye girip H2 gazi cikarir.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 206.3 Td ([ ] C\) Bazlar \(pH 7-14\): Sulu cozeltiye OH- iyonu verir, acidir, ele kayganlik) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 194.3 Td (      verir, kirmizi turnusolu maviye cevirir; asit + baz -> tuz + su \(notrallesme\).) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 182.3 Td ([ ] D\) Helyum \(He\) atom numarasi 2 oldugu icin son katmaninda 2 elektron tasir) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 170.3 Td (      ama 2A'da degil 8A Soygazlar grubundadir!) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 158.3 Td ([ ] E\) Yalnizca metin disi kisisel on yargilara dayanarak genel gecer hukum) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 146.3 Td (      vermek.) Tj ET
+0.020 0.588 0.412 RG 0.8 w 36 38 m 559 38 l S
+0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 8 / 14) Tj ET
+endstream
+endobj
+21 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 22 0 R >> endobj
+22 0 obj << /Length 7337 >> stream
+0.118 0.227 0.541 rg 36 812 523 3 re f
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 36 820 Td (TYT | Kimya - Asitler-Bazlar-Tuzlar) Tj ET
+0.020 0.588 0.412 rg BT /F2 8.5 Tf 460 820 Td (TEST 2 - 50 SORU) Tj ET
+0.980 0.985 0.996 rg 36.0 599.6 523.0 194.4 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 599.6 523.0 194.4 re S
+0.118 0.227 0.541 rg 36.0 599.6 4.0 194.4 re f
+0.937 0.965 1.000 rg 44.0 776.0 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 779.5 Td (S35 | Y.NESIL) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 779.5 Td ('Asitler-Bazlar-Tuzlar' konusunu \(Elif ve arkadaslari icin\) ozetleyen bir) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 767.3 Td (calisma kagidindaki yargilardan hangisi dogru bir cikarim DEGILDIR?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 753.1 Td ([ ] A\) Element Siniflari: Metaller \(sol taraf - parlak, tel-levha olur,) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 741.1 Td (      isi/elektrigi iletir\), Ametaller \(sag taraf - mat, kirilgan, iletmez\), Yari) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 729.1 Td (      Metaller \(merdiven siniri\), Soygazlar \(8A - kararli\).) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 717.1 Td ([ ] B\) Tuzak: 'Elektroliz' veya 'sutten yogurt/peynir yapimi' fiziksel) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 705.1 Td (      sanilabiliyor - ikisi de ic yapi degistigi icin KIMYASAL degisimdir!) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 693.1 Td ([ ] C\) Fiziksel Degisim: Maddenin sadece dis gorunumu, sekli veya hali) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 681.1 Td (      degisir; molekul kimligi korunur \(erime, cozunme, yirtilma, kirilma\).) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 669.1 Td ([ ] D\) Kimyasal Degisim: Maddenin ic yapisi degisir ve yeni madde olusur; gaz) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 657.1 Td (      cikisi, renk degisimi, cokelek veya isi-isik eslik edebilir \(yanma, paslanma,) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 645.1 Td (      mayalanma, kuflenme\).) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 633.1 Td ([ ] E\) Kimyasal Tepkimelerde Korunum: Toplam kutle, atom sayisi ve atom cinsi) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 621.1 Td (      DAIMA korunur; molekul sayisi ve toplam hacim degisebilir.) Tj ET
+1.000 1.000 1.000 rg 36.0 495.0 523.0 98.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 495.0 523.0 98.6 re S
+0.020 0.588 0.412 rg 36.0 495.0 4.0 98.6 re f
+0.937 0.965 1.000 rg 44.0 575.6 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 579.1 Td (S36 | Y.NESIL) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 579.1 Td (Kapali bir kapta 34 g X ile 34 g Y maddesi tepkimeye sokuluyor. Tepkime) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 566.9 Td (durdugunda kapta 6 g X'in artmadan kaldigi, 22 g Z ve bir miktar T gazi) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 554.7 Td (olustugu olculuyor. Olusan T gazi kac gramdir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 540.5 Td ([ ] A\) 46 g) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 540.5 Td ([ ] B\) 34 g) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 528.5 Td ([ ] C\) 68 g) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 528.5 Td ([ ] D\) 40 g) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 516.5 Td ([ ] E\) 28 g) Tj ET
+0.980 0.985 0.996 rg 36.0 342.4 523.0 146.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 342.4 523.0 146.6 re S
+0.118 0.227 0.541 rg 36.0 342.4 4.0 146.6 re f
+0.937 0.965 1.000 rg 44.0 471.0 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 474.5 Td (S37 | Y.NESIL) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 474.5 Td (\(Asitler-Bazlar-Tuzlar\) Bir ogrenci kontrollu deney tasarlayarak 'Sivi basinci) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 462.3 Td (sivinin yogunluguna baglidir' hipotezini 20 cm yukseklik referansiyla test) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 450.1 Td (etmek istiyor. Kuracagi iki duzenek nasil olmalidir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 435.9 Td ([ ] A\) Farkli derinlikte ayni sivi \(su\) konulmus iki kap secilmelidir.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 423.9 Td ([ ] B\) Farkli derinlikte farkli yogunlukta sivilar konulmalidir.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 411.9 Td ([ ] C\) Her ikisinde de 20 cm derinlikte, farkli yogunlukta sivilar \(su ve) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 399.9 Td (      zeytinyagi\) bulunan ozdes iki kap secilmelidir.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 387.9 Td ([ ] D\) Kabin taban alani genis olan secilip sivi cinsi degistirilmelidir.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 375.9 Td ([ ] E\) Sadece kabin sekli farkli, derinligi ve sivisi ayni kaplar) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 363.9 Td (      secilmelidir.) Tj ET
+1.000 1.000 1.000 rg 36.0 189.8 523.0 146.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 189.8 523.0 146.6 re S
+0.020 0.588 0.412 rg 36.0 189.8 4.0 146.6 re f
+0.937 0.965 1.000 rg 44.0 318.4 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 321.9 Td (S38 | Y.NESIL) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 321.9 Td (\(Asitler-Bazlar-Tuzlar\) Bir ogrenci kontrollu deney tasarlayarak 'Sivi basinci) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 309.7 Td (sivinin yogunluguna baglidir' hipotezini 15 cm yukseklik referansiyla test) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 297.5 Td (etmek istiyor. Kuracagi iki duzenek nasil olmalidir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 283.3 Td ([ ] A\) Farkli derinlikte ayni sivi \(su\) konulmus iki kap secilmelidir.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 271.3 Td ([ ] B\) Farkli derinlikte farkli yogunlukta sivilar konulmalidir.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 259.3 Td ([ ] C\) Kabin taban alani genis olan secilip sivi cinsi degistirilmelidir.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 247.3 Td ([ ] D\) Sadece kabin sekli farkli, derinligi ve sivisi ayni kaplar) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 235.3 Td (      secilmelidir.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 223.3 Td ([ ] E\) Her ikisinde de 15 cm derinlikte, farkli yogunlukta sivilar \(tuzlu su) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 211.3 Td (      ve saf su\) bulunan ozdes iki kap secilmelidir.) Tj ET
+0.980 0.985 0.996 rg 36.0 85.2 523.0 98.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 85.2 523.0 98.6 re S
+0.118 0.227 0.541 rg 36.0 85.2 4.0 98.6 re f
+0.937 0.965 1.000 rg 44.0 165.8 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 169.3 Td (S39 | Y.NESIL) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 169.3 Td (Kapali bir kapta 21 g X ile 32 g Y maddesi tepkimeye sokuluyor. Tepkime) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 157.1 Td (durdugunda kapta 6 g X'in artmadan kaldigi, 13 g Z ve bir miktar T gazi) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 144.9 Td (olustugu olculuyor. Olusan T gazi kac gramdir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 130.7 Td ([ ] A\) 40 g) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 130.7 Td ([ ] B\) 34 g) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 118.7 Td ([ ] C\) 28 g) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 118.7 Td ([ ] D\) 53 g) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 106.7 Td ([ ] E\) 19 g) Tj ET
+0.020 0.588 0.412 RG 0.8 w 36 38 m 559 38 l S
+0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 9 / 14) Tj ET
+endstream
+endobj
+23 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 24 0 R >> endobj
+24 0 obj << /Length 6740 >> stream
+0.118 0.227 0.541 rg 36 812 523 3 re f
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 36 820 Td (TYT | Kimya - Asitler-Bazlar-Tuzlar) Tj ET
+0.020 0.588 0.412 rg BT /F2 8.5 Tf 460 820 Td (TEST 2 - 50 SORU) Tj ET
+1.000 1.000 1.000 rg 36.0 622.2 523.0 171.8 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 622.2 523.0 171.8 re S
+0.020 0.588 0.412 rg 36.0 622.2 4.0 171.8 re f
+0.937 0.965 1.000 rg 44.0 776.0 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 779.5 Td (S40 | Y.NESIL) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 779.5 Td (Fen dersinde 'Asitler-Bazlar-Tuzlar' konusunda 330 N'luk deney duzenegini) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 767.3 Td (inceleyen ogrenciler su yorumlari yapiyor:) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 755.1 Td (* Ayse: 'Bir deneyde etkisini arastirdigimiz ve bizim degistirdigimiz faktor) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 742.9 Td (bagimsiz degiskendir.') Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 730.7 Td (* Kerem: 'Diger tum sartlar ayni tutulmalidir ki sonuclarin nedeni net) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 718.5 Td (anlasilabilsin.') Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 706.3 Td (* Murat: 'Gozlemledigimiz sonuc degismedigi surece hipotezimiz daima) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 694.1 Td (dogrudur.') Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 681.9 Td (Hangi ogrencilerin bilimsel cikarimi dogrudur?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 667.7 Td ([ ] A\) Yalniz Ayse) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 667.7 Td ([ ] B\) Yalniz Murat) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 655.7 Td ([ ] C\) Yalniz Ayse ve Kerem) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 655.7 Td ([ ] D\) Ayse ve Murat) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 643.7 Td ([ ] E\) Ayse, Kerem ve Murat) Tj ET
+0.980 0.985 0.996 rg 36.0 469.6 523.0 146.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 469.6 523.0 146.6 re S
+0.118 0.227 0.541 rg 36.0 469.6 4.0 146.6 re f
+0.937 0.965 1.000 rg 44.0 598.2 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 601.7 Td (S41 | Y.NESIL) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 601.7 Td (\(Asitler-Bazlar-Tuzlar\) Bir ogrenci kontrollu deney tasarlayarak 'Sivi basinci) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 589.5 Td (sivinin yogunluguna baglidir' hipotezini 25 cm yukseklik referansiyla test) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 577.3 Td (etmek istiyor. Kuracagi iki duzenek nasil olmalidir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 563.1 Td ([ ] A\) Farkli derinlikte ayni sivi \(su\) konulmus iki kap secilmelidir.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 551.1 Td ([ ] B\) Her ikisinde de 25 cm derinlikte, farkli yogunlukta sivilar \(tuzlu su) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 539.1 Td (      ve saf su\) bulunan ozdes iki kap secilmelidir.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 527.1 Td ([ ] C\) Farkli derinlikte farkli yogunlukta sivilar konulmalidir.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 515.1 Td ([ ] D\) Kabin taban alani genis olan secilip sivi cinsi degistirilmelidir.) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 503.1 Td ([ ] E\) Sadece kabin sekli farkli, derinligi ve sivisi ayni kaplar) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 491.1 Td (      secilmelidir.) Tj ET
+1.000 1.000 1.000 rg 36.0 291.8 523.0 171.8 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 291.8 523.0 171.8 re S
+0.020 0.588 0.412 rg 36.0 291.8 4.0 171.8 re f
+0.937 0.965 1.000 rg 44.0 445.6 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 449.1 Td (S42 | Y.NESIL) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 449.1 Td (Fen dersinde 'Asitler-Bazlar-Tuzlar' konusunda 240 N'luk deney duzenegini) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 436.9 Td (inceleyen ogrenciler su yorumlari yapiyor:) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 424.7 Td (* Ayse: 'Bir deneyde etkisini arastirdigimiz ve bizim degistirdigimiz faktor) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 412.5 Td (bagimsiz degiskendir.') Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 400.3 Td (* Kerem: 'Diger tum sartlar ayni tutulmalidir ki sonuclarin nedeni net) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 388.1 Td (anlasilabilsin.') Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 375.9 Td (* Murat: 'Gozlemledigimiz sonuc degismedigi surece hipotezimiz daima) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 363.7 Td (dogrudur.') Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 351.5 Td (Hangi ogrencilerin bilimsel cikarimi dogrudur?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 337.3 Td ([ ] A\) Yalniz Ayse) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 337.3 Td ([ ] B\) Yalniz Murat) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 325.3 Td ([ ] C\) Ayse ve Murat) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 325.3 Td ([ ] D\) Ayse, Kerem ve Murat) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 313.3 Td ([ ] E\) Yalniz Ayse ve Kerem) Tj ET
+0.980 0.985 0.996 rg 36.0 114.0 523.0 171.8 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 114.0 523.0 171.8 re S
+0.118 0.227 0.541 rg 36.0 114.0 4.0 171.8 re f
+0.937 0.965 1.000 rg 44.0 267.8 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 271.3 Td (S43 | Y.NESIL) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 271.3 Td (Fen dersinde 'Asitler-Bazlar-Tuzlar' konusunda 500 N'luk deney duzenegini) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 259.1 Td (inceleyen ogrenciler su yorumlari yapiyor:) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 246.9 Td (* Ayse: 'Bir deneyde etkisini arastirdigimiz ve bizim degistirdigimiz faktor) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 234.7 Td (bagimsiz degiskendir.') Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 222.5 Td (* Kerem: 'Diger tum sartlar ayni tutulmalidir ki sonuclarin nedeni net) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 210.3 Td (anlasilabilsin.') Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 198.1 Td (* Murat: 'Gozlemledigimiz sonuc degismedigi surece hipotezimiz daima) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 185.9 Td (dogrudur.') Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 173.7 Td (Hangi ogrencilerin bilimsel cikarimi dogrudur?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 159.5 Td ([ ] A\) Yalniz Ayse) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 159.5 Td ([ ] B\) Yalniz Murat) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 147.5 Td ([ ] C\) Ayse ve Murat) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 147.5 Td ([ ] D\) Yalniz Ayse ve Kerem) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 135.5 Td ([ ] E\) Ayse, Kerem ve Murat) Tj ET
+0.020 0.588 0.412 RG 0.8 w 36 38 m 559 38 l S
+0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 10 / 14) Tj ET
+endstream
+endobj
+25 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 26 0 R >> endobj
+26 0 obj << /Length 6216 >> stream
+0.118 0.227 0.541 rg 36 812 523 3 re f
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 36 820 Td (TYT | Kimya - Asitler-Bazlar-Tuzlar) Tj ET
+0.020 0.588 0.412 rg BT /F2 8.5 Tf 460 820 Td (TEST 2 - 50 SORU) Tj ET
+1.000 1.000 1.000 rg 36.0 610.0 523.0 184.0 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 610.0 523.0 184.0 re S
+0.020 0.588 0.412 rg 36.0 610.0 4.0 184.0 re f
+0.937 0.965 1.000 rg 44.0 776.0 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 779.5 Td (S44 | Y.NESIL) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 779.5 Td (\(4\) 'Asitler-Bazlar-Tuzlar' konusunu tekrar eden uc ogrencinin yaptigi) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 767.3 Td (cikarimlar soyledir:) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 755.1 Td (* Zeynep: "Kimyasal Degisim: Maddenin ic yapisi degisir ve yeni madde olusur;) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 742.9 Td (gaz cikisi, renk degisimi, cokelek veya isi-isik eslik edebilir \(yanma,) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 730.7 Td (paslanma, mayalanma, kuflenme\).") Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 718.5 Td (* Mert: "Neden ve sonuc iliskilerini ters cevirerek on kosulu sonuc gibi) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 706.3 Td (degerlendirmek.") Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 694.1 Td (* Defne: "Metinde yer almayan abartili ve mutlak \('daima, hicbir zaman'\)) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 681.9 Td (cikarimlari dogru kabul etmek.") Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 669.7 Td (Buna gore hangi ogrencinin yorumu bilimsel/akademik acidan dogrudur?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 655.5 Td ([ ] A\) Yalniz Mert) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 655.5 Td ([ ] B\) Yalniz Defne) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 643.5 Td ([ ] C\) Zeynep ve Mert) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 643.5 Td ([ ] D\) Yalniz Zeynep) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 631.5 Td ([ ] E\) Mert ve Defne) Tj ET
+0.980 0.985 0.996 rg 36.0 505.4 523.0 98.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 505.4 523.0 98.6 re S
+0.118 0.227 0.541 rg 36.0 505.4 4.0 98.6 re f
+0.937 0.965 1.000 rg 44.0 586.0 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 589.5 Td (S45 | Y.NESIL) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 589.5 Td (Kapali bir kapta 29 g X ile 40 g Y maddesi tepkimeye sokuluyor. Tepkime) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 577.3 Td (durdugunda kapta 5 g X'in artmadan kaldigi, 22 g Z ve bir miktar T gazi) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 565.1 Td (olustugu olculuyor. Olusan T gazi kac gramdir?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 550.9 Td ([ ] A\) 47 g) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 550.9 Td ([ ] B\) 37 g) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 538.9 Td ([ ] C\) 42 g) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 538.9 Td ([ ] D\) 69 g) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 526.9 Td ([ ] E\) 27 g) Tj ET
+1.000 1.000 1.000 rg 36.0 339.8 523.0 159.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 339.8 523.0 159.6 re S
+0.020 0.588 0.412 rg 36.0 339.8 4.0 159.6 re f
+0.937 0.965 1.000 rg 44.0 481.4 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 484.9 Td (S46 | ZOR) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 484.9 Td (Ozdes dikdortgen prizma seklindeki 480 N agirlikli bir metal blok, tabanina) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 472.7 Td (dik olacak bicimde 3 esit parcaya ayriliyor.) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 460.5 Td (Olusan parcalardan birinin zemine yaptigi etkiyle ilgili:) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 448.3 Td (I. Zemine uyguladigi kati basinci ilk durumla ayni kalir.) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 436.1 Td (II. Zemine uyguladigi basinc kuvveti ilk durumun 1/3'ina duser ama basinc 3) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 423.9 Td (katina cikar.) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 411.7 Td (III. Parcanin agirligi ve taban alani ayni oranda \(1/3\) azalmistir.) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 399.5 Td (yargilarindan hangileri dogrudur?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 385.3 Td ([ ] A\) Yalniz I) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 385.3 Td ([ ] B\) Yalniz II) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 373.3 Td ([ ] C\) II ve III) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 373.3 Td ([ ] D\) I, II ve III) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 361.3 Td ([ ] E\) I ve III) Tj ET
+0.980 0.985 0.996 rg 36.0 174.2 523.0 159.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 174.2 523.0 159.6 re S
+0.118 0.227 0.541 rg 36.0 174.2 4.0 159.6 re f
+0.937 0.965 1.000 rg 44.0 315.8 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 319.3 Td (S47 | ZOR) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 319.3 Td (Ozdes dikdortgen prizma seklindeki 210 N agirlikli bir metal blok, tabanina) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 307.1 Td (dik olacak bicimde 3 esit parcaya ayriliyor.) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 294.9 Td (Olusan parcalardan birinin zemine yaptigi etkiyle ilgili:) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 282.7 Td (I. Zemine uyguladigi kati basinci ilk durumla ayni kalir.) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 270.5 Td (II. Zemine uyguladigi basinc kuvveti ilk durumun 1/3'ina duser ama basinc 3) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 258.3 Td (katina cikar.) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 246.1 Td (III. Parcanin agirligi ve taban alani ayni oranda \(1/3\) azalmistir.) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 233.9 Td (yargilarindan hangileri dogrudur?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 219.7 Td ([ ] A\) I ve III) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 219.7 Td ([ ] B\) Yalniz I) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 207.7 Td ([ ] C\) Yalniz II) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 207.7 Td ([ ] D\) II ve III) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 195.7 Td ([ ] E\) I, II ve III) Tj ET
+0.020 0.588 0.412 RG 0.8 w 36 38 m 559 38 l S
+0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 11 / 14) Tj ET
+endstream
+endobj
+27 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 28 0 R >> endobj
+28 0 obj << /Length 5000 >> stream
+0.118 0.227 0.541 rg 36 812 523 3 re f
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 36 820 Td (TYT | Kimya - Asitler-Bazlar-Tuzlar) Tj ET
+0.020 0.588 0.412 rg BT /F2 8.5 Tf 460 820 Td (TEST 2 - 50 SORU) Tj ET
+1.000 1.000 1.000 rg 36.0 634.4 523.0 159.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 634.4 523.0 159.6 re S
+0.020 0.588 0.412 rg 36.0 634.4 4.0 159.6 re f
+0.937 0.965 1.000 rg 44.0 776.0 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 779.5 Td (S48 | ZOR) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 779.5 Td (Ozdes dikdortgen prizma seklindeki 450 N agirlikli bir metal blok, tabanina) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 767.3 Td (dik olacak bicimde 4 esit parcaya ayriliyor.) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 755.1 Td (Olusan parcalardan birinin zemine yaptigi etkiyle ilgili:) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 742.9 Td (I. Zemine uyguladigi kati basinci ilk durumla ayni kalir.) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 730.7 Td (II. Zemine uyguladigi basinc kuvveti ilk durumun 1/4'ina duser ama basinc 4) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 718.5 Td (katina cikar.) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 706.3 Td (III. Parcanin agirligi ve taban alani ayni oranda \(1/4\) azalmistir.) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 694.1 Td (yargilarindan hangileri dogrudur?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 679.9 Td ([ ] A\) I ve III) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 679.9 Td ([ ] B\) Yalniz I) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 667.9 Td ([ ] C\) Yalniz II) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 667.9 Td ([ ] D\) II ve III) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 655.9 Td ([ ] E\) I, II ve III) Tj ET
+0.980 0.985 0.996 rg 36.0 468.8 523.0 159.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 468.8 523.0 159.6 re S
+0.118 0.227 0.541 rg 36.0 468.8 4.0 159.6 re f
+0.937 0.965 1.000 rg 44.0 610.4 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 613.9 Td (S49 | ZOR) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 613.9 Td (Ozdes dikdortgen prizma seklindeki 40 N agirlikli bir metal blok, tabanina dik) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 601.7 Td (olacak bicimde 3 esit parcaya ayriliyor.) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 589.5 Td (Olusan parcalardan birinin zemine yaptigi etkiyle ilgili:) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 577.3 Td (I. Zemine uyguladigi kati basinci ilk durumla ayni kalir.) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 565.1 Td (II. Zemine uyguladigi basinc kuvveti ilk durumun 1/3'ina duser ama basinc 3) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 552.9 Td (katina cikar.) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 540.7 Td (III. Parcanin agirligi ve taban alani ayni oranda \(1/3\) azalmistir.) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 528.5 Td (yargilarindan hangileri dogrudur?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 514.3 Td ([ ] A\) Yalniz I) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 514.3 Td ([ ] B\) Yalniz II) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 502.3 Td ([ ] C\) II ve III) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 502.3 Td ([ ] D\) I, II ve III) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 490.3 Td ([ ] E\) I ve III) Tj ET
+1.000 1.000 1.000 rg 36.0 303.2 523.0 159.6 re f
+0.886 0.910 0.941 RG 0.75 w 36.0 303.2 523.0 159.6 re S
+0.020 0.588 0.412 rg 36.0 303.2 4.0 159.6 re f
+0.937 0.965 1.000 rg 44.0 444.8 62.0 13.0 re f
+0.118 0.227 0.541 rg BT /F2 7.4 Tf 47 448.3 Td (S50 | ZOR) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 112.0 448.3 Td (Ozdes dikdortgen prizma seklindeki 80 N agirlikli bir metal blok, tabanina dik) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 436.1 Td (olacak bicimde 3 esit parcaya ayriliyor.) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 423.9 Td (Olusan parcalardan birinin zemine yaptigi etkiyle ilgili:) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 411.7 Td (I. Zemine uyguladigi kati basinci ilk durumla ayni kalir.) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 399.5 Td (II. Zemine uyguladigi basinc kuvveti ilk durumun 1/3'ina duser ama basinc 3) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 387.3 Td (katina cikar.) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 375.1 Td (III. Parcanin agirligi ve taban alani ayni oranda \(1/3\) azalmistir.) Tj ET
+0.059 0.090 0.165 rg BT /F2 8.8 Tf 46.0 362.9 Td (yargilarindan hangileri dogrudur?) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 348.7 Td ([ ] A\) Yalniz I) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 348.7 Td ([ ] B\) Yalniz II) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 336.7 Td ([ ] C\) II ve III) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 302.0 336.7 Td ([ ] D\) I, II ve III) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.5 Tf 48.0 324.7 Td ([ ] E\) I ve III) Tj ET
+0.020 0.588 0.412 RG 0.8 w 36 38 m 559 38 l S
+0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 12 / 14) Tj ET
+endstream
+endobj
+29 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 30 0 R >> endobj
+30 0 obj << /Length 8799 >> stream
 0.118 0.227 0.541 rg 36 812 523 3 re f
 0.118 0.227 0.541 rg BT /F2 8.5 Tf 36 820 Td (TYT | Kimya - Asitler-Bazlar-Tuzlar) Tj ET
 0.020 0.588 0.412 rg BT /F2 8.5 Tf 460 820 Td (TEST 2 - 50 SORU) Tj ET
@@ -715,147 +974,204 @@ endobj
 0.937 0.965 1.000 rg 36.0 607.0 523.0 151.0 re f
 0.780 0.820 0.990 RG 0.75 w 36.0 607.0 523.0 151.0 re S
 0.020 0.588 0.412 rg 36.0 607.0 4.0 151.0 re f
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 50.0 744.0 Td (S1: E) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 152.0 744.0 Td (S11: E) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 254.0 744.0 Td (S21: E) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 356.0 744.0 Td (S31: E) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 458.0 744.0 Td (S41: E) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 50.0 730.5 Td (S2: A) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 152.0 730.5 Td (S12: A) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 254.0 730.5 Td (S22: A) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 356.0 730.5 Td (S32: A) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 458.0 730.5 Td (S42: A) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 50.0 717.0 Td (S3: B) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 152.0 717.0 Td (S13: B) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 254.0 717.0 Td (S23: B) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 356.0 717.0 Td (S33: B) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 458.0 717.0 Td (S43: B) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 50.0 703.5 Td (S4: C) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 152.0 703.5 Td (S14: C) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 254.0 703.5 Td (S24: C) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 356.0 703.5 Td (S34: C) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 458.0 703.5 Td (S44: C) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 50.0 690.0 Td (S5: D) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 152.0 690.0 Td (S15: D) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 254.0 690.0 Td (S25: D) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 356.0 690.0 Td (S35: D) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 458.0 690.0 Td (S45: D) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 50.0 676.5 Td (S6: E) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 50.0 744.0 Td (S1: C) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 152.0 744.0 Td (S11: D) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 254.0 744.0 Td (S21: A) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 356.0 744.0 Td (S31: A) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 458.0 744.0 Td (S41: B) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 50.0 730.5 Td (S2: B) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 152.0 730.5 Td (S12: E) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 254.0 730.5 Td (S22: B) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 356.0 730.5 Td (S32: C) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 458.0 730.5 Td (S42: E) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 50.0 717.0 Td (S3: C) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 152.0 717.0 Td (S13: C) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 254.0 717.0 Td (S23: D) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 356.0 717.0 Td (S33: C) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 458.0 717.0 Td (S43: D) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 50.0 703.5 Td (S4: A) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 152.0 703.5 Td (S14: E) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 254.0 703.5 Td (S24: E) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 356.0 703.5 Td (S34: E) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 458.0 703.5 Td (S44: D) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 50.0 690.0 Td (S5: A) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 152.0 690.0 Td (S15: B) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 254.0 690.0 Td (S25: C) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 356.0 690.0 Td (S35: B) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 458.0 690.0 Td (S45: C) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 50.0 676.5 Td (S6: D) Tj ET
 0.118 0.227 0.541 rg BT /F2 8.5 Tf 152.0 676.5 Td (S16: E) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 254.0 676.5 Td (S26: E) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 356.0 676.5 Td (S36: E) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 254.0 676.5 Td (S26: A) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 356.0 676.5 Td (S36: D) Tj ET
 0.118 0.227 0.541 rg BT /F2 8.5 Tf 458.0 676.5 Td (S46: E) Tj ET
 0.118 0.227 0.541 rg BT /F2 8.5 Tf 50.0 663.0 Td (S7: A) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 152.0 663.0 Td (S17: A) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 254.0 663.0 Td (S27: A) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 356.0 663.0 Td (S37: A) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 152.0 663.0 Td (S17: D) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 254.0 663.0 Td (S27: B) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 356.0 663.0 Td (S37: C) Tj ET
 0.118 0.227 0.541 rg BT /F2 8.5 Tf 458.0 663.0 Td (S47: A) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 50.0 649.5 Td (S8: B) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 152.0 649.5 Td (S18: B) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 50.0 649.5 Td (S8: D) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 152.0 649.5 Td (S18: A) Tj ET
 0.118 0.227 0.541 rg BT /F2 8.5 Tf 254.0 649.5 Td (S28: B) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 356.0 649.5 Td (S38: B) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 458.0 649.5 Td (S48: B) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 50.0 636.0 Td (S9: C) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 152.0 636.0 Td (S19: C) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 254.0 636.0 Td (S29: C) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 356.0 636.0 Td (S39: C) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 458.0 636.0 Td (S49: C) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 50.0 622.5 Td (S10: D) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 356.0 649.5 Td (S38: E) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 458.0 649.5 Td (S48: A) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 50.0 636.0 Td (S9: A) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 152.0 636.0 Td (S19: E) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 254.0 636.0 Td (S29: B) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 356.0 636.0 Td (S39: B) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 458.0 636.0 Td (S49: E) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 50.0 622.5 Td (S10: B) Tj ET
 0.118 0.227 0.541 rg BT /F2 8.5 Tf 152.0 622.5 Td (S20: D) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 254.0 622.5 Td (S30: D) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 356.0 622.5 Td (S40: D) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.5 Tf 458.0 622.5 Td (S50: D) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 595.0 Td (S1 [E]: Kutlenin Korunumu: 66+23 = 14+T => T = 75 g.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 581.0 Td (S2 [A]: pH > 7 bazdir ve 14'e yaklastikca bazlik artar.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 567.0 Td (S3 [B]: Kutlenin Korunumu: 68+18 = 11+T => T = 75 g.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 553.0 Td (S4 [C]: pH < 7 asit, 0'a yaklastikca asitlik artar.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 539.0 Td (S5 [D]: Kutlenin Korunumu: 70+20 = 13+T => T = 77 g.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 525.0 Td (S6 [E]: 25 dereceC'de pH = 7 notr ortami gosterir.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 511.0 Td (S7 [A]: Kutlenin Korunumu: 72+22 = 10+T => T = 84 g.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 497.0 Td (S8 [B]: pH > 7 bazdir ve 14'e yaklastikca bazlik artar.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 483.0 Td (S9 [C]: Kutlenin Korunumu: 74+24 = 12+T => T = 86 g.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 469.0 Td (S10 [D]: pH < 7 asit, 0'a yaklastikca asitlik artar.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 455.0 Td (S11 [E]: Kutlenin Korunumu: 76+19 = 14+T => T = 81 g.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 441.0 Td (S12 [A]: 25 dereceC'de pH = 7 notr ortami gosterir.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 427.0 Td (S13 [B]: Kutlenin Korunumu: 78+21 = 11+T => T = 88 g.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 413.0 Td (S14 [C]: pH > 7 bazdir ve 14'e yaklastikca bazlik artar.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 399.0 Td (S15 [D]: Kutlenin Korunumu: 80+23 = 13+T => T = 90 g.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 385.0 Td (S16 [E]: pH < 7 asit, 0'a yaklastikca asitlik artar.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 371.0 Td (S17 [A]: Kutlenin Korunumu: 82+18 = 10+T => T = 90 g.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 357.0 Td (S18 [B]: 25 dereceC'de pH = 7 notr ortami gosterir.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 343.0 Td (S19 [C]: Kutlenin Korunumu: 84+20 = 12+T => T = 92 g.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 329.0 Td (S20 [D]: pH > 7 bazdir ve 14'e yaklastikca bazlik artar.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 315.0 Td (S21 [E]: Kutlenin Korunumu: 86+22 = 14+T => T = 94 g.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 301.0 Td (S22 [A]: pH < 7 asit, 0'a yaklastikca asitlik artar.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 287.0 Td (S23 [B]: Kutlenin Korunumu: 88+24 = 11+T => T = 101 g.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 273.0 Td (S24 [C]: 25 dereceC'de pH = 7 notr ortami gosterir.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 259.0 Td (S25 [D]: Kutlenin Korunumu: 90+19 = 13+T => T = 96 g.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 245.0 Td (S26 [E]: pH > 7 bazdir ve 14'e yaklastikca bazlik artar.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 231.0 Td (S27 [A]: Kutlenin Korunumu: 92+21 = 10+T => T = 103 g.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 217.0 Td (S28 [B]: pH < 7 asit, 0'a yaklastikca asitlik artar.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 203.0 Td (S29 [C]: Kutlenin Korunumu: 94+23 = 12+T => T = 105 g.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 189.0 Td (S30 [D]: 25 dereceC'de pH = 7 notr ortami gosterir.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 175.0 Td (S31 [E]: Kutlenin Korunumu: 96+18 = 14+T => T = 100 g.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 161.0 Td (S32 [A]: pH > 7 bazdir ve 14'e yaklastikca bazlik artar.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 147.0 Td (S33 [B]: Kutlenin Korunumu: 98+20 = 11+T => T = 107 g.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 133.0 Td (S34 [C]: pH < 7 asit, 0'a yaklastikca asitlik artar.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 119.0 Td (S35 [D]: Kutlenin Korunumu: 100+22 = 13+T => T = 109 g.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 105.0 Td (S36 [E]: 25 dereceC'de pH = 7 notr ortami gosterir.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 91.0 Td (S37 [A]: Kutlenin Korunumu: 102+24 = 10+T => T = 116 g.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 77.0 Td (S38 [B]: pH > 7 bazdir ve 14'e yaklastikca bazlik artar.) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 254.0 622.5 Td (S30: C) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 356.0 622.5 Td (S40: C) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.5 Tf 458.0 622.5 Td (S50: E) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 595.0 Td (S1 [C]: pH = 12 degeri 7 den buyuk oldugu icin bazik karakter gosterir.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 581.0 Td (S2 [B]: pH = 1 degeri 7 den kucuk oldugu icin asidik karakter gosterir.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 567.0 Td (S3 [C]: Fiziksel Degisim: Maddenin sadece dis gorunumu, sekli veya hali degisir;) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 555.5 Td (molekul kimligi korunur \(erime, cozunme, yirtilma, kirilma\).) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 541.5 Td (S4 [A]: pH = 13 degeri 7 den buyuk oldugu icin bazik karakter gosterir.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 527.5 Td (S5 [A]: Asitler \(pH 0-7\): Sulu cozeltiye H+ iyonu verir, eksidir, mavi turnusolu) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 516.0 Td (kirmiziya cevirir, metallerle tepkimeye girip H2 gazi cikarir.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 502.0 Td (S6 [D]: Kimyasal Degisim: Maddenin ic yapisi degisir ve yeni madde olusur; gaz cikisi,) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 490.5 Td (renk degisimi, cokelek veya isi-isik eslik edebilir \(yanma, paslanma, mayalanma,) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 479.0 Td (kuflenme\).) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 465.0 Td (S7 [A]: Periyodik Sistem: Yatay siralara periyot \(7 adet, katman sayisini verir\),) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 453.5 Td (dikey sutunlara grup \(18 adet, son katmandaki elektron sayisina gore kimyasal) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 442.0 Td (benzerligi verir\) denir.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 428.0 Td (S8 [D]: pH = 2 degeri 7 den kucuk oldugu icin asidik karakter gosterir.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 414.0 Td (S9 [A]: pH = 3 degeri 7 den kucuk oldugu icin asidik karakter gosterir.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 400.0 Td (S10 [B]: Element Siniflari: Metaller \(sol taraf - parlak, tel-levha olur,) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 388.5 Td (isi/elektrigi iletir\), Ametaller \(sag taraf - mat, kirilgan, iletmez\), Yari Metaller) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 377.0 Td (\(merdiven siniri\), Soygazlar \(8A - kararli\).) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 363.0 Td (S11 [D]: pH = 10 degeri 7 den buyuk oldugu icin bazik karakter gosterir.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 349.0 Td (S12 [E]: Kimyasal Tepkimelerde Korunum: Toplam kutle, atom sayisi ve atom cinsi DAIMA) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 337.5 Td (korunur; molekul sayisi ve toplam hacim degisebilir.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 323.5 Td (S13 [C]: Kuflenme maddenin ic yapisinin degistigi ve yeni maddelerin olustugu bir) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 312.0 Td (kimyasal degisimdir.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 298.0 Td (S14 [E]: pH = 11 degeri 7 den buyuk oldugu icin bazik karakter gosterir.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 284.0 Td (S15 [B]: Bazlar \(pH 7-14\): Sulu cozeltiye OH- iyonu verir, acidir, ele kayganlik) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 272.5 Td (verir, kirmizi turnusolu maviye cevirir; asit + baz -> tuz + su \(notrallesme\).) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 258.5 Td (S16 [E]: pH = 4 degeri 7 den kucuk oldugu icin asidik karakter gosterir.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 244.5 Td (S17 [D]: Agirlik sabitken temas yuzeyi 5 m^2'den 10 m^2'ye \(2 katina\) cikarsa basinc) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 233.0 Td (yariya duser: 350 / 10 = 35 Pa.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 219.0 Td (S18 [A]: Agirlik sabitken temas yuzeyi 1 m^2'den 2 m^2'ye \(2 katina\) cikarsa basinc) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 207.5 Td (yariya duser: 90 / 2 = 45 Pa.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 193.5 Td (S19 [E]: Agirlik sabitken temas yuzeyi 2 m^2'den 4 m^2'ye \(2 katina\) cikarsa basinc) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 182.0 Td (yariya duser: 140 / 4 = 35 Pa.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 168.0 Td (S20 [D]: Agirlik sabitken temas yuzeyi 5 m^2'den 10 m^2'ye \(2 katina\) cikarsa basinc) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 156.5 Td (yariya duser: 600 / 10 = 60 Pa.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 142.5 Td (S21 [A]: Sinav pratiginde onerilen teknik: Turnusol Kodlamasi \('AKB'\): Asitler) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 131.0 Td (Kizartir \(kirmizi\), Bazlar Morartir/Mavilestirir!) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 117.0 Td (S22 [B]: Agirlik sabitken temas yuzeyi 4 m^2'den 8 m^2'ye \(2 katina\) cikarsa basinc) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 105.5 Td (yariya duser: 280 / 8 = 35 Pa.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 91.5 Td (S23 [D]: Agirlik sabitken temas yuzeyi 1 m^2'den 2 m^2'ye \(2 katina\) cikarsa basinc) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 80.0 Td (yariya duser: 40 / 2 = 20 Pa.) Tj ET
 0.020 0.588 0.412 RG 0.8 w 36 38 m 559 38 l S
 0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 8 / 9) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 13 / 14) Tj ET
 endstream
 endobj
-21 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 22 0 R >> endobj
-22 0 obj << /Length 1739 >> stream
+31 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 32 0 R >> endobj
+32 0 obj << /Length 6925 >> stream
 0.118 0.227 0.541 rg 36 812 523 3 re f
 0.118 0.227 0.541 rg BT /F2 8.5 Tf 36 820 Td (TYT | Kimya - Asitler-Bazlar-Tuzlar) Tj ET
 0.020 0.588 0.412 rg BT /F2 8.5 Tf 460 820 Td (TEST 2 - 50 SORU) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 794.0 Td (S39 [C]: Kutlenin Korunumu: 104+19 = 12+T => T = 111 g.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 780.0 Td (S40 [D]: pH < 7 asit, 0'a yaklastikca asitlik artar.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 766.0 Td (S41 [E]: Kutlenin Korunumu: 106+21 = 14+T => T = 113 g.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 752.0 Td (S42 [A]: 25 dereceC'de pH = 7 notr ortami gosterir.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 738.0 Td (S43 [B]: Kutlenin Korunumu: 108+23 = 11+T => T = 120 g.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 724.0 Td (S44 [C]: pH > 7 bazdir ve 14'e yaklastikca bazlik artar.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 710.0 Td (S45 [D]: Kutlenin Korunumu: 110+18 = 13+T => T = 115 g.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 696.0 Td (S46 [E]: pH < 7 asit, 0'a yaklastikca asitlik artar.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 682.0 Td (S47 [A]: Kutlenin Korunumu: 112+20 = 10+T => T = 122 g.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 668.0 Td (S48 [B]: 25 dereceC'de pH = 7 notr ortami gosterir.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 654.0 Td (S49 [C]: Kutlenin Korunumu: 114+22 = 12+T => T = 124 g.) Tj ET
-0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 640.0 Td (S50 [D]: pH > 7 bazdir ve 14'e yaklastikca bazlik artar.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 794.0 Td (S24 [E]: Agirlik sabitken temas yuzeyi 5 m^2'den 10 m^2'ye \(2 katina\) cikarsa basinc) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 782.5 Td (yariya duser: 500 / 10 = 50 Pa.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 768.5 Td (S25 [C]: Agirlik sabitken temas yuzeyi 3 m^2'den 6 m^2'ye \(2 katina\) cikarsa basinc) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 757.0 Td (yariya duser: 180 / 6 = 30 Pa.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 743.0 Td (S26 [A]: Agirlik sabitken temas yuzeyi 1 m^2'den 2 m^2'ye \(2 katina\) cikarsa basinc) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 731.5 Td (yariya duser: 120 / 2 = 60 Pa.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 717.5 Td (S27 [B]: Turnusolu kirmiziya ceviren ve eksi olan maddeler asittir; sulu cozeltilere) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 706.0 Td (H+ iyonu verir ve pH < 7'dir.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 692.0 Td (S28 [B]: Agirlik sabitken temas yuzeyi 3 m^2'den 6 m^2'ye \(2 katina\) cikarsa basinc) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 680.5 Td (yariya duser: 330 / 6 = 55 Pa.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 666.5 Td (S29 [B]: Agirlik sabitken temas yuzeyi 2 m^2'den 4 m^2'ye \(2 katina\) cikarsa basinc) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 655.0 Td (yariya duser: 120 / 4 = 30 Pa.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 641.0 Td (S30 [C]: Agirlik sabitken temas yuzeyi 1 m^2'den 2 m^2'ye \(2 katina\) cikarsa basinc) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 629.5 Td (yariya duser: 110 / 2 = 55 Pa.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 615.5 Td (S31 [A]: Agirlik sabitken temas yuzeyi 1 m^2'den 2 m^2'ye \(2 katina\) cikarsa basinc) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 604.0 Td (yariya duser: 100 / 2 = 50 Pa.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 590.0 Td (S32 [C]: Agirlik sabitken temas yuzeyi 2 m^2'den 4 m^2'ye \(2 katina\) cikarsa basinc) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 578.5 Td (yariya duser: 80 / 4 = 20 Pa.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 564.5 Td (S33 [C]: Kutlenin korunumu yasasina gore girenlerin toplam kutlesi \(16 + 32 = 48 g\)) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 553.0 Td (urunlerin toplam kutlesine esittir.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 539.0 Td (S34 [E]: Dogru yargilar disinda kalan 'Yalnizca metin disi kisisel on yargilara) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 527.5 Td (dayanarak genel gecer hukum vermek.' ifadesi hatalidir.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 513.5 Td (S35 [B]: Dogru yargilar disinda kalan 'Tuzak: 'Elektroliz' veya 'sutten yogurt/peynir) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 502.0 Td (yapimi' fiziksel sanilabiliyor - ikisi de ic yapi degistigi icin KIMYASAL degisimdir!') Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 490.5 Td (ifadesi hatalidir.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 476.5 Td (S36 [D]: Harcanan X = 34 - 6 = 28 g. Harcanan toplam = 28 + 34 = 62 g = 22 + T => T =) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 465.0 Td (40 g.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 451.0 Td (S37 [C]: Bagimsiz degisken yogunluk \(su ve zeytinyagi\) oldugu icin sadece sivi cinsi) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 439.5 Td (degistirilmeli; derinlik \(20 cm\) sabit tutulmalidir.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 425.5 Td (S38 [E]: Bagimsiz degisken yogunluk \(tuzlu su ve saf su\) oldugu icin sadece sivi cinsi) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 414.0 Td (degistirilmeli; derinlik \(15 cm\) sabit tutulmalidir.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 400.0 Td (S39 [B]: Harcanan X = 21 - 6 = 15 g. Harcanan toplam = 15 + 32 = 47 g = 13 + T => T =) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 388.5 Td (34 g.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 374.5 Td (S40 [C]: Ayse ve Kerem kontrollu deney ilkesini dogru aciklamistir; Murat'un yorumu) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 363.0 Td (hatalidir.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 349.0 Td (S41 [B]: Bagimsiz degisken yogunluk \(tuzlu su ve saf su\) oldugu icin sadece sivi cinsi) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 337.5 Td (degistirilmeli; derinlik \(25 cm\) sabit tutulmalidir.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 323.5 Td (S42 [E]: Ayse ve Kerem kontrollu deney ilkesini dogru aciklamistir; Murat'un yorumu) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 312.0 Td (hatalidir.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 298.0 Td (S43 [D]: Ayse ve Kerem kontrollu deney ilkesini dogru aciklamistir; Murat'un yorumu) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 286.5 Td (hatalidir.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 272.5 Td (S44 [D]: Zeynep'in ifadesi dogru ilkeyi yansitmaktadir: Kimyasal Degisim: Maddenin ic) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 261.0 Td (yapisi degisir ve yeni madde olusur; gaz cikisi, renk degisimi, cokelek veya isi-isik) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 249.5 Td (eslik edebilir \(yanma, paslanma, mayalanma, kuflenme\).) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 235.5 Td (S45 [C]: Harcanan X = 29 - 5 = 24 g. Harcanan toplam = 24 + 40 = 64 g = 22 + T => T =) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 224.0 Td (42 g.) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 210.0 Td (S46 [E]: Dusey kesmede hem agirlik G hem temas yuzeyi S 1/3 oraninda iner \(III dogru\).) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 198.5 Td (P = \(G/3\)/\(S/3\) = G/S oldugu icin basinc degismez \(I dogru, II yanlis\).) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 184.5 Td (S47 [A]: Dusey kesmede hem agirlik G hem temas yuzeyi S 1/3 oraninda iner \(III dogru\).) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 173.0 Td (P = \(G/3\)/\(S/3\) = G/S oldugu icin basinc degismez \(I dogru, II yanlis\).) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 159.0 Td (S48 [A]: Dusey kesmede hem agirlik G hem temas yuzeyi S 1/4 oraninda iner \(III dogru\).) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 147.5 Td (P = \(G/4\)/\(S/4\) = G/S oldugu icin basinc degismez \(I dogru, II yanlis\).) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 133.5 Td (S49 [E]: Dusey kesmede hem agirlik G hem temas yuzeyi S 1/3 oraninda iner \(III dogru\).) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 122.0 Td (P = \(G/3\)/\(S/3\) = G/S oldugu icin basinc degismez \(I dogru, II yanlis\).) Tj ET
+0.12 0.16 0.23 rg BT /F2 8.2 Tf 42 108.0 Td (S50 [E]: Dusey kesmede hem agirlik G hem temas yuzeyi S 1/3 oraninda iner \(III dogru\).) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.2 Tf 42 96.5 Td (P = \(G/3\)/\(S/3\) = G/S oldugu icin basinc degismez \(I dogru, II yanlis\).) Tj ET
 0.020 0.588 0.412 RG 0.8 w 36 38 m 559 38 l S
 0.39 0.45 0.55 rg BT /F1 7.8 Tf 36 24 Td (Odak Kurali: Her 10 soruda kisa nefes al, yanlislarini isaretle ve cozum rehberinden kontrol et.) Tj ET
-0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 9 / 9) Tj ET
+0.118 0.227 0.541 rg BT /F2 8.2 Tf 504 24 Td (Sayfa 14 / 14) Tj ET
 endstream
 endobj
 xref
-0 23
+0 33
 0000000000 65535 f 
 0000000009 00000 n 
 0000000058 00000 n 
-0000000169 00000 n 
-0000000239 00000 n 
-0000000314 00000 n 
-0000000450 00000 n 
-0000006357 00000 n 
-0000006493 00000 n 
-0000013662 00000 n 
-0000013799 00000 n 
-0000020993 00000 n 
-0000021131 00000 n 
-0000028333 00000 n 
-0000028471 00000 n 
-0000035666 00000 n 
-0000035804 00000 n 
-0000043015 00000 n 
-0000043153 00000 n 
-0000049517 00000 n 
-0000049655 00000 n 
-0000057710 00000 n 
-0000057848 00000 n 
-trailer << /Size 23 /Root 1 0 R >>
+0000000205 00000 n 
+0000000275 00000 n 
+0000000350 00000 n 
+0000000486 00000 n 
+0000007313 00000 n 
+0000007449 00000 n 
+0000014390 00000 n 
+0000014527 00000 n 
+0000020086 00000 n 
+0000020224 00000 n 
+0000026753 00000 n 
+0000026891 00000 n 
+0000034187 00000 n 
+0000034325 00000 n 
+0000041537 00000 n 
+0000041675 00000 n 
+0000049267 00000 n 
+0000049405 00000 n 
+0000056592 00000 n 
+0000056730 00000 n 
+0000064120 00000 n 
+0000064258 00000 n 
+0000071051 00000 n 
+0000071189 00000 n 
+0000077458 00000 n 
+0000077596 00000 n 
+0000082649 00000 n 
+0000082787 00000 n 
+0000091639 00000 n 
+0000091777 00000 n 
+trailer << /Size 33 /Root 1 0 R >>
 startxref
-59640
+98755
 %%EOF

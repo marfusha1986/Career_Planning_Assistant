@@ -10,9 +10,9 @@
   <header class="test-header">
     <div class="header-content">
       <h1>Kariyer &amp; Sınav Planlama Platformu</h1>
-      <span class="badge-pill">Öğrenci ID: {{ ogrenci_id }}</span>
+      {% include '_ogrenci_header_badge.html' %}
     </div>
-    <a href="/exam-scores?ogrenci_id={{ ogrenci_id }}" class="back-link">← Deneme Girişi</a>
+    <a href="/exam_score?ogrenci_id={{ ogrenci_id }}" class="back-link">← Deneme Girişi</a>
   </header>
 
   <main class="page-wrap">
@@ -89,12 +89,13 @@
     {% else %}
       <section class="panel-card panel-card-center">
         <p class="empty-desc">Henüz birleşik potansiyel ve beceri analizi oluşmamış. Önce deneme sonucunu girip testi tamamlamalısın.</p>
-        <a href="/exam-scores?ogrenci_id={{ ogrenci_id }}" class="btn-nav-primary">Deneme Girişine Git</a>
       </section>
     {% endif %}
 
     <section class="panel-card">
       <div class="nav-actions">
+        <a href="/exam_score?ogrenci_id={{ ogrenci_id }}" class="btn-nav-secondary">Deneme Girişine Git</a>
+        <a href="/konu-calisma?ogrenci_id={{ ogrenci_id }}" class="btn-nav-secondary">Konu Tekrarı, Test &amp; PDF</a>
         <a href="/ders_programi?ogrenci_id={{ ogrenci_id }}&alan={{ alan }}" class="btn-nav-primary">Ders Programına Geç →</a>
         <a href="/rol-simulasyonu?ogrenci_id={{ ogrenci_id }}&alan={{ alan }}" class="btn-nav-secondary">Sonraki Adım: Yol / Simülasyon</a>
         <a href="/test?ogrenci_id={{ ogrenci_id }}" class="btn-nav-secondary">Testi Tekrar Çöz</a>

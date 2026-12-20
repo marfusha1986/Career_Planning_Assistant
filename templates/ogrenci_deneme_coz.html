@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ baslik }} — İnteraktif Çözüm</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/ogrenci_portali.css') }}" />
+</head>
+<body class="ogrenci-sayfa">
+  <header class="ogrenci-header">
+    <div class="ogrenci-header-baslik">
+      <h1>{{ baslik }}</h1>
+      <p>{{ sinav_turu }} • {{ sorular|length }} Soru</p>
+    </div>
+    <div class="ogrenci-header-aksiyon">
+      <a href="{{ url_for('ogrenci_portali_bp.ogrenci_panel_sayfasi') }}" class="nav-pill">← Öğrenci Paneline Dön</a>
+      {% if pdf_url %}
+        <a href="{{ pdf_url }}" class="nav-pill" target="_blank">⬇ PDF İndir</a>
+      {% endif %}
+      <a href="{{ url_for('ogrenci_portali_bp.ogrenci_cikis') }}" class="nav-pill cikis">Çıkış</a>
+    </div>
+  </header>
+
+  <main class="portal-wrap">
+    {% if sonuc %}
+      <section class="panel-kart" id="sonuc-raporu">
+        <h3>
+          <span>Deneme Sonucun — {{ sonuc.baslik }}</span>
+          <span class="tur-etiket">{{ sonuc.sinav_turu }} • Rehbere Kaydedildi ✓</span>
+        </h3>
+        <div class="kpi-grid">
+          <div class="kpi-kart yukselis">
+            <div class="kpi-baslik">Puanın</div>
+            <div class="kpi-deger">{{ sonuc.puan }}</div>
+            <div class="kpi-alt">Yüzdelik Dilim: %{{ sonuc.dilim }}</div>
+          </div>
+          <div class="kpi-kart">
+            <div class="kpi-baslik">Toplam Net</div>
+            <div class="kpi-deger">{{ sonuc.net }}</div>
+            <div class="kpi-alt">{{ sonuc.toplam_soru }} Soru Üzerinden</div>
+          </div>
+          <div class="kpi-kart">
+            <div class="kpi-baslik">Doğru / Yanlış / Boş</div>
+            <div class="kpi-deger">{{ sonuc.dogru }}D / {{ sonuc.yanlis }}Y</div>
+            <div class="kpi-alt">Boş: {{ sonuc.bos }} • Başarı: %{{ sonuc.basari_yuzde }}</div>
+          </div>
+          <div class="kpi-kart {{ 'uyari' if sonuc.eksik_konular|length > 0 else 'yukselis' }}">
+            <div class="kpi-baslik">Eksik Konu Sayısı</div>
+            <div class="kpi-deger">{{ sonuc.eksik_konular|length }}</div>
+            <div class="kpi-alt">Rehber öğretmenin gelişimini görebilir</div>
+          </div>
+        </div>
+
+        {% if sonuc.grafik %}
+          <div class="iki-sutun" style="margin-bottom: 18px;">
+            <div class="sonuc-grafik-kart">
+              <h4>Genel Doğru / Yanlış / Boş Dağılımı</h4>
+              <div class="donut-duzen">
+                <svg class="donut-svg" viewBox="0 0 180 180" role="img" aria-label="Deneme Doğru Yanlış Boş Halkası">
+                  <circle cx="90" cy="90" r="68" fill="none" stroke="#e2e8f0" stroke-width="20" />
+                  {% if sonuc.grafik.donut.d_len > 0 %}
+                    <circle cx="90" cy="90" r="68" fill="none" stroke="#0f9d58" stroke-width="20"
+                      stroke-dasharray="{{ sonuc.grafik.donut.d_len }} {{ sonuc.grafik.donut.cevre }}"
+                      stroke-dashoffset="{{ sonuc.grafik.donut.d_offset }}"
+                      transform="rotate(-90 90 90)" />
+                  {% endif %}
+                  {% if sonuc.grafik.donut.y_len > 0 %}
+                    <circle cx="90" cy="90" r="68" fill="none" stroke="#dc2626" stroke-width="20"
+                      stroke-dasharray="{{ sonuc.grafik.donut.y_len }} {{ sonuc.grafik.donut.cevre }}"
+                      stroke-dashoffset="{{ sonuc.grafik.donut.y_offset }}"
+                      transform="rotate(-90 90 90)" />
+                  {% endif %}
+                  {% if sonuc.grafik.donut.b_len > 0 %}
+                    <circle cx="90" cy="90" r="68" fill="none" stroke="#94a3b8" stroke-width="20"
+                      stroke-dasharray="{{ sonuc.grafik.donut.b_len }} {{ sonuc.grafik.donut.cevre }}"
+                      stroke-dashoffset="{{ sonuc.grafik.donut.b_offset }}"
+                      transform="rotate(-90 90 90)" />
+                  {% endif %}
+                  <text x="90" y="84" text-anchor="middle" font-size="22" font-weight="800" fill="#093258">%{{ sonuc.basari_yuzde }}</text>
+                  <text x="90" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="#486581">{{ sonuc.net }} Net</text>
+                </svg>
+                <div class="lejant-liste">
+                  <div class="lejant-oge"><span class="lejant-nokta" style="background:#0f9d58;"></span><strong>Doğru:</strong> {{ sonuc.dogru }} (%{{ sonuc.grafik.donut.d_yuzde }})</div>
+                  <div class="lejant-oge"><span class="lejant-nokta" style="background:#dc2626;"></span><strong>Yanlış:</strong> {{ sonuc.yanlis }} (%{{ sonuc.grafik.donut.y_yuzde }})</div>
+                  <div class="lejant-oge"><span class="lejant-nokta" style="background:#94a3b8;"></span><strong>Boş:</strong> {{ sonuc.bos }} (%{{ sonuc.grafik.donut.b_yuzde }})</div>
+                </div>
+              </div>
+            </div>
+
+            {% if sonuc.grafik.ders_cubuklari %}
+              <div class="sonuc-grafik-kart">
+                <h4>Ders Bazlı Performans Grafiği</h4>
+                <div class="bar-liste">
+                  {% for b in sonuc.grafik.ders_cubuklari %}
+                    <div>
+                      <div class="bar-ust">
+                        <strong>{{ b.ders_adi }}</strong>
+                        <span>{{ b.dogru }}D / {{ b.yanlis }}Y / {{ b.bos }}B • <strong>{{ b.net }} Net</strong></span>
+                      </div>
+                      <div class="bar-yigin" title="{{ b.ders_adi }}: {{ b.dogru }}D, {{ b.yanlis }}Y, {{ b.bos }}B">
+                        {% if b.d_pct > 0 %}<div class="bar-seg-d" style="width: {{ b.d_pct }}%;"></div>{% endif %}
+                        {% if b.y_pct > 0 %}<div class="bar-seg-y" style="width: {{ b.y_pct }}%;"></div>{% endif %}
+                        {% if b.b_pct > 0 %}<div class="bar-seg-b" style="width: {{ b.b_pct }}%;"></div>{% endif %}
+                      </div>
+                    </div>
+                  {% endfor %}
+                </div>
+              </div>
+            {% endif %}
+          </div>
+        {% endif %}
+
+        {% if sonuc.ders_sonuclari %}
+          <h4 style="margin: 12px 0 8px;">Ders Bazlı Performans</h4>
+          <div class="liste-grid" style="margin-bottom: 16px;">
+            {% for ds in sonuc.ders_sonuclari %}
+              <div class="oge-kart">
+                <div class="oge-baslik">{{ ds.ders_adi }} ({{ ds.oturum }})</div>
+                <div class="oge-alt">{{ ds.dogru }} Doğru • {{ ds.yanlis }} Yanlış • {{ ds.bos }} Boş • <strong>{{ ds.net }} Net</strong></div>
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+
+        {% if sonuc.eksik_konular %}
+          <h4 style="margin: 12px 0 8px;">Hemen Telafi Edilecek Eksik Konular</h4>
+          <div class="liste-grid" style="margin-bottom: 16px;">
+            {% for ek in sonuc.eksik_konular %}
+              {% set ek_tur = 'AYT' if ek.ders_adi.startswith('AYT ') else ('LGS' if sonuc.sinav_turu == 'LGS' else ('TYT' if sonuc.sinav_turu == 'TYT' else 'AYT')) %}
+              <div class="oge-kart eksik">
+                <div>
+                  <div class="oge-baslik">{{ ek.ders_adi }} — {{ ek.konu_adi }}</div>
+                  <div class="oge-alt">{{ ek.dogru }}D / {{ ek.yanlis }}Y / {{ ek.bos }}B</div>
+                </div>
+                <div class="buton-grup">
+                  <a href="{{ url_for('ogrenci_portali_bp.ogrenci_konu_coz_sayfasi', sinav_turu=ek_tur, ders=ek.ders_adi, konu=ek.konu_adi, test_no=1) }}" class="btn-portal btn-ana">🖥️ Konuyu Çöz</a>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+
+        <div class="buton-grup" style="margin-bottom: 18px;">
+          <a href="{{ url_for('ogrenci_portali_bp.ogrenci_panel_sayfasi') }}" class="btn-portal btn-yesil">← Öğrenci Paneline Dön &amp; Güncel Durumunu Gör</a>
+          <a href="{{ request.path }}" class="btn-portal btn-acik">🔄 Denemeyi Tekrar Çöz</a>
+        </div>
+
+        <h4 style="margin: 12px 0 10px;">Soru Bazlı Çözüm Analizi</h4>
+        {% for d in sonuc.detaylar %}
+          <div class="soru-kart {{ 'sonuc-dogru' if d.durum == 'DOGRU' else ('sonuc-yanlis' if d.durum == 'YANLIS' else 'sonuc-bos') }}">
+            <div class="soru-ust">
+              <span class="soru-no-rozet">Soru {{ d.soru_no }} • {{ d.durum }}</span>
+              <span class="soru-konu-rozet">{{ d.ders_adi }} — {{ d.konu_adi }}</span>
+            </div>
+            <div class="soru-metni">{{ d.soru }}</div>
+            <div class="oge-alt">
+              Senin Cevabın: <strong>{{ d.ogrenci_cevap }}</strong> •
+              Doğru Cevap: <strong>{{ d.dogru_cevap }}</strong>
+              {% if d.siklar and d.dogru_cevap in d.siklar %}
+                ({{ d.siklar[d.dogru_cevap] }})
+              {% endif %}
+            </div>
+            {% if d.aciklama %}
+              <div class="cozum-aciklama"><strong>Çözüm:</strong> {{ d.aciklama }}</div>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </section>
+    {% else %}
+      <form method="POST" action="{{ request.path }}">
+        {% for s in sorular %}
+          <article class="soru-kart">
+            <div class="soru-ust">
+              <span class="soru-no-rozet">Soru {{ s.soru_no }}</span>
+              <span class="soru-konu-rozet">{{ s.ders_adi }} — {{ s.konu_adi }}</span>
+            </div>
+            <div class="soru-metni">{{ s.soru }}</div>
+            <div class="siklar-grid">
+              {% for harf, metin in s.siklar.items() %}
+                <label class="sik-label">
+                  <input type="radio" name="cevap_{{ s.soru_no }}" value="{{ harf }}" />
+                  <span><strong>{{ harf }})</strong> {{ metin }}</span>
+                </label>
+              {% endfor %}
+              <label class="sik-label">
+                <input type="radio" name="cevap_{{ s.soru_no }}" value="BOS" checked />
+                <span><strong>Boş Bırak</strong></span>
+              </label>
+            </div>
+          </article>
+        {% endfor %}
+
+        <div class="gonder-cubugu">
+          <span>Toplam <strong>{{ sorular|length }} soru</strong> • Cevaplarını seçtikten sonra denemeyi bitir.</span>
+          <button type="submit" class="btn-portal btn-yesil">Denemeyi Bitir &amp; Puanımı Hesapla ✓</button>
+        </div>
+      </form>
+    {% endif %}
+  </main>
+</body>
+</html>

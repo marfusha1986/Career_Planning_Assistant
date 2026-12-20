@@ -98,7 +98,7 @@ def skill_gaps_birlesik_kaydet(ogrenci_id, alan_adi, test_puani):
         cursor.execute(
             """
             SELECT sinav_turu, tyt_net, ayt_net, obp_puani, calculated_placement_score,
-                   lgs_net, yuzdelik_dilim, zayif_dersler
+                   lgs_net, yuzdelik_dilim, zayif_dersler, score_id
             FROM "C##CAREER_PLANNING_ASSISTANT".exam_scores
             WHERE ogrenci_id = :1
             ORDER BY score_id DESC
@@ -112,6 +112,7 @@ def skill_gaps_birlesik_kaydet(ogrenci_id, alan_adi, test_puani):
         deneme_skoru_100 = test_skoru
         sinav_etiketi = "YKS"
         zayif_dersler = None
+        konu_eksikleri_metni = None
 
         if son_deneme:
             (
@@ -123,7 +124,26 @@ def skill_gaps_birlesik_kaydet(ogrenci_id, alan_adi, test_puani):
                 lgs_net,
                 yuzdelik_dilim,
                 zayif_dersler,
+                son_score_id,
             ) = son_deneme
+            try:
+                cursor.execute(
+                    """
+                    SELECT ders_adi, konu_adi
+                    FROM "C##CAREER_PLANNING_ASSISTANT".exam_score_topics
+                    WHERE score_id = :1 AND eksik_durumu <> 'IYI'
+                    ORDER BY yanlis_sayisi DESC, topic_id ASC
+                    FETCH FIRST 4 ROWS ONLY
+                    """,
+                    (int(son_score_id),),
+                )
+                konu_satirlari = cursor.fetchall()
+                if konu_satirlari:
+                    konu_eksikleri_metni = ", ".join(
+                        f"{r[0]}: {r[1]}" for r in konu_satirlari if r[0] and r[1]
+                    )
+            except Exception:
+                konu_eksikleri_metni = None
             sinav_etiketi = (sinav_turu or "YKS").upper()
 
             if sinav_etiketi == "LGS":
@@ -160,12 +180,16 @@ def skill_gaps_birlesik_kaydet(ogrenci_id, alan_adi, test_puani):
             potansiyel = "Yüksek Potansiyel"
 
         eksik_ozet = (
-            zayif_dersler.strip()
-            if zayif_dersler and zayif_dersler.strip()
+            konu_eksikleri_metni
+            if konu_eksikleri_metni
             else (
-                "TYT/AYT temel konular ve süre yönetimi"
-                if sinav_etiketi == "YKS"
-                else f"{alan_adi} temel kavram ve uygulama pratiği"
+                zayif_dersler.strip()
+                if zayif_dersler and zayif_dersler.strip()
+                else (
+                    "TYT/AYT temel konular ve süre yönetimi"
+                    if sinav_etiketi == "YKS"
+                    else f"{alan_adi} temel kavram ve uygulama pratiği"
+                )
             )
         )
 
@@ -231,6 +255,8 @@ def skill_gaps_birlesik_kaydet(ogrenci_id, alan_adi, test_puani):
 
 def _skill_gaps_getir(ogrenci_id):
     connection = get_db_connection()
+    if not connection:
+        return []
     cursor = connection.cursor()
     cursor.execute(
         """

@@ -14,6 +14,7 @@
         <div class="header-content">
             <span class="badge-pill" style="background: #FEF3C7; color: #D97706;">🌟 Tebrikler</span>
             <h1>Yolculuk Başlıyor!</h1>
+            {% include '_ogrenci_header_badge.html' %}
         </div>
     </header>
 
@@ -32,8 +33,11 @@
             </p>
 
             <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
-                <a href="/test" style="background: #4F46E5; color: white; padding: 0.75rem 2rem; border-radius: 0.5rem; text-decoration: none; font-weight: 600;">
+                <a href="/test?ogrenci_id={{ ogrenci_id or 1 }}" style="background: #4F46E5; color: white; padding: 0.75rem 2rem; border-radius: 0.5rem; text-decoration: none; font-weight: 600;">
                     🔄 Testi Yeniden Çöz
+                </a>
+                <a href="/exam_score?ogrenci_id={{ ogrenci_id or 1 }}" style="background: #EEF2FF; color: #312E81; padding: 0.75rem 2rem; border-radius: 0.5rem; text-decoration: none; font-weight: 600;">
+                    📊 Deneme Ekranına Dön
                 </a>
                 <a href="/" style="background: #E2E8F0; color: #1E293B; padding: 0.75rem 2rem; border-radius: 0.5rem; text-decoration: none; font-weight: 600;">
                     🏠 Ana Sayfaya Dön

@@ -67,7 +67,7 @@
 
 .meslek-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   gap: 1rem;
   margin-top: 1rem;
 }
@@ -146,4 +146,14 @@
 
 .sim-ders-sec input:checked + span {
   color: #4F46E5;
+}
+
+@media (max-width: 640px) {
+  .meslek-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .meslek-kart {
+    padding: 0.95rem;
+  }
 }

@@ -22,10 +22,11 @@ KONU_KATALOGU = {
             "Eğim ve Doğrunun Grafiği", "Eşitlik ve Denklem Problemleri", "Sayı Problemleri",
         ],
         "Fen Bilimleri": [
-            "Mevsimler ve İklim", "DNA ve Genetik Şifre", "Basınç ve Kaldırma Kuvveti",
-            "Madde ve Endüstri", "Fiziksel ve Kimyasal Değişimler", "Acıların Özellikleri ve Çokgenler",
-            "Doğadaki Enerji Dönüşümleri", "Elektrik Yükleri ve Manyetizma", "Gökyüzü ve Uzay",
-            "Sıvıların Kaldırma Kuvveti Uygulamaları", "Işık ve Ses (Yansıma / Kırılma)",
+            "Mevsimler ve İklim", "DNA ve Genetik Şifre", "Genotip ve Fenotip (Kalıtım)",
+            "Mutasyon, Modifikasyon ve Adaptasyon", "Basınç ve Kaldırma Kuvveti",
+            "Madde ve Endüstri", "Fiziksel ve Kimyasal Değişimler", "Basit Makineler",
+            "Doğadaki Enerji Dönüşümleri", "Elektrik Yükleri ve Elektrik Enerjisi",
+            "Sıvıların Kaldırma Kuvveti Uygulamaları", "Işık ve Ses (Yansıma / Kırılma)", "Gökyüzü ve Uzay",
         ],
         "T.C. İnkılap Tarihi": [
             "Atatürk'ün Hayatı ve Eserleri", "Millî Mücadele Başlangıcı (Kongreler)",
@@ -85,7 +86,7 @@ KONU_KATALOGU = {
             "Kimyasal Tepkimeler", "Kimya Her Yerde",
         ],
         "Biyoloji": [
-            "Canlıların Ortak Özellikleri ve İnorganik Organik Bileşikler", "Hücre ve Organelle",
+            "Canlıların Ortak Özellikleri ve İnorganik-Organik Bileşikler", "Hücre ve Organeller",
             "Madde Geçişi (Zar İletimi)", "Sınıflandırma ve Âlemler", "Hücre Bölünmeleri (Mitoz / Mayoz)",
             "Kalıtım", "Ekosistem Ekolojisi ve Madde Döngüleri", "Güncel Çevre Sorunları", "Sinir Sistemi ve Duyular",
         ],
@@ -127,21 +128,21 @@ KONU_KATALOGU = {
             "Milli Edebiyat (Yedi Meşaleciler / Cumhuriyet Dönemi Şiiri)", "Cumhuriyet Dönemi Roman ve Hikâye",
             "İslamiyet Öncesi ve Sonrası Türk Edebiyatı", "Garip / İkinci Yeni / Edebi Akımlar",
         ],
-        "Tarih-1": [
+        "Tarih": [
             "Kültür ve Medeniyetler", "İlk Çağ Uygarlıkları (Mezopotamya / Mısır / Anadolu)",
             "İlk Çağ Uygarlıkları (Yunan / Roma)", "Türk-İslam Devletleri Tarihi (İlk ve Orta Çağ)",
             "Beylikten Devlete Osmanlı (Kuruluş / Yükselme)", "Osmanlı Dağılma Dönemi ve Islahatlar",
             "Atatürk İlkeleri ve Cumhuriyet", "Çağdaş Türk ve Dünya Tarihi (Soğuk Savaş / Küreselleşme)",
         ],
-        "Coğrafya-1": [
+        "Coğrafya": [
             "Ekosistem ve Madde Döngüleri", "Türkiye'nin Coğrafi Konumu ve Önemi", "İklim Bilgisi (Elemanlar / Tipler)",
             "Yer Şekillerinin Oluşumu (İç ve Dış Kuvvetler)", "Beşeri Coğrafya (Nüfus / Göç / Yerleşme)",
             "Siyasi Coğrafya (Ülkeler / Sınırlar)", "Ekonomik Coğrafya (Tarım / Hayvancılık / Sanayi)",
             "Geçmişten Geleceğe Şehirleşme ve Türkiye'de Nüfus", "Doğa-İnsan Etkileşimi (Bölgeler)",
         ],
-        "Felsefe Grubu": [
+        "Felsefe": [
             "Felsefeye Giriş (Kavramlar / Alanlar)", "Bilgi Felsefesi (Doğruluk / Bilgi Türleri)",
-            "Varlık Felsefesi (Zihin-Beden / Özgürük)", "Ahlak Felsefesi (Etik Kuramlar)",
+            "Varlık Felsefesi (Zihin-Beden / Özgürlük)", "Ahlak Felsefesi (Etik Kuramlar)",
             "Sanat ve Güzellik Felsefesi", "Din Felsefesi", "Siyaset Felsefesi (Adalet / Devlet)",
             "Bilim Felsefesi (Yanlışlanabilirlik / Paradigmalar)", "Mantık (Önerme ve Çıkarım)",
         ],

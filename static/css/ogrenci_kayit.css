@@ -497,3 +497,154 @@ body.kampus-bg .tur-secenek {
   background: transparent;
   accent-color: #6366F1;
 }
+
+
+body.kampus-bg .page-wrap {
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 1.25rem;
+}
+
+body.kampus-bg .panel-card.liste-kart {
+  max-width: 820px;
+}
+
+.ogr-tablo {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.75rem;
+  color: #F8FAFC;
+}
+
+.ogr-tablo th,
+.ogr-tablo td {
+  padding: 0.65rem 0.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.ogr-tablo th {
+  background: rgba(15, 23, 42, 0.55);
+  color: #C7D2FE;
+}
+
+.ogr-islem-grup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.sec-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #4F46E5;
+  color: #FFFFFF !important;
+  padding: 0.36rem 0.68rem;
+  border-radius: 0.55rem;
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.sec-btn-profil {
+  background: #0F766E;
+}
+
+.sec-btn:hover {
+  background: #4338CA;
+}
+
+.sec-btn-profil:hover {
+  background: #0D9488;
+}
+
+@media (max-width: 1024px) {
+  body.kampus-bg .panel-card.liste-kart {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 720px) {
+  body.kampus-bg .page-wrap {
+    padding: 14px 10px 24px;
+  }
+
+  body.kampus-bg .panel-card {
+    padding: 14px 12px;
+  }
+
+  .tur-secenek {
+    min-width: 0;
+    flex: 1 1 100%;
+    padding: 0.7rem 0.9rem;
+    font-size: 0.9rem;
+  }
+
+  .table-wrap {
+    overflow-x: visible;
+  }
+
+  .ogr-tablo,
+  .ogr-tablo tbody {
+    display: block;
+    width: 100%;
+  }
+
+  .ogr-tablo thead {
+    display: none;
+  }
+
+  .ogr-tablo tbody tr {
+    display: block;
+    width: 100%;
+    background: rgba(15, 23, 42, 0.42);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 0.75rem;
+    padding: 0.6rem 0.75rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .ogr-tablo tbody td[data-label] {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.28rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.82rem;
+  }
+
+  .ogr-tablo tbody td[data-label]::before {
+    content: attr(data-label);
+    color: #C7D2FE;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .ogr-tablo tbody td.ogr-islem-hucre {
+    display: block;
+    padding: 0.5rem 0 0;
+    border-bottom: none;
+  }
+
+  .ogr-islem-grup {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem;
+    width: 100%;
+  }
+
+  .sec-btn {
+    width: 100%;
+    min-height: 38px;
+    padding: 0.4rem 0.45rem;
+    font-size: 0.75rem;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.2;
+  }
+}

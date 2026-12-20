@@ -10,8 +10,9 @@
   <header class="test-header">
     <div class="header-content">
       <h1>Kariyer &amp; Sınav Planlama Platformu</h1>
+      {% include '_ogrenci_header_badge.html' %}
     </div>
-    <a href="/" class="back-link">Ana Sayfa →</a>
+    <a href="/ogrenci_kayit" class="back-link">← Öğrenci Listem</a>
   </header>
 
   <main class="page-wrap">
@@ -31,12 +32,171 @@
         {% endif %}
       </h3>
       {% if mesaj %}
-        <div class="msg-box">{{ mesaj }}</div>
+        <div class="msg-box" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
+          <span>{{ mesaj }}</span>
+          <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+            {% if ogrenci_turu == 'LGS' %}
+            <a href="/tercih-listesi?ogrenci_id={{ ogrenci_id or 1 }}" class="btn-nav-primary" style="padding:0.5rem 1rem; font-size:0.85rem; background:#059669;">
+              🎯 1–10 Tercih Listesini Oluştur →
+            </a>
+            {% endif %}
+            <a href="/konu-calisma?ogrenci_id={{ ogrenci_id or 1 }}{% if son_kayit_score_id %}&score_id={{ son_kayit_score_id }}{% endif %}" class="btn-nav-primary" style="padding:0.5rem 1rem; font-size:0.85rem;">
+              📄 Konu Tekrarı, Test &amp; PDF Çıktısı →
+            </a>
+          </div>
+        </div>
       {% endif %}
 
-      <form id="deneme_formu" method="POST" action="/exam_score?ogrenci_id={{ ogrenci_id or 1 }}">
+      {% if ogrenciler and ogrenciler|length > 1 %}
+      <div style="margin-bottom: 1rem; padding: 0.75rem 1rem; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 0.75rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; justify-content: space-between;">
+        <span style="font-size: 0.88rem; font-weight: 600; color: #334155;">
+          Listenizdeki Öğrenciyi Değiştir ({{ ogrenciler|length }} öğrenci):
+        </span>
+        <select
+          id="rehber_ogrenci_secici"
+          onchange="if(this.value){ window.location.href='/exam_score?ogrenci_id=' + this.value; }"
+          style="padding: 0.45rem 0.75rem; border-radius: 0.55rem; border: 1px solid #CBD5E1; font-size: 0.9rem; width: 100%; max-width: 320px; min-width: 0; flex: 1 1 200px;"
+        >
+          {% for ogr in ogrenciler %}
+            <option value="{{ ogr.ogrenci_id }}" {% if ogr.ogrenci_id == ogrenci_id %}selected{% endif %}>
+              {{ ogr.ad }} {{ ogr.soyad }} ({{ ogr.ogrenci_turu or 'Genel' }})
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+      {% endif %}
+
+      <div style="margin-bottom: 1.35rem; background: #EEF2FF; border: 1.5px solid #A5B4FC; border-radius: 1rem; padding: 1.15rem;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:0.75rem; margin-bottom:0.85rem;">
+          <div>
+            <strong style="color:#312E81; font-size:1.02rem;">📄 1. Adım: Deneme Sınavı (Sorular, Konular &amp; Cevap Anahtarı) &amp; 2. Adım: Optik Okuma</strong>
+            <p style="color:#475569; font-size:0.84rem; margin-top:0.2rem;">
+              Sistemde soruları ve konuları tanımlı denemeyi seçip öğrencinin optik dosyasını (<strong>Excel .xlsx/.xls, PDF, TXT, CSV</strong>) yüklediğinizde tüm derslerin <strong>Doğru, Yanlış, Net</strong> değerleri ile <strong>Ders &amp; Konu Bazlı Eksiklikler</strong> otomatik hesaplanır.
+            </p>
+          </div>
+          <button type="button" id="btn_toggle_deneme_yukle" class="btn-nav-secondary" style="padding:0.45rem 0.85rem; font-size:0.82rem; cursor:pointer;">
+            + Yeni Deneme Yükle (Excel / PDF / CSV / TXT)
+          </button>
+        </div>
+
+        <div id="yeni_deneme_yukle_kutusu" class="hidden-block" style="background:#FFFFFF; border:1px solid #C7D2FE; border-radius:0.85rem; padding:1rem; margin-bottom:1rem;">
+          <div style="font-weight:700; color:#312E81; margin-bottom:0.5rem;">Sisteme Yeni Deneme Sınavı (Soru-Konu Haritası &amp; Cevap Anahtarı) Yükle</div>
+          <p style="font-size:0.8rem; color:#64748B; margin-bottom:0.75rem;">
+            Excel sütunları: <code>Oturum | Ders | SoruNo | Konu | DogruCevap</code> (veya metin/PDF satırı <code>1 | Türkçe | Sözcükte Anlam | A</code>). <strong>.xlsx, .xls, .ods, .pdf, .csv, .txt, .json</strong> desteklenir.
+          </p>
+          <div class="grid-3">
+            <div class="field-group" style="margin-top:0;">
+              <label for="yukle_deneme_adi">Deneme Adı</label>
+              <input id="yukle_deneme_adi" type="text" placeholder="Örn: Özdebir TG Deneme - 2" />
+            </div>
+            <div class="field-group" style="margin-top:0;">
+              <label for="yukle_sinav_turu">Sınav Türü</label>
+              <select id="yukle_sinav_turu">
+                {% if ogrenci_turu != 'LGS' %}
+                  <option value="YKS" selected>YKS (TYT + AYT)</option>
+                  <option value="TYT">TYT</option>
+                  <option value="AYT">AYT</option>
+                {% endif %}
+                {% if ogrenci_turu == 'LGS' or not ogrenci_turu %}
+                  <option value="LGS"{% if ogrenci_turu == 'LGS' %} selected{% endif %}>LGS (8. Sınıf)</option>
+                {% endif %}
+              </select>
+            </div>
+            <div class="field-group" style="margin-top:0;">
+              <label for="yukle_kitapcik">Kitapçık / AYT Alan</label>
+              <div style="display:flex; gap:0.5rem;">
+                <input id="yukle_kitapcik" type="text" value="A" maxlength="5" style="width:70px;" />
+                <select id="yukle_ayt_alan">
+                  <option value="SAY">SAY</option>
+                  <option value="EA">EA</option>
+                  <option value="SÖZ">SÖZ</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="grid-2" style="margin-top:0.75rem;">
+            <div class="field-group" style="margin-top:0;">
+              <label for="yukle_deneme_dosyasi">Deneme Soru &amp; Cevap Anahtarı Dosyası (.xlsx, .xls, .pdf, .csv, .txt)</label>
+              <input id="yukle_deneme_dosyasi" type="file" accept=".xlsx,.xls,.xlsm,.ods,.pdf,.csv,.txt,.tsv,.json" />
+            </div>
+            <div class="field-group" style="margin-top:0;">
+              <label for="yukle_deneme_metni">veya Soru-Konu-Cevap Listesini Yapıştır (Opsiyonel)</label>
+              <textarea id="yukle_deneme_metni" rows="3" placeholder="1 | Türkçe | Sözcükte Anlam | A&#10;2 | Matematik | Üslü İfadeler | C" style="width:100%; padding:0.55rem; border:1px solid #CBD5E1; border-radius:0.6rem; font-size:0.84rem;"></textarea>
+            </div>
+          </div>
+          <div style="margin-top:0.75rem; display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+            <button type="button" id="btn_deneme_sisteme_yukle" class="btn-nav-primary" style="border:none; cursor:pointer; padding:0.55rem 1.1rem;">
+              Denemeyi Sisteme Kaydet
+            </button>
+            <span id="deneme_yukle_durum" style="font-size:0.85rem; font-weight:600;"></span>
+          </div>
+        </div>
+
+        <div class="grid-2" style="align-items:end;">
+          <div class="field-group" style="margin-top:0;">
+            <label for="sistem_deneme_sec">Sistemdeki Deneme Sınavı</label>
+            <select id="sistem_deneme_sec">
+              <option value="">-- Deneme Seçin --</option>
+              {% for sd in sistem_denemeleri %}
+                <option value="{{ sd.deneme_id }}" data-tur="{{ sd.sinav_turu }}" data-alan="{{ sd.ayt_alan }}" data-ad="{{ sd.deneme_adi }}">
+                  {{ sd.deneme_adi }} [{{ sd.sinav_turu }} • {{ sd.toplam_soru }} Soru • Kitapçık {{ sd.kitapcik }}]
+                </option>
+              {% endfor %}
+            </select>
+          </div>
+          <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+            <button type="button" id="btn_sorulari_gor" class="btn-nav-secondary" style="padding:0.55rem 0.85rem; font-size:0.8rem; cursor:pointer;">
+              Soruları &amp; Konuları Gör
+            </button>
+            <a id="lnk_sablon_xlsx" href="#" class="btn-nav-secondary" style="padding:0.55rem 0.85rem; font-size:0.8rem;">
+              Cevap Anahtarı (.xlsx)
+            </a>
+            <a id="lnk_sablon_pdf" href="#" class="btn-nav-secondary" style="padding:0.55rem 0.85rem; font-size:0.8rem;">
+              Cevap Anahtarı (.pdf)
+            </a>
+            <a id="lnk_ornek_optik_xlsx" href="#" class="btn-nav-secondary" style="padding:0.55rem 0.85rem; font-size:0.8rem;">
+              Örnek Optik (.xlsx)
+            </a>
+            <a id="lnk_ornek_optik" href="#" class="btn-nav-secondary" style="padding:0.55rem 0.85rem; font-size:0.8rem;">
+              Örnek Optik (.txt)
+            </a>
+          </div>
+        </div>
+
+        <div id="deneme_sorular_onizleme" class="hidden-block" style="margin-top:0.85rem; max-height:220px; overflow-y:auto; background:#FFFFFF; border:1px solid #CBD5E1; border-radius:0.75rem; padding:0.75rem;"></div>
+
+        <div class="grid-2" style="margin-top:0.85rem; align-items:end;">
+          <div class="field-group" style="margin-top:0;">
+            <label for="optik_dosyasi">Öğrenci Optik Dosyası (.xlsx, .xls, .pdf, .txt, .csv)</label>
+            <input id="optik_dosyasi" type="file" accept=".xlsx,.xls,.xlsm,.ods,.pdf,.txt,.csv,.tsv,.json" />
+          </div>
+          <div class="field-group" style="margin-top:0;">
+            <label for="optik_metni">veya Optik Cevap Metni Yapıştır (Örn: Türkçe: ABCD... veya 1:A 2:-)</label>
+            <textarea id="optik_metni" rows="2" placeholder="Türkçe: ABCDB*E...&#10;Matematik: BCDA-..." style="width:100%; padding:0.55rem; border:1px solid #CBD5E1; border-radius:0.6rem; font-size:0.84rem;"></textarea>
+          </div>
+        </div>
+
+        <div style="margin-top:0.85rem; display:flex; align-items:center; gap:0.85rem; flex-wrap:wrap;">
+          <button type="button" id="btn_optik_oku" class="btn-nav-primary" style="border:none; cursor:pointer; padding:0.65rem 1.25rem;">
+            ⚡ Optiği Oku, Netleri &amp; Konu Eksiklerini Otomatik Doldur
+          </button>
+          <span id="optik_durum_mesaj" style="font-size:0.86rem; font-weight:700; color:#312E81;"></span>
+        </div>
+      </div>
+
+      <form id="deneme_formu" method="POST" action="/exam_score?ogrenci_id={{ ogrenci_id }}">
         <input type="hidden" id="lgs_net" name="lgs_net" value="" />
         <input type="hidden" id="ogrenci_id" name="ogrenci_id" value="{{ ogrenci_id }}"/>
+        <input type="hidden" id="deneme_id" name="deneme_id" value=""/>
+        <input type="hidden" id="optik_okundu_mu" name="optik_okundu_mu" value="0"/>
+        <input type="hidden" id="optik_dosya_adi" name="optik_dosya_adi" value=""/>
+        <input type="hidden" id="toplam_soru" name="toplam_soru" value=""/>
+        <input type="hidden" id="toplam_dogru" name="toplam_dogru" value=""/>
+        <input type="hidden" id="toplam_yanlis" name="toplam_yanlis" value=""/>
+        <input type="hidden" id="toplam_bos" name="toplam_bos" value=""/>
+        <input type="hidden" id="optik_cevaplar_raw" name="optik_cevaplar_raw" value=""/>
+        <input type="hidden" id="optik_detay_json" name="optik_detay_json" value=""/>
+        <input type="hidden" id="optik_ders_bos_json" name="optik_ders_bos_json" value=""/>
 
         <div class="grid-2">
           <div class="field-group">
@@ -190,9 +350,71 @@
           <span id="ozet_total">Total Net: 0.00</span>
         </div>
 
+        <div class="field-group" style="margin-top: 1.35rem; background: #F8FAFC; border: 1.5px solid #C7D2FE; border-radius: 1rem; padding: 1.15rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.5rem;">
+            <div>
+              <strong style="color:#312E81; font-size:0.98rem;">📌 Otomatik Hesaplanan Ders &amp; Konu Bazlı Eksiklik Analizi</strong>
+              <p id="konu_analiz_alt_metin" style="color:#64748B; font-size:0.82rem; margin-top:0.2rem;">
+                Yukarıdan denemeyi seçip öğrenci optiğini okuttuğunuzda hangi sorunun hangi konuya ait olduğu çözülür ve eksik konular aşağıya otomatik doldurulur.
+              </p>
+            </div>
+            <span id="otomatik_konu_sayac" class="badge-pill" style="background:#EEF2FF; color:#312E81;">Henüz optik okunmadı</span>
+          </div>
+
+          <div id="secili_konular_listesi" style="margin-top:0.65rem; display:flex; flex-direction:column; gap:0.45rem;"></div>
+          <div id="konu_hidden_inputs"></div>
+
+          <details style="margin-top:0.9rem; border-top:1px dashed #CBD5E1; padding-top:0.65rem;">
+            <summary style="cursor:pointer; font-size:0.84rem; font-weight:700; color:#475569;">
+              + İsteğe Bağlı: Manuel Konu Ekle veya Düzelt
+            </summary>
+            <div class="grid-3" style="align-items:end; margin-top:0.75rem;">
+              <div class="field-group" style="margin-top:0;">
+                <label for="konu_sec_ders">Ders</label>
+                <select id="konu_sec_ders"></select>
+              </div>
+              <div class="field-group" style="margin-top:0;">
+                <label for="konu_sec_adi">Konu Adı (Listeden seç veya yaz)</label>
+                <input id="konu_sec_adi" type="text" list="konu_onerileri_list" placeholder="Örn: Genotip ve Fenotip (Kalıtım)" />
+                <datalist id="konu_onerileri_list"></datalist>
+              </div>
+              <div class="field-group" style="margin-top:0;">
+                <label for="konu_sec_not">Soru No / Not (Opsiyonel)</label>
+                <input id="konu_sec_not" type="text" placeholder="Örn: Soru 4, 11" />
+              </div>
+            </div>
+
+            <div class="grid-3" style="margin-top:0.75rem; align-items:end;">
+              <div class="dy-row">
+                <div class="dy-field">
+                  <label for="konu_sec_d">Doğru</label>
+                  <input id="konu_sec_d" type="number" min="0" step="1" value="0" />
+                </div>
+                <div class="dy-field">
+                  <label for="konu_sec_y">Yanlış</label>
+                  <input id="konu_sec_y" type="number" min="0" step="1" value="1" />
+                </div>
+              </div>
+              <div class="dy-row">
+                <div class="dy-field">
+                  <label for="konu_sec_b">Boş</label>
+                  <input id="konu_sec_b" type="number" min="0" step="1" value="0" />
+                </div>
+                <div class="dy-field" style="display:flex; align-items:flex-end;">
+                  <button type="button" id="btn_konu_ekle" class="btn-nav-primary" style="width:100%; border:none; cursor:pointer; padding:0.6rem 0.9rem;">
+                    + Konu Ekle
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div id="hizli_konu_etiketleri" style="display:flex; flex-wrap:wrap; gap:0.45rem; margin-top:0.85rem;"></div>
+          </details>
+        </div>
+
         <div class="field-group">
-          <label for="zayif_dersler">Eksik / Zayıf Dersler (deneme sonucundan otomatik doldurulur, düzenleyebilirsin)</label>
-          <input id="zayif_dersler" name="zayif_dersler" type="text" placeholder="Örn: Matematik Problemler, Fen Basınç, Paragraf" />
+          <label for="zayif_dersler">Eksik / Zayıf Ders ve Konular (deneme sonucundan otomatik doldurulur, düzenleyebilirsin)</label>
+          <input id="zayif_dersler" name="zayif_dersler" type="text" placeholder="Örn: Fen Bilimleri (Genotip), Matematik (Üslü İfadeler)" />
         </div>
 
         <button type="submit" class="btn-indigo">Deneme Sonucunu Kaydet</button>
@@ -201,23 +423,38 @@
 
     <section class="panel-card">
       <h3>Kayıtlı Deneme Geçmişi</h3>
-      <div class="table-wrap">
-        <table>
+      <div class="table-wrap deneme-gecmisi-wrap">
+        <table class="deneme-gecmisi-tablo">
           <thead>
             <tr>
               <th>Tür</th>
               <th>Deneme Adı</th>
               <th>Sonuç Detayı</th>
               <th>Total Net</th>
-              <th>Eksik Dersler</th>
+              <th>Eksik Ders &amp; Konular</th>
+              <th>Çalışma / PDF</th>
             </tr>
           </thead>
           <tbody>
             {% for d in denemeler %}
-            <tr>
-              <td><span class="{{ 'tag-yks' if d[0] == 'YKS' else 'tag-lgs' }}">{{ d[0] }}</span></td>
-              <td>{{ d[1] }}</td>
-              <td>
+            {% set d_score_id = d[9] if d|length > 9 else none %}
+            {% set d_konular = konu_haritasi.get(d_score_id, []) if (konu_haritasi and d_score_id) else [] %}
+            <tr class="deneme-kart-satir">
+              <td class="deneme-tur-hucre"><span class="{{ 'tag-yks' if d[0] == 'YKS' else 'tag-lgs' }}">{{ d[0] }}</span></td>
+              <td class="deneme-ad-hucre">
+                {{ d[1] }}
+                {% if d|length > 10 and d[10] == 1 %}
+                  <div style="margin-top:0.25rem;">
+                    <span style="background:#ECFDF5; color:#065F46; border:1px solid #A7F3D0; border-radius:999px; padding:0.12rem 0.5rem; font-size:0.72rem; font-weight:700;">
+                      📄 Optik (D:{{ d[12] or 0 }} Y:{{ d[13] or 0 }} B:{{ d[14] or 0 }})
+                    </span>
+                    {% if d[11] %}
+                      <small style="color:#64748B; display:block; margin-top:0.15rem;">{{ d[11] }}</small>
+                    {% endif %}
+                  </div>
+                {% endif %}
+              </td>
+              <td class="deneme-sonuc-hucre">
                 {% if d[0] == 'YKS' %}
                   TYT: <strong>{{ d[2] if d[2] is not none else 0 }}</strong> |
                   AYT: <strong>{{ d[3] if d[3] is not none else 0 }}</strong> |
@@ -237,11 +474,33 @@
                   Dilim: <strong>%{{ d[6] or '-' }}</strong>
                 {% endif %}
               </td>
-              <td><strong>{{ d[8] if d|length > 8 and d[8] is not none else '-' }}</strong></td>
-              <td>{{ d[7] or '-' }}</td>
+              <td class="deneme-net-hucre"><strong>{{ d[8] if d|length > 8 and d[8] is not none else '-' }}</strong></td>
+              <td class="deneme-eksik-hucre">
+                <div class="mobil-deneme-arka-baslik">Eksik Ders &amp; Konular</div>
+                {{ d[7] or '-' }}
+                {% if d_konular %}
+                  <div style="display:flex; flex-wrap:wrap; gap:0.35rem; margin-top:0.35rem;">
+                    {% for k in d_konular if k.eksik_durumu != 'IYI' %}
+                      <span style="background:#EEF2FF; color:#312E81; border:1px solid #C7D2FE; border-radius:999px; padding:0.15rem 0.55rem; font-size:0.74rem; font-weight:600;">
+                        {{ k.ders_adi }}: {{ k.konu_adi }} (Y:{{ k.yanlis | int }}{% if k.bos %} B:{{ k.bos | int }}{% endif %})
+                      </span>
+                    {% endfor %}
+                  </div>
+                {% endif %}
+              </td>
+              <td class="deneme-islem-hucre">
+                <div class="deneme-kart-aksiyon">
+                  <button type="button" class="deneme-cevir-btn" onclick="denemeKartCevir(this)">↻ Arka Yüz (Eksikler)</button>
+                  {% if d_score_id %}
+                    <a href="/konu-calisma?ogrenci_id={{ ogrenci_id or 1 }}&score_id={{ d_score_id }}" class="btn-nav-secondary deneme-pdf-btn">
+                      📚 Tekrar &amp; PDF
+                    </a>
+                  {% endif %}
+                </div>
+              </td>
             </tr>
             {% else %}
-            <tr><td colspan="5">Henüz deneme kaydı eklenmemiş.</td></tr>
+            <tr><td colspan="6">Henüz deneme kaydı eklenmemiş.</td></tr>
             {% endfor %}
           </tbody>
         </table>
@@ -249,14 +508,35 @@
     </section>
 
     <section class="panel-card">
+      <h3 style="margin-bottom:0.4rem;">📚 Sınıf / Kademe Bazlı Hazır Özgün Deneme PDF Arşivi (LGS • TYT • AYT — 10'ar Deneme)</h3>
+      <p style="font-size:0.86rem; color:#475569; margin-bottom:0.9rem;">
+        Her sınav kademesi için kolaydan zora sıralı, soru tekrarı olmayan ve cevap anahtarlı <strong>10'ar adet özgün deneme PDF'i</strong> hazırdır.
+      </p>
+      {% if hazir_deneme_pdfleri %}
+        <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap:0.65rem;">
+          {% for dp in hazir_deneme_pdfleri %}
+            <a href="/deneme-arsivi/pdf/{{ dp.sinav_turu }}/{{ dp.deneme_no }}"
+               style="display:flex; flex-direction:column; gap:0.2rem; padding:0.7rem 0.85rem; background:#F8FAFC; border:1px solid #CBD5E1; border-radius:0.75rem; text-decoration:none; color:#0F172A;">
+              <strong style="font-size:0.88rem; color:#312E81;">⬇ {{ dp.baslik }}</strong>
+              <span style="font-size:0.78rem; color:#64748B;">{{ dp.soru_sayisi }} Soru • Kolay → Zor • Cevap Anahtarlı</span>
+            </a>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p style="font-size:0.85rem; color:#64748B;">Deneme arşivi henüz oluşturulmamış.</p>
+      {% endif %}
+    </section>
+
+    <section class="panel-card">
       <div class="nav-actions">
         {% if ogrenci_turu == 'LGS' %}
+        <a id="btn_lgs_tercih" href="/tercih-listesi?ogrenci_id={{ ogrenci_id or 1 }}" class="btn-nav-primary" style="background:#059669;">🎯 LGS: 1–10 Tercih Sıralaması →</a>
         <a id="btn_lgs_lise" href="/lise-secimi?ogrenci_id={{ ogrenci_id or 1 }}" class="btn-nav-primary">LGS: Lise Seçimine Geç →</a>
         {% elif ogrenci_turu == 'YKS' %}
         <a id="btn_yks_test" href="/test?ogrenci_id={{ ogrenci_id or 1 }}" class="btn-nav-primary">YKS: Meslek Testine Geç →</a>
         {% elif ogrenci_turu == 'ARA' %}
         <a id="btn_hedef_test" href="/test?ogrenci_id={{ ogrenci_id or 1 }}" class="btn-nav-primary">🎯 Hedef Belirleme Testine Geç →</a>
-        <span class="btn-nav-secondary" style="cursor: default;">Denemelerindeki eksik ve güçlü derslerine göre hedefin şekillenecek</span>
+        <a id="btn_ara_yonelim" href="/ara-sinif-yonelim?ogrenci_id={{ ogrenci_id or 1 }}" class="btn-nav-secondary">🧭 Denemelerindeki eksik ve güçlü derslerine göre hedefin şekillenecek →</a>
         {% else %}
         <a id="btn_yks_test" href="/test?ogrenci_id={{ ogrenci_id or 1 }}" class="btn-nav-primary">YKS: Meslek Testine Geç →</a>
         <a id="btn_lgs_lise" href="/lise-secimi?ogrenci_id={{ ogrenci_id or 1 }}" class="btn-nav-primary btn-disabled">LGS: Lise Seçimine Geç →</a>
@@ -275,12 +555,22 @@
           {% endfor %}
         {% endif %}
 
-        {% if ns.puan is not none and ns.puan != '' and (ns.puan | float) >= 250 and (ns.puan | float) <= 400 %}
+        {% if ns.puan is not none and ns.puan != '' and (ns.puan | float) < 374 %}
           <a href="/obp-liseler?ogrenci_id={{ ogrenci_id or 1 }}" class="btn-nav-primary">
-            Puanın 250–400 Bandında ({{ ns.puan }}) • OBP'ye Yönlendir →
+            🏫 OBP Lise Seçimine Geç (Puanın {{ ns.puan }} — Nitelikli Bandın Altı) →
+          </a>
+        {% elif ns.puan is not none and ns.puan != '' and (ns.puan | float) <= 400 %}
+          <a href="/obp-liseler?ogrenci_id={{ ogrenci_id or 1 }}" class="btn-nav-primary">
+            🏫 OBP Lise Seçimine Geç ({{ ns.puan }}) →
+          </a>
+        {% elif ogrenci_turu == 'LGS' %}
+          <a href="/obp-liseler?ogrenci_id={{ ogrenci_id or 1 }}" class="btn-nav-secondary">
+            🏫 OBP ile Alan Liseler →
           </a>
         {% endif %}
 
+        <a href="/ogrenci-profili?ogrenci_id={{ ogrenci_id or 1 }}" class="btn-nav-primary">📊 Öğrenci Profili &amp; Gelişim Analizi</a>
+        <a href="/konu-calisma?ogrenci_id={{ ogrenci_id or 1 }}" class="btn-nav-primary">📚 Konu Tekrarı, Test &amp; PDF Çıktısı</a>
         <a href="/skill-gaps?ogrenci_id={{ ogrenci_id or 1 }}" class="btn-nav-secondary">AI Eksik Tamamlama &amp; Skill Gaps</a>
         <a href="/ders_programi?ogrenci_id={{ ogrenci_id or 1 }}" class="btn-nav-secondary">Ders Programı</a>
       </div>
@@ -776,6 +1066,396 @@
       }
       console.log("DEBUG secili_ad_soyad:", adSoyad, "input val:", hedef ? hedef.value : null);
     });
+
+    // ===================== DERS & KONU EKSİKLİĞİ YÖNETİMİ =====================
+    const KONU_KATALOGU = {{ (konu_katalogu or {}) | tojson }};
+    let ekliKonular = [];
+
+    function aktifKonuOturumlari() {
+      const tur = ((document.getElementById('sinav_turu')?.value) || 'LGS').trim().toUpperCase();
+      if (tur === 'LGS') return ['LGS'];
+      if (tur === 'TYT') return ['TYT'];
+      if (tur === 'AYT') return ['AYT'];
+      return ['TYT', 'AYT'];
+    }
+
+    const AYT_ALAN_KONU_DERSLERI = {
+      SAY: ['AYT Matematik', 'AYT Geometri', 'AYT Fizik', 'AYT Kimya', 'AYT Biyoloji'],
+      EA: ['AYT Matematik', 'AYT Geometri', 'Türk Dili ve Edebiyatı', 'Tarih', 'Coğrafya'],
+      "SÖZ": ['Türk Dili ve Edebiyatı', 'Tarih', 'Coğrafya', 'Felsefe', 'Din Kültürü ve Ahlak Bilgisi']
+    };
+
+    function konuDersSecenekleriniGuncelle() {
+      const dersSel = document.getElementById('konu_sec_ders');
+      if (!dersSel) return;
+      const oturumlar = aktifKonuOturumlari();
+      const aytAlan = (document.getElementById('ayt_alan')?.value || 'SAY').trim().toUpperCase();
+      const izinliAyt = AYT_ALAN_KONU_DERSLERI[aytAlan] || null;
+      const onceki = dersSel.value;
+      const secenekler = [];
+
+      oturumlar.forEach(ot => {
+        const dersMap = KONU_KATALOGU[ot] || {};
+        Object.keys(dersMap).forEach(ders => {
+          if (ot === 'AYT' && izinliAyt && !izinliAyt.includes(ders)) {
+            return;
+          }
+          secenekler.push({ oturum: ot, ders });
+        });
+      });
+
+      dersSel.innerHTML = secenekler.map(item =>
+        `<option value="${item.ders}" data-oturum="${item.oturum}">${oturumlar.length > 1 ? item.oturum + ' — ' : ''}${item.ders}</option>`
+      ).join('');
+
+      if (onceki && secenekler.some(s => s.ders === onceki)) {
+        dersSel.value = onceki;
+      }
+      konuOnerileriniGuncelle();
+    }
+
+    function konuOnerileriniGuncelle() {
+      const dersSel = document.getElementById('konu_sec_ders');
+      const datalistEl = document.getElementById('konu_onerileri_list');
+      const chipKutu = document.getElementById('hizli_konu_etiketleri');
+      if (!dersSel || !datalistEl || !chipKutu) return;
+
+      const seciliOpt = dersSel.options[dersSel.selectedIndex];
+      const dersAdi = dersSel.value;
+      const oturum = seciliOpt ? (seciliOpt.dataset.oturum || 'LGS') : 'LGS';
+      const konular = ((KONU_KATALOGU[oturum] || {})[dersAdi]) || [];
+
+      datalistEl.innerHTML = konular.map(k => `<option value="${k}"></option>`).join('');
+      chipKutu.innerHTML = konular.slice(0, 10).map(k => `
+        <button type="button"
+                onclick="hizliKonuEkle('${oturum.replace(/'/g, "\\'")}', '${dersAdi.replace(/'/g, "\\'")}', '${k.replace(/'/g, "\\'")}')"
+                style="background:#FFFFFF; border:1px solid #C7D2FE; color:#312E81; border-radius:999px; padding:0.28rem 0.7rem; font-size:0.78rem; font-weight:600; cursor:pointer;">
+          + ${k}
+        </button>
+      `).join('');
+    }
+
+    function konuListesiniCiz() {
+      const listEl = document.getElementById('secili_konular_listesi');
+      const hiddenEl = document.getElementById('konu_hidden_inputs');
+      const sayacEl = document.getElementById('otomatik_konu_sayac');
+      if (!listEl || !hiddenEl) return;
+
+      const eksikler = ekliKonular.filter(k => k.eksik_durumu !== 'IYI' && (k.y > 0 || k.b > 0));
+      const tamOlanSayisi = ekliKonular.length - eksikler.length;
+      if (sayacEl) {
+        if (ekliKonular.length === 0) {
+          sayacEl.textContent = 'Henüz optik okunmadı';
+        } else {
+          sayacEl.textContent = `${eksikler.length} Eksik Konu • ${tamOlanSayisi} Tam Konu`;
+        }
+      }
+
+      listEl.innerHTML = ekliKonular.map((item, idx) => {
+        const eksikMi = item.eksik_durumu !== 'IYI' && (item.y > 0 || item.b > 0);
+        const kenar = eksikMi ? '#EF4444' : '#10B981';
+        const etiket = eksikMi ? '<span style="background:#FEE2E2;color:#991B1B;padding:0.1rem 0.45rem;border-radius:999px;font-size:0.72rem;font-weight:700;margin-left:0.4rem;">Eksik</span>' : '<span style="background:#D1FAE5;color:#065F46;padding:0.1rem 0.45rem;border-radius:999px;font-size:0.72rem;font-weight:700;margin-left:0.4rem;">Tam</span>';
+        return `
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; background:#FFFFFF; border:1px solid #CBD5E1; border-left:4px solid ${kenar}; border-radius:0.65rem; padding:0.55rem 0.85rem; font-size:0.86rem;">
+            <div>
+              <strong>${item.ders}</strong> — ${item.konu} ${etiket}
+              <span style="color:#64748B; margin-left:0.5rem;">(D:${item.d} | Y:${item.y} | B:${item.b}${item.not ? ' • ' + item.not : ''})</span>
+            </div>
+            <button type="button" onclick="konuSatiriSil(${idx})"
+                    style="background:#FEF2F2; color:#DC2626; border:1px solid #FECACA; border-radius:0.45rem; padding:0.2rem 0.55rem; font-weight:700; cursor:pointer;">
+              Kaldır ×
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      hiddenEl.innerHTML = ekliKonular.map(item => `
+        <input type="hidden" name="konu_oturum" value="${item.oturum.replace(/"/g, '&quot;')}" />
+        <input type="hidden" name="konu_ders" value="${item.ders.replace(/"/g, '&quot;')}" />
+        <input type="hidden" name="konu_adi" value="${item.konu.replace(/"/g, '&quot;')}" />
+        <input type="hidden" name="konu_d" value="${item.d}" />
+        <input type="hidden" name="konu_y" value="${item.y}" />
+        <input type="hidden" name="konu_b" value="${item.b}" />
+        <input type="hidden" name="konu_not" value="${(item.not || '').replace(/"/g, '&quot;')}" />
+      `).join('');
+
+      const zayifInput = document.getElementById('zayif_dersler');
+      if (zayifInput && zayifInput.dataset.manualEdited !== '1' && eksikler.length > 0) {
+        zayifInput.value = eksikler.slice(0, 12).map(k => `${k.ders} (${k.konu})`).join(', ');
+      }
+    }
+
+    function hizliKonuEkle(oturum, ders, konu) {
+      const mevcut = ekliKonular.find(x => x.ders.toLowerCase() === ders.toLowerCase() && x.konu.toLowerCase() === konu.toLowerCase());
+      if (mevcut) {
+        mevcut.y += 1;
+        mevcut.eksik_durumu = 'EKSIK';
+      } else {
+        ekliKonular.push({ oturum, ders, konu, d: 0, y: 1, b: 0, not: '', eksik_durumu: 'EKSIK' });
+      }
+      konuListesiniCiz();
+    }
+
+    function konuSatiriSil(idx) {
+      ekliKonular.splice(idx, 1);
+      konuListesiniCiz();
+    }
+
+    function sablonLinkleriniGuncelle() {
+      const secEl = document.getElementById('sistem_deneme_sec');
+      const lnkXlsx = document.getElementById('lnk_sablon_xlsx');
+      const lnkPdf = document.getElementById('lnk_sablon_pdf');
+      const lnkOptXlsx = document.getElementById('lnk_ornek_optik_xlsx');
+      const lnkOpt = document.getElementById('lnk_ornek_optik');
+      const val = secEl ? secEl.value : '';
+      if (lnkXlsx) lnkXlsx.href = val ? `/deneme-sablonu/${val}?format=xlsx` : '#';
+      if (lnkPdf) lnkPdf.href = val ? `/deneme-sablonu/${val}?format=pdf` : '#';
+      if (lnkOptXlsx) lnkOptXlsx.href = val ? `/deneme-sablonu/${val}?format=optik_xlsx` : '#';
+      if (lnkOpt) lnkOpt.href = val ? `/deneme-sablonu/${val}?format=optik` : '#';
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const dersSel = document.getElementById('konu_sec_ders');
+      const turSel = document.getElementById('sinav_turu');
+      const btnEkle = document.getElementById('btn_konu_ekle');
+      const sistemDenemeSec = document.getElementById('sistem_deneme_sec');
+      const btnToggleYukle = document.getElementById('btn_toggle_deneme_yukle');
+      const yukleKutusu = document.getElementById('yeni_deneme_yukle_kutusu');
+      const btnSistemeYukle = document.getElementById('btn_deneme_sisteme_yukle');
+      const btnSorulariGor = document.getElementById('btn_sorulari_gor');
+      const btnOptikOku = document.getElementById('btn_optik_oku');
+
+      if (sistemDenemeSec && sistemDenemeSec.options.length > 1 && !sistemDenemeSec.value) {
+        sistemDenemeSec.selectedIndex = 1;
+      }
+      sablonLinkleriniGuncelle();
+      if (sistemDenemeSec) {
+        sistemDenemeSec.addEventListener('change', () => {
+          sablonLinkleriniGuncelle();
+          const onizleme = document.getElementById('deneme_sorular_onizleme');
+          if (onizleme) onizleme.classList.add('hidden-block');
+        });
+      }
+
+      if (btnToggleYukle && yukleKutusu) {
+        btnToggleYukle.addEventListener('click', () => {
+          yukleKutusu.classList.toggle('hidden-block');
+        });
+      }
+
+      if (btnSistemeYukle) {
+        btnSistemeYukle.addEventListener('click', async () => {
+          const durumEl = document.getElementById('deneme_yukle_durum');
+          const fd = new FormData();
+          fd.append('deneme_adi', document.getElementById('yukle_deneme_adi')?.value || '');
+          fd.append('sinav_turu', document.getElementById('yukle_sinav_turu')?.value || 'LGS');
+          fd.append('ayt_alan', document.getElementById('yukle_ayt_alan')?.value || 'SAY');
+          fd.append('kitapcik', document.getElementById('yukle_kitapcik')?.value || 'A');
+          fd.append('deneme_metni', document.getElementById('yukle_deneme_metni')?.value || '');
+          const dosya = document.getElementById('yukle_deneme_dosyasi')?.files?.[0];
+          if (dosya) fd.append('deneme_dosyasi', dosya);
+
+          if (durumEl) durumEl.textContent = 'Yükleniyor...';
+          try {
+            const resp = await fetch('/api/deneme-yukle', { method: 'POST', body: fd });
+            const data = await resp.json();
+            if (!data.ok) {
+              if (durumEl) { durumEl.style.color = '#DC2626'; durumEl.textContent = data.hata || 'Yükleme başarısız.'; }
+              return;
+            }
+            if (durumEl) { durumEl.style.color = '#059669'; durumEl.textContent = data.mesaj; }
+            if (sistemDenemeSec && data.deneme) {
+              const opt = document.createElement('option');
+              opt.value = data.deneme.deneme_id;
+              opt.dataset.tur = data.deneme.sinav_turu;
+              opt.dataset.alan = data.deneme.ayt_alan;
+              opt.dataset.ad = data.deneme.deneme_adi;
+              opt.textContent = `${data.deneme.deneme_adi} [${data.deneme.sinav_turu} • ${data.deneme.toplam_soru} Soru • Kitapçık ${data.deneme.kitapcik}]`;
+              sistemDenemeSec.insertBefore(opt, sistemDenemeSec.options[1] || null);
+              sistemDenemeSec.value = String(data.deneme.deneme_id);
+              sablonLinkleriniGuncelle();
+            }
+          } catch (err) {
+            if (durumEl) { durumEl.style.color = '#DC2626'; durumEl.textContent = 'Bağlantı hatası: ' + err; }
+          }
+        });
+      }
+
+      if (btnSorulariGor) {
+        btnSorulariGor.addEventListener('click', async () => {
+          const onizleme = document.getElementById('deneme_sorular_onizleme');
+          const dId = sistemDenemeSec ? sistemDenemeSec.value : '';
+          if (!dId) { alert('Lütfen önce sistemden bir deneme seçin.'); return; }
+          if (!onizleme) return;
+          if (!onizleme.classList.contains('hidden-block')) {
+            onizleme.classList.add('hidden-block');
+            return;
+          }
+          onizleme.classList.remove('hidden-block');
+          onizleme.innerHTML = 'Sorular yükleniyor...';
+          try {
+            const resp = await fetch(`/api/deneme-sorulari/${dId}`);
+            const data = await resp.json();
+            if (!data.ok) { onizleme.textContent = data.hata || 'Hata'; return; }
+            const satirlar = (data.sorular || []).map(s => `
+              <tr>
+                <td style="padding:0.35rem;">${s.oturum}</td>
+                <td style="padding:0.35rem;">${s.ders_adi}</td>
+                <td style="padding:0.35rem;">${s.soru_no}</td>
+                <td style="padding:0.35rem;">${s.konu_adi}</td>
+                <td style="padding:0.35rem;"><strong>${s.dogru_cevap}</strong></td>
+              </tr>
+            `).join('');
+            onizleme.innerHTML = `
+              <div class="table-wrap">
+                <table style="width:100%; border-collapse:collapse; font-size:0.8rem;">
+                  <thead><tr><th>Oturum</th><th>Ders</th><th>Soru</th><th>Konu</th><th>Cevap</th></tr></thead>
+                  <tbody>${satirlar}</tbody>
+                </table>
+              </div>
+            `;
+          } catch (err) {
+            onizleme.textContent = 'Soru listesi yüklenemedi: ' + err;
+          }
+        });
+      }
+
+      if (btnOptikOku) {
+        btnOptikOku.addEventListener('click', async () => {
+          const dId = sistemDenemeSec ? sistemDenemeSec.value : '';
+          const durumEl = document.getElementById('optik_durum_mesaj');
+          if (!dId) { alert('Lütfen önce sistemden bir deneme sınavı seçin.'); return; }
+
+          const fd = new FormData();
+          fd.append('deneme_id', dId);
+          fd.append('optik_metni', document.getElementById('optik_metni')?.value || '');
+          const optDosya = document.getElementById('optik_dosyasi')?.files?.[0];
+          if (optDosya) fd.append('optik_dosyasi', optDosya);
+
+          if (durumEl) { durumEl.style.color = '#312E81'; durumEl.textContent = 'Optik okunuyor ve sorular analiz ediliyor...'; }
+          try {
+            const resp = await fetch('/api/optik-degerlendir', { method: 'POST', body: fd });
+            const data = await resp.json();
+            if (!data.ok) {
+              if (durumEl) { durumEl.style.color = '#DC2626'; durumEl.textContent = data.hata || 'Optik okunamadı.'; }
+              return;
+            }
+
+            const deneme = data.deneme || {};
+            const denemeIdInput = document.getElementById('deneme_id');
+            if (denemeIdInput) denemeIdInput.value = deneme.deneme_id || dId;
+            const denemeAdiInput = document.getElementById('deneme_adi');
+            if (denemeAdiInput && deneme.deneme_adi) denemeAdiInput.value = deneme.deneme_adi;
+            if (turSel && deneme.sinav_turu) turSel.value = deneme.sinav_turu;
+            const aytAlanEl = document.getElementById('ayt_alan');
+            if (aytAlanEl && deneme.ayt_alan) aytAlanEl.value = deneme.ayt_alan;
+
+            if (typeof alanlariGuncelle === 'function') alanlariGuncelle();
+            if (deneme.sinav_turu !== 'LGS' && typeof aytAlanDersleriniOlustur === 'function') {
+              aytAlanDersleriniOlustur();
+            }
+            konuDersSecenekleriniGuncelle();
+
+            // Tüm D/Y inputlarını temizle ve optikten gelen değerleri yaz
+            document.querySelectorAll('input[id$="_d"], input[id$="_y"]').forEach(el => {
+              if (el.id.startsWith('tyt_') || el.id.startsWith('ayt_') || el.id.startsWith('lgs_')) {
+                el.value = '';
+              }
+            });
+            const dersMap = data.ders_prefix_dy || {};
+            const dersBosHaritasi = {};
+            Object.keys(dersMap).forEach(prefix => {
+              const dEl = document.getElementById(`${prefix}_d`);
+              const yEl = document.getElementById(`${prefix}_y`);
+              if (dEl) dEl.value = dersMap[prefix].d;
+              if (yEl) yEl.value = dersMap[prefix].y;
+              if (dersMap[prefix].oturum && dersMap[prefix].ders_adi) {
+                dersBosHaritasi[`${dersMap[prefix].oturum}|${dersMap[prefix].ders_adi}`] = dersMap[prefix].b || 0;
+              }
+            });
+
+            const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = val ?? ''; };
+            setVal('optik_okundu_mu', '1');
+            setVal('optik_dosya_adi', data.optik_dosya_adi || '');
+            setVal('toplam_soru', data.toplam_soru ?? '');
+            setVal('toplam_dogru', data.toplam_dogru ?? '');
+            setVal('toplam_yanlis', data.toplam_yanlis ?? '');
+            setVal('toplam_bos', data.toplam_bos ?? '');
+            setVal('optik_cevaplar_raw', data.optik_cevaplar_raw || '');
+            setVal('optik_detay_json', data.optik_detay_json || '');
+            setVal('optik_ders_bos_json', JSON.stringify(dersBosHaritasi));
+
+            if (typeof netleriHesapla === 'function') netleriHesapla();
+
+            ekliKonular = (data.konu_sonuclari || []).map(k => ({
+              oturum: k.oturum,
+              ders: k.ders_adi,
+              konu: k.konu_adi,
+              d: k.dogru,
+              y: k.yanlis,
+              b: k.bos,
+              not: k.soru_notu || '',
+              eksik_durumu: k.eksik_durumu || 'EKSIK',
+            }));
+            const zayifInput = document.getElementById('zayif_dersler');
+            if (zayifInput) {
+              zayifInput.dataset.manualEdited = '';
+              if (data.zayif_dersler_metin) zayifInput.value = data.zayif_dersler_metin;
+            }
+            konuListesiniCiz();
+
+            if (durumEl) {
+              durumEl.style.color = '#059669';
+              durumEl.textContent = `✅ ${data.toplam_soru} soru okundu (D:${data.toplam_dogru} | Y:${data.toplam_yanlis} | B:${data.toplam_bos} • Total Net: ${data.ozet?.total_net ?? '-'}). Form otomatik dolduruldu; "Deneme Sonucunu Kaydet" ile kaydedebilirsiniz.`;
+            }
+          } catch (err) {
+            if (durumEl) { durumEl.style.color = '#DC2626'; durumEl.textContent = 'Hata: ' + err; }
+          }
+        });
+      }
+
+      konuDersSecenekleriniGuncelle();
+      if (dersSel) {
+        dersSel.addEventListener('change', konuOnerileriniGuncelle);
+      }
+      if (turSel) {
+        turSel.addEventListener('change', konuDersSecenekleriniGuncelle);
+      }
+      const aytAlanSecEl = document.getElementById('ayt_alan');
+      if (aytAlanSecEl) {
+        aytAlanSecEl.addEventListener('change', konuDersSecenekleriniGuncelle);
+      }
+      if (btnEkle) {
+        btnEkle.addEventListener('click', () => {
+          const seciliOpt = dersSel && dersSel.options[dersSel.selectedIndex];
+          const oturum = seciliOpt ? (seciliOpt.dataset.oturum || 'LGS') : 'LGS';
+          const ders = dersSel ? dersSel.value : '';
+          const konuInput = document.getElementById('konu_sec_adi');
+          const konu = konuInput ? konuInput.value.trim() : '';
+          if (!ders || !konu) {
+            alert('Lütfen önce ders seçin ve konu adını girin (örn: Genotip).');
+            return;
+          }
+          const d = parseInt(document.getElementById('konu_sec_d')?.value || '0', 10) || 0;
+          const y = parseInt(document.getElementById('konu_sec_y')?.value || '1', 10) || 0;
+          const b = parseInt(document.getElementById('konu_sec_b')?.value || '0', 10) || 0;
+          const not = (document.getElementById('konu_sec_not')?.value || '').trim();
+
+          ekliKonular.push({ oturum, ders, konu, d, y, b, not, eksik_durumu: (y > 0 || b > 0) ? 'EKSIK' : 'IYI' });
+          if (konuInput) konuInput.value = '';
+          const notEl = document.getElementById('konu_sec_not');
+          if (notEl) notEl.value = '';
+          konuListesiniCiz();
+        });
+      }
+    });
+
+    function denemeKartCevir(btn) {
+      const tr = btn.closest('tr.deneme-kart-satir');
+      if (!tr) return;
+      const arkaAcik = tr.classList.toggle('arka-yuz');
+      btn.textContent = arkaAcik ? '↻ Ön Yüz' : '↻ Arka Yüz (Eksikler)';
+    }
   </script>
 </body>
 </html>

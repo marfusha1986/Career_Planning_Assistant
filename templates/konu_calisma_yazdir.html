@@ -51,10 +51,87 @@
         </ul>
       </div>
 
+      {% if paket.sema and paket.sema.tip %}
+      <div class="sema-box">
+        <h3>Konu Şeması — {{ paket.sema.baslik }}</h3>
+        {% if paket.sema.tip == 'akis' %}
+          <div class="sema-akis-print">
+            {% for ad in paket.sema.adimlar %}
+              <div class="sema-akis-item">
+                <strong>{{ ad.adim }} — {{ ad.baslik }}:</strong> {{ ad.detay }}
+              </div>
+            {% endfor %}
+          </div>
+        {% elif paket.sema.tip == 'hiyerarsi' %}
+          <div class="sema-kok-print">{{ paket.sema.kok }}</div>
+          <div class="sema-dallar-print">
+            {% for dal in paket.sema.dallar %}
+              <div class="sema-dal-print">
+                <strong>{{ dal.baslik }}{% if dal.etiket %} ({{ dal.etiket }}){% endif %}:</strong>
+                <ul>
+                  {% for m in dal.maddeler %}<li>{{ m }}</li>{% endfor %}
+                </ul>
+              </div>
+            {% endfor %}
+          </div>
+        {% elif paket.sema.tip == 'karsilastirma' %}
+          <table class="sema-tablo-print">
+            <thead>
+              <tr>{% for s in paket.sema.sutunlar %}<th>{{ s }}</th>{% endfor %}</tr>
+            </thead>
+            <tbody>
+              {% for satir in paket.sema.satirlar %}
+                <tr>{% for h in satir %}<td>{{ h }}</td>{% endfor %}</tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        {% elif paket.sema.tip == 'formul' %}
+          <div class="sema-dallar-print">
+            {% for kart in paket.sema.kartlar %}
+              <div class="sema-dal-print">
+                <strong>{{ kart.baslik }}:</strong> <code>{{ kart.formul }}</code><br/>
+                <span style="font-size:8.8pt; color:#334155;">{{ kart.aciklama }}</span>
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+      {% endif %}
+
       <div class="ornek-box">
-        <strong>Çözümlü Örnek:</strong> {{ paket.ornek_soru }}<br/>
-        <strong>Çözüm:</strong> {{ paket.ornek_cozum }}<br/>
-        <strong>İpucu:</strong> {{ paket.ipucu }}
+        <h3>Çözümlü Örnek</h3>
+        <div><strong>Soru:</strong> {{ paket.ornek_soru }}</div>
+        {% if paket.ornek_adimlari %}
+          <div style="margin-top:4px;">
+            {% for adim in paket.ornek_adimlari %}
+              <div style="margin-top:2px;">{{ adim }}</div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div style="margin-top:4px;"><strong>Çözüm:</strong> {{ paket.ornek_cozum }}</div>
+        {% endif %}
+      </div>
+
+      <div class="ipucu-box">
+        <h3>Sınav İpucu: Püf Noktalar &amp; Hızlı Çözüm Türetme</h3>
+        {% if paket.puf_noktalar %}
+          <div class="ipucu-alt-baslik">Püf Noktalar &amp; Kritik Ayrımlar:</div>
+          <ul>
+            {% for p in paket.puf_noktalar %}<li>{{ p }}</li>{% endfor %}
+          </ul>
+        {% endif %}
+        {% if paket.hizli_cozum_taktikleri %}
+          <div class="ipucu-alt-baslik">Hızlı Çözüm Türetme Noktaları:</div>
+          <ul>
+            {% for h in paket.hizli_cozum_taktikleri %}<li>{{ h }}</li>{% endfor %}
+          </ul>
+        {% endif %}
+        {% if paket.sinav_tuzagi %}
+          <div style="margin-top:4px; color:#991B1B;"><strong>Dikkat (Sınav Tuzağı):</strong> {{ paket.sinav_tuzagi }}</div>
+        {% endif %}
+        {% if not paket.puf_noktalar and not paket.hizli_cozum_taktikleri %}
+          <div>{{ paket.ipucu }}</div>
+        {% endif %}
       </div>
 
       {% for s in paket.sorular %}

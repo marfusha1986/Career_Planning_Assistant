@@ -435,9 +435,13 @@ def rehber_ogrenci_yetkili_mi(rehber_id, ogrenci_id) -> bool:
 
 def aktif_ogrenci_id_coz() -> int | None:
     """
-    Giriş yapmış rehberin yetkili olduğu aktif ogrenci_id değerini çözer.
-    Yetkisiz bir öğrenci varsa veya rehberin henüz öğrencisi yoksa None döndürür.
+    Giriş yapmış rehberin yetkili olduğu aktif ogrenci_id değerini veya
+    doğrudan giriş yapmış öğrencinin kendi ogrenci_id değerini çözer.
     """
+    ogrenci_hesap = getattr(g, "aktif_ogrenci_hesap", None)
+    if ogrenci_hesap and ogrenci_hesap.get("ogrenci_id"):
+        return int(ogrenci_hesap["ogrenci_id"])
+
     rehber = getattr(g, "aktif_rehber", None)
     if not rehber:
         return None

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Öğrenci Girişi — Kariyer &amp; Sınav Takip Portalı</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/ogrenci_portali.css') }}" />
+</head>
+<body class="ogrenci-sayfa">
+  <header class="ogrenci-header">
+    <div class="ogrenci-header-baslik">
+      <h1>Öğrenci Portalı Girişi</h1>
+      <p>Gelişim raporunu gör, interaktif denemeleri &amp; eksik konu testlerini çöz</p>
+    </div>
+    <div class="ogrenci-header-aksiyon">
+      <a href="/rehber-giris" class="nav-pill">👨‍🏫 Rehber Öğretmen Girişi →</a>
+    </div>
+  </header>
+
+  <main class="portal-wrap" style="max-width: 960px;">
+    {% with msgs = get_flashed_messages() %}
+      {% if msgs %}
+        {% for m in msgs %}
+          <div class="flash-kutusu">{{ m }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    {% if mesaj %}
+      <div class="hata-kutusu">{{ mesaj }}</div>
+    {% endif %}
+
+    <div class="iki-sutun">
+      <section class="panel-kart">
+        <div class="tab-cubuk">
+          <button type="button" class="tab-btn {{ 'aktif' if aktif_tab == 'giris' else '' }}" onclick="sekmeDegistir('giris', this)">Öğrenci Girişi</button>
+          <button type="button" class="tab-btn {{ 'aktif' if aktif_tab == 'sifre' else '' }}" onclick="sekmeDegistir('sifre', this)">İlk Giriş / Şifre Belirle</button>
+        </div>
+
+        <form id="form-giris" method="POST" action="{{ url_for('ogrenci_portali_bp.ogrenci_giris_sayfasi') }}" style="display: {{ 'block' if aktif_tab == 'giris' else 'none' }};">
+          <input type="hidden" name="islem_modu" value="giris" />
+          <div class="alan-kutu" style="margin-bottom: 12px;">
+            <label for="giris-tc">TC Kimlik Numaranız (11 Hane)</label>
+            <input id="giris-tc" name="tc_kimlik" type="text" maxlength="11" inputmode="numeric" required placeholder="Örn: 61285516846" />
+          </div>
+          <div class="alan-kutu" style="margin-bottom: 16px;">
+            <label for="giris-sifre">Şifreniz (İlk girişte TC son 6 hanesi)</label>
+            <input id="giris-sifre" name="password" type="password" required placeholder="TC son 6 hane veya belirlediğiniz şifre" />
+          </div>
+          <button type="submit" class="btn-portal btn-ana btn-genis">Öğrenci Paneline Giriş Yap →</button>
+        </form>
+
+        <form id="form-sifre" method="POST" action="{{ url_for('ogrenci_portali_bp.ogrenci_giris_sayfasi') }}" style="display: {{ 'block' if aktif_tab == 'sifre' else 'none' }};">
+          <input type="hidden" name="islem_modu" value="sifre" />
+          <div class="alan-kutu" style="margin-bottom: 12px;">
+            <label for="sifre-tc">TC Kimlik Numaranız (11 Hane)</label>
+            <input id="sifre-tc" name="tc_kimlik" type="text" maxlength="11" inputmode="numeric" required placeholder="Örn: 61285516846" />
+          </div>
+          <div class="alan-kutu" style="margin-bottom: 12px;">
+            <label for="sifre-ad">Adınız (Doğrulama için)</label>
+            <input id="sifre-ad" name="ad" type="text" required placeholder="Sistemde kayıtlı adınız" />
+          </div>
+          <div class="alan-kutu" style="margin-bottom: 16px;">
+            <label for="sifre-yeni">Yeni Şifre (En az 4 karakter)</label>
+            <input id="sifre-yeni" name="new_password" type="password" minlength="4" required placeholder="Yeni şifrenizi girin" />
+          </div>
+          <button type="submit" class="btn-portal btn-yesil btn-genis">Şifremi Kaydet &amp; Giriş Yap →</button>
+        </form>
+      </section>
+
+      <section class="panel-kart">
+        <h3>Hızlı Test &amp; İlk Giriş Bilgisi</h3>
+        <p class="oge-alt" style="margin-top: 0;">
+          Rehber öğretmeniniz sizi sisteme eklediğinde <strong>varsayılan şifreniz TC Kimlik Numaranızın son 6 hanesidir</strong>. İsterseniz soldaki <em>İlk Giriş / Şifre Belirle</em> sekmesinden kendi şifrenizi tanımlayabilirsiniz.
+        </p>
+
+        {% if ornek_ogrenciler %}
+          <p style="font-weight: 700; font-size: 0.88rem; margin: 12px 0 8px;">Kayıtlı Öğrenciler (Tek Tıkla Doldur):</p>
+          {% for ogr in ornek_ogrenciler %}
+            <button
+              type="button"
+              class="demo-btn"
+              onclick="ogrenciDoldur('{{ ogr.tc_kimlik }}', '{{ ogr.varsayilan_sifre }}')"
+            >
+              <strong>{{ ogr.ad_soyad }}</strong> ({{ ogr.ogrenci_turu }})<br />
+              <span class="oge-alt">TC: {{ ogr.tc_kimlik }} • İlk Şifre: {{ ogr.varsayilan_sifre }}</span>
+            </button>
+          {% endfor %}
+        {% else %}
+          <div class="flash-kutusu">Henüz kayıtlı öğrenci bulunmuyor. Önce rehber öğretmeniniz öğrenci kaydı oluşturmalıdır.</div>
+        {% endif %}
+      </section>
+    </div>
+  </main>
+
+  <script>
+    function sekmeDegistir(mod, btn) {
+      document.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.remove('aktif'); });
+      btn.classList.add('aktif');
+      document.getElementById('form-giris').style.display = (mod === 'giris') ? 'block' : 'none';
+      document.getElementById('form-sifre').style.display = (mod === 'sifre') ? 'block' : 'none';
+    }
+
+    function ogrenciDoldur(tc, varsayilanSifre) {
+      var girisTab = document.querySelectorAll('.tab-btn')[0];
+      sekmeDegistir('giris', girisTab);
+      document.getElementById('giris-tc').value = tc;
+      document.getElementById('giris-sifre').value = varsayilanSifre;
+    }
+  </script>
+</body>
+</html>
