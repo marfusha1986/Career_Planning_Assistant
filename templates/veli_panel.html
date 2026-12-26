@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veli Takip Paneli — {{ veli.ogrenci_ad_soyad }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/exam_score.css', v='20261224_2') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/ogrenci_kayit.css', v='20261224_2') }}" />
+  <style>
+    .veli-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      padding: 0.35rem 0.78rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #ffffff;
+    }
+    .takip-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 0.8rem;
+      margin-top: 0.85rem;
+    }
+    .takip-kpi {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 0.85rem;
+      padding: 0.85rem 0.95rem;
+    }
+    .takip-kpi-baslik {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #475569;
+      font-weight: 700;
+    }
+    .takip-kpi-deger {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-top: 0.25rem;
+    }
+    .grafik-panel-blok {
+      margin-top: 1rem;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 0.9rem;
+      padding: 0.95rem 1.05rem;
+    }
+    .grafik-baslik-satir {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.55rem;
+    }
+    .grafik-kutu {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .veli-grafik-svg {
+      width: 100%;
+      min-width: 560px;
+      height: auto;
+      max-height: 245px;
+      display: block;
+    }
+    .ikili-panel {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.15rem;
+    }
+    .odev-kart {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-radius: 0.8rem;
+      padding: 0.85rem 0.95rem;
+      margin-bottom: 0.65rem;
+    }
+    .odev-kart.tamam {
+      background: #ecfdf5;
+      border-color: #86efac;
+    }
+    .ders-kapak-duzen {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .ders-kapak-gorsel-wrap {
+      width: 135px;
+      flex-shrink: 0;
+      border-radius: 0.75rem;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+    }
+    .ders-kapak-img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .ders-kapak-icerik {
+      flex: 1;
+      min-width: 220px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .hidden-block {
+      display: none;
+    }
+    .tablo-sarici {
+      width: 100%;
+      overflow-x: auto;
+    }
+    .deneme-tablo {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+    .deneme-tablo th,
+    .deneme-tablo td {
+      text-align: left;
+      padding: 0.55rem 0.65rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .deneme-tablo th {
+      background: #f1f5f9;
+      color: #334155;
+      font-weight: 700;
+    }
+    .sonuc-grafik-kart {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 0.75rem;
+      padding: 0.85rem 1rem;
+    }
+    .sonuc-grafik-kart h4 {
+      margin: 0 0 0.5rem;
+      font-size: 0.9rem;
+      color: #0f172a;
+    }
+    .grafik-kutu svg {
+      width: 100%;
+      min-width: 320px;
+      height: auto;
+      display: block;
+    }
+    .gecmis-tablo-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid #cbd5e1;
+      border-radius: 0.75rem;
+      background: #ffffff;
+    }
+    .gecmis-tablo {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+    .gecmis-tablo th,
+    .gecmis-tablo td {
+      padding: 8px 11px;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+      white-space: nowrap;
+    }
+    .gecmis-tablo thead th {
+      background: #f1f5f9;
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 0.78rem;
+    }
+    .gecmis-tablo tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .gecmis-tablo.arsiv-tablo thead th {
+      background: #ecfdf5;
+      color: #065f46;
+    }
+    .renk-nokta {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    .tur-etiket {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+    @media (max-width: 640px) {
+      .ikili-panel {
+        grid-template-columns: 1fr;
+      }
+      .takip-kpi-grid {
+        grid-template-columns: 1fr;
+      }
+      .ders-kapak-gorsel-wrap {
+        width: 100%;
+        max-width: 210px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="test-header">
+    <div class="header-content">
+      <h1>Veli Öğrenci Gelişim &amp; Ödev Takip Paneli</h1>
+      <span class="veli-badge">
+        👪 {{ veli.ad_soyad }} ({{ veli.yakinlik }}) • 👨‍🎓 {{ veli.ogrenci_ad_soyad }}
+      </span>
+    </div>
+    <a href="{{ url_for('veli_bp.veli_cikis') }}" class="back-link">Çıkış Yap →</a>
+  </header>
+
+  <main class="page-wrap">
+    {% with flashes = get_flashed_messages() %}
+      {% if flashes %}
+        {% for f_msg in flashes %}
+          <div class="msg-box">{{ f_msg }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <section class="panel-card">
+      <div class="grafik-baslik-satir" style="margin-bottom:0;">
+        <div>
+          <h3 style="margin-bottom:0.2rem;">{{ veli.ogrenci_ad_soyad }} — Akademik Gelişim Özeti</h3>
+          <p style="font-size:0.86rem; color:#475569; margin:0;">
+            Öğrencinizin sınav sonuçlarını, ders bazlı gidişatını ve öğretmen ödevlerini anlık olarak takip edebilirsiniz.
+          </p>
+        </div>
+        <span style="font-size:0.8rem; font-weight:700; padding:0.28rem 0.72rem; border-radius:999px; background:#fef3c7; color:#92400e;">
+          Kademe: {{ veli.ogrenci_tur_etiket }}
+        </span>
+      </div>
+
+      <div class="takip-kpi-grid">
+        <div class="takip-kpi">
+          <div class="takip-kpi-baslik">Ödev Tamamlama</div>
+          <div class="takip-kpi-deger">%{{ odev_ozeti.tamamlanma_orani }} ({{ odev_ozeti.tamamlanan_sayisi }}/{{ odev_ozeti.toplam_sayisi }})</div>
+          <small style="color:#475569;">Bekleyen Ödev: {{ odev_ozeti.bekleyen_sayisi }}</small>
+        </div>
+
+        {% if analiz and analiz.veri_var_mi %}
+          {% set son_d = analiz.denemeler[-1] %}
+          <div class="takip-kpi">
+            <div class="takip-kpi-baslik">Son Deneme ({{ son_d.deneme_adi }})</div>
+            <div class="takip-kpi-deger">{{ son_d.puan }} Puan • {{ son_d.ana_net }} Net</div>
+            <small style="color:#475569;">{% if son_d.yuzdelik_dilim is not none %}Yüzdelik Dilim: %{{ son_d.yuzdelik_dilim }}{% else %}-{% endif %}</small>
+          </div>
+          <div class="takip-kpi">
+            <div class="takip-kpi-baslik">Genel Gelişim &amp; Çaba</div>
+            <div class="takip-kpi-deger">{{ analiz.trend.etiket }}</div>
+            <small style="color:#475569;">{{ analiz.caba_teshisi.baslik }}</small>
+          </div>
+          <div class="takip-kpi">
+            <div class="takip-kpi-baslik">Ortalama &amp; Deneme Sayısı</div>
+            <div class="takip-kpi-deger">{{ analiz.yol_ozeti.ort_net }} Net Ort.</div>
+            <small style="color:#475569;">Toplam {{ analiz.denemeler | length }} deneme • İlk: {{ analiz.yol_ozeti.ilk_net }}N</small>
+          </div>
+        {% else %}
+          <div class="takip-kpi">
+            <div class="takip-kpi-baslik">Deneme Durumu</div>
+            <div class="takip-kpi-deger">Henüz Kayıt Yok</div>
+            <small style="color:#475569;">İlk deneme girildiğinde grafikler otomatik oluşur.</small>
+          </div>
+        {% endif %}
+      </div>
+
+      {% if analiz and analiz.veri_var_mi %}
+        {% if analiz.ders_trendleri %}
+          <div style="margin-top:0.95rem; display:flex; flex-wrap:wrap; gap:0.45rem;">
+            {% for dt in analiz.ders_trendleri %}
+              <span style="background:{{ '#fef2f2' if dt.renk == 'dusus' else ('#ecfdf5' if dt.renk == 'yukselis' else '#f8fafc') }}; border:1px solid {{ '#fecaca' if dt.renk == 'dusus' else ('#86efac' if dt.renk == 'yukselis' else '#cbd5e1') }}; border-radius:999px; padding:0.22rem 0.65rem; font-size:0.78rem; font-weight:600; color:#0f172a;">
+                {{ dt.ders_adi }}: Son {{ dt.son_net }}N (Ort: {{ dt.ort_net }}N • {{ dt.durum }})
+              </span>
+            {% endfor %}
+          </div>
+        {% endif %}
+
+        {% if analiz.grafik %}
+          <div class="grafik-panel-blok" id="veli_gelisim_grafigi">
+            <div class="grafik-baslik-satir">
+              <div>
+                <strong style="font-size:0.98rem; color:#0f172a;">📈 Denemeler Boyunca Net Gelişim Eğrisi</strong>
+                <div style="font-size:0.8rem; color:#475569; margin-top:0.15rem;">{{ analiz.trend.aciklama }}</div>
+              </div>
+              <span style="font-size:0.78rem; font-weight:700; padding:0.25rem 0.65rem; border-radius:999px; background:#fef3c7; color:#92400e;">
+                {{ analiz.denemeler | length }} Deneme
+              </span>
+            </div>
+            <div class="grafik-kutu">
+              <svg class="veli-grafik-svg" viewBox="0 0 {{ analiz.grafik.width }} {{ analiz.grafik.height }}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{{ veli.ogrenci_ad_soyad }} Net Gelişim Eğrisi">
+                <defs>
+                  <linearGradient id="veliAlanGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#d97706" stop-opacity="0.28" />
+                    <stop offset="100%" stop-color="#d97706" stop-opacity="0.02" />
+                  </linearGradient>
+                </defs>
+                {% for iz in analiz.grafik.yatay_izgiler %}
+                  <line x1="{{ analiz.grafik.pad_l }}" y1="{{ iz.y }}" x2="{{ analiz.grafik.width - analiz.grafik.pad_r }}" y2="{{ iz.y }}" stroke="#e2e8f0" stroke-width="1" />
+                  <text x="{{ analiz.grafik.pad_l - 8 }}" y="{{ iz.y + 4 }}" text-anchor="end" font-size="11" fill="#64748b">{{ iz.val }}</text>
+                {% endfor %}
+                {% if analiz.grafik.noktalar | length > 1 %}
+                  <polygon points="{{ analiz.grafik.area }}" fill="url(#veliAlanGrad)" />
+                  <polyline fill="none" stroke="#b45309" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="{{ analiz.grafik.polyline }}" />
+                {% endif %}
+                {% for n in analiz.grafik.noktalar %}
+                  <circle cx="{{ n.x }}" cy="{{ n.y }}" r="5.5" fill="#b45309" stroke="#ffffff" stroke-width="2">
+                    <title>{{ n.etiket }} ({{ n.tarih }}): {{ n.net }} Net / {{ n.puan }} Puan</title>
+                  </circle>
+                  <text x="{{ n.x }}" y="{{ n.y - 10 }}" text-anchor="middle" font-size="11" font-weight="700" fill="#78350f">{{ n.net }}</text>
+                  <text x="{{ n.x }}" y="{{ analiz.grafik.height - 10 }}" text-anchor="middle" font-size="9.5" font-weight="600" fill="#64748b">{{ loop.index }}</text>
+                {% endfor %}
+              </svg>
+            </div>
+          </div>
+        {% endif %}
+
+        {% if analiz.ders_tekil_grafikler %}
+          <div class="grafik-panel-blok" id="veli_ders_ilerleme_karti">
+            <div class="ders-kapak-duzen" id="veli_ders_kapak">
+              <div class="ders-kapak-gorsel-wrap">
+                <img
+                  src="{{ url_for('static', filename='img/ders_ilerleme_kapak.svg') }}"
+                  alt="Ders Bazlı İlerleme Grafiği"
+                  class="ders-kapak-img"
+                />
+              </div>
+              <div class="ders-kapak-icerik">
+                <strong style="font-size:0.96rem; color:#0f172a;">📊 Ders Bazlı Gelişim Grafikleri ({{ analiz.ders_tekil_grafikler | length }} Ders)</strong>
+                <p style="font-size:0.83rem; color:#475569; margin:0;">
+                  Çocuğunuzun her dersteki deneme bazlı net yükseliş ve düşüşlerini renkli bar grafiklerle görüntüleyin.
+                </p>
+                <div>
+                  <button
+                    type="button"
+                    id="btn_veli_ders_goster"
+                    class="btn-indigo"
+                    style="background:#b45309; padding:0.45rem 0.9rem; font-size:0.84rem;"
+                    aria-expanded="false"
+                    aria-controls="veli_ders_grafik_alani"
+                    onclick="veliDersGrafikAcKapat(true)"
+                  >
+                    📊 Ders Grafiklerini Göster →
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="hidden-block" id="veli_ders_grafik_alani">
+              <div class="grafik-baslik-satir">
+                <strong style="font-size:0.96rem; color:#0f172a;">📊 Ders Bazlı İlerleme (Renkli Bar Grafikler)</strong>
+                <button
+                  type="button"
+                  id="btn_veli_ders_geri"
+                  class="btn-indigo"
+                  style="background:#334155; padding:0.38rem 0.8rem; font-size:0.82rem;"
+                  onclick="veliDersGrafikAcKapat(false)"
+                >
+                  ← Geri
+                </button>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:0.75rem;">
+                {% for dg in analiz.ders_tekil_grafikler %}
+                  <div style="background:#ffffff; border:1px solid #cbd5e1; border-radius:0.75rem; padding:0.75rem 0.85rem;">
+                    <div class="grafik-baslik-satir" style="margin-bottom:0.35rem;">
+                      <strong style="font-size:0.9rem; color:#0f172a;">{{ dg.ders_adi }}</strong>
+                      <span style="font-size:0.8rem; font-weight:700; color:{{ dg.deg_renk }}; background:#f8fafc; border:1px solid #cbd5e1; border-radius:999px; padding:0.15rem 0.6rem;">
+                        {{ dg.ilk_net }} → {{ dg.son_net }} Net{% if dg.deg_metin %} ({{ dg.deg_metin }}){% endif %}
+                      </span>
+                    </div>
+                    <div class="grafik-kutu">
+                      <svg style="width: max(100%, {{ dg.width }}px); min-width: {{ dg.width }}px; height: auto; max-height: 185px; display: block;" viewBox="0 0 {{ dg.width }} {{ dg.height }}" role="img" aria-label="{{ dg.ders_adi }} Ders İlerleme Bar Grafiği">
+                        {% for iz in dg.yatay_izgiler %}
+                          <line x1="{{ dg.pad_l }}" y1="{{ iz.y }}" x2="{{ dg.width - dg.pad_r }}" y2="{{ iz.y }}" stroke="#cbd5e1" stroke-dasharray="3,3" />
+                          <text x="{{ dg.pad_l - 8 }}" y="{{ iz.y + 4 }}" text-anchor="end" font-size="10" font-weight="600" fill="#475569">{{ iz.val }}</text>
+                        {% endfor %}
+                        {% for b in dg.barlar %}
+                          <rect x="{{ b.x }}" y="{{ b.y }}" width="{{ b.w }}" height="{{ b.h }}" rx="5" fill="{{ b.renk }}">
+                            <title>{{ dg.ders_adi }} • {{ b.deneme_adi }}: {{ b.net }} Net ({{ b.dogru }}D {{ b.yanlis }}Y {{ b.bos }}B)</title>
+                          </rect>
+                          <text x="{{ b.cx }}" y="{{ b.label_y }}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">{{ b.val_kisa }}</text>
+                          <text x="{{ b.cx }}" y="{{ dg.height - 7 }}" text-anchor="middle" font-size="9.5" font-weight="600" fill="#475569">{{ b.sira }}</text>
+                        {% endfor %}
+                        <line x1="{{ dg.pad_l }}" y1="{{ dg.zero_y }}" x2="{{ dg.width - dg.pad_r }}" y2="{{ dg.zero_y }}" stroke="#334155" stroke-width="1.5" />
+                      </svg>
+                    </div>
+                  </div>
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+        {% endif %}
+      {% endif %}
+
+      {% if analiz and (analiz.ogrenci_cozumleri or analiz.tamamlanan_eksik_konular) %}
+        <div class="grafik-panel-blok" id="veli_interaktif_cozum_alani">
+          <div class="grafik-baslik-satir">
+            <strong style="font-size:0.98rem; color:#0f172a;">📋 İnteraktif Deneme &amp; Konu Testi Geçmişi</strong>
+            <span style="font-size:0.78rem; font-weight:700; padding:0.2rem 0.65rem; border-radius:999px; background:#fef3c7; color:#92400e;">
+              {{ analiz.ogrenci_cozumleri|length }} Kayıt
+            </span>
+          </div>
+          {% with
+            ig_grafik=analiz.interaktif_grafik,
+            ig_cozum_var=(analiz.ogrenci_cozumleri|length > 0),
+            ig_tamamlanan=analiz.tamamlanan_eksik_konular,
+            ig_tablo_id='veli_ders_cozum_ozet_tablosu',
+            ig_arsiv_id='veli_tamamlanan_eksik_konular',
+            ig_linkli=False,
+            ig_bos_mesaj=''
+          %}
+            {% include '_interaktif_gecmis_blok.html' %}
+          {% endwith %}
+        </div>
+      {% endif %}
+    </section>
+
+    <div class="ikili-panel">
+      <!-- SOL: ÖĞRETMEN ÖDEVLENDİRME TAKİBİ -->
+      <section class="panel-card" id="veli_odev_takibi">
+        <div class="grafik-baslik-satir">
+          <h3 style="margin:0;">📚 Öğretmen Ödevlendirme Takibi</h3>
+          <span style="font-size:0.78rem; font-weight:700; padding:0.2rem 0.65rem; border-radius:999px; background:{{ '#dcfce7' if odev_ozeti.bekleyen_sayisi == 0 and odev_ozeti.toplam_sayisi > 0 else '#fef3c7' }}; color:{{ '#166534' if odev_ozeti.bekleyen_sayisi == 0 and odev_ozeti.toplam_sayisi > 0 else '#92400e' }};">
+            {{ odev_ozeti.tamamlanan_sayisi }} Tamamlandı • {{ odev_ozeti.bekleyen_sayisi }} Bekliyor
+          </span>
+        </div>
+        <p style="font-size:0.84rem; color:#475569; margin:0 0 0.85rem;">
+          Branş öğretmenlerinin verdiği kitap ve sayfa ödevlerini ve çocuğunuzun tamamlama durumunu buradan takip edebilirsiniz.
+        </p>
+
+        {% for od in odev_ozeti.odevler %}
+          <div class="odev-kart {{ 'tamam' if od.durum == 'TAMAMLANDI' else '' }}">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.4rem;">
+              <strong>{{ od.ders_adi }} — {{ od.kitap_adi or 'Kaynak Ödevi' }}</strong>
+              <span style="font-size:0.75rem; font-weight:700; padding:0.16rem 0.55rem; border-radius:999px; background:{{ '#dcfce7' if od.durum == 'TAMAMLANDI' else '#fde68a' }}; color:{{ '#166534' if od.durum == 'TAMAMLANDI' else '#92400e' }};">
+                {{ '✅ Öğrenci Tamamladı' if od.durum == 'TAMAMLANDI' else '⏳ Öğrencide Bekliyor' }}
+              </span>
+            </div>
+            <div style="font-size:0.83rem; color:#334155; margin-top:0.3rem;">
+              {% if od.ogretmen_ad_soyad %}<strong>Öğretmen:</strong> {{ od.ogretmen_ad_soyad }} ({{ od.ogretmen_brans }}) • {% endif %}
+              {% if od.sayfa_araligi %}<strong>Sayfa / Bölüm:</strong> {{ od.sayfa_araligi }}{% endif %}
+              {% if od.soru_hedefi %} • <strong>Hedef:</strong> {{ od.soru_hedefi }} soru{% endif %}
+              {% if od.teslim_tarihi %} • <strong>Teslim:</strong> {{ od.teslim_tarihi }}{% endif %}
+            </div>
+            {% if od.aciklama %}
+              <div style="font-size:0.81rem; color:#475569; margin-top:0.25rem;">
+                <strong>Öğretmen Notu:</strong> {{ od.aciklama }}
+              </div>
+            {% endif %}
+            <small style="color:#64748b; display:block; margin-top:0.25rem;">
+              Veriliş: {{ od.tarih }}{% if od.tamamlanma_tarihi %} • Tamamlanma: {{ od.tamamlanma_tarihi }}{% endif %}
+            </small>
+          </div>
+        {% else %}
+          <p style="font-size:0.86rem; color:#64748b;">Öğretmenler tarafından henüz tanımlanmış ödev bulunmuyor.</p>
+        {% endfor %}
+      </section>
+
+      <!-- SAĞ: EKSİK KONULAR & SON DENEME GEÇMİŞİ -->
+      <section class="panel-card" id="veli_deneme_gecmisi">
+        <h3 style="margin-top:0;">📝 Son Denemeler &amp; Odak Konular</h3>
+
+        {% if analiz and analiz.kronik_konular %}
+          <div style="margin-bottom:0.95rem; background:#fff7ed; border:1px solid #fed7aa; border-radius:0.75rem; padding:0.75rem 0.9rem;">
+            <strong style="font-size:0.85rem; color:#9a3412;">📌 Tekrar Gerektiren Başlıca Konular:</strong>
+            <div style="display:flex; flex-wrap:wrap; gap:0.4rem; margin-top:0.45rem;">
+              {% for k in analiz.kronik_konular[:6] %}
+                <span style="background:#ffffff; border:1px solid #fdba74; border-radius:999px; padding:0.2rem 0.6rem; font-size:0.77rem; color:#7c2d12; font-weight:600;">
+                  {{ k.ders_adi }} — {{ k.konu_adi }} ({{ k.toplam_yanlis }}Y / {{ k.toplam_bos }}B)
+                </span>
+              {% endfor %}
+            </div>
+          </div>
+        {% endif %}
+
+        {% if analiz and analiz.denemeler %}
+          <div class="tablo-sarici">
+            <table class="deneme-tablo">
+              <thead>
+                <tr>
+                  <th>Deneme Adı</th>
+                  <th>Tarih</th>
+                  <th>Net</th>
+                  <th>Puan</th>
+                  <th>Dilim</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for d in analiz.denemeler[-8:] | reverse %}
+                  <tr>
+                    <td><strong>{{ d.deneme_adi }}</strong></td>
+                    <td>{{ d.tarih }}</td>
+                    <td>{{ d.ana_net }}</td>
+                    <td>{{ d.puan }}</td>
+                    <td>{% if d.yuzdelik_dilim is not none %}%{{ d.yuzdelik_dilim }}{% else %}-{% endif %}</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <p style="font-size:0.86rem; color:#64748b;">Henüz kayıtlı deneme sonucu bulunmuyor.</p>
+        {% endif %}
+      </section>
+    </div>
+  </main>
+
+  <footer class="test-footer">
+    Kariyer &amp; Sınav Planlama Platformu • Veli Öğrenci Gelişim &amp; Ödev Takip Sistemi
+  </footer>
+
+  <script>
+    function veliDersGrafikAcKapat(ac) {
+      var kapak = document.getElementById("veli_ders_kapak");
+      var icerik = document.getElementById("veli_ders_grafik_alani");
+      var btn = document.getElementById("btn_veli_ders_goster");
+      if (!kapak || !icerik) return;
+      if (ac) {
+        kapak.classList.add("hidden-block");
+        icerik.classList.remove("hidden-block");
+        if (btn) btn.setAttribute("aria-expanded", "true");
+      } else {
+        icerik.classList.add("hidden-block");
+        kapak.classList.remove("hidden-block");
+        if (btn) btn.setAttribute("aria-expanded", "false");
+      }
+    }
+  </script>
+</body>
+</html>

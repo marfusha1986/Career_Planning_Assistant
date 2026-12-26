@@ -22,13 +22,19 @@ from __future__ import annotations
 import hashlib
 import math
 import random
+import threading
 import unicodedata
 
 from database import get_db_connection
+from internet_soru_havuzu import internet_havuzdan_sorular_getir, soru_cekirdek_hash_hesapla
 from konu_bankasi import KONU_ICERIK_BANKASI, _soru
 from meb_cikmis_sorular import meb_konu_sorularini_getir
+from turkce_sozel_havuz import sozel_alan_sorulari_uret
 
 SCHEMA = '"C##CAREER_PLANNING_ASSISTANT"'
+_OTURUM_GORULEN_LOCK = threading.Lock()
+_OTURUM_GORULEN_HASHLER: dict[int, list[str]] = {}
+_OTURUM_GORULEN_MAKS = 1500
 
 ZORLUK_ADLARI = {
     1: "Kolay • Temel Kazanım",
@@ -139,6 +145,7 @@ def soru_gecmisi_semasi_hazirla():
                     ders_adi VARCHAR2(120),
                     konu_adi VARCHAR2(220),
                     soru_hash VARCHAR2(64) NOT NULL,
+                    cekirdek_hash VARCHAR2(64),
                     zorluk_seviyesi NUMBER(2) DEFAULT 2,
                     kaynak_etiket VARCHAR2(120),
                     olusturma_tarihi TIMESTAMP DEFAULT CURRENT_TIMESTAMP
@@ -149,28 +156,83 @@ def soru_gecmisi_semasi_hazirla():
                 f"CREATE INDEX {SCHEMA}.idx_osg_ogr_hash ON {SCHEMA}.ogrenci_soru_gecmisi (ogrenci_id, soru_hash)"
             )
             conn.commit()
+        else:
+            cur.execute(
+                """
+                SELECT COUNT(*) FROM all_tab_columns
+                WHERE owner = 'C##CAREER_PLANNING_ASSISTANT'
+                  AND table_name = 'OGRENCI_SORU_GECMISI'
+                  AND column_name = 'CEKIRDEK_HASH'
+                """
+            )
+            if int(cur.fetchone()[0] or 0) == 0:
+                cur.execute(
+                    f"ALTER TABLE {SCHEMA}.ogrenci_soru_gecmisi ADD (cekirdek_hash VARCHAR2(64))"
+                )
+                conn.commit()
     except Exception as e:
         print(f"⚠️ ogrenci_soru_gecmisi şema hazırlama uyarısı: {e}")
     finally:
         conn.close()
 
 
+def oturum_gorulen_sorulari_getir(ogrenci_id: int | None) -> set[str]:
+    if not ogrenci_id:
+        return set()
+    with _OTURUM_GORULEN_LOCK:
+        return set(_OTURUM_GORULEN_HASHLER.get(int(ogrenci_id), []))
+
+
+def oturum_gorulen_sorulari_ekle(ogrenci_id: int | None, sorular: list[dict] | None) -> None:
+    if not ogrenci_id or not sorular:
+        return
+    oid = int(ogrenci_id)
+    with _OTURUM_GORULEN_LOCK:
+        liste = _OTURUM_GORULEN_HASHLER.setdefault(oid, [])
+        mevcut = set(liste)
+        for s in sorular:
+            metin = s.get("soru") or ""
+            h = s.get("soru_hash") or (soru_imzasi_uret(metin) if metin else "")
+            ch = s.get("cekirdek_hash") or (soru_cekirdek_hash_hesapla(metin) if metin else "")
+            for val in (h, ch):
+                if val and val not in mevcut:
+                    mevcut.add(val)
+                    liste.append(val)
+        if len(liste) > _OTURUM_GORULEN_MAKS:
+            _OTURUM_GORULEN_HASHLER[oid] = liste[-_OTURUM_GORULEN_MAKS:]
+
+
 def ogrenci_gorulen_sorulari_getir(ogrenci_id: int | None) -> set[str]:
     if not ogrenci_id:
         return set()
     soru_gecmisi_semasi_hazirla()
+    sonuc = oturum_gorulen_sorulari_getir(ogrenci_id)
     conn = get_db_connection()
     if not conn:
-        return set()
+        return sonuc
     try:
         cur = conn.cursor()
-        cur.execute(
-            f"SELECT soru_hash FROM {SCHEMA}.ogrenci_soru_gecmisi WHERE ogrenci_id = :1",
-            (int(ogrenci_id),),
-        )
-        return {str(r[0]) for r in cur.fetchall() if r and r[0]}
+        try:
+            cur.execute(
+                f"SELECT soru_hash, cekirdek_hash FROM {SCHEMA}.ogrenci_soru_gecmisi WHERE ogrenci_id = :1",
+                (int(ogrenci_id),),
+            )
+            for r in cur.fetchall():
+                if r and r[0]:
+                    sonuc.add(str(r[0]))
+                if r and len(r) > 1 and r[1]:
+                    sonuc.add(str(r[1]))
+        except Exception:
+            cur.execute(
+                f"SELECT soru_hash FROM {SCHEMA}.ogrenci_soru_gecmisi WHERE ogrenci_id = :1",
+                (int(ogrenci_id),),
+            )
+            for r in cur.fetchall():
+                if r and r[0]:
+                    sonuc.add(str(r[0]))
+        return sonuc
     except Exception:
-        return set()
+        return sonuc
     finally:
         conn.close()
 
@@ -185,13 +247,18 @@ def ogrenci_sorularini_kaydet(
 ) -> int:
     if not ogrenci_id or not sorular:
         return 0
+    oturum_gorulen_sorulari_ekle(ogrenci_id, sorular)
     soru_gecmisi_semasi_hazirla()
     mevcut = ogrenci_gorulen_sorulari_getir(ogrenci_id)
     yeni_kayitlar = []
     for s in sorular:
-        h = s.get("soru_hash") or soru_imzasi_uret(s.get("soru", ""))
+        metin = s.get("soru", "")
+        h = s.get("soru_hash") or soru_imzasi_uret(metin)
+        ch = s.get("cekirdek_hash") or soru_cekirdek_hash_hesapla(metin)
         if h and h not in mevcut:
             mevcut.add(h)
+            if ch:
+                mevcut.add(ch)
             yeni_kayitlar.append(
                 (
                     int(ogrenci_id),
@@ -199,6 +266,7 @@ def ogrenci_sorularini_kaydet(
                     (ders_adi or "")[:120],
                     (konu_adi or "")[:220],
                     h[:64],
+                    (ch or h)[:64],
                     int(s.get("zorluk") or 2),
                     (kaynak_etiket or "Konu Çalışması")[:120],
                 )
@@ -213,8 +281,8 @@ def ogrenci_sorularini_kaydet(
         cur.executemany(
             f"""
             INSERT INTO {SCHEMA}.ogrenci_soru_gecmisi
-                (ogrenci_id, sinav_turu, ders_adi, konu_adi, soru_hash, zorluk_seviyesi, kaynak_etiket)
-            VALUES (:1, :2, :3, :4, :5, :6, :7)
+                (ogrenci_id, sinav_turu, ders_adi, konu_adi, soru_hash, cekirdek_hash, zorluk_seviyesi, kaynak_etiket)
+            VALUES (:1, :2, :3, :4, :5, :6, :7, :8)
             """,
             yeni_kayitlar,
         )
@@ -250,6 +318,8 @@ def ogrenci_soru_gecmisi_sayisi(ogrenci_id: int | None) -> int:
 def ogrenci_soru_gecmisini_temizle(ogrenci_id: int | None) -> int:
     if not ogrenci_id:
         return 0
+    with _OTURUM_GORULEN_LOCK:
+        _OTURUM_GORULEN_HASHLER.pop(int(ogrenci_id), None)
     conn = get_db_connection()
     if not conn:
         return 0
@@ -1092,16 +1162,25 @@ _MEB_ATOLYE_BAGLAMLARI = (
 )
 
 
-def _param_baglami_ekle(aday_listesi: list[dict], t_no: int) -> list[dict]:
-    """Parametrik sayısal soruları her test_no (1..20) için benzersiz MEB bağlamıyla ayrıştırır."""
+def _param_baglami_ekle(aday_listesi: list[dict], t_no: int, havuz_modu: str = "genel") -> list[dict]:
+    """Parametrik soruları hem test_no (1..20) hem havuz_modu ('eksik', 'hizli', 'deneme') için ayrıştırır."""
+    mod = _norm_tr(havuz_modu or "genel")
     baglam = _MEB_ATOLYE_BAGLAMLARI[(t_no - 1) % len(_MEB_ATOLYE_BAGLAMLARI)]
+    mod_etiket = {
+        "eksik": "Eksik Telafi",
+        "hizli": "Hızlı Pekiştirme",
+        "deneme": "Deneme Provası",
+    }.get(mod, "Set")
     sonuc = []
     for idx, s in enumerate(aday_listesi, start=1):
-        if t_no == 1 and idx <= 20:
+        if mod == "genel" and t_no == 1 and idx <= 20:
             sonuc.append(s)
             continue
         yil = _MEB_YILLARI[(t_no + idx) % len(_MEB_YILLARI)]
-        yeni_metin = f"({baglam} • MEB {yil} Tarzı Set {t_no}.{idx}) {s['soru']}"
+        if mod == "genel":
+            yeni_metin = f"({baglam} • MEB {yil} Tarzı Set {t_no}.{idx}) {s['soru']}"
+        else:
+            yeni_metin = f"{mod_etiket} #{t_no}.{idx} ({baglam} • MEB {yil}): {s['soru']}"
         sonuc.append(
             _zengin_soru(
                 yeni_metin,
@@ -1127,12 +1206,21 @@ def _sozel_yorum_havuzu(
     sema: dict,
     seed_offset: int,
     test_no: int = 1,
+    havuz_modu: str = "genel",
 ) -> list[dict]:
     """
     Sözel/sosyal dersler (Türkçe, Edebiyat, Tarih, İnkılap, Coğrafya, Din, Felsefe, İngilizce)
-    için test_no (1..20) arasında sıfır tekrarla kolaydan zora sorular üretir.
+    için test_no (1..20) ve havuz_modu ('eksik', 'hizli', 'deneme') arasında sıfır tekrarla
+    kolaydan zora sorular üretir.
     """
     t_no = max(1, min(20, int(test_no or 1)))
+    mod = _norm_tr(havuz_modu or "genel")
+    mod_kayma = {"genel": 0, "eksik": 480, "hizli": 960, "deneme": 1440}.get(mod, 1920)
+    mod_on_yazi = {
+        "eksik": "Eksik Konu Telafisi",
+        "hizli": "Hızlı Pratik Sorusu",
+        "deneme": "Deneme Değerlendirmesi",
+    }.get(mod, "")
     baglam = _MEB_ATOLYE_BAGLAMLARI[(t_no - 1) % len(_MEB_ATOLYE_BAGLAMLARI)]
     havuz: list[dict] = []
     ozetler = [m.strip() for m in (ozet_maddeleri or []) if m and m.strip()]
@@ -1233,7 +1321,7 @@ def _sozel_yorum_havuzu(
         ("Deniz", "Yusuf", "Ece"),
     ]
     for idx in range(24):
-        g_idx = (t_no - 1) * 24 + idx
+        g_idx = mod_kayma + (t_no - 1) * 24 + idx
         s_no = seed_offset + 140 + idx
         yil = _MEB_YILLARI[(t_no + idx) % len(_MEB_YILLARI)]
         dogru_bilgi = tum_bilgiler[g_idx % len(tum_bilgiler)]
@@ -1275,7 +1363,7 @@ def _sozel_yorum_havuzu(
 
     # 4) Seviye 4 (Zor: I, II, III Öncüllü Analiz ve Sınav Tuzağı Avı)
     for idx in range(24):
-        g_idx = (t_no - 1) * 24 + idx
+        g_idx = mod_kayma + (t_no - 1) * 24 + idx
         s_no = seed_offset + 210 + idx
         yil = _MEB_YILLARI[(t_no + idx) % len(_MEB_YILLARI)]
         b1 = ozetler[g_idx % len(ozetler)]
@@ -1297,6 +1385,23 @@ def _sozel_yorum_havuzu(
                 sik, d, "I ve III geçerli kurallardır; II. ifade hatalı yorum/sınav tuzağıdır.",
                 zorluk=4, cesit="Öncüllü Analiz", kaynak_etiket=f"MEB {yil} Çıkmış Tarzı",
             ))
+
+    if mod_on_yazi:
+        ayrik_sozel: list[dict] = []
+        for s_i, item in enumerate(havuz):
+            yeni_soru = f"{mod_on_yazi} #{mod_kayma + s_i + 1}: {item['soru']}"
+            ayrik_sozel.append(
+                _zengin_soru(
+                    yeni_soru,
+                    item["siklar"],
+                    item["dogru"],
+                    item["aciklama"],
+                    zorluk=int(item.get("zorluk") or 2),
+                    cesit=item.get("cesit") or "Yorum",
+                    kaynak_etiket=f"{item.get('kaynak_etiket') or 'MEB'} • {mod_on_yazi}",
+                )
+            )
+        return ayrik_sozel
     return havuz
 
 
@@ -1311,16 +1416,27 @@ def konu_icin_zengin_sorular_uret(
     dogru: float = 0.0,
     yanlis: float = 1.0,
     bos: float = 0.0,
+    havuz_modu: str = "genel",
+    ek_haric_hashler: set[str] | None = None,
 ) -> list[dict]:
     """
     Konu için kolaydan zora sıralı, çeşitliliği yüksek, MEB çıkmış soru destekli,
-    öğrencinin eksiğine göre zorluk dengeli ve 20 test arasında tekrarsız soru listesi üretir.
+    öğrencinin eksiğine göre zorluk dengeli, havuz_modu ('eksik' / 'hizli' / 'deneme')
+    arasında kesinlikle çakışmayan ve 20 test arasında tekrarsız soru listesi üretir.
     """
     t_no = max(1, min(20, int(test_no or 1)))
-    seed_offset = (t_no - 1) * 1000
+    mod = _norm_tr(havuz_modu or "genel")
+    mod_offset = {
+        "genel": 0,
+        "eksik": 25000,
+        "hizli": 55000,
+        "deneme": 85000,
+        "pdf": 115000,
+    }.get(mod, 145000)
+    seed_offset = mod_offset + (t_no - 1) * 1000
     ders_norm = _norm_tr(ders_temiz)
     konu_norm = _norm_tr(konu_temiz)
-    haric_set = set(gorulen_hashler or set())
+    haric_set = set(gorulen_hashler or set()) | set(ek_haric_hashler or set())
 
     ozet_m = list(secilen_paket.get("ozet_maddeleri", [])) if secilen_paket else []
     puf_m = list(secilen_paket.get("puf_noktalar", [])) if secilen_paket else []
@@ -1328,14 +1444,37 @@ def konu_icin_zengin_sorular_uret(
     tuzak_m = secilen_paket.get("sinav_tuzagi", "") if secilen_paket else ""
     sema_m = secilen_paket.get("sema", {}) if secilen_paket else {}
 
-    # 1. Katman: MEB geçmiş yıl çıkmış & örnek soru arşivi (test_no dilimine göre tekrarsız)
+    # 0. Katman: İnternetten toplanan Oracle/JSON soru havuzu (havuz_modu & test_no dilimine göre tekrarsız)
     adaylar: list[dict] = []
+    for i_soru in internet_havuzdan_sorular_getir(
+        sinav_turu=tur_temiz,
+        ders_adi=ders_temiz,
+        konu_adi=konu_temiz,
+        test_no=t_no,
+        haric_hashler=haric_set,
+        limit=max(10, hedef_sayisi),
+        havuz_modu=mod,
+    ):
+        adaylar.append(
+            _zengin_soru(
+                i_soru["soru"],
+                i_soru["siklar"],
+                i_soru["dogru"],
+                i_soru["aciklama"],
+                zorluk=int(i_soru.get("zorluk") or 2),
+                cesit=i_soru.get("cesit") or "İnternet Soru Havuzu",
+                kaynak_etiket=i_soru.get("kaynak_etiket") or "İnternet Soru Havuzu",
+            )
+        )
+
+    # 1. Katman: MEB geçmiş yıl çıkmış & örnek soru arşivi (havuz_modu & test_no dilimine göre tekrarsız)
     for m_soru in meb_konu_sorularini_getir(
         tur_temiz=tur_temiz,
         ders_temiz=ders_temiz,
         konu_temiz=konu_temiz,
         test_no=t_no,
         ozet_maddeleri=ozet_m,
+        havuz_modu=mod,
     ):
         adaylar.append(
             _zengin_soru(
@@ -1349,8 +1488,8 @@ def konu_icin_zengin_sorular_uret(
             )
         )
 
-    # Hazır paket soruları sadece Test 1 içinde kullanılır (Test 2..20 ile tekrar etmez)
-    if t_no == 1 and secilen_paket and secilen_paket.get("sorular"):
+    # Hazır paket soruları hızlı konu testinde veya denemede kesinlikle kullanılmaz (yalnızca Eksik Test 1 / Genel)
+    if t_no == 1 and mod in ("genel", "eksik") and secilen_paket and secilen_paket.get("sorular"):
         mevcut = list(secilen_paket["sorular"])
         for idx, s in enumerate(mevcut):
             z = 1 if idx == 0 else (2 if idx == 1 else 3)
@@ -1374,12 +1513,12 @@ def konu_icin_zengin_sorular_uret(
             "ozdeslik", "cebirsel", "problem", "oran", "esitsizlik", "kumeler",
         )
     ):
-        adaylar.extend(_param_baglami_ekle(_mat_senaryo_havuzu(konu_norm, konu_temiz, tur_temiz, seed_offset), t_no))
+        adaylar.extend(_param_baglami_ekle(_mat_senaryo_havuzu(konu_norm, konu_temiz, tur_temiz, seed_offset), t_no, havuz_modu=mod))
 
     if any(k in ders_norm for k in ("fen", "fizik", "kimya", "biyoloji")) or any(
         k in konu_norm for k in ("kalitim", "genotip", "dna", "basinc", "asit", "madde", "makine", "fotosentez", "elektrik", "mevsim")
     ):
-        adaylar.extend(_param_baglami_ekle(_fen_senaryo_havuzu(ders_norm, konu_norm, konu_temiz, tur_temiz, seed_offset), t_no))
+        adaylar.extend(_param_baglami_ekle(_fen_senaryo_havuzu(ders_norm, konu_norm, konu_temiz, tur_temiz, seed_offset), t_no, havuz_modu=mod))
 
     sozel_adaylar = _sozel_yorum_havuzu(
         ders_temiz=ders_temiz,
@@ -1392,38 +1531,67 @@ def konu_icin_zengin_sorular_uret(
         sema=sema_m,
         seed_offset=seed_offset,
         test_no=t_no,
+        havuz_modu=mod,
     )
 
     sayisal_mi = any(k in ders_norm for k in ("matematik", "geometri", "fen", "fizik", "kimya", "biyoloji"))
     if sayisal_mi:
         adaylar.extend(sozel_adaylar[: max(16, hedef_sayisi // 2)])
     else:
+        alan_sozel = sozel_alan_sorulari_uret(
+            ders_temiz=ders_temiz,
+            konu_temiz=konu_temiz,
+            tur_temiz=tur_temiz,
+            seed_offset=seed_offset,
+            test_no=t_no,
+            havuz_modu=mod,
+        )
+        adaylar.extend(alan_sozel)
         adaylar.extend(sozel_adaylar)
 
-    # 2. Tekrarsızlık & Öğrenci Geçmişi Filtrelemesi
+    # 2. Tekrarsızlık & Öğrenci Geçmişi Filtrelemesi (tam hash + çekirdek kök kontrolü)
     kovalar: dict[int, list[dict]] = {1: [], 2: [], 3: [], 4: []}
-    yedek_kovalar: dict[int, list[dict]] = {1: [], 2: [], 3: [], 4: []}
     bu_test_hashleri: set[str] = set()
+    bu_test_cekirdekler: set[str] = set()
 
-    for s in adaylar:
-        h = s.get("soru_hash") or soru_imzasi_uret(s["soru"])
-        if h in bu_test_hashleri:
-            continue
-        bu_test_hashleri.add(h)
-        z = int(s.get("zorluk") or 2)
-        if h in haric_set:
-            yedek_kovalar[z].append(s)
-        else:
+    def _kovaya_ekle(liste: list[dict]) -> None:
+        for s in liste:
+            h = s.get("soru_hash") or soru_imzasi_uret(s["soru"])
+            ch = s.get("cekirdek_hash") or soru_cekirdek_hash_hesapla(s["soru"])
+            if h in bu_test_hashleri or ch in bu_test_cekirdekler:
+                continue
+            if h in haric_set or ch in haric_set:
+                continue
+            bu_test_hashleri.add(h)
+            bu_test_cekirdekler.add(ch)
+            s["cekirdek_hash"] = ch
+            z = int(s.get("zorluk") or 2)
             kovalar[z].append(s)
 
-    # Eğer öğrenci geçmişi yüzünden havuz tükenirse, farklı seed ile yeni parametrik/senaryo sorular üret
-    if sum(len(v) for v in kovalar.values()) < hedef_sayisi:
-        ek_offset = seed_offset + 5000 + len(haric_set) * 13
-        ek_adaylar = []
+    _kovaya_ekle(adaylar)
+
+    # Geçmiş/çapraz mod nedeniyle havuz eksilirse tekrar kullanmak yerine YENİ varyasyon üret
+    ek_tur = 0
+    while sum(len(v) for v in kovalar.values()) < hedef_sayisi and ek_tur < 6:
+        ek_tur += 1
+        ek_offset = seed_offset + (ek_tur * 7000) + len(haric_set) * 13
+        ek_mod = f"{mod if mod != 'genel' else 'ek'}_v{ek_tur}"
+        ek_adaylar: list[dict] = []
         if any(k in ders_norm for k in ("matematik", "geometri")):
-            ek_adaylar.extend(_param_baglami_ekle(_mat_senaryo_havuzu(konu_norm, konu_temiz, tur_temiz, ek_offset), max(2, t_no)))
+            ek_adaylar.extend(_param_baglami_ekle(_mat_senaryo_havuzu(konu_norm, konu_temiz, tur_temiz, ek_offset), max(2, ((t_no + ek_tur) % 20) + 1), havuz_modu=ek_mod))
         elif any(k in ders_norm for k in ("fen", "fizik", "kimya", "biyoloji")):
-            ek_adaylar.extend(_param_baglami_ekle(_fen_senaryo_havuzu(ders_norm, konu_norm, konu_temiz, tur_temiz, ek_offset), max(2, t_no)))
+            ek_adaylar.extend(_param_baglami_ekle(_fen_senaryo_havuzu(ders_norm, konu_norm, konu_temiz, tur_temiz, ek_offset), max(2, ((t_no + ek_tur) % 20) + 1), havuz_modu=ek_mod))
+        else:
+            ek_adaylar.extend(
+                sozel_alan_sorulari_uret(
+                    ders_temiz=ders_temiz,
+                    konu_temiz=konu_temiz,
+                    tur_temiz=tur_temiz,
+                    seed_offset=ek_offset,
+                    test_no=((t_no + ek_tur - 1) % 20) + 1,
+                    havuz_modu=ek_mod,
+                )
+            )
         ek_adaylar.extend(
             _sozel_yorum_havuzu(
                 ders_temiz=ders_temiz,
@@ -1435,14 +1603,11 @@ def konu_icin_zengin_sorular_uret(
                 sinav_tuzagi=tuzak_m,
                 sema=sema_m,
                 seed_offset=ek_offset,
-                test_no=t_no,
+                test_no=((t_no + ek_tur - 1) % 20) + 1,
+                havuz_modu=ek_mod,
             )
         )
-        for s in ek_adaylar:
-            h = s["soru_hash"]
-            if h not in bu_test_hashleri and h not in haric_set:
-                bu_test_hashleri.add(h)
-                kovalar[s["zorluk"]].append(s)
+        _kovaya_ekle(ek_adaylar)
 
     # 3. Öğrencinin eksiğine göre hedef zorluk dağılımıyla Kolay(1) -> Orta(2) -> Yorum(3) -> Zor(4) diz
     hedefler = eksik_temelli_zorluk_hedefleri(
@@ -1459,8 +1624,7 @@ def konu_icin_zengin_sorular_uret(
     for z in (1, 2, 3, 4):
         istenen = hedefler[z]
         havuz_z = kovalar[z]
-        # Çeşitlilik için aynı zorluk içinde farklı türleri (cesit) harmanla
-        rng_k = random.Random(f"mix|{konu_norm}|{t_no}|{z}")
+        rng_k = random.Random(f"mix|{mod}|{konu_norm}|{t_no}|{z}")
         rng_k.shuffle(havuz_z)
         alinan = havuz_z[:istenen]
         for s in alinan:
@@ -1471,16 +1635,6 @@ def konu_icin_zengin_sorular_uret(
     if len(secilenler) < hedef_sayisi:
         for z in (1, 2, 3, 4):
             for s in kovalar[z]:
-                if len(secilenler) >= hedef_sayisi:
-                    break
-                if s["soru_hash"] not in secilen_hash:
-                    secilenler.append(s)
-                    secilen_hash.add(s["soru_hash"])
-
-    # Hâlâ eksikse (ör. sözel bir konuda öğrenci tüm havuzu tüketmişse) yedek havuzdan tamamla
-    if len(secilenler) < hedef_sayisi:
-        for z in (1, 2, 3, 4):
-            for s in yedek_kovalar[z]:
                 if len(secilenler) >= hedef_sayisi:
                     break
                 if s["soru_hash"] not in secilen_hash:

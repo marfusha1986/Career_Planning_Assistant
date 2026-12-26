@@ -15,9 +15,12 @@ from fonk import (
     _son_test_puani_getir,
     _son_lgs_denemesini_coz,
     _lgs_net_ten_puan_ve_dilim,
+    _lgs_puan_dan_dilim,
+    _yks_puan_ten_dilim,
     _denemeleri_getir,
     _ders_agirligi_bul,
     _ders_dy_formdan_topla,
+    _ders_bos_formdan_topla,
     _konu_eksiklerini_formdan_topla,
     _float_veya_none,
     _son_zayif_dersler_getir,
@@ -25,9 +28,12 @@ from fonk import (
     ogrenci_konu_haritasi_getir,
     denemeye_konu_ekle,
     exam_score_kaydet,
+    formdan_deneme_sonucu_kaydet,
     test_sonucu_kaydet,
     ders_netlerini_ve_ozeti_hesapla,
     yks_yerlestirme_puani_hesapla)
+from karne_okuyucu import karne_cozumle
+from deneme_tekrar_onleyici import mukerrer_deneme_bul, mukerrer_denemeleri_temizle
 from gelecek_katalogu import GELECEK_TRENDLERI
 from konu_katalogu import KONU_KATALOGU
 from konu_icerik import (
@@ -46,14 +52,28 @@ from konu_icerik import (
     pdf_dosyalarini_harmanla_birlestir,
 )
 from soru_motoru import ogrenci_soru_gecmisi_sayisi, ogrenci_soru_gecmisini_temizle
-from deneme_uretici import deneme_pdf_yolu, hazir_deneme_pdflerini_listele
-from ogrenci_coz import ogrencileri_getir, ogrenci_turunu_getir
+from internet_soru_havuzu import internet_havuzu_ozeti, internetten_soru_topla
+from meb_sinav_havuzu import meb_havuz_ozeti, meb_sinavlari_cek_ve_havuzu_guncelle
+from deneme_uretici import deneme_pdf_hazirla_veya_oku, deneme_pdf_yolu, hazir_deneme_pdflerini_listele
+from ogrenci_coz import ogrencileri_getir, ogrenci_turunu_getir, ogrenci_ozet_bilgisi_getir
+from yanlis_tekrar_pdf import (
+    kitapcik_120_uret_ve_gonder,
+    kitapcik_detay_getir,
+    ogrenci_yanlis_havuz_ozeti,
+    ogrenci_yanlis_sorularini_topla,
+    yanlis_sorular_pdf_bytes_uret,
+    yanlis_tekrar_gecmisine_kaydet,
+    yanlis_tekrar_gecmisini_temizle,
+)
 from ara_sinif_yonelim import ara_sinif_yonelim_hesapla
+from lgs_skill_gaps import lgs_skill_gaps_olustur
 from nitelikli_liseler import son_lgs_denemesi_getir, nitelikli_lise_projeksiyon_hesapla
+from ogrenci_profili import ogrenci_profil_analizi_olustur
 from ders_programi import program_getir, kisisel_program_olustur
 from rehber_yonetimi import (
     rehber_kaydet,
     rehber_dogrula,
+    rehber_bilgisi_getir,
     aktif_ogrenci_id_coz,
 )
 from deneme_optik import (
@@ -93,15 +113,24 @@ def _katalog_verisi_bul(katalog:dict,alan:str):
 
 @routes_bp.route("/")
 def giris():
-    if session.get("aktif_rehber_id"):
+    aktif_rehber_id = session.get("aktif_rehber_id")
+    if aktif_rehber_id and rehber_bilgisi_getir(aktif_rehber_id):
         return redirect(url_for("main_routes.ogrenci_kayit_sayfasi"))
-    return redirect(url_for("main_routes.rehber_giris_sayfasi"))
+    ogr_giris_id = session.get("aktif_ogrenci_giris_id")
+    if ogr_giris_id and ogrenci_ozet_bilgisi_getir(ogr_giris_id):
+        return redirect(url_for("ogrenci_portali_bp.ogrenci_panel_sayfasi"))
+    if session.get("aktif_ogretmen_id"):
+        return redirect(url_for("ogretmen_bp.ogretmen_panel_sayfasi"))
+    if session.get("aktif_veli_id"):
+        return redirect(url_for("veli_bp.veli_panel_sayfasi"))
+    return render_template("ana_sayfa.html")
 
 
 @routes_bp.route("/rehber-giris", methods=["GET", "POST"])
 def rehber_giris_sayfasi():
     mesaj = None
-    aktif_tab = "giris"
+    tab_param = (request.args.get("tab") or "").strip().lower()
+    aktif_tab = "kayit" if tab_param == "kayit" else "giris"
 
     if request.method == "POST":
         mod = (request.form.get("islem_modu") or "giris").strip().lower()
@@ -112,6 +141,10 @@ def rehber_giris_sayfasi():
             sifre = request.form.get("password") or ""
             rehber = rehber_dogrula(email, sifre)
             if rehber:
+                session.pop("aktif_ogretmen_id", None)
+                session.pop("aktif_ogretmen_ogrenci_id", None)
+                session.pop("aktif_veli_id", None)
+                session.pop("aktif_ogrenci_giris_id", None)
                 session["aktif_rehber_id"] = rehber["user_id"]
                 session.pop("aktif_ogrenci_id", None)
                 return redirect(url_for("main_routes.ogrenci_kayit_sayfasi"))
@@ -149,7 +182,7 @@ def rehber_giris_sayfasi():
 def rehber_cikis():
     session.pop("aktif_rehber_id", None)
     session.pop("aktif_ogrenci_id", None)
-    return redirect(url_for("main_routes.rehber_giris_sayfasi"))
+    return redirect(url_for("main_routes.giris"))
 
 
 @routes_bp.route("/ogrenci_kayit", methods=["GET", "POST"])
@@ -613,24 +646,114 @@ def yol_haritasi():
 
 @routes_bp.route("/ders_programi")
 def ders_programi():
-    alan = request.args.get("alan", "Teknik, Mühendislik ve Yapay Zekâ")
+    raw_alan = request.args.get("alan")
+    alan = raw_alan if (raw_alan and raw_alan.strip()) else "Teknik, Mühendislik ve Yapay Zekâ"
     meslek = request.args.get("meslek", "Hedef Meslek")
-    seviye_param = request.args.get("seviye")
     ogrenci_id = _cozulmus_ogrenci_id()
     if not ogrenci_id:
         return _ogrenci_secim_yonlendirmesi()
 
+    seviye_param = request.args.get("seviye")
     puan = _son_test_puani_getir(ogrenci_id) if not seviye_param else None
     zayif_dersler = _son_zayif_dersler_getir(ogrenci_id) if ogrenci_id else None
     ogrenci_turu = ogrenci_turunu_getir(ogrenci_id) if ogrenci_id else None
     konu_eksikleri = konu_eksiklerini_getir(ogrenci_id, sadece_eksik=True) if ogrenci_id else []
+
+    ornek_d, ornek_y, ornek_b, yanlis_orani = 65.0, 15.0, 10.0, None
+    zayif_gecmisi = []
+    ders_trendleri = []
+    profil = None
+    if ogrenci_id:
+        conn_lgs = None
+        cur_lgs = None
+        try:
+            conn_lgs = get_db_connection()
+            if conn_lgs:
+                cur_lgs = conn_lgs.cursor()
+                cur_lgs.execute(
+                    """
+                    SELECT zayif_dersler
+                    FROM "C##CAREER_PLANNING_ASSISTANT".exam_scores
+                    WHERE ogrenci_id = :1 AND zayif_dersler IS NOT NULL
+                    ORDER BY score_id DESC
+                    """,
+                    (int(ogrenci_id),),
+                )
+                zayif_gecmisi = [str(r[0]).strip() for r in cur_lgs.fetchall() if r[0] and str(r[0]).strip()]
+
+                if (ogrenci_turu or "").upper() == "LGS":
+                    cur_lgs.execute(
+                        """
+                        SELECT score_id, toplam_dogru, toplam_yanlis, toplam_bos, lgs_net
+                        FROM "C##CAREER_PLANNING_ASSISTANT".exam_scores
+                        WHERE ogrenci_id = :1
+                          AND UPPER(NVL(sinav_turu, 'LGS')) = 'LGS'
+                        ORDER BY score_id DESC
+                        FETCH FIRST 1 ROWS ONLY
+                        """,
+                        (int(ogrenci_id),),
+                    )
+                    row_lgs = cur_lgs.fetchone()
+                    if row_lgs:
+                        sid, td, ty, tb, lnet = row_lgs
+                        if td is None or ty is None:
+                            cur_lgs.execute(
+                                """
+                                SELECT SUM(NVL(dogru_sayisi, 0)), SUM(NVL(yanlis_sayisi, 0))
+                                FROM "C##CAREER_PLANNING_ASSISTANT".exam_score_subjects
+                                WHERE score_id = :1
+                                """,
+                                (int(sid),),
+                            )
+                            srow = cur_lgs.fetchone()
+                            if srow and (srow[0] or srow[1]):
+                                td, ty = float(srow[0] or 0), float(srow[1] or 0)
+                        if td is not None or ty is not None:
+                            ornek_d = float(td or 0)
+                            ornek_y = float(ty or 0)
+                            ornek_b = float(tb) if tb is not None else max(0.0, 90.0 - ornek_d - ornek_y)
+                            top_cevap = ornek_d + ornek_y
+                            if top_cevap > 0:
+                                yanlis_orani = round((ornek_y / top_cevap) * 100.0, 1)
+                        elif lnet is not None:
+                            ornek_d = max(0.0, min(90.0, float(lnet) + 5.0))
+                            ornek_y = 15.0
+                            ornek_b = max(0.0, 90.0 - ornek_d - ornek_y)
+        except Exception:
+            pass
+        finally:
+            if cur_lgs:
+                cur_lgs.close()
+            if conn_lgs:
+                conn_lgs.close()
+
+        try:
+            profil = ogrenci_profil_analizi_olustur(ogrenci_id, ogrenci_turu_override=ogrenci_turu)
+            ders_trendleri = profil.get("ders_trendleri") or []
+            if yanlis_orani is None and profil.get("veri_var_mi"):
+                yanlis_orani = (profil.get("yol_ozeti") or {}).get("genel_yanlis_orani")
+            if (puan is None) and profil.get("veri_var_mi"):
+                puan = ((profil.get("denemeler") or [{}])[-1]).get("puan")
+            if not raw_alan and profil.get("kariyer_ozeti") and profil["kariyer_ozeti"].get("kategori"):
+                alan = profil["kariyer_ozeti"]["kategori"]
+        except Exception:
+            ders_trendleri = []
+            profil = None
+
     program = kisisel_program_olustur(
-        alan=alan,
+        alan=(raw_alan if (raw_alan and raw_alan.strip()) else (alan if profil and profil.get("kariyer_ozeti") else None)),
         ogrenci_turu=ogrenci_turu,
         seviye_param=seviye_param,
         puan=puan,
         zayif_dersler=zayif_dersler,
         konu_eksikleri=konu_eksikleri,
+        yanlis_orani=yanlis_orani,
+        ornek_dogru=ornek_d,
+        ornek_yanlis=ornek_y,
+        ornek_bos=ornek_b,
+        zayif_gecmisi=zayif_gecmisi,
+        ders_trendleri=ders_trendleri,
+        analiz=profil,
     )
 
     return render_template(
@@ -641,9 +764,12 @@ def ders_programi():
         seviye=program.get("seviye", "gelisen"),
         eksik_plani=program["eksik_plani"],
         gunler=program["gunler"],
+        mental_paket=program.get("mental_paket"),
+        zayif_ozet_listesi=program.get("zayif_ozet_listesi", []),
+        gelisim_plani=program.get("gelisim_plani"),
         alan=alan,
         meslek=meslek,
-        zayif_dersler=zayif_dersler,
+        zayif_dersler=program.get("tum_zayif_dersler_metni") or zayif_dersler,
         ogrenci_id=ogrenci_id,
         ogrenci_turu=ogrenci_turu or program["ogrenci_turu"],
         konu_eksikleri=konu_eksikleri,
@@ -655,6 +781,17 @@ def skill_gaps_sayfasi():
     ogrenci_id = _cozulmus_ogrenci_id()
     if not ogrenci_id:
         return _ogrenci_secim_yonlendirmesi()
+
+    ogrenci_turu = (ogrenci_turunu_getir(ogrenci_id) or "YKS").upper()
+    if ogrenci_turu == "LGS":
+        yeniden = request.args.get("guncelle") == "1"
+        lgs_analiz = lgs_skill_gaps_olustur(ogrenci_id, yeniden_hesapla=yeniden)
+        return render_template(
+            "lgs_skill_gaps.html",
+            ogrenci_id=ogrenci_id,
+            ogrenci_turu=ogrenci_turu,
+            lgs_analiz=lgs_analiz,
+        )
 
     alan = request.args.get("alan", "Teknik, Mühendislik ve Yapay Zekâ")
     kayitlar = _skill_gaps_getir(ogrenci_id)
@@ -672,6 +809,22 @@ def skill_gaps_sayfasi():
         ogrenci_id=ogrenci_id,
         alan=alan,
         kayitlar=kayitlar,
+    )
+
+
+@routes_bp.route("/lgs-skill-gaps")
+def lgs_skill_gaps_sayfasi():
+    ogrenci_id = _cozulmus_ogrenci_id()
+    if not ogrenci_id:
+        return _ogrenci_secim_yonlendirmesi()
+
+    yeniden = request.args.get("guncelle") == "1"
+    lgs_analiz = lgs_skill_gaps_olustur(ogrenci_id, yeniden_hesapla=yeniden)
+    return render_template(
+        "lgs_skill_gaps.html",
+        ogrenci_id=ogrenci_id,
+        ogrenci_turu="LGS",
+        lgs_analiz=lgs_analiz,
     )
 
 
@@ -725,97 +878,27 @@ def exam_scores_sayfasi():
     son_kayit_score_id = None
 
     if request.method == "POST":
-        sinav_turu = request.form.get("sinav_turu", "YKS")
-        deneme_adi = request.form.get("deneme_adi", "").strip()
-        exam_year = request.form.get("exam_year") or 2026
-        zayif_dersler = request.form.get("zayif_dersler", "").strip() or None
-
         kayitli_tur = (ogrenci_turunu_getir(ogrenci_id) or "").upper()
-        sinav_tur_u = (sinav_turu or "YKS").strip().upper()
-        if kayitli_tur == "LGS" and sinav_tur_u in ("YKS", "TYT", "AYT"):
-            mesaj = "LGS kayıtlı öğrenciler yalnızca LGS denemesi girebilir."
-            deneme_adi = ""
-        elif kayitli_tur in ("YKS", "ARA") and sinav_tur_u == "LGS":
-            mesaj = "YKS ve Ara Sınıf kayıtlı öğrenciler LGS denemesi giremez."
-            deneme_adi = ""
-
-        ders_kayitlari = _ders_dy_formdan_topla(request.form, sinav_turu)
-        konu_kayitlari = _konu_eksiklerini_formdan_topla(request.form, sinav_turu)
-        tyt_net = _float_veya_none(request.form.get("tyt_net"))
-        ayt_net = _float_veya_none(request.form.get("ayt_net"))
-        obp_puani = _float_veya_none(request.form.get("obp_puani"))
-        lgs_net = _float_veya_none(request.form.get("lgs_net"))
-        lgs_puani = _float_veya_none(request.form.get("lgs_puani"))
-        ayt_alan = (request.form.get("ayt_alan") or "SAY").strip().upper()
-        yuzdelik_dilim = _float_veya_none(request.form.get("yuzdelik_dilim"))
-        raw_deneme_id = request.form.get("deneme_id")
-        deneme_id = int(raw_deneme_id) if raw_deneme_id and str(raw_deneme_id).isdigit() else None
-        optik_okundu_mu = 1 if (request.form.get("optik_okundu_mu") or "").strip() == "1" else 0
-        optik_dosya_adi = (request.form.get("optik_dosya_adi") or "").strip() or None
-        raw_top_soru = request.form.get("toplam_soru")
-        raw_top_d = request.form.get("toplam_dogru")
-        raw_top_y = request.form.get("toplam_yanlis")
-        raw_top_b = request.form.get("toplam_bos")
-        toplam_soru = int(raw_top_soru) if raw_top_soru and str(raw_top_soru).isdigit() else None
-        toplam_dogru = int(raw_top_d) if raw_top_d and str(raw_top_d).isdigit() else None
-        toplam_yanlis = int(raw_top_y) if raw_top_y and str(raw_top_y).isdigit() else None
-        toplam_bos = int(raw_top_b) if raw_top_b and str(raw_top_b).isdigit() else None
-        optik_cevaplar_raw = (request.form.get("optik_cevaplar_raw") or "").strip() or None
-        optik_detay_json = (request.form.get("optik_detay_json") or "").strip() or None
-        ders_bos_haritasi = None
-        raw_bos_json = (request.form.get("optik_ders_bos_json") or "").strip()
-        if raw_bos_json:
-            try:
-                import json as _json
-                parsed_bos = _json.loads(raw_bos_json)
-                if isinstance(parsed_bos, dict):
-                    ders_bos_haritasi = parsed_bos
-            except Exception:
-                pass
-
-        if sinav_turu.upper() == "LGS" and lgs_net is not None and yuzdelik_dilim is None:
-            _, yuzdelik_dilim = _lgs_net_ten_puan_ve_dilim(lgs_net)
-
-        if deneme_adi:
-            try:
-                son_kayit_score_id = exam_score_kaydet(
-                    ogrenci_id=ogrenci_id,
-                    sinav_turu=sinav_turu,
-                    deneme_adi=deneme_adi,
-                    tyt_net=tyt_net,
-                    ayt_net=ayt_net,
-                    obp_puani=obp_puani,
-                    lgs_net=lgs_net,
-                    yuzdelik_dilim=yuzdelik_dilim,
-                    zayif_dersler=zayif_dersler,
-                    exam_year=int(exam_year),
-                    calculated_placement_score=lgs_puani if sinav_turu.upper() == "LGS" else None,
-                    ders_kayitlari=ders_kayitlari,
-                    ayt_alan=ayt_alan,
-                    konu_kayitlari=konu_kayitlari,
-                    deneme_id=deneme_id,
-                    optik_okundu_mu=optik_okundu_mu,
-                    optik_dosya_adi=optik_dosya_adi,
-                    toplam_soru=toplam_soru,
-                    toplam_dogru=toplam_dogru,
-                    toplam_yanlis=toplam_yanlis,
-                    toplam_bos=toplam_bos,
-                    optik_cevaplar_raw=optik_cevaplar_raw,
-                    optik_detay_json=optik_detay_json,
-                    ders_bos_haritasi=ders_bos_haritasi,
+        try:
+            son_kayit_score_id, konu_kayitlari, sinav_tur_u, hata_msg = formdan_deneme_sonucu_kaydet(
+                ogrenci_id=ogrenci_id,
+                form=request.form,
+                kayitli_tur=kayitli_tur,
+                kaydet_fn=exam_score_kaydet,
+            )
+            if hata_msg:
+                mesaj = hata_msg
+            elif konu_kayitlari:
+                mesaj = (
+                    f"✅ {sinav_tur_u} deneme sonucu ve {len(konu_kayitlari)} ders/konu "
+                    f"eksikliği kaydedildi! Konu tekrarı, test ve PDF çıktısı hazır."
                 )
-                if konu_kayitlari:
-                    mesaj = (
-                        f"✅ {sinav_turu} deneme sonucu ve {len(konu_kayitlari)} ders/konu "
-                        f"eksikliği kaydedildi! Konu tekrarı, test ve PDF çıktısı hazır."
-                    )
-                else:
-                    mesaj = f"✅ {sinav_turu} deneme sonucu başarıyla kaydedildi!"
-
-            except Exception as e:
-                print(f"❌ Deneme kayıt hatası: {e}")
-                traceback.print_exc()
-                mesaj = f"Kayıt sırasında hata oluştu: {e}"
+            else:
+                mesaj = f"✅ {sinav_tur_u} deneme sonucu başarıyla kaydedildi!"
+        except Exception as e:
+            print(f"❌ Deneme kayıt hatası: {e}")
+            traceback.print_exc()
+            mesaj = f"Kayıt sırasında hata oluştu: {e}"
 
     denemeler = _denemeleri_getir(ogrenci_id)
     konu_haritasi = ogrenci_konu_haritasi_getir(ogrenci_id)
@@ -849,6 +932,7 @@ def exam_scores_sayfasi():
     sistem_denemeleri = deneme_tanimlarini_getir(ogrenci_turu=ogrenci_turu)
     hazir_deneme_pdfleri = hazir_deneme_pdflerini_listele(sinav_turu=ogrenci_turu)
     yayinevi_pdfleri = yayinevi_pdflerini_listele()
+    yanlis_havuz_ozet = ogrenci_yanlis_havuz_ozeti(ogrenci_id)
     return render_template(
         "exam_score.html",
         ogrenci_id=ogrenci_id,
@@ -865,6 +949,7 @@ def exam_scores_sayfasi():
         konu_katalogu=KONU_KATALOGU,
         konu_haritasi=konu_haritasi,
         son_kayit_score_id=son_kayit_score_id,
+        yanlis_havuz_ozet=yanlis_havuz_ozet,
     )
 
 
@@ -982,6 +1067,132 @@ def api_optik_degerlendir():
         return jsonify({"ok": False, "hata": str(e)}), 400
 
 
+@routes_bp.route("/api/karne-oku", methods=["POST"])
+def api_karne_oku():
+    rehber = getattr(g, "aktif_rehber", None)
+    ogr_hesap = getattr(g, "aktif_ogrenci_hesap", None)
+    if not rehber and not ogr_hesap:
+        return jsonify({"ok": False, "hata": "Oturum bulunamadı."}), 401
+
+    ogrenci_id = ogr_hesap["ogrenci_id"] if ogr_hesap else _cozulmus_ogrenci_id()
+    ogr_turu = (ogrenci_turunu_getir(ogrenci_id) or "").strip().upper() if ogrenci_id else ""
+
+    tercih_tur = (request.form.get("sinav_turu") or "AUTO").strip().upper()
+    if ogr_turu == "LGS":
+        if tercih_tur in ("YKS", "TYT", "AYT", "SDS"):
+            return jsonify({"ok": False, "hata": "LGS öğrencisi için yalnızca LGS karnesi okutulabilir."}), 400
+        tercih_tur = "LGS"
+    elif ogr_turu in ("YKS", "ARA") and tercih_tur == "LGS":
+        return jsonify({"ok": False, "hata": "YKS ve Ara Sınıf öğrencileri için LGS karnesi yüklenemez."}), 400
+
+    ayt_alan = (request.form.get("ayt_alan") or "SAY").strip().upper()
+    dosya = request.files.get("karne_dosyasi")
+    ham_metin = (request.form.get("karne_metni") or "").strip()
+
+    dosya_bytes = None
+    dosya_adi = ""
+    if dosya and dosya.filename:
+        dosya_bytes = dosya.read()
+        dosya_adi = dosya.filename
+    elif not ham_metin:
+        return jsonify(
+            {
+                "ok": False,
+                "hata": "Lütfen bir karne dosyası (PDF, JPG, PNG, JPEG, WEBP) seçin, ekran görüntüsü yapıştırın veya karne metni girin.",
+            }
+        ), 400
+
+    try:
+        sonuc = karne_cozumle(
+            dosya_bytes=dosya_bytes,
+            dosya_adi=dosya_adi,
+            ham_metin=ham_metin,
+            tercih_edilen_tur=tercih_tur,
+            ayt_alan_ipucu=ayt_alan,
+            ogrenci_kademe_ipucu=ogr_turu or None,
+        )
+        if ogr_turu in ("YKS", "ARA") and sonuc.get("sinav_turu") == "LGS":
+            hedef_tur = "SDS" if ogr_turu == "ARA" else "TYT"
+            sonuc = karne_cozumle(
+                dosya_bytes=dosya_bytes,
+                dosya_adi=dosya_adi,
+                ham_metin=ham_metin,
+                tercih_edilen_tur=hedef_tur,
+                ayt_alan_ipucu=ayt_alan,
+                ogrenci_kademe_ipucu=ogr_turu,
+            )
+            sonuc.setdefault("uyarilar", []).append(
+                f"Öğrenci {'Ara Sınıf' if ogr_turu == 'ARA' else 'YKS'} kademesinde olduğu için sınav türü {hedef_tur} olarak uyarlandı."
+            )
+
+        zaten_kayitli = False
+        mukerrer_uyari = None
+        if ogrenci_id:
+            conn_chk = get_db_connection()
+            if conn_chk:
+                cur_chk = None
+                try:
+                    cur_chk = conn_chk.cursor()
+                    ders_lst = [
+                        (v["oturum"], v["ders_adi"], v["d"], v["y"])
+                        for v in (sonuc.get("ders_prefix_dy") or {}).values()
+                    ]
+                    mukerrer = mukerrer_deneme_bul(
+                        cursor=cur_chk,
+                        ogrenci_id=int(ogrenci_id),
+                        sinav_turu=sonuc.get("sinav_turu") or "LGS",
+                        deneme_adi=sonuc.get("deneme_adi") or "",
+                        exam_year=int(sonuc.get("exam_year") or 2026),
+                        total_net=sonuc.get("total_net"),
+                        calculated_placement_score=sonuc.get("puan"),
+                        ders_kayitlari=ders_lst,
+                    )
+                    if mukerrer:
+                        zaten_kayitli = True
+                        mukerrer_uyari = (
+                            f"⚠️ Dikkat: Bu deneme ('{mukerrer['deneme_adi']}') zaten kayıtlı görünüyor. "
+                            f"Çift yüklemeyi önlemek için tekrar kaydedilmeyecektir."
+                        )
+                finally:
+                    if cur_chk:
+                        cur_chk.close()
+                    conn_chk.close()
+
+        return jsonify(
+            {
+                "ok": True,
+                "zaten_kayitli": zaten_kayitli,
+                "mukerrer_uyari": mukerrer_uyari,
+                **sonuc,
+            }
+        )
+    except Exception as e:
+        return jsonify({"ok": False, "hata": str(e)}), 400
+
+
+@routes_bp.route("/api/mukerrer-deneme-temizle", methods=["POST"])
+def api_mukerrer_deneme_temizle():
+    rehber = getattr(g, "aktif_rehber", None)
+    ogr_hesap = getattr(g, "aktif_ogrenci_hesap", None)
+    if not rehber and not ogr_hesap:
+        return jsonify({"ok": False, "hata": "Oturum bulunamadı."}), 401
+
+    ogrenci_id = ogr_hesap["ogrenci_id"] if ogr_hesap else _cozulmus_ogrenci_id()
+    if not ogrenci_id:
+        return jsonify({"ok": False, "hata": "Öğrenci seçilmedi."}), 400
+
+    try:
+        rapor = mukerrer_denemeleri_temizle(ogrenci_id=int(ogrenci_id), kuru_calistirma=False)
+        silinen = int(rapor.get("silinen_sayisi") or 0)
+        if silinen > 0:
+            mesaj = f"🧹 {silinen} adet mükerrer (çift) deneme kaydı güvenli şekilde kaldırıldı."
+        else:
+            mesaj = "✅ Çift (mükerrer) deneme kaydı bulunamadı; listeniz temiz."
+        return jsonify({"ok": True, "mesaj": mesaj, **rapor})
+    except Exception as e:
+        return jsonify({"ok": False, "hata": str(e)}), 400
+
+
 @routes_bp.route("/deneme-sablonu/<int:deneme_id>")
 def deneme_sablonu_indir(deneme_id):
     fmt = (request.args.get("format") or "csv").strip().lower()
@@ -1059,6 +1270,7 @@ def _konu_calisma_verisi_hazirla(
 
     t_no = max(1, min(20, int(test_no or 1)))
     paketler = []
+    sayfa_gorulen = set()
     if ders and konu:
         p = konu_calisma_paketi_uret(
             ders,
@@ -1069,7 +1281,14 @@ def _konu_calisma_verisi_hazirla(
             ogrenci_id=ogrenci_id,
             gecmisi_kaydet=gecmisi_kaydet,
             tekrarsiz=tekrarsiz,
+            havuz_modu="eksik",
+            ek_haric_hashler=sayfa_gorulen,
         )
+        for s_item in p.get("sorular", []):
+            if s_item.get("soru_hash"):
+                sayfa_gorulen.add(s_item["soru_hash"])
+            if s_item.get("cekirdek_hash"):
+                sayfa_gorulen.add(s_item["cekirdek_hash"])
         p["kaynak"] = "Özel / Seçili Konu"
         p["dogru"] = 0
         p["yanlis"] = 1
@@ -1099,7 +1318,14 @@ def _konu_calisma_verisi_hazirla(
                 bos=item.get("bos", 0) or 0,
                 gecmisi_kaydet=gecmisi_kaydet,
                 tekrarsiz=tekrarsiz,
+                havuz_modu="eksik",
+                ek_haric_hashler=sayfa_gorulen,
             )
+            for s_item in p.get("sorular", []):
+                if s_item.get("soru_hash"):
+                    sayfa_gorulen.add(s_item["soru_hash"])
+                if s_item.get("cekirdek_hash"):
+                    sayfa_gorulen.add(s_item["cekirdek_hash"])
             p["kaynak"] = item.get("deneme_adi") or "Deneme Analizi"
             p["dogru"] = item.get("dogru", 0)
             p["yanlis"] = item.get("yanlis", 0)
@@ -1206,7 +1432,7 @@ def konu_calisma_sayfasi():
         ders=ders,
         konu=konu,
         sinav_turu=sinav_turu,
-        hedef_soru_sayisi=6,
+        hedef_soru_sayisi=20,
     )
     veri["mesaj"] = mesaj
     veri["secili_ders"] = ders
@@ -1215,6 +1441,7 @@ def konu_calisma_sayfasi():
     veri["yuklu_pdfler"] = konu_pdf_listele()
     veri["yayinevi_pdfleri"] = yayinevi_pdflerini_listele()
     veri["gorulen_soru_sayisi"] = ogrenci_soru_gecmisi_sayisi(ogrenci_id)
+    veri["internet_havuz_ozet"] = internet_havuzu_ozeti()
     veri["hazir_deneme_pdfleri"] = hazir_deneme_pdflerini_listele(sinav_turu=veri["ogrenci_turu"])
     return render_template("konu_calisma.html", **veri)
 
@@ -1299,6 +1526,10 @@ def konu_calisma_pdf():
     raw_test_no = request.args.get("test_no")
     test_no = int(raw_test_no) if raw_test_no and str(raw_test_no).isdigit() else 1
     kisisel = request.args.get("kisisel", "0") == "1"
+    raw_mod = (request.args.get("mod") or "eksik").strip().lower()
+    havuz_modu = "hizli" if raw_mod == "hizli" else "eksik"
+    raw_soru_say = request.args.get("soru_sayisi")
+    hedef_soru_pdf = max(10, min(50, int(raw_soru_say))) if (raw_soru_say and str(raw_soru_say).isdigit()) else 50
 
     # Kişiye özel tekrarsız + eksiğe göre uyarlı PDF istendiyse canlı üret ve çözülenleri geçmişe kaydet
     if kisisel and ders and konu:
@@ -1307,11 +1538,12 @@ def konu_calisma_pdf():
             ders_adi=ders,
             konu_adi=konu,
             sinav_turu=eff_tur,
-            hedef_soru_sayisi=50,
+            hedef_soru_sayisi=hedef_soru_pdf,
             test_no=test_no,
             ogrenci_id=ogrenci_id,
             gecmisi_kaydet=True,
             tekrarsiz=True,
+            havuz_modu=havuz_modu,
         )
         pdf_bytes = konu_test_pdf_bytes_uret(paket, test_no=test_no, cevap_anahtari=cevap_anahtari)
         dosya_adi = f"kisisel_tekrarsiz_{test_no}_ogrenci_{ogrenci_id}.pdf"
@@ -1524,6 +1756,160 @@ def konu_calisma_harmanla_pdf():
     )
 
 
+@routes_bp.route("/yanlis-tekrar", methods=["GET"])
+def yanlis_tekrar_sayfasi():
+    ogrenci_id = _cozulmus_ogrenci_id()
+    if not ogrenci_id:
+        return _ogrenci_secim_yonlendirmesi()
+
+    raw_score = request.args.get("score_id")
+    score_id = int(raw_score) if raw_score and str(raw_score).isdigit() else None
+    bos_dahil = (request.args.get("bos_dahil") or "0") == "1"
+    secili_ders = (request.args.get("ders") or "TUMU").strip()
+
+    veri = ogrenci_yanlis_sorularini_topla(
+        ogrenci_id=ogrenci_id,
+        score_id=score_id,
+        bos_dahil=bos_dahil,
+        ders_filtre=secili_ders,
+        tekrarsiz=True,
+    )
+    return render_template(
+        "yanlis_tekrar.html",
+        ogrenci_id=ogrenci_id,
+        veri=veri,
+        secili_score_id=score_id,
+        secili_ders=secili_ders,
+        bos_dahil=bos_dahil,
+    )
+
+
+@routes_bp.route("/yanlis-tekrar/pdf", methods=["GET"])
+def yanlis_tekrar_pdf_indir():
+    ogrenci_id = _cozulmus_ogrenci_id()
+    if not ogrenci_id:
+        return _ogrenci_secim_yonlendirmesi()
+
+    raw_score = request.args.get("score_id")
+    score_id = int(raw_score) if raw_score and str(raw_score).isdigit() else None
+    bos_dahil = (request.args.get("bos_dahil") or "0") == "1"
+    secili_ders = (request.args.get("ders") or "TUMU").strip()
+    tekrarsiz = (request.args.get("tekrarsiz") or "1") != "0"
+    cevap_anahtari = (request.args.get("cevap_anahtari") or "1") != "0"
+    raw_limit = request.args.get("limit")
+    limit = int(raw_limit) if raw_limit and str(raw_limit).isdigit() else None
+
+    veri = ogrenci_yanlis_sorularini_topla(
+        ogrenci_id=ogrenci_id,
+        score_id=score_id,
+        bos_dahil=bos_dahil,
+        ders_filtre=secili_ders,
+        tekrarsiz=tekrarsiz,
+        limit=limit,
+    )
+    sorular = veri["sorular"]
+    ad_soyad = _ogrenci_ad_soyad_getir(ogrenci_id) or f"Öğrenci #{ogrenci_id}"
+    sinav_turu = (ogrenci_turunu_getir(ogrenci_id) or "YKS").upper()
+    baslik_ek = secili_ders if (secili_ders and secili_ders != "TUMU") else ""
+
+    pdf_bytes = yanlis_sorular_pdf_bytes_uret(
+        ogrenci_ad_soyad=ad_soyad,
+        sinav_turu=sinav_turu,
+        sorular=sorular,
+        cevap_anahtari=cevap_anahtari,
+        baslik_ek=baslik_ek,
+    )
+    if tekrarsiz and sorular:
+        yanlis_tekrar_gecmisine_kaydet(ogrenci_id, sorular)
+
+    dosya_adi = f"yanlis_tekrar_ogrenci_{ogrenci_id}.pdf"
+    return Response(
+        pdf_bytes,
+        mimetype="application/pdf",
+        headers={
+            "Content-Disposition": f'attachment; filename="{dosya_adi}"',
+            "Cache-Control": "no-store",
+        },
+    )
+
+
+@routes_bp.route("/api/yanlis-tekrar-sifirla", methods=["POST"])
+def api_yanlis_tekrar_sifirla():
+    rehber = getattr(g, "aktif_rehber", None)
+    if not rehber:
+        return jsonify({"ok": False, "hata": "Oturum bulunamadı."}), 401
+    ogrenci_id = _cozulmus_ogrenci_id()
+    if not ogrenci_id:
+        return jsonify({"ok": False, "hata": "Geçersiz öğrenci."}), 403
+    silinen = yanlis_tekrar_gecmisini_temizle(ogrenci_id)
+    return jsonify({"ok": True, "silinen": silinen})
+
+
+@routes_bp.route("/api/yanlis-kitapcik-gonder", methods=["POST"])
+def api_yanlis_kitapcik_gonder():
+    rehber = getattr(g, "aktif_rehber", None)
+    if not rehber:
+        return jsonify({"ok": False, "hata": "Oturum bulunamadı."}), 401
+    ogrenci_id = _cozulmus_ogrenci_id()
+    if not ogrenci_id:
+        return jsonify({"ok": False, "hata": "Geçersiz öğrenci."}), 403
+
+    raw_soru = request.form.get("hedef_soru") or (request.json.get("hedef_soru") if request.is_json else None) or 120
+    try:
+        hedef_soru = int(raw_soru)
+    except (TypeError, ValueError):
+        hedef_soru = 120
+    baslik = (request.form.get("baslik") or (request.json.get("baslik") if request.is_json else "") or "").strip() or None
+
+    sonuc = kitapcik_120_uret_ve_gonder(
+        ogrenci_id=ogrenci_id,
+        rehber_id=rehber["user_id"],
+        hedef_soru=hedef_soru,
+        baslik=baslik,
+    )
+    if not sonuc.get("ok"):
+        return jsonify(sonuc), 400
+    return jsonify(
+        {
+            "ok": True,
+            "kitapcik_id": sonuc["kitapcik_id"],
+            "baslik": sonuc["baslik"],
+            "toplam_soru": sonuc["toplam_soru"],
+            "havuzdan_gelen": sonuc["havuzdan_gelen"],
+            "ders_dagilimi": sonuc["ders_dagilimi"],
+            "pdf_url": f"/kitapcik-pdf/{sonuc['kitapcik_id']}?ogrenci_id={ogrenci_id}",
+            "mesaj": f"✅ {sonuc['toplam_soru']} soruluk hata ağırlıklı karışık kitapçık öğrenciye gönderildi!",
+        }
+    )
+
+
+@routes_bp.route("/kitapcik-pdf/<int:kitapcik_id>")
+def rehber_kitapcik_pdf_indir(kitapcik_id):
+    ogrenci_id = _cozulmus_ogrenci_id()
+    if not ogrenci_id:
+        return _ogrenci_secim_yonlendirmesi()
+    kitapcik = kitapcik_detay_getir(kitapcik_id)
+    if not kitapcik or int(kitapcik["ogrenci_id"]) != int(ogrenci_id):
+        return "Kitapçık bulunamadı.", 404
+
+    ad_soyad = _ogrenci_ad_soyad_getir(ogrenci_id) or f"Öğrenci #{ogrenci_id}"
+    pdf_bytes = yanlis_sorular_pdf_bytes_uret(
+        ogrenci_ad_soyad=ad_soyad,
+        sinav_turu=kitapcik["sinav_turu"],
+        sorular=kitapcik["sorular"],
+        cevap_anahtari=True,
+        baslik_ek=kitapcik["baslik"],
+    )
+    return Response(
+        pdf_bytes,
+        mimetype="application/pdf",
+        headers={
+            "Content-Disposition": f'attachment; filename="kitapcik_{kitapcik_id}_ogrenci_{ogrenci_id}.pdf"',
+            "Cache-Control": "no-store",
+        },
+    )
+
+
 @routes_bp.route("/api/yayinevi-pdf-yukle", methods=["POST"])
 def api_yayinevi_pdf_yukle():
     rehber = getattr(g, "aktif_rehber", None)
@@ -1578,21 +1964,47 @@ def api_ogrenci_soru_gecmisi_sifirla():
     return jsonify({"ok": True, "silinen": silinen, "mesaj": f"✅ Öğrencinin {silinen} soruluk tekrar geçmişi sıfırlandı."})
 
 
+@routes_bp.route("/api/internet-soru-havuzu/ozet", methods=["GET"])
+def api_internet_soru_havuzu_ozet():
+    rehber = getattr(g, "aktif_rehber", None)
+    if not rehber and not session.get("aktif_ogrenci_giris_id"):
+        return jsonify({"ok": False, "hata": "Oturum bulunamadı."}), 401
+    return jsonify({"ok": True, **internet_havuzu_ozeti()})
+
+
+@routes_bp.route("/api/internet-soru-havuzu/senkronize", methods=["POST"])
+def api_internet_soru_havuzu_senkronize():
+    rehber = getattr(g, "aktif_rehber", None)
+    if not rehber:
+        return jsonify({"ok": False, "hata": "Yetkisiz erişim."}), 401
+    veri = request.get_json(silent=True) or {}
+    urller = veri.get("urller") if isinstance(veri.get("urller"), list) else None
+    sonuc = internetten_soru_topla(urller=urller)
+    sinav_sonuc = meb_sinavlari_cek_ve_havuzu_guncelle(web_tara=True, zorla=True)
+    return jsonify({"ok": True, **sonuc, "sinav_havuzu": sinav_sonuc, "meb_havuz_ozet": meb_havuz_ozeti()})
+
+
 @routes_bp.route("/deneme-arsivi/pdf/<sinav_turu>/<int:deneme_no>")
 def deneme_arsivi_pdf_indir(sinav_turu, deneme_no):
     tur = (sinav_turu or "LGS").strip().upper()
-    if tur not in ("LGS", "TYT", "AYT") or not (1 <= deneme_no <= 20):
+    if tur == "ARA":
+        tur = "SDS"
+    if tur not in ("LGS", "TYT", "AYT", "SDS") or not (1 <= deneme_no <= 20):
         return "Geçersiz deneme parametresi.", 400
     yol = deneme_pdf_yolu(tur, deneme_no)
-    if not os.path.exists(yol):
+    if os.path.exists(yol):
+        with open(yol, "rb") as f:
+            pdf_bytes = f.read()
+    elif tur == "SDS" and 1 <= deneme_no <= 10:
+        pdf_bytes = deneme_pdf_hazirla_veya_oku(tur, deneme_no)
+    else:
         return "Deneme PDF dosyası henüz oluşturulmamış.", 404
-    with open(yol, "rb") as f:
-        return Response(
-            f.read(),
-            mimetype="application/pdf",
-            headers={
-                "Content-Disposition": f'attachment; filename="{tur.lower()}_ozgun_deneme_{deneme_no}.pdf"',
-                "Cache-Control": "no-store",
-            },
-        )
+    return Response(
+        pdf_bytes,
+        mimetype="application/pdf",
+        headers={
+            "Content-Disposition": f'attachment; filename="{tur.lower()}_ozgun_deneme_{deneme_no}.pdf"',
+            "Cache-Control": "no-store",
+        },
+    )
 

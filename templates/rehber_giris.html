@@ -4,18 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rehber Öğretmen Girişi</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/exam_score.css') }}" />
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/ogrenci_kayit.css') }}" />
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/rehber_giris.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/exam_score.css', v='20261224_2') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/ogrenci_kayit.css', v='20261224_2') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/rehber_giris.css', v='20261224_2') }}" />
 </head>
 <body class="kampus-bg kampus-sayfa">
   <header class="test-header">
     <div class="header-content">
       <h1>Rehber Öğretmen Portalı</h1>
-      <div class="rehber-header-actions">
-        <span class="badge-pill">Dershane Öğrenci Takip Sistemi</span>
-        <a href="{{ url_for('ogrenci_portali_bp.ogrenci_giris_sayfasi') }}" class="btn btn-secondary" style="margin-left: 8px; text-decoration: none;">👨‍🎓 Öğrenci Girişi →</a>
-      </div>
+    </div>
+    <div class="rehber-header-actions" style="display:flex; gap:8px; flex-wrap:wrap;">
+      <a href="{{ url_for('ogrenci_portali_bp.ogrenci_giris_sayfasi') }}" class="btn btn-secondary rehber-ogrenci-btn">👨‍🎓 Öğrenci Girişi</a>
+      <a href="{{ url_for('ogretmen_bp.ogretmen_giris_sayfasi') }}" class="btn btn-secondary rehber-ogrenci-btn">👩‍🏫 Öğretmen Girişi →</a>
     </div>
   </header>
 
@@ -124,6 +124,10 @@
 
         <button type="submit" class="btn-indigo">Rehber Kaydını Oluştur ve Giriş Yap</button>
       </form>
+
+      <div class="rehber-alt-link">
+        <a href="{{ url_for('main_routes.giris') }}">← Ana Sayfaya Dön</a>
+      </div>
     </section>
   </main>
 

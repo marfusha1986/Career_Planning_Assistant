@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Öğretmen Girişi — Takip, Ödev &amp; Soru-Cevap Portalı</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/exam_score.css', v='20261224_2') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/ogrenci_kayit.css', v='20261224_2') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/rehber_giris.css', v='20261224_2') }}" />
+</head>
+<body class="kampus-bg kampus-sayfa">
+  <header class="test-header">
+    <div class="header-content">
+      <h1>Branş Öğretmeni Portalı</h1>
+    </div>
+    <div class="rehber-header-actions" style="display:flex; gap:8px; flex-wrap:wrap;">
+      <a href="{{ url_for('ogrenci_portali_bp.ogrenci_giris_sayfasi') }}" class="btn btn-secondary rehber-ogrenci-btn">👨‍🎓 Öğrenci Girişi</a>
+      <a href="{{ url_for('veli_bp.veli_giris_sayfasi') }}" class="btn btn-secondary rehber-ogrenci-btn">👪 Veli Girişi</a>
+      <a href="{{ url_for('main_routes.rehber_giris_sayfasi') }}" class="btn btn-secondary rehber-ogrenci-btn">👨‍🏫 Rehberlik →</a>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <section class="panel-card">
+      <h3>Öğretmen Girişi veya Yeni Öğretmen Kaydı</h3>
+
+      {% with flashes = get_flashed_messages() %}
+        {% if flashes %}
+          {% for f_msg in flashes %}
+            <div class="msg-box">{{ f_msg }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      {% if mesaj %}
+        <div class="msg-box">{{ mesaj }}</div>
+      {% endif %}
+
+      <div class="tab-bar">
+        <button type="button" id="tab_giris" class="tab-btn {% if aktif_tab != 'kayit' %}active{% endif %}" onclick="sekmeSec('giris')">
+          Öğretmen Girişi
+        </button>
+        <button type="button" id="tab_kayit" class="tab-btn {% if aktif_tab == 'kayit' %}active{% endif %}" onclick="sekmeSec('kayit')">
+          Yeni Öğretmen Kaydı
+        </button>
+      </div>
+
+      <form id="ogretmen_giris_formu" method="POST" action="/ogretmen-giris" style="{% if aktif_tab == 'kayit' %}display:none;{% endif %}">
+        <input type="hidden" name="islem_modu" value="giris" />
+        <div class="field-group">
+          <label for="giris_email">E-posta</label>
+          <input id="giris_email" name="email" type="email" placeholder="Örn: mat@dersane.com" required />
+        </div>
+        <div class="field-group">
+          <label for="giris_password">Şifre</label>
+          <input id="giris_password" name="password" type="password" placeholder="Şifrenizi girin" required />
+        </div>
+        <button type="submit" class="btn-indigo" style="background:#0f766e;">Öğretmen Olarak Giriş Yap</button>
+
+        <div class="demo-kutu">
+          <strong>Hazır Örnek Öğretmen Hesapları (Test için):</strong>
+          <div class="demo-satirlar">
+            <button type="button" class="demo-btn" onclick="demoDoldur('mat@dersane.com', 'ogretmen123')">
+              Matematik Öğretmeni (mat@dersane.com / ogretmen123)
+            </button>
+            <button type="button" class="demo-btn" onclick="demoDoldur('fen@dersane.com', 'ogretmen123')">
+              Fen Öğretmeni (fen@dersane.com / ogretmen123)
+            </button>
+            <button type="button" class="demo-btn" onclick="demoDoldur('turkce@dersane.com', 'ogretmen123')">
+              Türkçe Öğretmeni (turkce@dersane.com / ogretmen123)
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <form id="ogretmen_kayit_formu" method="POST" action="/ogretmen-giris" style="{% if aktif_tab != 'kayit' %}display:none;{% endif %}">
+        <input type="hidden" name="islem_modu" value="kayit" />
+        <div class="grid-2">
+          <div class="field-group">
+            <label for="kayit_ad">Ad</label>
+            <input id="kayit_ad" name="ad" type="text" placeholder="Örn: Ahmet" required />
+          </div>
+          <div class="field-group">
+            <label for="kayit_soyad">Soyad</label>
+            <input id="kayit_soyad" name="soyad" type="text" placeholder="Örn: Yılmaz" required />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field-group">
+            <label for="kayit_brans">Branş / Ders</label>
+            <select id="kayit_brans" name="brans" required>
+              {% for b in branslar %}
+                <option value="{{ b }}">{{ b }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="kayit_email">E-posta</label>
+            <input id="kayit_email" name="email" type="email" placeholder="ogretmen@dersane.com" required />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="kayit_password">Şifre</label>
+          <input id="kayit_password" name="password" type="password" minlength="4" placeholder="En az 4 karakter" required />
+        </div>
+
+        <div class="field-group">
+          <label>Takip Edeceği Öğrenci Kademesi (Boş bırakılırsa tüm kademeler)</label>
+          <div class="tur-secim">
+            <label class="tur-secenek">
+              <input type="checkbox" name="sorumlu_turler" value="LGS" />
+              LGS (8. Sınıf)
+            </label>
+            <label class="tur-secenek">
+              <input type="checkbox" name="sorumlu_turler" value="YKS" />
+              YKS (Lise)
+            </label>
+            <label class="tur-secenek">
+              <input type="checkbox" name="sorumlu_turler" value="ARA" />
+              Ara Sınıf (9–12)
+            </label>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-indigo" style="background:#0f766e;">Öğretmen Kaydını Oluştur ve Giriş Yap</button>
+      </form>
+
+      <div class="rehber-alt-link">
+        <a href="{{ url_for('main_routes.giris') }}">← Ana Sayfaya Dön</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function sekmeSec(mod) {
+      const gForm = document.getElementById('ogretmen_giris_formu');
+      const kForm = document.getElementById('ogretmen_kayit_formu');
+      const tGiris = document.getElementById('tab_giris');
+      const tKayit = document.getElementById('tab_kayit');
+      const kayitMi = mod === 'kayit';
+      gForm.style.display = kayitMi ? 'none' : 'block';
+      kForm.style.display = kayitMi ? 'block' : 'none';
+      tGiris.classList.toggle('active', !kayitMi);
+      tKayit.classList.toggle('active', kayitMi);
+    }
+
+    function demoDoldur(mail, sifre) {
+      sekmeSec('giris');
+      document.getElementById('giris_email').value = mail;
+      document.getElementById('giris_password').value = sifre;
+    }
+  </script>
+</body>
+</html>

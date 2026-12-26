@@ -1,4 +1,5 @@
 from flask import Blueprint, render_template, request, redirect, url_for, flash
+from fonk import _lgs_net_ten_puan_ve_dilim, _lgs_puan_dan_dilim
 from rehber_yonetimi import aktif_ogrenci_id_coz
 
 nitelikli_lise_bp = Blueprint("nitelikli_lise_bp", __name__)
@@ -1981,17 +1982,7 @@ def _varsayilan_float(val):
 
 
 def _lgs_puan_ve_dilim_hesapla(net_val):
-    if net_val is None:
-        return None, None
-    try:
-        net_f = float(net_val)
-    except (TypeError, ValueError):
-        return None, None
-    oran = max(0.0, min(1.0, net_f / 90.0))
-    kalibre = oran ** 0.77
-    puan = round(max(100.0, min(500.0, 100.0 + (kalibre * 400.0))), 2)
-    dilim = round(max(0.1, min(99.0, 100.0 - (kalibre * 99.5))), 2)
-    return puan, dilim
+    return _lgs_net_ten_puan_ve_dilim(net_val)
 
 
 def lgs_obp_kaydet(ogrenci_id, obp_puani):
@@ -2136,7 +2127,7 @@ def nitelikli_lise_projeksiyon_hesapla(son_deneme, obp_override=None):
     if dilim is None and lgs_net is not None and lgs_net <= 90.0:
         _, dilim = _lgs_puan_ve_dilim_hesapla(lgs_net)
     elif dilim is None and ham_lgs_puan is not None:
-        dilim = round(max(0.1, min(99.0, (505.0 - float(ham_lgs_puan)) * 0.25)), 2)
+        dilim = _lgs_puan_dan_dilim(ham_lgs_puan)
 
     obp = obp_override if obp_override is not None else _varsayilan_float(son_deneme.get("obp_puani"))
     if obp is not None:
@@ -2332,7 +2323,7 @@ def lise_secimi():
         lgs_obp_kaydet(ogrenci_id, obp_override)
     son_deneme = son_lgs_denemesi_getir(ogrenci_id)
     projeksiyon = nitelikli_lise_projeksiyon_hesapla(son_deneme, obp_override=obp_override)
-    if tumunu_goster:
+    if tumunu_goster or tur_filtresi.upper() != "TUMU":
         projeksiyon["liseler"] = projeksiyon["tum_liseler"]
 
     return render_template(

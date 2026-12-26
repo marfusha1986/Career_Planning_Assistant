@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kariyer-sinav-v1';
+const CACHE_NAME = 'kariyer-sinav-v4';
 const STATIC_ASSETS = [
   '/static/css/style.css',
   '/static/css/exam_score.css',
@@ -30,14 +30,15 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   if (url.pathname.startsWith('/static/')) {
     event.respondWith(
-      caches.match(event.request).then((cached) =>
-        cached ||
-        fetch(event.request).then((resp) => {
-          const clone = resp.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+      fetch(event.request)
+        .then((resp) => {
+          if (resp && resp.status === 200) {
+            const clone = resp.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          }
           return resp;
         })
-      )
+        .catch(() => caches.match(event.request))
     );
   }
 });

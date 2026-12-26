@@ -12,7 +12,7 @@ from obp_liseler import (
     obp_lise_siralamasi_hesapla,
     _tr_siralama_anahtari,
 )
-from fonk import _float_veya_none
+from fonk import _float_veya_none, _lgs_puan_dan_dilim
 from rehber_yonetimi import aktif_ogrenci_id_coz
 
 tercih_bp = Blueprint("tercih_bp", __name__)
@@ -253,8 +253,7 @@ def lgs_tercih_listesi_olustur(
 
     if lgs_puan_override is not None and proj["yuzdelik_dilim"] is None:
         # Puan override edildiyse yaklaşık dilim türet
-        oran = max(0.0, min(1.0, (float(lgs_puan_override) - 100.0) / 400.0))
-        dilim = round(max(0.1, min(99.0, 100.0 - oran * 99.5)), 2)
+        dilim = _lgs_puan_dan_dilim(lgs_puan_override)
     else:
         dilim = proj["yuzdelik_dilim"]
 

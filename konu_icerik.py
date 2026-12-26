@@ -496,6 +496,8 @@ def konu_calisma_paketi_uret(
     bos: float = 0.0,
     gecmisi_kaydet: bool = False,
     tekrarsiz: bool = True,
+    havuz_modu: str = "genel",
+    ek_haric_hashler: set[str] | None = None,
 ) -> dict:
     """
     Verilen (ders_adi, konu_adi, test_no) için konu tekrarı, şema, çözümlü örnek,
@@ -550,6 +552,8 @@ def konu_calisma_paketi_uret(
             dogru=dogru,
             yanlis=yanlis,
             bos=bos,
+            havuz_modu=havuz_modu,
+            ek_haric_hashler=ek_haric_hashler,
         )
         if gecmisi_kaydet and ogrenci_id:
             ogrenci_sorularini_kaydet(
@@ -636,6 +640,8 @@ def konu_calisma_paketi_uret(
         dogru=dogru,
         yanlis=yanlis,
         bos=bos,
+        havuz_modu=havuz_modu,
+        ek_haric_hashler=ek_haric_hashler,
     )
     if gecmisi_kaydet and ogrenci_id:
         ogrenci_sorularini_kaydet(

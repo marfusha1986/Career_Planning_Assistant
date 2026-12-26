@@ -147,8 +147,14 @@ def skill_gaps_birlesik_kaydet(ogrenci_id, alan_adi, test_puani):
             sinav_etiketi = (sinav_turu or "YKS").upper()
 
             if sinav_etiketi == "LGS":
-                if lgs_net is not None:
-                    tahmini_lgs_puan = min(500.0, max(100.0, 200.0 + float(lgs_net) * 3.3))
+                if calc_score is not None:
+                    tahmini_lgs_puan = float(calc_score)
+                    deneme_skoru_100 = max(
+                        0.0, min(100.0, ((tahmini_lgs_puan - 100.0) / 400.0) * 100.0)
+                    )
+                elif lgs_net is not None:
+                    from fonk import _lgs_net_ten_puan_ve_dilim
+                    tahmini_lgs_puan, _ = _lgs_net_ten_puan_ve_dilim(float(lgs_net))
                     deneme_skoru_100 = max(
                         0.0, min(100.0, ((tahmini_lgs_puan - 100.0) / 400.0) * 100.0)
                     )

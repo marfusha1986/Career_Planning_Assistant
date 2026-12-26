@@ -118,7 +118,7 @@
         <button type="button" class="btn-nav-secondary filtre-btn" data-tur="MTAL" onclick="turSec('MTAL', this)" style="cursor:pointer; padding:0.45rem 0.9rem; font-size:0.84rem;">🛠️ Nitelikli MTAL</button>
         <button type="button" class="btn-nav-secondary filtre-btn" data-tur="FEN" onclick="turSec('FEN', this)" style="cursor:pointer; padding:0.45rem 0.9rem; font-size:0.84rem;">🔬 Fen Lisesi</button>
         <button type="button" class="btn-nav-secondary filtre-btn" data-tur="ANADOLU" onclick="turSec('ANADOLU', this)" style="cursor:pointer; padding:0.45rem 0.9rem; font-size:0.84rem;">📘 Nitelikli Anadolu</button>
-        <button type="button" class="btn-nav-secondary filtre-btn" data-tur="SOSYAL" onclick="turSec('SOSYAL', this)" style="cursor:pointer; padding:0.45rem 0.9rem; font-size:0.84rem;">📚 Sosyal Bilimler</button>
+        <button type="button" class="btn-nav-secondary filtre-btn" data-tur="SOSYAL" onclick="turSec('SOSYAL', this)" style="cursor:pointer; padding:0.45rem 0.9rem; font-size:0.84rem;">📚 Sosyal Bilimler Lisesi</button>
       </div>
 
       <div class="lise-grid">
@@ -168,7 +168,7 @@
       <div class="nav-actions">
         <a href="/tercih-listesi?ogrenci_id={{ ogrenci_id }}" class="btn-nav-primary">🎯 1–10 Lise Tercih Sıralaması →</a>
         <a href="/obp-liseler?ogrenci_id={{ ogrenci_id }}" class="{{ 'btn-nav-primary' if not projeksiyon.nitelikli_yetiyor_mu else 'btn-nav-secondary' }}">🏫 OBP Lise Seçimi (Sadece OBP)</a>
-        <a href="/skill-gaps?ogrenci_id={{ ogrenci_id }}" class="btn-nav-primary">AI Eksik Tamamlama &amp; Skill Gaps →</a>
+        <a href="/skill-gaps?ogrenci_id={{ ogrenci_id }}" class="btn-nav-primary">🎯 LGS Skill Gaps &amp; Lise Yönlendirmesi →</a>
         <a href="/ogrenci-profili?ogrenci_id={{ ogrenci_id }}" class="btn-nav-secondary">📊 Öğrenci Profili &amp; Gelişim</a>
         <a href="/ders_programi?ogrenci_id={{ ogrenci_id }}" class="btn-nav-secondary">Ders Programı</a>
         <a href="/exam_score?ogrenci_id={{ ogrenci_id }}" class="btn-nav-secondary">Deneme Girişi</a>

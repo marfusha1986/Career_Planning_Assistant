@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kariyer &amp; Sınav Planlama Platformu</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/exam_score.css', v='20261224_2') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/ogrenci_kayit.css', v='20261224_2') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/ana_sayfa.css', v='20261224_2') }}" />
+</head>
+<body class="kampus-bg kampus-sayfa ana-sayfa">
+  <header class="test-header">
+    <div class="header-content">
+      <h1>Kariyer &amp; Sınav Planlama Platformu</h1>
+    </div>
+  </header>
+
+  <main class="ana-wrap">
+    {% with flashes = get_flashed_messages() %}
+      {% if flashes %}
+        <div class="ana-mesaj-liste">
+          {% for f_msg in flashes %}
+            <div class="msg-box">{{ f_msg }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <section class="ana-hero">
+      <h2>Hoş Geldiniz</h2>
+      <p>Devam etmek için öğrenci, veli, branş öğretmeni veya rehberlik portalını seçin.</p>
+    </section>
+
+    <section class="secim-grid" aria-label="Giriş seçenekleri">
+      <article class="secim-kart">
+        <div class="secim-ust">
+          <span class="secim-ikon" aria-hidden="true">👨‍🎓</span>
+          <h3>Öğrenci Girişi</h3>
+          <p>Deneme sonuçlarını incele, öğretmen ödevlerini gör, soru sor ve interaktif testleri çöz.</p>
+        </div>
+        <div class="secim-aksiyonlar">
+          <a href="{{ url_for('ogrenci_portali_bp.ogrenci_giris_sayfasi') }}" class="secim-btn secim-btn-ogrenci">
+            Öğrenci Girişi →
+          </a>
+          <a href="{{ url_for('ogrenci_portali_bp.ogrenci_giris_sayfasi', tab='kayit') }}" class="secim-btn-ikincil">
+            Yeni Öğrenci Kaydı
+          </a>
+        </div>
+      </article>
+
+      <article class="secim-kart">
+        <div class="secim-ust">
+          <span class="secim-ikon" aria-hidden="true">👪</span>
+          <h3>Veli Takip</h3>
+          <p>Öğrencinizin deneme netlerini, ders gelişimini ve öğretmen ödevlerini kolayca takip edin.</p>
+        </div>
+        <div class="secim-aksiyonlar">
+          <a href="{{ url_for('veli_bp.veli_giris_sayfasi') }}" class="secim-btn secim-btn-veli">
+            Veli Girişi →
+          </a>
+          <a href="{{ url_for('veli_bp.veli_giris_sayfasi', tab='kayit') }}" class="secim-btn-ikincil">
+            Yeni Veli Kaydı
+          </a>
+        </div>
+      </article>
+
+      <article class="secim-kart">
+        <div class="secim-ust">
+          <span class="secim-ikon" aria-hidden="true">👩‍🏫</span>
+          <h3>Öğretmen Portalı</h3>
+          <p>Öğrenci gelişimini takip et, kitap/sayfa ödevi ver ve öğrencilerin sorularını yanıtla.</p>
+        </div>
+        <div class="secim-aksiyonlar">
+          <a href="{{ url_for('ogretmen_bp.ogretmen_giris_sayfasi') }}" class="secim-btn secim-btn-ogretmen">
+            Öğretmen Girişi →
+          </a>
+          <a href="{{ url_for('ogretmen_bp.ogretmen_giris_sayfasi', tab='kayit') }}" class="secim-btn-ikincil">
+            Yeni Öğretmen Kaydı
+          </a>
+        </div>
+      </article>
+
+      <article class="secim-kart">
+        <div class="secim-ust">
+          <span class="secim-ikon" aria-hidden="true">👨‍🏫</span>
+          <h3>Rehberlik</h3>
+          <p>Öğrenci takibi, deneme kaydı, ders programı ve gelişim raporları için rehber girişi yap.</p>
+        </div>
+        <div class="secim-aksiyonlar">
+          <a href="{{ url_for('main_routes.rehber_giris_sayfasi') }}" class="secim-btn secim-btn-rehber">
+            Rehberlik →
+          </a>
+          <a href="{{ url_for('main_routes.rehber_giris_sayfasi', tab='kayit') }}" class="secim-btn-ikincil">
+            Yeni Rehber Kaydı
+          </a>
+        </div>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

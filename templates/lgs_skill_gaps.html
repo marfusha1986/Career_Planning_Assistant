@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LGS Beceri Eksik Analizi (Skill Gaps) &amp; Lise Yönlendirmesi</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/skill_gaps.css') }}" />
+  <style>
+    .lgs-skill-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .lgs-skill-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 0.9rem;
+      padding: 1rem 1.1rem;
+    }
+    .lgs-skill-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: #0f172a;
+    }
+    .lgs-skill-track {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 0.45rem;
+    }
+    .lgs-skill-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+    .yonelim-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .yonelim-kart {
+      border: 1.5px solid #cbd5e1;
+      border-radius: 1rem;
+      padding: 1.15rem;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.7rem;
+    }
+    .yonelim-kart.birincil {
+      border-color: #0f766e;
+      background: linear-gradient(135deg, #f0fdfa 0%, #ffffff 100%);
+      box-shadow: 0 6px 20px rgba(15, 118, 110, 0.1);
+    }
+    .yonelim-ust {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.6rem;
+    }
+    .uyum-rozet {
+      background: #0f766e;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .okul-chip-liste {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-top: 0.35rem;
+    }
+    .okul-chip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.45rem 0.65rem;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 0.6rem;
+      text-decoration: none;
+      color: #0f172a;
+      font-size: 0.82rem;
+    }
+    .okul-chip:hover {
+      border-color: #4f46e5;
+    }
+    .ders-chip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.75rem;
+      margin-top: 0.9rem;
+    }
+    .ders-chip-kart {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 0.8rem;
+      padding: 0.8rem 0.95rem;
+    }
+    .hidden-block {
+      display: none !important;
+    }
+    .yonelim-kart-kapsayici {
+      background: linear-gradient(135deg, #ffffff 0%, #f0fdfa 100%);
+      border: 1.5px solid #99f6e4;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .yonelim-kart-kapsayici.acik {
+      background: #f8fafc;
+      border-color: #0f766e;
+    }
+    .yonelim-kapak {
+      display: grid;
+      grid-template-columns: minmax(210px, 300px) 1fr;
+      gap: 1.35rem;
+      align-items: center;
+    }
+    .yonelim-kapak-gorsel {
+      border-radius: 0.9rem;
+      overflow: hidden;
+      border: 1px solid #ccfbf1;
+      background: #f0fdfa;
+      box-shadow: 0 6px 18px rgba(15, 118, 110, 0.1);
+    }
+    .yonelim-kapak-img {
+      display: block;
+      width: 100%;
+      height: 182px;
+      object-fit: cover;
+    }
+    .yonelim-kapak-icerik {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .yonelim-rozet {
+      align-self: flex-start;
+      background: #ccfbf1;
+      color: #115e59;
+      border: 1px solid #99f6e4;
+      border-radius: 999px;
+      padding: 0.24rem 0.75rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .yonelim-ust-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px dashed #cbd5e1;
+      margin-bottom: 0.95rem;
+    }
+    @media (max-width: 768px) {
+      .yonelim-kapak {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+      .yonelim-kapak-img {
+        height: 165px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="test-header">
+    <div class="header-content">
+      <h1>LGS Beceri Eksik Analizi &amp; Lise Yönlendirmesi</h1>
+      {% include '_ogrenci_header_badge.html' %}
+    </div>
+    <div style="display:flex; gap:12px; flex-wrap:wrap;">
+      <a href="/ogrenci-profili?ogrenci_id={{ ogrenci_id }}" class="back-link">📊 Gelişim Analizi</a>
+      <a href="/exam_score?ogrenci_id={{ ogrenci_id }}" class="back-link">← Deneme Girişi</a>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <section class="hero-box">
+      <h2>LGS Skill Gaps &amp; Lise Türü Yönlendirme Raporu</h2>
+      <p>
+        YKS meslek testinden bağımsız olarak öğrencinin <strong>LGS deneme netleri</strong>, <strong>Sayısal/Sözel/Dil dağılımı</strong>
+        ve <strong>konu hataları</strong> analiz edilerek uygun <strong>lise türü</strong> belirlenir.
+      </p>
+    </section>
+
+    {% if not lgs_analiz.veri_var_mi %}
+      <section class="panel-card panel-card-center">
+        <h3 class="panel-card-title">LGS Skill Gaps Analizi İçin İlk Deneme Bekleniyor</h3>
+        <p class="empty-desc">
+          Öğrencinin henüz kayıtlı bir <strong>LGS denemesi</strong> bulunmuyor. İlk LGS deneme sonucu (veya optik dosya) girildiğinde
+          Sayısal/Sözel beceri skorları ve Fen / Anadolu / OBP Lise Yönlendirmesi otomatik hesaplanacaktır.
+        </p>
+        <div class="nav-actions" style="justify-content:center;">
+          <a href="/exam_score?ogrenci_id={{ ogrenci_id }}" class="btn-nav-primary">LGS Denemesi Gir →</a>
+          <a href="/obp-liseler?ogrenci_id={{ ogrenci_id }}" class="btn-nav-secondary">OBP Liselerini İncele</a>
+        </div>
+      </section>
+    {% else %}
+      {% set skor_degeri = (lgs_analiz.birlesik_skor or 0) | float %}
+      {% set bar_genisligi = 100 if skor_degeri > 100 else (0 if skor_degeri < 0 else skor_degeri) %}
+
+      <section class="panel-card">
+        <div class="summary-banner">
+          <div class="summary-top">
+            <div>
+              <span class="potansiyel-tag">{{ lgs_analiz.potansiyel }}</span>
+              <span class="alan-etiketi">Öncelikli Hedef: {{ lgs_analiz.lise_yonlendirmesi.birincil.baslik }}</span>
+            </div>
+            <div style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
+              <div class="skor-kutu">LGS Hazırlık Skoru: {{ lgs_analiz.birlesik_skor }} / 100</div>
+              <a href="/skill-gaps?ogrenci_id={{ ogrenci_id }}&guncelle=1" class="btn-nav-secondary" style="padding:0.4rem 0.75rem; font-size:0.8rem;">
+                ↻ Analizi Yenile
+              </a>
+            </div>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width: {{ bar_genisligi }}%;"></div>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <div class="kpi-title">Son LGS Puanı / Dilim</div>
+            <div class="kpi-val kpi-val-indigo">{{ lgs_analiz.son_puan }} (%{{ lgs_analiz.son_dilim }})</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-title">Tam Çaba LGS Projeksiyonu</div>
+            <div class="kpi-val">{{ lgs_analiz.kisa_vade_puan }} → {{ lgs_analiz.tam_caba_puan }}</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-title">Önerilen Lise Yönelimi</div>
+            <div class="kpi-val" style="color:#0f766e;">{{ lgs_analiz.lise_yonlendirmesi.birincil.baslik }}</div>
+          </div>
+        </div>
+
+        <div class="detail-block" style="background:#f0fdfa; border:1px solid #99f6e4; border-radius:0.85rem; padding:1rem 1.15rem; margin-top:1.1rem;">
+          <div class="detail-label" style="color:#0f766e;">Rehber Lise Yönlendirme Kararı</div>
+          <div class="detail-text" style="margin-top:0.3rem;">{{ lgs_analiz.lise_yonlendirmesi.karar_ozeti }}</div>
+        </div>
+      </section>
+
+      <section class="panel-card yonelim-kart-kapsayici" id="lgs_beceri_karti">
+        <div class="yonelim-kapak" id="lgs_beceri_kapak">
+          <div class="yonelim-kapak-gorsel">
+            <img
+              src="{{ url_for('static', filename='img/lgs_beceri_kapak.svg') }}"
+              alt="LGS Beceri Boyutları ve Ders Analizi"
+              class="yonelim-kapak-img"
+              loading="lazy"
+            />
+          </div>
+          <div class="yonelim-kapak-icerik">
+            <span class="yonelim-rozet" style="background:#eef2ff; color:#312e81; border-color:#c7d2fe;">
+              🎯 Beceri Boyutları • {{ lgs_analiz.beceri_boyutlari | length }} Alan &amp; Ders Özeti
+            </span>
+            <h3 style="margin:0;">1. LGS Beceri Boyutları (Skill Gaps Analizi)</h3>
+            <p style="font-size:0.9rem; color:#475569; margin:0; line-height:1.55;">
+              Sayısal Akıl Yürütme, Sözel Anlama, Yabancı Dil ve Sınav İstikrarı skorlarını
+              <strong>{{ lgs_analiz.deneme_sayisi }} LGS denemesi</strong> üzerinden ders bazlı net ortalamalarıyla incele.
+            </p>
+            <div style="margin-top:0.35rem;">
+              <button
+                type="button"
+                id="btn_lgs_beceri_goster"
+                class="btn-nav-primary"
+                style="border:none; cursor:pointer;"
+                aria-expanded="false"
+                aria-controls="lgs_beceri_icerik"
+                onclick="lgsBeceriKartAcKapat(true)"
+              >
+                🎯 Beceri Boyutlarını Göster →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="hidden-block" id="lgs_beceri_icerik">
+          <div class="yonelim-ust-bar">
+            <div>
+              <h3 class="panel-card-title" style="margin-bottom:0.2rem;">🎯 1. LGS Beceri Boyutları (Skill Gaps Analizi)</h3>
+              <p style="font-size:0.86rem; color:#64748b; margin:0;">
+                Son {{ lgs_analiz.deneme_sayisi }} LGS denemesi baz alınarak öğrencinin alan bazlı güçlü ve açık yönleri ölçüldü:
+              </p>
+            </div>
+            <button
+              type="button"
+              id="btn_lgs_beceri_gizle"
+              class="btn-nav-secondary"
+              style="cursor:pointer;"
+              onclick="lgsBeceriKartAcKapat(false)"
+            >
+              ← Geri
+            </button>
+          </div>
+          <div class="lgs-skill-grid">
+          {% for b in lgs_analiz.beceri_boyutlari %}
+            <div class="lgs-skill-card">
+              <div class="lgs-skill-head">
+                <span>{{ b.ad }}</span>
+                <span style="color:{{ b.renk }}; font-weight:800;">%{{ b.skor }} • {{ b.durum }}</span>
+              </div>
+              <div class="lgs-skill-track">
+                <div class="lgs-skill-fill" style="width: {{ b.skor }}%; background: {{ b.renk }};"></div>
+              </div>
+              <p style="font-size:0.8rem; color:#475569; line-height:1.45;">{{ b.aciklama }}</p>
+            </div>
+          {% endfor %}
+        </div>
+
+        {% if lgs_analiz.ders_ozetleri %}
+          <h4 style="margin-top:1.35rem; font-size:0.95rem; color:#1e293b;">Ders Bazlı Ortalama Başarı (Düşükten Yükseğe)</h4>
+          <div class="ders-chip-grid">
+            {% for d in lgs_analiz.ders_ozetleri %}
+              <div class="ders-chip-kart">
+                <div style="font-weight:700; font-size:0.88rem; color:#0f172a;">{{ d.ders_adi }}</div>
+                <div style="font-size:0.82rem; color:#475569; margin-top:0.2rem;">
+                  Ort. Net: <strong>{{ d.ort_net }} / {{ d.maks_soru }}</strong> (%{{ d.basari_yuzde }})
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+        </div>
+      </section>
+
+      <section class="panel-card yonelim-kart-kapsayici" id="lgs_yonelim_karti">
+        <div class="yonelim-kapak" id="lgs_yonelim_kapak">
+          <div class="yonelim-kapak-gorsel">
+            <img
+              src="{{ url_for('static', filename='img/lise_yonlendirme_kapak.svg') }}"
+              alt="Lise Türü Yönlendirmesi ve Okul Eşleştirmesi"
+              class="yonelim-kapak-img"
+              loading="lazy"
+            />
+          </div>
+          <div class="yonelim-kapak-icerik">
+            <span class="yonelim-rozet">
+              🏫 Lise Türü Yönlendirmesi • {{ lgs_analiz.lise_yonlendirmesi.yonelimler | length }} Rota &amp; Nitelikli MTAL
+            </span>
+            <h3 style="margin:0;">2. Lise Türü Yönlendirmesi &amp; Uygun Okul Eşleştirmesi</h3>
+            <p style="font-size:0.9rem; color:#475569; margin:0; line-height:1.55;">
+              Fen Lisesi, Nitelikli Anadolu/Sosyal Bilimler, <strong>LGS Puanlı Nitelikli MTAL</strong> ve OBP yerleştirme güvencesi
+              için uygunluk skorları ile önerilen gerçek okulları görüntüle.
+            </p>
+            <div style="margin-top:0.35rem;">
+              <button
+                type="button"
+                id="btn_lgs_yonelim_goster"
+                class="btn-nav-primary"
+                style="background:#0f766e; border:none; cursor:pointer;"
+                aria-expanded="false"
+                aria-controls="lgs_yonelim_icerik"
+                onclick="lgsYonelimKartAcKapat(true)"
+              >
+                🏫 Lise Yönlendirmesini Göster →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="hidden-block" id="lgs_yonelim_icerik">
+          <div class="yonelim-ust-bar">
+            <div>
+              <h3 class="panel-card-title" style="margin-bottom:0.2rem;">🏫 2. Lise Türü Yönlendirmesi &amp; Uygun Okul Eşleştirmesi</h3>
+              <p style="font-size:0.86rem; color:#64748b; margin:0;">
+                LGS puanı, Sayısal/Sözel/Dil ağırlığı ve OBP verisine göre öğrenci için en uygun lise rotaları:
+              </p>
+            </div>
+            <button
+              type="button"
+              id="btn_lgs_yonelim_gizle"
+              class="btn-nav-secondary"
+              style="cursor:pointer;"
+              onclick="lgsYonelimKartAcKapat(false)"
+            >
+              ← Geri
+            </button>
+          </div>
+          <div class="yonelim-grid">
+          {% for y in lgs_analiz.lise_yonlendirmesi.yonelimler %}
+            <article class="yonelim-kart {{ 'birincil' if loop.first else '' }}">
+              <div>
+                <div class="yonelim-ust">
+                  <strong style="font-size:0.98rem; color:#0f172a;">
+                    {% if loop.first %}⭐ {% endif %}{{ y.baslik }}
+                  </strong>
+                  <span class="uyum-rozet" style="background:{{ '#0f766e' if loop.first else '#4f46e5' }};">
+                    %{{ y.uygunluk }} Uyum
+                  </span>
+                </div>
+                <div style="font-size:0.78rem; font-weight:700; color:#0f766e; margin-top:0.2rem;">{{ y.uygunluk_etiketi }}</div>
+                <p style="font-size:0.84rem; color:#334155; margin-top:0.5rem; line-height:1.5;">{{ y.neden }}</p>
+                <p style="font-size:0.82rem; color:#9a3412; background:#fff7ed; border:1px solid #fed7aa; border-radius:0.55rem; padding:0.45rem 0.6rem; margin-top:0.5rem;">
+                  <strong>Kapatılacak Beceriler:</strong> {{ y.kapatilacak_beceriler }}
+                </p>
+
+                {% if y.ornek_okullar %}
+                  <div style="font-size:0.8rem; font-weight:700; color:#475569; margin-top:0.65rem;">Örnek Okul Eşleşmeleri:</div>
+                  <div class="okul-chip-liste">
+                    {% for ok in y.ornek_okullar %}
+                      <a href="{{ ok.slug_url }}?ogrenci_id={{ ogrenci_id }}" class="okul-chip">
+                        <span><strong>{{ ok.ad }}</strong> <small style="color:#64748b;">({{ ok.ilce }})</small></span>
+                        <span style="font-weight:700; color:#312e81; white-space:nowrap;">{{ ok.puan_etiketi }}</span>
+                      </a>
+                    {% endfor %}
+                  </div>
+                {% endif %}
+              </div>
+              <a href="{{ y.hedef_url }}{% if '?' in y.hedef_url %}&{% else %}?{% endif %}ogrenci_id={{ ogrenci_id }}" class="btn-nav-secondary" style="text-align:center; font-size:0.83rem;">
+                Bu Lise Grubunu İncele →
+              </a>
+            </article>
+          {% endfor %}
+        </div>
+
+        {% if lgs_analiz.lise_yonlendirmesi.nitelikli_mtal_adaylar %}
+          <div style="margin-top:1.35rem; background:#fffbeb; border:1.5px solid #fcd34d; border-radius:0.95rem; padding:1.1rem 1.2rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.6rem;">
+              <div>
+                <strong style="font-size:0.96rem; color:#92400e;">🛠️ Nitelikli MTAL (LGS Puanlı Mesleki &amp; Teknik Anadolu Liseleri)</strong>
+                <p style="font-size:0.82rem; color:#78350f; margin:0.2rem 0 0;">
+                  {% if lgs_analiz.son_puan >= 374 %}
+                    Mevcut LGS puanınla (<strong>{{ lgs_analiz.son_puan }}</strong>) sınavla öğrenci alan aşağıdaki Nitelikli MTAL liseleri tercih edilebilir:
+                  {% else %}
+                    Mevcut puan (<strong>{{ lgs_analiz.son_puan }}</strong>) altında kalsa da öğrenci iyi bir LGS sonucu (374+) çıkardığında sınavlı Nitelikli MTAL'ler açılır:
+                  {% endif %}
+                </p>
+              </div>
+              <a href="/lise-secimi?tur=MTAL&ogrenci_id={{ ogrenci_id }}" class="btn-nav-secondary" style="font-size:0.8rem; padding:0.45rem 0.85rem;">
+                Tüm Nitelikli MTAL'leri Gör →
+              </a>
+            </div>
+            <div class="okul-chip-liste" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap:0.55rem; margin-top:0.75rem;">
+              {% for m in lgs_analiz.lise_yonlendirmesi.nitelikli_mtal_adaylar %}
+                <a href="{{ m.slug_url }}?ogrenci_id={{ ogrenci_id }}" class="okul-chip" style="background:#ffffff;">
+                  <span>
+                    <strong>{{ m.ad }}</strong>
+                    <small style="display:block; color:#64748b;">{{ m.ilce }} • {{ m.alan_turu }}</small>
+                  </span>
+                  <span style="text-align:right; white-space:nowrap;">
+                    <strong style="color:#92400e; display:block;">{{ m.puan_etiketi }}</strong>
+                    <small style="color:{{ '#059669' if m.erisebilir else '#b45309' }}; font-weight:700;">
+                      {{ '✓ Puan Yetiyor' if m.erisebilir else ('Hedef ' ~ ('%+.1f'|format(m.fark)) ~ 'p') }}
+                    </small>
+                  </span>
+                </a>
+              {% endfor %}
+            </div>
+          </div>
+        {% endif %}
+        </div>
+      </section>
+
+      <section class="panel-card yonelim-kart-kapsayici" id="lgs_harita_karti">
+        <div class="yonelim-kapak" id="lgs_harita_kapak">
+          <div class="yonelim-kapak-gorsel">
+            <img
+              src="{{ url_for('static', filename='img/lgs_harita_kapak.svg') }}"
+              alt="Eksik Konular ve 3 Adımlı Yol Haritası"
+              class="yonelim-kapak-img"
+              loading="lazy"
+            />
+          </div>
+          <div class="yonelim-kapak-icerik">
+            <span class="yonelim-rozet" style="background:#fffbeb; color:#92400e; border-color:#fcd34d;">
+              🛠️ Eksik Konular • 3 Adımlı Yol Haritası
+            </span>
+            <h3 style="margin:0;">3. Eksik Konular &amp; LGS Beceri Edinim Yol Haritası</h3>
+            <p style="font-size:0.9rem; color:#475569; margin:0; line-height:1.55;">
+              Denemelerden tespit edilen öncelikli eksik konuları ve 3 adımlı LGS beceri edinim yol haritasını incele.
+              (Sınav stres yönetimi ve net koruma bölümü Öğrenci Paneline taşınmıştır.)
+            </p>
+            <div style="margin-top:0.35rem;">
+              <button
+                type="button"
+                id="btn_lgs_harita_goster"
+                class="btn-nav-primary"
+                style="background:#b45309; border:none; cursor:pointer;"
+                aria-expanded="false"
+                aria-controls="lgs_harita_icerik"
+                onclick="lgsHaritaKartAcKapat(true)"
+              >
+                🛠️ Eksik Konular &amp; Yol Haritasını Göster →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="hidden-block" id="lgs_harita_icerik">
+          <div class="yonelim-ust-bar">
+            <div>
+              <h3 class="panel-card-title" style="margin-bottom:0.2rem;">🛠️ 3. Eksik Konular &amp; LGS Beceri Edinim Yol Haritası</h3>
+              <p style="font-size:0.86rem; color:#64748b; margin:0;">
+                Denemelerdeki konu eksikleri ve 3 adımlı LGS edinim stratejisi:
+              </p>
+            </div>
+            <button
+              type="button"
+              id="btn_lgs_harita_gizle"
+              class="btn-nav-secondary"
+              style="cursor:pointer;"
+              onclick="lgsHaritaKartAcKapat(false)"
+            >
+              ← Geri
+            </button>
+          </div>
+
+          {% if lgs_analiz.eksik_konular %}
+            <h4 style="font-size:0.92rem; color:#1e293b; margin-bottom:0.5rem;">Tespit Edilen Öncelikli Eksik Konular</h4>
+            <div style="display:flex; flex-wrap:wrap; gap:0.45rem; margin-bottom:1rem;">
+              {% for ek in lgs_analiz.eksik_konular %}
+                <span style="background:#fef2f2; color:#991b1b; border:1px solid #fecaca; border-radius:999px; padding:0.25rem 0.7rem; font-size:0.8rem; font-weight:600;">
+                  {{ ek.ders_adi }}: {{ ek.konu_adi }} (Y:{{ ek.yanlis }}{% if ek.bos %} B:{{ ek.bos }}{% endif %})
+                </span>
+              {% endfor %}
+            </div>
+          {% endif %}
+
+          <h4 style="font-size:0.92rem; color:#1e293b; margin-bottom:0.5rem;">3 Adımlı LGS Beceri Edinim Yol Haritası</h4>
+          <div class="roadmap-grid">
+            {% for adim in lgs_analiz.edinim_adimlari %}
+              <div class="roadmap-step">
+                <span class="step-badge">Adım {{ loop.index }}</span>
+                <p class="step-desc">{{ adim }}</p>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      </section>
+    {% endif %}
+
+    <section class="panel-card">
+      <div class="nav-actions">
+        <a href="/tercih-listesi?ogrenci_id={{ ogrenci_id }}" class="btn-nav-primary" style="background:#059669;">🎯 1–10 Lise Tercih Listesi →</a>
+        <a href="/lise-secimi?ogrenci_id={{ ogrenci_id }}" class="btn-nav-primary">🏫 Nitelikli Liseler</a>
+        <a href="/obp-liseler?ogrenci_id={{ ogrenci_id }}" class="btn-nav-secondary">OBP ile Alan Liseler</a>
+        <a href="/konu-calisma?ogrenci_id={{ ogrenci_id }}" class="btn-nav-secondary">Konu Tekrarı &amp; PDF</a>
+        <a href="/ders_programi?ogrenci_id={{ ogrenci_id }}" class="btn-nav-secondary">LGS Ders Programı</a>
+        <a href="/exam_score?ogrenci_id={{ ogrenci_id }}" class="btn-nav-secondary">Deneme Girişi</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="test-footer">
+    Kariyer &amp; Sınav Planlama Platformu • LGS Beceri Eksik Analizi &amp; Lise Yönlendirme Sistemi
+  </footer>
+
+  <script>
+    function lgsKartToggle(kartId, kapakId, icerikId, btnId, acik) {
+      var kart = document.getElementById(kartId);
+      var kapak = document.getElementById(kapakId);
+      var icerik = document.getElementById(icerikId);
+      var btn = document.getElementById(btnId);
+      if (!kart || !kapak || !icerik) return;
+      var goster = Boolean(acik);
+      kart.classList.toggle('acik', goster);
+      kapak.classList.toggle('hidden-block', goster);
+      icerik.classList.toggle('hidden-block', !goster);
+      if (btn) btn.setAttribute('aria-expanded', goster ? 'true' : 'false');
+    }
+
+    function lgsBeceriKartAcKapat(acik) {
+      lgsKartToggle('lgs_beceri_karti', 'lgs_beceri_kapak', 'lgs_beceri_icerik', 'btn_lgs_beceri_goster', acik);
+    }
+
+    function lgsYonelimKartAcKapat(acik) {
+      lgsKartToggle('lgs_yonelim_karti', 'lgs_yonelim_kapak', 'lgs_yonelim_icerik', 'btn_lgs_yonelim_goster', acik);
+    }
+
+    function lgsHaritaKartAcKapat(acik) {
+      lgsKartToggle('lgs_harita_karti', 'lgs_harita_kapak', 'lgs_harita_icerik', 'btn_lgs_harita_goster', acik);
+    }
+  </script>
+</body>
+</html>

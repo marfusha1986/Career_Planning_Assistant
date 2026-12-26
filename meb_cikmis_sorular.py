@@ -314,15 +314,23 @@ def _meb_param_sorular_uret(
     konu_temiz: str,
     test_no: int,
     ozetler: list[str],
+    havuz_modu: str = "genel",
 ) -> list[dict]:
     """
     2018–2025 MEB sınav yılları ve kazanım odaklarına göre her test_no (1..20)
-    için birbiriyle çakışmayan özgün MEB tarzı sorular üretir.
+    ve her havuz_modu ('eksik', 'hizli', 'deneme', 'genel') için
+    birbiriyle çakışmayan özgün MEB tarzı sorular üretir.
     """
     t_no = max(1, min(20, int(test_no or 1)))
+    mod = _norm_tr(havuz_modu or "genel")
+    mod_kayma = {"genel": 0, "eksik": 500, "hizli": 1500, "deneme": 2500}.get(mod, 3500)
+    mod_etiket = {
+        "eksik": "Eksik Telafi",
+        "hizli": "Hızlı Pekiştirme",
+        "deneme": "Deneme Provası",
+    }.get(mod, "Kazanım")
     meb_yillar = [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
     ders_norm = _norm_tr(ders_temiz)
-    konu_norm = _norm_tr(konu_temiz)
     sayisal_mi = any(k in ders_norm for k in ("matematik", "geometri", "fen", "fizik", "kimya", "biyoloji"))
 
     zorluk = 1 if t_no <= 5 else (2 if t_no <= 10 else (3 if t_no <= 15 else 4))
@@ -330,30 +338,43 @@ def _meb_param_sorular_uret(
 
     if sayisal_mi and any(k in ders_norm for k in ("matematik", "geometri")):
         for idx in range(1, 5):
-            yil = meb_yillar[(t_no + idx) % len(meb_yillar)]
-            g = (t_no - 1) * 4 + idx
-            # Çakışmayan benzersiz sayısal problem parametreleri (g = 1..80)
-            kat_a = g + 3
-            kat_b = (g * 2) + 5
-            sonuc = kat_a * (t_no + idx) + kat_b
+            yil = meb_yillar[(t_no + idx + mod_kayma) % len(meb_yillar)]
+            g = mod_kayma + (t_no - 1) * 4 + idx
+            kat_a = (g % 90) + 4
+            kat_b = (g % 70) * 2 + 5
+            carpan = (t_no + idx + (2 if mod == "hizli" else (4 if mod == "deneme" else 0)))
+            sonuc = kat_a * carpan + kat_b
             sik, d = _meb_siklar_kur(
                 str(sonuc),
                 [str(sonuc + kat_a), str(sonuc - idx), str(sonuc + 10), str(kat_a * idx)],
                 tur_temiz,
                 g,
             )
+            if mod == "hizli":
+                soru_govde = (
+                    f"MEB {yil} {mod_etiket} sorusu ({g}): '{konu_temiz}' konusunda "
+                    f"bir sayısal düzenekte her {kat_a} birime karşılık {carpan} adım eklenip "
+                    f"sonuca {kat_b} sabit değeri katıldığında elde edilen değer kaçtır?"
+                )
+            elif mod == "eksik":
+                soru_govde = (
+                    f"MEB {yil} {mod_etiket} değerlendirmesi ({g}): '{konu_temiz}' kazanımında "
+                    f"{kat_a} eşit ölçeğin her biri {carpan} puanla çarpılıp üzerine {kat_b} eklendiğinde toplam kaç puan bulunur?"
+                )
+            else:
+                soru_govde = (
+                    f"MEB {yil} sınav tarzına göre '{konu_temiz}' kazanımı içeren aşağıdaki modelde "
+                    f"bir grup {kat_a} adet eşit parçaya ayrılıp her parçaya ({carpan}) puan eklendikten sonra "
+                    f"başlangıçtaki {kat_b} puan ilave ediliyor. Toplam puan değeri kaçtır?"
+                )
             uretilen.append(
                 {
-                    "soru": (
-                        f"MEB {yil} sınav tarzına göre '{konu_temiz}' kazanımı içeren aşağıdaki modelde "
-                        f"bir grup {kat_a} adet eşit parçaya ayrılıp her parçaya ({t_no + idx}) puan eklendikten sonra "
-                        f"başlangıçtaki {kat_b} puan ilave ediliyor. Toplam puan değeri kaçtır?"
-                    ),
+                    "soru": soru_govde,
                     "siklar": sik,
                     "dogru": d,
-                    "aciklama": f"MEB {yil} model çözümü: ({kat_a} × {t_no + idx}) + {kat_b} = {sonuc}.",
+                    "aciklama": f"MEB {yil} model çözümü: ({kat_a} × {carpan}) + {kat_b} = {sonuc}.",
                     "zorluk": zorluk,
-                    "cesit": f"MEB {yil} Çıkmış Tarzı",
+                    "cesit": f"MEB {yil} Çıkmış Tarzı ({mod_etiket})",
                     "kaynak_etiket": f"MEB {tur_temiz} {yil}",
                 }
             )
@@ -366,8 +387,8 @@ def _meb_param_sorular_uret(
         ]
         if ozetler:
             for idx in range(1, 4):
-                yil = meb_yillar[(t_no + idx) % len(meb_yillar)]
-                g = (t_no - 1) * 3 + idx
+                yil = meb_yillar[(t_no + idx + mod_kayma) % len(meb_yillar)]
+                g = mod_kayma + (t_no - 1) * 3 + idx
                 bilgi = ozetler[(g - 1) % len(ozetler)]
                 baglam = baglamlar[(g - 1) % len(baglamlar)]
                 sik, d = _meb_siklar_kur(
@@ -384,14 +405,14 @@ def _meb_param_sorular_uret(
                 uretilen.append(
                     {
                         "soru": (
-                            f"MEB {yil} {tur_temiz} çıkmış soru kazanımına uygun hazırlanan {g}. {baglam} kapsamında, "
-                            f"'{konu_temiz}' ({ders_temiz}) için aşağıdaki çıkarımlardan hangisi doğrudur?"
+                            f"MEB {yil} {tur_temiz} {mod_etiket} çalışması #{g} ({baglam}): "
+                            f"'{konu_temiz}' ({ders_temiz}) başlığında hangi yargı doğrudur?"
                         ),
                         "siklar": sik,
                         "dogru": d,
                         "aciklama": f"MEB {yil} {tur_temiz} kazanım açıklaması: {bilgi}",
                         "zorluk": zorluk,
-                        "cesit": f"MEB {yil} Çıkmış Tarzı",
+                        "cesit": f"MEB {yil} Çıkmış Tarzı ({mod_etiket})",
                         "kaynak_etiket": f"MEB {tur_temiz} {yil}",
                     }
                 )
@@ -405,14 +426,16 @@ def meb_konu_sorularini_getir(
     konu_temiz: str,
     test_no: int = 1,
     ozet_maddeleri: list[str] | None = None,
+    havuz_modu: str = "genel",
 ) -> list[dict]:
     """
-    Seçilen sınav türü, ders, konu ve test_no (1..20) için geçmiş yıllara ait
+    Seçilen sınav türü, ders, konu, test_no (1..20) ve havuz_modu için geçmiş yıllara ait
     MEB çıkmış soru tarzı ve MEB kazanım uyumlu tekrarsız soruları döndürür.
     """
     t_no = max(1, min(20, int(test_no or 1)))
+    mod = _norm_tr(havuz_modu or "genel")
     arama = _norm_tr(f"{ders_temiz} {konu_temiz}")
-    uygunlar: list[dict] = []
+    uygunlar: list[tuple[int, int, dict]] = []
 
     for idx, k in enumerate(MEB_ARSIV_HAVUZU):
         if k["tur"] != tur_temiz and not (tur_temiz in ("TYT", "AYT") and k["tur"] in ("TYT", "AYT")):
@@ -422,16 +445,22 @@ def meb_konu_sorularini_getir(
             uygunlar.append((skor, idx, k))
 
     uygunlar.sort(key=lambda item: (-item[0], item[1]))
-    # Her test_no (1..20) havuzdan kendine özgü ayrık dilimi alır (tekrar yok)
-    secilen_arsiv = [
-        item for pos, item in enumerate(uygunlar)
-        if (pos % 20) + 1 == t_no
-    ]
+    if mod in ("eksik", "hizli", "deneme"):
+        mod_dilim_no = {"eksik": 0, "hizli": 1, "deneme": 2}[mod]
+        mod_uygun = [item for pos, item in enumerate(uygunlar) if (pos % 3) == mod_dilim_no]
+        secilen_arsiv = [
+            item for pos, item in enumerate(mod_uygun)
+            if (pos % 20) + 1 == t_no
+        ]
+    else:
+        secilen_arsiv = [
+            item for pos, item in enumerate(uygunlar)
+            if (pos % 20) + 1 == t_no
+        ]
 
     sonuc: list[dict] = []
     for _skor, idx, k in secilen_arsiv:
         sik, d = _meb_siklar_kur(k["dogru_metin"], k["yanlislar"], tur_temiz, idx + t_no)
-        # hash aynı kalır; farklı test_no dilimlerinde farklı MEB soruları gelir
         temiz = _norm_tr(k["soru"])
         h = hashlib.sha256(temiz.encode("utf-8")).hexdigest()[:40]
         sonuc.append(
@@ -447,7 +476,14 @@ def meb_konu_sorularini_getir(
             }
         )
 
-    for p in _meb_param_sorular_uret(tur_temiz, ders_temiz, konu_temiz, t_no, ozet_maddeleri or []):
+    for p in _meb_param_sorular_uret(
+        tur_temiz,
+        ders_temiz,
+        konu_temiz,
+        t_no,
+        ozet_maddeleri or [],
+        havuz_modu=mod,
+    ):
         temiz = _norm_tr(p["soru"])
         p["soru_hash"] = hashlib.sha256(temiz.encode("utf-8")).hexdigest()[:40]
         sonuc.append(p)

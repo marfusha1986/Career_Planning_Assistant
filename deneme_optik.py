@@ -11,8 +11,10 @@ import zipfile
 from xml.sax.saxutils import escape as _xml_escape
 
 from database import get_db_connection
+from deneme_tekrar_onleyici import deneme_adi_normalize
 from fonk import (
     LGS_DERSLER,
+    SDS_FORM_DERSLERI,
     YKS_AYT_FORM_DERSLERI,
     YKS_TYT_FORM_DERSLERI,
     ders_netlerini_ve_ozeti_hesapla,
@@ -36,6 +38,8 @@ def _ders_eslesme_haritasi() -> dict[tuple[str, str], tuple[str, str]]:
     for ot, ad, prefix in LGS_DERSLER:
         harita[(ot, _norm(ad))] = (ad, prefix)
     for ot, ad, prefix in YKS_TYT_FORM_DERSLERI:
+        harita[(ot, _norm(ad))] = (ad, prefix)
+    for ot, ad, prefix in SDS_FORM_DERSLERI:
         harita[(ot, _norm(ad))] = (ad, prefix)
     for alan_list in YKS_AYT_FORM_DERSLERI.values():
         for ot, ad, prefix in alan_list:
@@ -99,9 +103,11 @@ def ders_ve_oturum_coz(
     elif d_norm.startswith("ayt ") and ot != "AYT":
         ot = "AYT"
 
-    if ot not in ("LGS", "TYT", "AYT"):
+    if ot not in ("LGS", "TYT", "AYT", "SDS"):
         if sinav_u == "LGS":
             ot = "LGS"
+        elif sinav_u == "SDS":
+            ot = "SDS"
         elif sinav_u == "AYT":
             ot = "AYT"
         elif sinav_u == "TYT":
@@ -121,6 +127,8 @@ def ders_ve_oturum_coz(
 
     if ot == "LGS" and d_norm == "tarih":
         kanonik = "T.C. İnkılap Tarihi"
+    elif ot == "SDS" and d_norm in {"turkce", "edebiyat", "turk dili ve edebiyati"}:
+        kanonik = "Türk Dili ve Edebiyatı"
     elif ot == "AYT" and d_norm in {"din", "din kulturu", "din kulturu ve ahlak bilgisi"}:
         kanonik = "Din Kültürü ve Ahlak Bilgisi"
     else:
@@ -825,6 +833,25 @@ def deneme_tanimi_kaydet(
         if not connection:
             raise RuntimeError("Veritabanına bağlanılamadı.")
         cursor = connection.cursor()
+        norm_yeni_ad = deneme_adi_normalize(deneme_adi)
+        tur_u = (sinav_turu or "LGS").strip().upper()
+        kitapcik_u = (kitapcik or "A").strip().upper()
+        yil = int(exam_year or 2026)
+        cursor.execute(
+            f"""
+            SELECT deneme_id, deneme_adi
+            FROM {SCHEMA}.deneme_tanimlari
+            WHERE UPPER(sinav_turu) = :1
+              AND UPPER(NVL(kitapcik, 'A')) = :2
+              AND NVL(exam_year, 2026) = :3
+            """,
+            (tur_u, kitapcik_u, yil),
+        )
+        for _, m_ad in cursor.fetchall():
+            if deneme_adi_normalize(m_ad) == norm_yeni_ad:
+                raise ValueError(
+                    f"'{deneme_adi}' ({tur_u} • Kitapçık {kitapcik_u}) sistemde zaten kayıtlı. Çift tanımlama engellendi."
+                )
         deneme_id = _deneme_ekle_cursor(
             cursor=cursor,
             deneme_adi=deneme_adi,
@@ -872,7 +899,7 @@ def deneme_tanimlarini_getir(ogrenci_turu: str | None = None) -> list[dict]:
                 f"""
                 SELECT deneme_id, deneme_adi, sinav_turu, ayt_alan, exam_year, kitapcik, toplam_soru
                 FROM {SCHEMA}.deneme_tanimlari
-                WHERE UPPER(sinav_turu) IN ('YKS', 'TYT', 'AYT')
+                WHERE UPPER(sinav_turu) IN ('YKS', 'TYT', 'AYT', 'SDS')
                 ORDER BY deneme_id DESC
                 """
             )
@@ -1247,6 +1274,7 @@ def optik_degerlendir(
                 "dogru": dogru_cevap,
                 "cevap": ogr_cevap or "-",
                 "durum": durum_harf,
+                "soru": s.get("soru_metni") or "",
             }
         )
 
@@ -1254,8 +1282,15 @@ def optik_degerlendir(
         (g["oturum"], g["ders_adi"], float(g["dogru"]), float(g["yanlis"]))
         for g in ders_gruplari.values()
     ]
+    ders_bos_haritasi = {
+        f"{g['oturum']}|{g['ders_adi']}": float(g["bos"])
+        for g in ders_gruplari.values()
+    }
     detaylar, ozet = ders_netlerini_ve_ozeti_hesapla(
-        deneme["sinav_turu"], ders_kayitlari, ayt_alan=deneme["ayt_alan"]
+        deneme["sinav_turu"],
+        ders_kayitlari,
+        ayt_alan=deneme["ayt_alan"],
+        ders_bos_haritasi=ders_bos_haritasi,
     )
     if isinstance(ozet.get("ders_netleri"), dict):
         ozet["ders_netleri"] = {

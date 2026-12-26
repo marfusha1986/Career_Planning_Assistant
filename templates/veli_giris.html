@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veli Takip Girişi — Kariyer &amp; Sınav Planlama Platformu</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/exam_score.css', v='20261224_2') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/ogrenci_kayit.css', v='20261224_2') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/rehber_giris.css', v='20261224_2') }}" />
+</head>
+<body class="kampus-bg kampus-sayfa">
+  <header class="test-header">
+    <div class="header-content">
+      <h1>Veli Takip Portalı</h1>
+    </div>
+    <div class="rehber-header-actions" style="display:flex; gap:8px; flex-wrap:wrap;">
+      <a href="{{ url_for('main_routes.giris') }}" class="btn btn-secondary rehber-ogrenci-btn">← Ana Sayfa</a>
+      <a href="{{ url_for('ogrenci_portali_bp.ogrenci_giris_sayfasi') }}" class="btn btn-secondary rehber-ogrenci-btn">👨‍🎓 Öğrenci Girişi</a>
+      <a href="{{ url_for('ogretmen_bp.ogretmen_giris_sayfasi') }}" class="btn btn-secondary rehber-ogrenci-btn">👩‍🏫 Öğretmen Girişi</a>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <section class="panel-card">
+      <h3>Veli Girişi veya Yeni Veli Kaydı</h3>
+
+      {% with flashes = get_flashed_messages() %}
+        {% if flashes %}
+          {% for f_msg in flashes %}
+            <div class="msg-box">{{ f_msg }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      {% if mesaj %}
+        <div class="msg-box">{{ mesaj }}</div>
+      {% endif %}
+
+      <div class="tab-bar">
+        <button type="button" id="tab_veli_giris" class="tab-btn {% if aktif_tab != 'kayit' %}active{% endif %}" onclick="veliSekmeSec('giris')">
+          Veli Girişi
+        </button>
+        <button type="button" id="tab_veli_kayit" class="tab-btn {% if aktif_tab == 'kayit' %}active{% endif %}" onclick="veliSekmeSec('kayit')">
+          Yeni Veli Kaydı
+        </button>
+      </div>
+
+      <form id="veli_giris_formu" method="POST" action="/veli-giris" style="{% if aktif_tab == 'kayit' %}display:none;{% endif %}">
+        <input type="hidden" name="islem_modu" value="giris" />
+        <div class="field-group">
+          <label for="veli_giris_email">E-posta</label>
+          <input id="veli_giris_email" name="email" type="email" placeholder="Örn: veli@dersane.com" required />
+        </div>
+        <div class="field-group">
+          <label for="veli_giris_password">Şifre</label>
+          <input id="veli_giris_password" name="password" type="password" placeholder="Şifrenizi girin" required />
+        </div>
+        <button type="submit" class="btn-indigo" style="background:#b45309;">Veli Paneline Giriş Yap →</button>
+
+        <div class="demo-kutu">
+          <strong>Hazır Örnek Veli Hesabı (Test için):</strong>
+          <div class="demo-satirlar">
+            <button type="button" class="demo-btn" onclick="veliDemoDoldur('veli@dersane.com', 'veli123')">
+              Örnek Veli (veli@dersane.com / veli123)
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <form id="veli_kayit_formu" method="POST" action="/veli-giris" style="{% if aktif_tab != 'kayit' %}display:none;{% endif %}">
+        <input type="hidden" name="islem_modu" value="kayit" />
+        <div class="grid-2">
+          <div class="field-group">
+            <label for="veli_kayit_ad">Veli Adı</label>
+            <input id="veli_kayit_ad" name="ad" type="text" placeholder="Örn: Fatma" required />
+          </div>
+          <div class="field-group">
+            <label for="veli_kayit_soyad">Veli Soyadı</label>
+            <input id="veli_kayit_soyad" name="soyad" type="text" placeholder="Örn: Turhan" required />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field-group">
+            <label for="veli_kayit_yakinlik">Yakınlık Derecesi</label>
+            <select id="veli_kayit_yakinlik" name="yakinlik">
+              <option value="Anne">Anne</option>
+              <option value="Baba">Baba</option>
+              <option value="Vasi">Vasi</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="veli_kayit_telefon">Telefon (Opsiyonel)</label>
+            <input id="veli_kayit_telefon" name="telefon" type="text" placeholder="05xx xxx xx xx" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field-group">
+            <label for="veli_kayit_tc">Öğrencinizin TC Kimlik No (11 Hane)</label>
+            <input id="veli_kayit_tc" name="tc_kimlik" type="text" maxlength="11" inputmode="numeric" placeholder="Örn: 61285516846" required />
+          </div>
+          <div class="field-group">
+            <label for="veli_kayit_ogr_ad">Öğrencinizin Adı (Doğrulama)</label>
+            <input id="veli_kayit_ogr_ad" name="ogrenci_adi" type="text" placeholder="Örn: Hamza" required />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field-group">
+            <label for="veli_kayit_email">E-posta</label>
+            <input id="veli_kayit_email" name="email" type="email" placeholder="veli@ornek.com" required />
+          </div>
+          <div class="field-group">
+            <label for="veli_kayit_sifre">Şifre (En az 4 karakter)</label>
+            <input id="veli_kayit_sifre" name="password" type="password" minlength="4" placeholder="En az 4 karakter" required />
+          </div>
+        </div>
+
+        <button type="submit" class="btn-indigo" style="background:#b45309; margin-top:0.5rem;">Veli Hesabını Oluştur &amp; Takibe Başla →</button>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    function veliSekmeSec(mod) {
+      var giris = document.getElementById("veli_giris_formu");
+      var kayit = document.getElementById("veli_kayit_formu");
+      var tGiris = document.getElementById("tab_veli_giris");
+      var tKayit = document.getElementById("tab_veli_kayit");
+      if (!giris || !kayit) return;
+      if (mod === "kayit") {
+        giris.style.display = "none";
+        kayit.style.display = "block";
+        tGiris.classList.remove("active");
+        tKayit.classList.add("active");
+      } else {
+        kayit.style.display = "none";
+        giris.style.display = "block";
+        tKayit.classList.remove("active");
+        tGiris.classList.add("active");
+      }
+    }
+
+    function veliDemoDoldur(email, sifre) {
+      veliSekmeSec("giris");
+      document.getElementById("veli_giris_email").value = email;
+      document.getElementById("veli_giris_password").value = sifre;
+    }
+  </script>
+</body>
+</html>

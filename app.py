@@ -17,6 +17,17 @@ from ogrenci_portali import (
     ogrenci_portali_bp,
     ogrenci_portali_semasi_hazirla,
 )
+from ogretmen_sistemi import (
+    ogretmen_bp,
+    ogretmen_bilgisi_getir,
+    ogretmen_ogrenci_yetkili_mi,
+    ogretmen_semasi_hazirla,
+)
+from veli_sistemi import (
+    veli_bp,
+    veli_bilgisi_getir,
+    veli_semasi_hazirla,
+)
 
 from fonk import _float_veya_none
 from ogrenci_coz import ogrenci_ozet_bilgisi_getir
@@ -28,6 +39,9 @@ from rehber_yonetimi import (
 from deneme_optik import deneme_semasi_ve_ornekler_hazirla
 from konu_icerik import konu_pdf_arsivi_hazirla
 from excel_aktar import excel_otomatik_senkron_bagla
+from internet_soru_havuzu import meb_otomatik_guncelleme_baslat
+from meb_sinav_havuzu import meb_sinav_havuzu_semasi_hazirla
+from ogrenci_soru_takip import ogrenci_soru_takip_semasi_hazirla
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("FLASK_SECRET_KEY", "career-planning-assistant-secret-2026")
@@ -37,22 +51,55 @@ rehber_semasi_ve_varsayilanlar_hazirla()
 deneme_semasi_ve_ornekler_hazirla()
 konu_pdf_arsivi_hazirla()
 ogrenci_portali_semasi_hazirla()
+ogretmen_semasi_hazirla()
+veli_semasi_hazirla()
+meb_sinav_havuzu_semasi_hazirla()
+ogrenci_soru_takip_semasi_hazirla()
 excel_otomatik_senkron_bagla(baslangicta_yaz=True)
+meb_otomatik_guncelleme_baslat()
 
 _REHBER_GIRISSIZ_YOLLAR = {
+    "/",
     "/rehber-giris",
     "/rehber-cikis",
+    "/ogretmen-giris",
+    "/ogretmen-cikis",
     "/ogrenci-giris",
     "/ogrenci-cikis",
+    "/veli-giris",
+    "/veli-cikis",
     "/manifest.json",
     "/sw.js",
 }
 
+_OGRETMEN_IZINLI_ROTA_ONEKLERI = (
+    "/ogretmen-panel",
+    "/ogretmen-odev-gonder",
+    "/ogretmen-mesaj-gonder",
+    "/ogretmen-mesaj-gorsel",
+)
+
+_VELI_IZINLI_ROTA_ONEKLERI = (
+    "/veli-panel",
+)
+
 _OGRENCI_IZINLI_ROTA_ONEKLERI = (
     "/ogrenci-panel",
     "/ogrenci-deneme-coz",
+    "/ogrenci-meb-deneme-coz",
     "/ogrenci-sistem-deneme-coz",
     "/ogrenci-konu-coz",
+    "/ogrenci-kitapcik-coz",
+    "/ogrenci-kitapcik-pdf",
+    "/ogrenci-odev-tamamla",
+    "/ogrenci-ogretmen-mesaj-gonder",
+    "/ogrenci-karne-yukle",
+    "/api/karne-oku",
+    "/api/mukerrer-deneme-temizle",
+    "/api/meb-sinav-havuzu",
+    "/ogretmen-mesaj-gorsel",
+    "/api/ogrenci-mental-sorular",
+    "/api/ogrenci-fetih-sorular",
     "/deneme-arsivi/pdf",
     "/konu-calisma/pdf",
     "/tercih-listesi",
@@ -127,6 +174,8 @@ def _aktif_ogrenci_session_guncelle():
     rehber = rehber_bilgisi_getir(aktif_rehber_id) if aktif_rehber_id else None
     if rehber:
         g.aktif_rehber = rehber
+        g.aktif_ogretmen = None
+        g.aktif_veli = None
         g.aktif_ogrenci_hesap = None
 
         secili_oturum_ogr = session.get("aktif_ogrenci_id")
@@ -146,11 +195,45 @@ def _aktif_ogrenci_session_guncelle():
                 return redirect(url_for("main_routes.ogrenci_kayit_sayfasi"))
         return None
 
+    aktif_ogretmen_id = session.get("aktif_ogretmen_id")
+    ogretmen = ogretmen_bilgisi_getir(aktif_ogretmen_id) if aktif_ogretmen_id else None
+    if ogretmen:
+        g.aktif_rehber = None
+        g.aktif_ogretmen = ogretmen
+        g.aktif_veli = None
+        g.aktif_ogrenci_hesap = None
+        raw_id = request.args.get("ogrenci_id") or request.form.get("ogrenci_id")
+        if raw_id and str(raw_id).strip().isdigit() and int(raw_id) > 0:
+            if not ogretmen_ogrenci_yetkili_mi(ogretmen, int(raw_id)):
+                flash("Bu öğrenci sizin ilgilendiğiniz kademe kapsamında değil.", "error")
+                return redirect(url_for("ogretmen_bp.ogretmen_panel_sayfasi"))
+        if yol == "/" or not any(yol == o or yol.startswith(o + "/") for o in _OGRETMEN_IZINLI_ROTA_ONEKLERI):
+            return redirect(url_for("ogretmen_bp.ogretmen_panel_sayfasi"))
+        return None
+
+    # Veli kendi hesabıyla giriş yaptıysa yalnızca eşleştiği kendi öğrencisinin gelişim & ödev verilerini görüntüler
+    aktif_veli_id = session.get("aktif_veli_id")
+    veli = veli_bilgisi_getir(aktif_veli_id) if aktif_veli_id else None
+    if veli:
+        g.aktif_rehber = None
+        g.aktif_ogretmen = None
+        g.aktif_veli = veli
+        g.aktif_ogrenci_hesap = None
+        raw_id = request.args.get("ogrenci_id") or request.form.get("ogrenci_id")
+        if raw_id and str(raw_id).strip().isdigit() and int(raw_id) != int(veli["ogrenci_id"]):
+            flash("Yalnızca kendi öğrencinizin verilerini görüntüleyebilirsiniz.", "error")
+            return redirect(url_for("veli_bp.veli_panel_sayfasi"))
+        if yol == "/" or not any(yol == o or yol.startswith(o + "/") for o in _VELI_IZINLI_ROTA_ONEKLERI):
+            return redirect(url_for("veli_bp.veli_panel_sayfasi"))
+        return None
+
     # Öğrenci kendi hesabıyla giriş yaptıysa yalnızca kendi paneli ve izinli öğrenci rotalarına erişir
     ogr_giris_id = session.get("aktif_ogrenci_giris_id")
     ogr_hesap = ogrenci_ozet_bilgisi_getir(ogr_giris_id) if ogr_giris_id else None
     if ogr_hesap:
         g.aktif_rehber = None
+        g.aktif_ogretmen = None
+        g.aktif_veli = None
         g.aktif_ogrenci_hesap = ogr_hesap
         raw_id = request.args.get("ogrenci_id") or request.form.get("ogrenci_id")
         if raw_id and str(raw_id).strip().isdigit() and int(raw_id) != int(ogr_hesap["ogrenci_id"]):
@@ -161,11 +244,14 @@ def _aktif_ogrenci_session_guncelle():
         return None
 
     session.pop("aktif_rehber_id", None)
+    session.pop("aktif_ogretmen_id", None)
+    session.pop("aktif_ogretmen_ogrenci_id", None)
+    session.pop("aktif_veli_id", None)
     session.pop("aktif_ogrenci_id", None)
     session.pop("aktif_ogrenci_giris_id", None)
     if yol != "/":
-        flash("Devam etmek için lütfen rehber veya öğrenci hesabınızla giriş yapın.", "warning")
-    return redirect(url_for("main_routes.rehber_giris_sayfasi"))
+        flash("Devam etmek için lütfen hesabınızla giriş yapın.", "warning")
+    return redirect(url_for("main_routes.giris"))
 
 
 @app.context_processor
@@ -203,6 +289,8 @@ app.register_blueprint(obp_lise_bp)
 app.register_blueprint(ogrenci_profili_bp)
 app.register_blueprint(tercih_bp)
 app.register_blueprint(ogrenci_portali_bp)
+app.register_blueprint(ogretmen_bp)
+app.register_blueprint(veli_bp)
 
 if __name__ == "__main__":
     host = os.environ.get("FLASK_HOST", "0.0.0.0")

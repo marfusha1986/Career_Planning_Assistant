@@ -83,6 +83,10 @@ DERS_ALAN_AGIRLIKLARI = {
         "Sosyoloji, Hukuk ve Araştırma": 1.8,
         "Sözel, Dil ve Medya Yönetimi": 1.5,
     },
+    "yabancı dil": {
+        "Sözel, Dil ve Medya Yönetimi": 2.6,
+        "Ekonomi, Yönetim ve Sosyal Bilimler": 1.6,
+    },
 }
 
 # Özel ders kombinasyonu -> öne çıkarılacak meslek adları ve gerekçesi

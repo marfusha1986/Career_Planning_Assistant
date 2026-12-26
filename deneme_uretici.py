@@ -16,6 +16,7 @@ import json
 import os
 import time
 
+from internet_soru_havuzu import internet_havuzdan_sorular_getir
 from konu_icerik import (
     KONU_PDF_KLASORU,
     _pdf_belgesi_derle,
@@ -63,12 +64,31 @@ DENEME_DAGILIMI = {
         ("AYT Kimya", 13, "Fen Bilimleri Testi"),
         ("AYT Biyoloji", 13, "Fen Bilimleri Testi"),
     ],
+    "SDS": [
+        ("Türk Dili ve Edebiyatı", 20, "Türk Dili ve Edebiyatı Testi"),
+        ("Tarih", 10, "Sosyal Bilimler Testi"),
+        ("Coğrafya", 10, "Sosyal Bilimler Testi"),
+        ("Felsefe", 5, "Sosyal Bilimler Testi"),
+        ("Din Kültürü", 5, "Sosyal Bilimler Testi"),
+        ("Matematik", 20, "Matematik Testi"),
+        ("Fizik", 10, "Fen Bilimleri Testi"),
+        ("Kimya", 10, "Fen Bilimleri Testi"),
+        ("Biyoloji", 10, "Fen Bilimleri Testi"),
+    ],
+}
+
+SINAV_SURE_DK = {
+    "LGS": 155,
+    "TYT": 165,
+    "AYT": 180,
+    "SDS": 135,
 }
 
 SINAV_SURELERI = {
     "LGS": "155 Dakika (Sözel 75 dk + Sayısal 80 dk) • 4 Şıklı",
     "TYT": "165 Dakika • 120 Soru • 5 Şıklı",
-    "AYT": "180 Dakika • Çoklu Alan Testleri • 5 Şıklı",
+    "AYT": "180 Dakika • 160 Soru (Çoklu Alan Testleri) • 5 Şıklı",
+    "SDS": "135 Dakika • 100 Soru (Ara Sınıf 9–12) • 5 Şıklı",
 }
 
 
@@ -86,30 +106,73 @@ def _deneme_sorularini_topla(
     Belirli bir sınav türü ve deneme numarası (1..10) için derslerin konularından
     kolaydan zora sıralı, tekrarsız soruları derler.
     """
-    tur = sinav_turu.upper()
+    tur = (sinav_turu or "LGS").strip().upper()
+    if tur == "ARA":
+        tur = "SDS"
     plan = DENEME_DAGILIMI[tur]
-    katalog_dersler = KONU_KATALOGU.get(tur, {})
+    if tur == "SDS":
+        katalog_dersler = dict(KONU_KATALOGU.get("TYT", {}))
+        if "Türk Dili ve Edebiyatı" in KONU_KATALOGU.get("AYT", {}):
+            katalog_dersler["Türk Dili ve Edebiyatı"] = KONU_KATALOGU["AYT"]["Türk Dili ve Edebiyatı"]
+    else:
+        katalog_dersler = KONU_KATALOGU.get(tur, {})
     tum_sorular: list[dict] = []
     global_no = 1
 
     for ders_adi, adet, bolum_adi in plan:
         konular = katalog_dersler.get(ders_adi) or [ders_adi]
         konu_sayisi = len(konular)
-        # Deneme numarasına göre konu sırasını döndür + her konudan dengeli soru al
         ders_sorulari: list[dict] = []
         konu_basi = max(2, (adet // konu_sayisi) + 2)
+        paket_tur = (
+            "AYT"
+            if (tur == "SDS" and ders_adi == "Türk Dili ve Edebiyatı")
+            else ("TYT" if tur == "SDS" else tur)
+        )
+
+        # Öncelik: Güncel MEB / İnternet soru havuzundaki taze sorular
         for k_idx in range(konu_sayisi):
             konu_adi = konular[(k_idx + (deneme_no - 1)) % konu_sayisi]
-            test_no = ((deneme_no + k_idx - 1) % 4) + 1
+            test_no = ((deneme_no + k_idx - 1) % 20) + 1
+            for s in internet_havuzdan_sorular_getir(
+                sinav_turu=paket_tur,
+                ders_adi=ders_adi,
+                konu_adi=konu_adi,
+                test_no=test_no,
+                haric_hashler=kullanim_gecmisi,
+                limit=konu_basi,
+                havuz_modu="deneme",
+            ):
+                h = s.get("soru_hash") or soru_imzasi_uret(s["soru"])
+                if h in kullanim_gecmisi:
+                    continue
+                kullanim_gecmisi.add(h)
+                kopya = dict(s)
+                kopya["ders_adi"] = ders_adi
+                kopya["konu_adi"] = konu_adi
+                kopya["bolum_adi"] = bolum_adi
+                ders_sorulari.append(kopya)
+                if len(ders_sorulari) >= adet:
+                    break
+            if len(ders_sorulari) >= adet:
+                break
+
+        for k_idx in range(konu_sayisi):
+            if len(ders_sorulari) >= adet:
+                break
+            konu_adi = konular[(k_idx + (deneme_no - 1)) % konu_sayisi]
+            test_no = ((deneme_no + k_idx - 1) % 20) + 1
             paket = konu_calisma_paketi_uret(
                 ders_adi=ders_adi,
                 konu_adi=konu_adi,
-                sinav_turu=tur,
+                sinav_turu=paket_tur,
                 hedef_soru_sayisi=konu_basi + 4,
                 test_no=test_no,
                 ogrenci_id=None,
                 gecmisi_kaydet=False,
                 tekrarsiz=False,
+                havuz_modu="deneme",
+                ek_haric_hashler=kullanim_gecmisi,
             )
             for s in paket.get("sorular", []):
                 h = s.get("soru_hash") or soru_imzasi_uret(s["soru"])
@@ -121,9 +184,9 @@ def _deneme_sorularini_topla(
                 kopya["konu_adi"] = konu_adi
                 kopya["bolum_adi"] = bolum_adi
                 ders_sorulari.append(kopya)
-                if len(ders_sorulari) >= adet * 2:
+                if len(ders_sorulari) >= adet:
                     break
-            if len(ders_sorulari) >= adet * 2:
+            if len(ders_sorulari) >= adet:
                 break
 
         # Eksik kalırsa ek test offsetiyle tamamla
@@ -134,12 +197,14 @@ def _deneme_sorularini_topla(
                 paket = konu_calisma_paketi_uret(
                     ders_adi=ders_adi,
                     konu_adi=konu_adi,
-                    sinav_turu=tur,
+                    sinav_turu=paket_tur,
                     hedef_soru_sayisi=adet,
-                    test_no=1 + ((deneme_no + 2) % 4),
+                    test_no=1 + ((deneme_no + 2) % 20),
                     ogrenci_id=None,
                     gecmisi_kaydet=False,
                     tekrarsiz=False,
+                    havuz_modu="deneme",
+                    ek_haric_hashler=kullanim_gecmisi,
                 )
                 for s in paket.get("sorular", []):
                     kopya = dict(s)
@@ -168,6 +233,7 @@ def deneme_pdf_bytes_uret(sinav_turu: str, deneme_no: int, sorular: list[dict]) 
         "LGS": ((0.192, 0.180, 0.506), (0.851, 0.467, 0.024), (0.933, 0.949, 1.000)),
         "TYT": ((0.118, 0.227, 0.541), (0.020, 0.588, 0.412), (0.937, 0.965, 1.000)),
         "AYT": ((0.298, 0.114, 0.584), (0.051, 0.580, 0.533), (0.961, 0.953, 1.000)),
+        "SDS": ((0.067, 0.369, 0.349), (0.086, 0.639, 0.290), (0.941, 0.992, 0.957)),
     }
     (ana_r, ana_g, ana_b), (vrg_r, vrg_g, vrg_b), (ack_r, ack_g, ack_b) = paletler.get(
         tur, paletler["LGS"]
@@ -335,6 +401,7 @@ def tum_deneme_pdflerini_uret(deneme_sayisi: int = 10) -> list[dict]:
                     "deneme_no": d_no,
                     "baslik": f"{tur} Özgün Deneme Sınavı #{d_no}",
                     "soru_sayisi": len(sorular),
+                    "sure_dk": SINAV_SURE_DK.get(tur, 155),
                     "sure_bilgi": SINAV_SURELERI.get(tur, ""),
                     "dosya_adi": f"{tur.lower()}_ozgun_deneme_{d_no}.pdf",
                     "goreli_yol": os.path.relpath(yol, os.path.dirname(KONU_PDF_KLASORU)).replace("\\", "/"),
@@ -349,20 +416,69 @@ def tum_deneme_pdflerini_uret(deneme_sayisi: int = 10) -> list[dict]:
     return katalog
 
 
+def _sds_katalog_kayitlari_uret(deneme_sayisi: int = 10) -> list[dict]:
+    return [
+        {
+            "sinav_turu": "SDS",
+            "deneme_no": d_no,
+            "baslik": f"Ara Sınıf (9–12) SDS Özgün Deneme Sınavı #{d_no}",
+            "soru_sayisi": 100,
+            "sure_dk": SINAV_SURE_DK["SDS"],
+            "sure_bilgi": SINAV_SURELERI["SDS"],
+            "dosya_adi": f"sds_ozgun_deneme_{d_no}.pdf",
+            "goreli_yol": f"pdf/deneme_arsivi/SDS/deneme_{d_no}.pdf",
+        }
+        for d_no in range(1, deneme_sayisi + 1)
+    ]
+
+
+def deneme_pdf_hazirla_veya_oku(sinav_turu: str, deneme_no: int) -> bytes:
+    tur = (sinav_turu or "LGS").strip().upper()
+    if tur == "ARA":
+        tur = "SDS"
+    yol = deneme_pdf_yolu(tur, deneme_no)
+    if os.path.exists(yol):
+        with open(yol, "rb") as f:
+            return f.read()
+    os.makedirs(os.path.dirname(yol), exist_ok=True)
+    sorular = _deneme_sorularini_topla(tur, deneme_no, set())
+    pdf_bytes = deneme_pdf_bytes_uret(tur, deneme_no, sorular)
+    with open(yol, "wb") as f:
+        f.write(pdf_bytes)
+    return pdf_bytes
+
+
 def hazir_deneme_pdflerini_listele(sinav_turu: str | None = None) -> list[dict]:
     if not os.path.exists(DENEME_KATALOG_DOSYA):
-        return []
-    try:
-        with open(DENEME_KATALOG_DOSYA, "r", encoding="utf-8") as f:
-            veriler = json.load(f)
-    except Exception:
-        return []
+        veriler = []
+    else:
+        try:
+            with open(DENEME_KATALOG_DOSYA, "r", encoding="utf-8") as f:
+                veriler = json.load(f)
+        except Exception:
+            veriler = []
+    for v in veriler:
+        t_v = str(v.get("sinav_turu") or "LGS").upper()
+        v.setdefault("sure_dk", SINAV_SURE_DK.get(t_v, 155))
+        if not v.get("sure_bilgi"):
+            v["sure_bilgi"] = SINAV_SURELERI.get(t_v, "")
     tur = (sinav_turu or "").strip().upper()
-    if tur in ("YKS", "ARA"):
+    if tur == "ARA":
+        return _sds_katalog_kayitlari_uret() + [v for v in veriler if v.get("sinav_turu") in ("TYT", "AYT")]
+    if tur == "SDS":
+        return _sds_katalog_kayitlari_uret()
+    if tur == "YKS":
         return [v for v in veriler if v.get("sinav_turu") in ("TYT", "AYT")]
     if tur in ("LGS", "TYT", "AYT"):
         return [v for v in veriler if v.get("sinav_turu") == tur]
     return veriler
+
+
+def tum_kademe_denemelerini_listele(sinav_turu: str | None = None) -> list[dict]:
+    """LGS, SDS (Ara Sınıf 9–12), TYT ve AYT kademelerinin tamamını listeler."""
+    if sinav_turu:
+        return hazir_deneme_pdflerini_listele(sinav_turu=sinav_turu)
+    return hazir_deneme_pdflerini_listele(None) + _sds_katalog_kayitlari_uret()
 
 
 if __name__ == "__main__":

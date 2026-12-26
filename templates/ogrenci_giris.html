@@ -13,6 +13,9 @@
       <p>Gelişim raporunu gör, interaktif denemeleri &amp; eksik konu testlerini çöz</p>
     </div>
     <div class="ogrenci-header-aksiyon">
+      <a href="{{ url_for('main_routes.giris') }}" class="nav-pill">← Ana Sayfa</a>
+      <a href="{{ url_for('veli_bp.veli_giris_sayfasi') }}" class="nav-pill">👪 Veli Girişi</a>
+      <a href="{{ url_for('ogretmen_bp.ogretmen_giris_sayfasi') }}" class="nav-pill">👩‍🏫 Öğretmen Girişi</a>
       <a href="/rehber-giris" class="nav-pill">👨‍🏫 Rehber Öğretmen Girişi →</a>
     </div>
   </header>
@@ -35,6 +38,7 @@
         <div class="tab-cubuk">
           <button type="button" class="tab-btn {{ 'aktif' if aktif_tab == 'giris' else '' }}" onclick="sekmeDegistir('giris', this)">Öğrenci Girişi</button>
           <button type="button" class="tab-btn {{ 'aktif' if aktif_tab == 'sifre' else '' }}" onclick="sekmeDegistir('sifre', this)">İlk Giriş / Şifre Belirle</button>
+          <button type="button" class="tab-btn {{ 'aktif' if aktif_tab == 'kayit' else '' }}" onclick="sekmeDegistir('kayit', this)">Yeni Öğrenci Kaydı</button>
         </div>
 
         <form id="form-giris" method="POST" action="{{ url_for('ogrenci_portali_bp.ogrenci_giris_sayfasi') }}" style="display: {{ 'block' if aktif_tab == 'giris' else 'none' }};">
@@ -66,12 +70,41 @@
           </div>
           <button type="submit" class="btn-portal btn-yesil btn-genis">Şifremi Kaydet &amp; Giriş Yap →</button>
         </form>
+
+        <form id="form-kayit" method="POST" action="{{ url_for('ogrenci_portali_bp.ogrenci_giris_sayfasi') }}" style="display: {{ 'block' if aktif_tab == 'kayit' else 'none' }};">
+          <input type="hidden" name="islem_modu" value="kayit" />
+          <div class="alan-kutu" style="margin-bottom: 10px;">
+            <label for="kayit-ad">Adınız</label>
+            <input id="kayit-ad" name="ad" type="text" required placeholder="Örn: Zeynep" />
+          </div>
+          <div class="alan-kutu" style="margin-bottom: 10px;">
+            <label for="kayit-soyad">Soyadınız</label>
+            <input id="kayit-soyad" name="soyad" type="text" required placeholder="Örn: Kaya" />
+          </div>
+          <div class="alan-kutu" style="margin-bottom: 10px;">
+            <label for="kayit-tc">TC Kimlik Numaranız (11 Hane)</label>
+            <input id="kayit-tc" name="tc_kimlik" type="text" maxlength="11" inputmode="numeric" required placeholder="11 haneli TC Kimlik No" />
+          </div>
+          <div class="alan-kutu" style="margin-bottom: 10px;">
+            <label for="kayit-tur">Sınav Kademeniz</label>
+            <select id="kayit-tur" name="ogrenci_turu" required>
+              <option value="LGS">LGS (8. Sınıf)</option>
+              <option value="YKS">YKS (TYT / AYT)</option>
+              <option value="ARA">Ara Sınıf (9–12)</option>
+            </select>
+          </div>
+          <div class="alan-kutu" style="margin-bottom: 14px;">
+            <label for="kayit-sifre">Şifre Belirleyin (En az 4 karakter)</label>
+            <input id="kayit-sifre" name="new_password" type="password" minlength="4" required placeholder="Giriş şifreniz" />
+          </div>
+          <button type="submit" class="btn-portal btn-yesil btn-genis">Hesap Oluştur &amp; Karnelerimi Yükle →</button>
+        </form>
       </section>
 
       <section class="panel-kart">
         <h3>Hızlı Test &amp; İlk Giriş Bilgisi</h3>
         <p class="oge-alt" style="margin-top: 0;">
-          Rehber öğretmeniniz sizi sisteme eklediğinde <strong>varsayılan şifreniz TC Kimlik Numaranızın son 6 hanesidir</strong>. İsterseniz soldaki <em>İlk Giriş / Şifre Belirle</em> sekmesinden kendi şifrenizi tanımlayabilirsiniz.
+          Rehber öğretmeniniz sizi sisteme eklediğinde <strong>varsayılan şifreniz TC Kimlik Numaranızın son 6 hanesidir</strong>. İsterseniz soldaki <em>İlk Giriş / Şifre Belirle</em> sekmesinden kendi şifrenizi tanımlayabilirsiniz. Kendi başınıza deneme karnesi (SS / PDF) yüklemek istiyorsanız <em>Yeni Öğrenci Kaydı</em> sekmesinden hemen hesap oluşturabilirsiniz.
         </p>
 
         {% if ornek_ogrenciler %}
@@ -96,9 +129,11 @@
   <script>
     function sekmeDegistir(mod, btn) {
       document.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.remove('aktif'); });
-      btn.classList.add('aktif');
+      if (btn) btn.classList.add('aktif');
       document.getElementById('form-giris').style.display = (mod === 'giris') ? 'block' : 'none';
       document.getElementById('form-sifre').style.display = (mod === 'sifre') ? 'block' : 'none';
+      var fKayit = document.getElementById('form-kayit');
+      if (fKayit) fKayit.style.display = (mod === 'kayit') ? 'block' : 'none';
     }
 
     function ogrenciDoldur(tc, varsayilanSifre) {

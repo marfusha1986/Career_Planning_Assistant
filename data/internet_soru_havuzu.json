@@ -1,0 +1,645 @@
+[
+  {
+    "sinav_turu": "LGS",
+    "ders_adi": "Türkçe",
+    "konu_adi": "Yazım Kuralları",
+    "zorluk": 1,
+    "cesit": "MEB Kazanım Kavrama",
+    "kaynak_ad": "MEB ODSGM Kazanım Testleri Arşivi",
+    "kaynak_url": "https://odsgm.meb.gov.tr/",
+    "soru": "Aşağıdaki cümlelerin hangisinde 'de / da' bağlacının yazımıyla ilgili bir yanlışlık yapılmıştır?",
+    "siklar": {
+      "A": "Bu konuda senin düşünceni de dinlemek isterim.",
+      "B": "Akşamki toplantıya Ali de katılacakmış.",
+      "C": "Ev de kimse kalmadığı için kapıyı kilitledi.",
+      "D": "Sınavda başarılı olmak için planlı da çalışmalısın."
+    },
+    "dogru": "C",
+    "aciklama": "'Evde' sözcüğündeki '-de' bulunma hâl eki olduğu için bitişik yazılmalıdır."
+  },
+  {
+    "sinav_turu": "LGS",
+    "ders_adi": "Türkçe",
+    "konu_adi": "Yazım Kuralları",
+    "zorluk": 2,
+    "cesit": "MEB LGS Örnek Tarzı",
+    "kaynak_ad": "MEB ODSGM Türkçe Örnek Sorular",
+    "kaynak_url": "https://odsgm.meb.gov.tr/",
+    "soru": "Aşağıdaki cümlelerin hangisinde büyük harflerin kullanımıyla ilgili bir yazım yanlışı vardır?",
+    "siklar": {
+      "A": "Törende Türk Dil Kurumu Başkanı da kısa bir konuşma yaptı.",
+      "B": "Geçen yıl Temmuz ayının ikinci haftasında Antalya'ya gittik.",
+      "C": "Van Gölü çevresindeki tarihî yapılar koruma altına alındı.",
+      "D": "Yarın 15 Mayıs Salı günü deneme sınavımız yapılacak."
+    },
+    "dogru": "B",
+    "aciklama": "Belirli bir tarih (gün/yıl) bildirmeyen ay ve gün adları küçük harfle yazılır ('temmuz ayı')."
+  },
+  {
+    "sinav_turu": "LGS",
+    "ders_adi": "Türkçe",
+    "konu_adi": "Yazım Kuralları",
+    "zorluk": 3,
+    "cesit": "MEB LGS Çıkmış Tarzı",
+    "kaynak_ad": "MEB LGS Türkçe Arşivi",
+    "kaynak_url": "https://odsgm.meb.gov.tr/",
+    "soru": "Aşağıdakilerin hangisinde birleşik sözcüklerin yazımında yanlışlık yapılmıştır?",
+    "siklar": {
+      "A": "Yol kenarında gördüğü kuşburnu çalısından birkaç meyve topladı.",
+      "B": "Sabaha karşı gökyüzünde bir göktaşı kaydığını fark ettik.",
+      "C": "İhtiyacı olan komşusuna elinden geldiğince yardım etti.",
+      "D": "Olayın aslını öğrenince durumu yetkili mercilere arz etti."
+    },
+    "dogru": "B",
+    "aciklama": "TDK kurallarına göre 'gök taşı' ayrı yazılır; 'kuşburnu' anlam kaymasıyla bitişik, 'yardım etti / arz etti' ses olayı olmadığı için ayrı yazılır."
+  },
+  {
+    "sinav_turu": "LGS",
+    "ders_adi": "Türkçe",
+    "konu_adi": "Yazım Kuralları",
+    "zorluk": 4,
+    "cesit": "MEB Seçici Yazım",
+    "kaynak_ad": "TDK & MEB Yazım Kılavuzu Havuzu",
+    "kaynak_url": "https://sozluk.gov.tr/",
+    "soru": "Aşağıdaki cümlelerin hangisinde kısaltmalara getirilen eklerin yazımı YANLIŞTIR?",
+    "siklar": {
+      "A": "THY'nin yeni uçuş tarifesi önümüzdeki hafta açıklanacak.",
+      "B": "T.C.'nin kuruluş yıl dönümü yurt genelinde coşkuyla kutlandı.",
+      "C": "TÜBİTAK'ın düzenlediği bilim şenliğine okulumuz da katıldı.",
+      "D": "Bu kolinin ağırlığı tam olarak 12 kg'dan fazlaydı."
+    },
+    "dogru": "D",
+    "aciklama": "Küçük harflerle yapılan ölçü kısaltmalarına getirilen ekler okunuşa göre değil, kelimenin okunuşuna ('kilogramdan') göre getirilir; 'kg'dan' değil 'kg'den' ya da 'kilogramdan' okunuşuna uyumlu olmalıdır ('12 kg'den' şeklinde yazılır)."
+  },
+  {
+    "sinav_turu": "LGS",
+    "ders_adi": "Türkçe",
+    "konu_adi": "Sözcükte Anlam",
+    "zorluk": 1,
+    "cesit": "MEB LGS Çıkmış Tarzı",
+    "kaynak_ad": "MEB LGS Türkçe Sözcük Anlamı Arşivi",
+    "kaynak_url": "https://odsgm.meb.gov.tr/",
+    "soru": "'Vurmak' sözcüğü aşağıdaki cümlelerin hangisinde 'olumsuz yönde etkilemek' anlamında kullanılmıştır?",
+    "siklar": {
+      "A": "Ayağını kanepenin kenarına sertçe vurdu ve başparmağını incitti.",
+      "B": "O akşam sokağın bütün gürültüsü odama vuruyordu.",
+      "C": "Kuraklık, bu yıl tarım ürünlerinin rekoltesini çok kötü vurdu.",
+      "D": "Güneş ışığı pencereden içeri doğrudan vuruyordu."
+    },
+    "dogru": "C",
+    "aciklama": "'Rekoltesini kötü vurdu' ifadesinde vurmak sözcüğü ekonomik/verim açısından zarara uğratmak, olumsuz etkilemek anlamındadır."
+  },
+  {
+    "sinav_turu": "LGS",
+    "ders_adi": "Türkçe",
+    "konu_adi": "Sözcükte Anlam",
+    "zorluk": 3,
+    "cesit": "MEB LGS Örnek Soru Tarzı",
+    "kaynak_ad": "MEB LGS Türkçe Havuzu",
+    "kaynak_url": "https://odsgm.meb.gov.tr/",
+    "soru": "Yazar, eserinde tartışmalı konulara değinerek toplumun bu alandaki 'bulanık düşüncelerini berraklaştırmıştır'. Bu cümledeki tırnak içindeki sözle anlatılmak istenen aşağıdakilerden hangisi OLAMAZ?",
+    "siklar": {
+      "A": "Kuşkudan kurtarmak",
+      "B": "Aydınlığa kavuşturmak",
+      "C": "Tereddütleri gidermek",
+      "D": "Yanlışlıkları düzeltmek"
+    },
+    "dogru": "D",
+    "aciklama": "Bulanık düşünceleri berraklaştırmak belirsizliği/kuşkuyu giderip netleştirmektir; yapılan maddi bir yanlışlığı düzeltmek bu kapsamda değildir."
+  },
+  {
+    "sinav_turu": "LGS",
+    "ders_adi": "Türkçe",
+    "konu_adi": "Cümlede Anlam",
+    "zorluk": 2,
+    "cesit": "MEB Kazanım Tarzı",
+    "kaynak_ad": "MEB ODSGM Cümlede Anlam Havuzu",
+    "kaynak_url": "https://odsgm.meb.gov.tr/",
+    "soru": "Aşağıdaki cümlelerin hangisinde 'hayıflanma' söz konusudur?",
+    "siklar": {
+      "A": "Kaç kez söyledim ama odanı yine toplamadan çıkmışsın.",
+      "B": "Keşke yaz tatilinde önerilen o yabancı dil kursuna yazılsaydım.",
+      "C": "Son günlerde toplu taşıma araçları hiç zamanında gelmiyor.",
+      "D": "Bu kadar çalıştıktan sonra mutlaka iyi bir lise kazanırsın."
+    },
+    "dogru": "B",
+    "aciklama": "Hayıflanma, kişinin geçmişte yapamadığı bir iş veya kaçırdığı bir fırsat için duyduğu üzüntüdür."
+  },
+  {
+    "sinav_turu": "LGS",
+    "ders_adi": "Türkçe",
+    "konu_adi": "Cümlede Anlam",
+    "zorluk": 3,
+    "cesit": "MEB LGS Çıkmış Tarzı",
+    "kaynak_ad": "MEB LGS Türkçe Cümle Yorumu",
+    "kaynak_url": "https://odsgm.meb.gov.tr/",
+    "soru": "(I) Yaşar Kemal, düşlerle iç içe geçmiş gerçekliği barındıran yapıtlarıyla edebiyatımıza Çukurova'yı getirmiştir. (II) Bölgenin doğasını romanlarında coşkuyla anlatmıştır. (III) Onun eserlerinde doğa, insan kadar önemli bir yer tutar. (IV) Çevre bazen bir düşman, bazen ahlaki değerlerin simgesidir. Numaralanmış cümlelerle ilgili hangisi yanlıştır?",
+    "siklar": {
+      "A": "I. cümlede gerçekliğin kurguyla ilişkilendirildiğinden söz edilmiştir.",
+      "B": "II. cümlede yazarın anlatımındaki duygusal tutuma değinilmiştir.",
+      "C": "III. cümlede doğa ve insan unsurları önem bakımından karşılaştırılmıştır.",
+      "D": "IV. cümlede yazarın eserlerinin satış başarısı övülmüştür."
+    },
+    "dogru": "D",
+    "aciklama": "IV. cümlede çevrenin romandaki işlevi anlatılmış, kitap satış başarısından söz edilmemiştir."
+  },
+  {
+    "sinav_turu": "LGS",
+    "ders_adi": "Türkçe",
+    "konu_adi": "Noktalama İşaretleri",
+    "zorluk": 2,
+    "cesit": "MEB Kazanım Kavrama",
+    "kaynak_ad": "MEB ODSGM Noktalama Havuzu",
+    "kaynak_url": "https://odsgm.meb.gov.tr/",
+    "soru": "Aşağıdaki cümlelerin hangisinde noktalı virgül (;) ögeleri arasında virgül bulunan sıralı cümleleri ayırmak için kullanılmıştır?",
+    "siklar": {
+      "A": "Pazardan elma, armut, muz; manavdan ise roka ve maydanoz aldık.",
+      "B": "Türkiye, İtalya, İspanya; Ankara, Roma, Madrid başkentleriyle bilinir.",
+      "C": "At ölür, meydan kalır; yiğit ölür, şan kalır.",
+      "D": "Ahmet; Murat, Selim ve Kerem'den daha hızlı koştu."
+    },
+    "dogru": "C",
+    "aciklama": "'At ölür, meydan kalır' ve 'yiğit ölür, şan kalır' kendi içinde virgül bulunan iki bağımsız sıralı cümledir ve noktalı virgülle ayrılmıştır."
+  },
+  {
+    "sinav_turu": "LGS",
+    "ders_adi": "Türkçe",
+    "konu_adi": "Fiilimsi (Mastar, Ortaç, Ulaç)",
+    "zorluk": 2,
+    "cesit": "MEB LGS Örnek Tarzı",
+    "kaynak_ad": "MEB ODSGM Dil Bilgisi Havuzu",
+    "kaynak_url": "https://odsgm.meb.gov.tr/",
+    "soru": "Aşağıdaki cümlelerin hangisinde aynı türde birden fazla fiilimsi kullanılmıştır?",
+    "siklar": {
+      "A": "Kitap okuyarak hayal dünyamızı zenginleştirmeliyiz.",
+      "B": "Dökülen yaprakları toplayıp bahçenin kenarına yığdı.",
+      "C": "Koşa koşa merdivenlerden inerken yere düşen kalemini aldı.",
+      "D": "Gülüşü ve bakışı çevresindeki herkese güven veriyordu."
+    },
+    "dogru": "D",
+    "aciklama": "'Gülüşü' ve 'bakışı' sözcüklerinin ikisi de '-ış/-iş' ekini almış isim-fiildir."
+  },
+  {
+    "sinav_turu": "LGS",
+    "ders_adi": "Türkçe",
+    "konu_adi": "Paragraf (Ana Düşünce / Yardımcı Düşünce)",
+    "zorluk": 3,
+    "cesit": "MEB LGS Çıkmış Tarzı",
+    "kaynak_ad": "MEB LGS Paragraf Soru Havuzu",
+    "kaynak_url": "https://odsgm.meb.gov.tr/",
+    "soru": "İyi bir okur, yazarın satır aralarına gizlediği duyguları da keşfedebilen kişidir. Yalnızca olayların sonucunu merak ederek sayfaları çevirenler, edebiyatın sunduğu derinliği kaçırır. Bu parçada asıl vurgulanmak istenen aşağıdakilerden hangisidir?",
+    "siklar": {
+      "A": "Edebi eserlerde olay örgüsünün kısa tutulması gerektiği",
+      "B": "Nitelikli okumanın metindeki ince anlam katmanlarını sezmekle mümkün olduğu",
+      "C": "Hızlı okuma tekniklerinin anlama oranını her zaman düşürdüğü",
+      "D": "Yazarların duygularını doğrudan ifade etmekten kaçındığı"
+    },
+    "dogru": "B",
+    "aciklama": "Parçada olay sonucuna odaklanmak yerine satır arası anlamların keşfedilmesi gerektiği vurgulanmıştır."
+  },
+  {
+    "sinav_turu": "LGS",
+    "ders_adi": "Matematik",
+    "konu_adi": "Çarpanlar ve Katlar / EBOB-EKOK",
+    "zorluk": 3,
+    "cesit": "MEB LGS Çıkmış 2021 Tarzı",
+    "kaynak_ad": "MEB ODSGM LGS Matematik Arşivi",
+    "kaynak_url": "https://odsgm.meb.gov.tr/",
+    "soru": "Kenar uzunlukları tam sayı ve alanı 48 cm² olan bir dikdörtgenin kenar uzunlukları aralarında asaldır. Buna göre bu dikdörtgenin çevresi EN AZ kaç cm olabilir?",
+    "siklar": {
+      "A": "28",
+      "B": "32",
+      "C": "38",
+      "D": "52"
+    },
+    "dogru": "C",
+    "aciklama": "Aralarında asal çarpan çiftleri (1, 48) ve (3, 16)'dır. En küçük çevre = 2 × (3 + 16) = 38 cm."
+  },
+  {
+    "sinav_turu": "LGS",
+    "ders_adi": "Matematik",
+    "konu_adi": "Üslü İfadeler",
+    "zorluk": 2,
+    "cesit": "MEB LGS Örnek Soru",
+    "kaynak_ad": "MEB ODSGM LGS Matematik Arşivi",
+    "kaynak_url": "https://odsgm.meb.gov.tr/",
+    "soru": "Alanı 8^4 mm² olan bir kare kâğıt, her adımda alan bakımından yarıya katlanıyor. 4. katlama sonunda görünen yüzeyin alanı kaç mm² olur?",
+    "siklar": {
+      "A": "2^6",
+      "B": "2^8",
+      "C": "2^10",
+      "D": "2^12"
+    },
+    "dogru": "B",
+    "aciklama": "8^4 = (2^3)^4 = 2^12 mm². 4 kez yarıya bölünürse 2^12 / 2^4 = 2^8 mm² olur."
+  },
+  {
+    "sinav_turu": "LGS",
+    "ders_adi": "Matematik",
+    "konu_adi": "Kareköklü İfadeler",
+    "zorluk": 3,
+    "cesit": "MEB LGS Örnek Soru",
+    "kaynak_ad": "MEB ODSGM LGS Matematik Arşivi",
+    "kaynak_url": "https://odsgm.meb.gov.tr/",
+    "soru": "Bir sayı doğrusunda √75 sayısı hangi iki ardışık tam sayı arasında ve hangi tam sayıya daha yakındır?",
+    "siklar": {
+      "A": "7 ile 8 arasında, 8'e yakın",
+      "B": "8 ile 9 arasında, 9'a yakın",
+      "C": "8 ile 9 arasında, 8'e yakın",
+      "D": "9 ile 10 arasında, 9'a yakın"
+    },
+    "dogru": "B",
+    "aciklama": "√64 = 8 < √75 < √81 = 9. 75 sayısı 81'e (6 birim) 64'ten (11 birim) daha yakındır."
+  },
+  {
+    "sinav_turu": "LGS",
+    "ders_adi": "Fen Bilimleri",
+    "konu_adi": "Mevsimler ve İklim",
+    "zorluk": 2,
+    "cesit": "MEB LGS Çıkmış Tarzı",
+    "kaynak_ad": "MEB ODSGM Fen Bilimleri Havuzu",
+    "kaynak_url": "https://odsgm.meb.gov.tr/",
+    "soru": "21 Haziran tarihinde öğle vakti Güneş ışınlarının Yengeç Dönencesi'ne dik açıyla düşmesi aşağıdakilerden hangisinin kesin sonucudur?",
+    "siklar": {
+      "A": "Kuzey Yarım Küre'de en kısa gündüzün yaşanmasının",
+      "B": "Güney Yarım Küre'de kış mevsiminin başlamasının",
+      "C": "Ekvator'da yılın en soğuk gününün görülmesinin",
+      "D": "Tüm Dünya'da gece-gündüz sürelerinin eşitlenmesinin"
+    },
+    "dogru": "B",
+    "aciklama": "21 Haziran'da Kuzey Yarım Küre'de yaz, Güney Yarım Küre'de ise kış mevsimi başlar."
+  },
+  {
+    "sinav_turu": "LGS",
+    "ders_adi": "Fen Bilimleri",
+    "konu_adi": "DNA ve Genetik Şifre",
+    "zorluk": 2,
+    "cesit": "MEB LGS Örnek Tarzı",
+    "kaynak_ad": "MEB ODSGM Fen Bilimleri Havuzu",
+    "kaynak_url": "https://odsgm.meb.gov.tr/",
+    "soru": "Bir hücrede DNA eşlenmesi sırasında meydana gelen aşağıdaki hatalardan hangisi kesinlikle ONARILAMAZ ve kalıtsal değişime yol açabilir?",
+    "siklar": {
+      "A": "Adenin nükleotidinin karşısının boş kalması",
+      "B": "Guanin karşısına yanlışlıkla Adenin bağlanması",
+      "C": "Her iki zincirin aynı bölgesinde karşılıklı nükleotidlerin kopması",
+      "D": "Tek zincirdeki Timin nükleotidinin kopması"
+    },
+    "dogru": "C",
+    "aciklama": "Karşılıklı iki zincir birden boş kalırsa hangi bazın geleceği bilinemez ve hata onarılamaz."
+  },
+  {
+    "sinav_turu": "LGS",
+    "ders_adi": "T.C. İnkılap Tarihi",
+    "konu_adi": "Atatürk'ün Hayatı ve Eserleri",
+    "zorluk": 2,
+    "cesit": "MEB LGS 2020 Çıkmış",
+    "kaynak_ad": "MEB LGS İnkılap Tarihi Arşivi",
+    "kaynak_url": "https://odsgm.meb.gov.tr/",
+    "soru": "'Tanzimat Fermanı sadece iç dinamiklerden kaynaklanmış olamaz. Osmanlı'daki gayrimüslimler üzerindeki hâkimiyetini artırmak isteyen Batılı ülkelerin tesiri de önemlidir.' diyen tarihçi fermanın hangi yönünü vurgulamaktadır?",
+    "siklar": {
+      "A": "Can ve mal güvenliğini devlet güvencesine almasını",
+      "B": "Azınlıkları kanun önünde eşit kabul eden bir belge oluşunu",
+      "C": "Fermanın ilanında yabancı devletlerin etkisinin bulunmasını",
+      "D": "Osmanlı'nın dağılmasını önlemek için alınan bir tedbir olmasını"
+    },
+    "dogru": "C",
+    "aciklama": "Metin doğrudan Batılı ülkelerin fermanın ilanındaki dış etkisine dikkat çekmektedir."
+  },
+  {
+    "sinav_turu": "LGS",
+    "ders_adi": "T.C. İnkılap Tarihi",
+    "konu_adi": "Millî Mücadele Başlangıcı (Kongreler)",
+    "zorluk": 3,
+    "cesit": "MEB LGS 2020 Çıkmış",
+    "kaynak_ad": "MEB LGS İnkılap Tarihi Arşivi",
+    "kaynak_url": "https://odsgm.meb.gov.tr/",
+    "soru": "I. Dünya Savaşı başladığında Osmanlı Devleti tarafsızlığını ilan etti, Boğazları ulaşıma kapattı, seferberlik başlattı ve kapitülasyonları kaldırdı. Buna göre Osmanlı Devleti'nin hangisini amaçladığı SÖYLENEMEZ?",
+    "siklar": {
+      "A": "Ülke güvenliğini sağlamayı",
+      "B": "Savaş dışında kalmayı",
+      "C": "Ekonomik baskılardan kurtulmayı",
+      "D": "Dış borçların tamamını hemen silmeyi"
+    },
+    "dogru": "D",
+    "aciklama": "Alınan önlemler güvenlik, tarafsızlık ve ekonomik bağımsızlık içindir; Düyun-ı Umumiye borçlarının silindiğine dair bilgi yoktur."
+  },
+  {
+    "sinav_turu": "LGS",
+    "ders_adi": "Din Kültürü",
+    "konu_adi": "İslamiyet'in Doğuşu ve İnanç Esasları",
+    "zorluk": 2,
+    "cesit": "MEB LGS Kazanım Havuzu",
+    "kaynak_ad": "MEB ODSGM Din Kültürü Arşivi",
+    "kaynak_url": "https://odsgm.meb.gov.tr/",
+    "soru": "Hz. Muhammed (s.a.v.) bir sahabeye 'Önce deveni sağlam kazığa bağla, sonra Allah'a tevekkül et.' buyurmuştur. Buna göre hangisi doğru tevekkül anlayışıyla BAĞDAŞMAZ?",
+    "siklar": {
+      "A": "Sınava düzenli çalışıp ardından başarı için dua etmek",
+      "B": "Çiftçinin tarlasını sürüp tohum ektikten sonra bereket dilemesi",
+      "C": "Hiç önlem ve çaba göstermeden 'Kaderde ne varsa olur' diye beklemek",
+      "D": "Emniyet kemerini taktıktan sonra hayırlı yolculuk dilemek"
+    },
+    "dogru": "C",
+    "aciklama": "Tevekkül, tedbir ve emek olmadan sadece beklemek değildir."
+  },
+  {
+    "sinav_turu": "LGS",
+    "ders_adi": "Din Kültürü",
+    "konu_adi": "İbadetler (Namaz, Oruç, Hac, Zekât)",
+    "zorluk": 3,
+    "cesit": "MEB LGS Örnek Tarzı",
+    "kaynak_ad": "MEB ODSGM Din Kültürü Arşivi",
+    "kaynak_url": "https://odsgm.meb.gov.tr/",
+    "soru": "Aşağıdakilerden hangisi İslam dinindeki zekât ve sadaka ibadetlerinin toplumsal faydalarından biri DEĞİLDİR?",
+    "siklar": {
+      "A": "Gelir dağılımındaki dengesizlikleri ve uçurumları azaltması",
+      "B": "Toplumsal dayanışma, sevgi ve kardeşlik bağlarını güçlendirmesi",
+      "C": "Zekât veren kişiyi tüm yasal kamu vergilerinden süresiz muaf tutması",
+      "D": "Fakir ile zengin arasında güven ve huzur köprüsü kurması"
+    },
+    "dogru": "C",
+    "aciklama": "Zekât mali bir ibadettir; devlet vergilerinin yerine geçen yasal muafiyet sağlamaz."
+  },
+  {
+    "sinav_turu": "LGS",
+    "ders_adi": "Yabancı Dil",
+    "konu_adi": "Dialogue (Karşılıklı Konuşma)",
+    "zorluk": 2,
+    "cesit": "MEB LGS Örnek Tarzı",
+    "kaynak_ad": "MEB ODSGM İngilizce Havuzu",
+    "kaynak_url": "https://odsgm.meb.gov.tr/",
+    "soru": "Emma: 'Would you like to come to our book fair on Sunday afternoon?'\nLiam: 'I'd love to, but I have to finish my science project.'\nAccording to the dialogue, Liam ----.",
+    "siklar": {
+      "A": "accepts Emma's invitation happily",
+      "B": "refuses the invitation by giving an excuse",
+      "C": "asks Emma to help with his project",
+      "D": "thinks book fairs are boring"
+    },
+    "dogru": "B",
+    "aciklama": "Liam 'I'd love to, but...' kalıbıyla mazeret bildirerek daveti nazikçe reddeder."
+  },
+  {
+    "sinav_turu": "TYT",
+    "ders_adi": "Türkçe",
+    "konu_adi": "Yazım Kuralları",
+    "zorluk": 3,
+    "cesit": "ÖSYM TYT Çıkmış Tarzı",
+    "kaynak_ad": "OGM Materyal TYT Soru Havuzu",
+    "kaynak_url": "https://ogmmateryal.eba.gov.tr/",
+    "soru": "Aşağıdaki cümlelerin hangisinde 'ki' nin yazımıyla ilgili bir yanlışlık yapılmıştır?",
+    "siklar": {
+      "A": "Bahçedeki yaşlı çınar ağacının gölgesinde oturduk.",
+      "B": "Anladım ki bu işi tek başımıza kısa sürede bitiremeyeceğiz.",
+      "C": "Seninki yine sabah erkenden kütüphaneye gitmiş.",
+      "D": "Öyle güzel anlattıki salondaki herkes hayran kaldı."
+    },
+    "dogru": "D",
+    "aciklama": "'Anlattı ki' ifadesinde ki bağlaç olduğu için ayrı yazılmalıdır."
+  },
+  {
+    "sinav_turu": "TYT",
+    "ders_adi": "Matematik",
+    "konu_adi": "Temel Kavramlar ve Sayılar",
+    "zorluk": 2,
+    "cesit": "ÖSYM TYT Örnek Tarzı",
+    "kaynak_ad": "OGM Materyal TYT Matematik",
+    "kaynak_url": "https://ogmmateryal.eba.gov.tr/",
+    "soru": "x ve y pozitif tam sayılar olmak üzere 3x + 5y = 46 eşitliğini sağlayan kaç farklı (x, y) ikilisi vardır?",
+    "siklar": {
+      "A": "2",
+      "B": "3",
+      "C": "4",
+      "D": "5",
+      "E": "6"
+    },
+    "dogru": "B",
+    "aciklama": "y=2 -> x=12, y=5 -> x=7, y=8 -> x=2 olmak üzere toplam 3 ikili vardır."
+  },
+  {
+    "sinav_turu": "AYT",
+    "ders_adi": "AYT Matematik",
+    "konu_adi": "Logaritma",
+    "zorluk": 3,
+    "cesit": "ÖSYM AYT Örnek Tarzı",
+    "kaynak_ad": "OGM Materyal AYT Matematik",
+    "kaynak_url": "https://ogmmateryal.eba.gov.tr/",
+    "soru": "log₂(x - 3) + log₂(x + 1) = 5 denklemini sağlayan x değeri aşağıdakilerden hangisidir?",
+    "siklar": {
+      "A": "4",
+      "B": "5",
+      "C": "6",
+      "D": "7",
+      "E": "8"
+    },
+    "dogru": "D",
+    "aciklama": "(x-3)(x+1) = 32 ⇒ x² - 2x - 35 = 0 ⇒ x = 7 (tanım kümesi x > 3 için x=-5 alınmaz)."
+  },
+  {
+    "sinav_turu": "TYT",
+    "ders_adi": "Fizik",
+    "konu_adi": "Hareket ve Kuvvet",
+    "zorluk": 2,
+    "cesit": "ÖSYM TYT Örnek Tarzı",
+    "kaynak_ad": "OGM Materyal TYT Fizik",
+    "kaynak_url": "https://ogmmateryal.eba.gov.tr/",
+    "soru": "Doğrusal bir yolda sabit 72 km/sa hızla hareket eden bir aracın 10 saniyede alacağı yol kaç metredir?",
+    "siklar": {
+      "A": "100",
+      "B": "150",
+      "C": "200",
+      "D": "250",
+      "E": "720"
+    },
+    "dogru": "C",
+    "aciklama": "72 km/sa = 72000 m / 3600 s = 20 m/s. x = v · t = 20 · 10 = 200 m."
+  },
+  {
+    "sinav_turu": "TYT",
+    "ders_adi": "Kimya",
+    "konu_adi": "Atom ve Periyodik Sistem",
+    "zorluk": 2,
+    "cesit": "ÖSYM TYT Örnek Tarzı",
+    "kaynak_ad": "OGM Materyal TYT Kimya",
+    "kaynak_url": "https://ogmmateryal.eba.gov.tr/",
+    "soru": "Katman elektron dizilimi 2) 8) 7) şeklinde olan nötr bir atom için periyodik sistemdeki yeri aşağıdakilerden hangisidir?",
+    "siklar": {
+      "A": "2. periyot 7A",
+      "B": "3. periyot 7A",
+      "C": "3. periyot 5A",
+      "D": "7. periyot 3A",
+      "E": "3. periyot 1A"
+    },
+    "dogru": "B",
+    "aciklama": "3 katmanı olduğu için 3. periyot, değerlik elektron sayısı 7 olduğu için 7A (Halojen) grubudur."
+  },
+  {
+    "sinav_turu": "TYT",
+    "ders_adi": "Biyoloji",
+    "konu_adi": "Hücre ve Organeller",
+    "zorluk": 1,
+    "cesit": "MEB/OGM TYT Kazanım",
+    "kaynak_ad": "OGM Materyal TYT Biyoloji",
+    "kaynak_url": "https://ogmmateryal.eba.gov.tr/",
+    "soru": "Prokaryot ve ökaryot tüm canlı hücrelerde ortak olarak bulunan zarsız organel aşağıdakilerden hangisidir?",
+    "siklar": {
+      "A": "Ribozom",
+      "B": "Mitokondri",
+      "C": "Lizozom",
+      "D": "Endoplazmik retikulum",
+      "E": "Kloroplast"
+    },
+    "dogru": "A",
+    "aciklama": "Protein sentezini gerçekleştiren ribozom zarsız olup tüm hücrelerde ortaktır."
+  },
+  {
+    "sinav_turu": "TYT",
+    "ders_adi": "Tarih",
+    "konu_adi": "Osmanlı Kuruluş ve Yükselme",
+    "zorluk": 2,
+    "cesit": "ÖSYM TYT Çıkmış Tarzı",
+    "kaynak_ad": "OGM Materyal TYT Tarih",
+    "kaynak_url": "https://ogmmateryal.eba.gov.tr/",
+    "soru": "Osmanlı Devleti'nde divan teşkilatını ve düzenli ordu (yaya ve müsellem) sistemini kurarak devletleşme sürecini hızlandıran padişah kimdir?",
+    "siklar": {
+      "A": "Osman Bey",
+      "B": "Orhan Bey",
+      "C": "I. Murad",
+      "D": "Yıldırım Bayezid",
+      "E": "Fatih Sultan Mehmet"
+    },
+    "dogru": "B",
+    "aciklama": "Orhan Bey döneminde ilk divan örgütü, medrese ve düzenli ordu kuruldu."
+  },
+  {
+    "sinav_turu": "TYT",
+    "ders_adi": "Coğrafya",
+    "konu_adi": "Türkiye'nin Coğrafi Konumu",
+    "zorluk": 2,
+    "cesit": "ÖSYM TYT Çıkmış Tarzı",
+    "kaynak_ad": "OGM Materyal TYT Coğrafya",
+    "kaynak_url": "https://ogmmateryal.eba.gov.tr/",
+    "soru": "Türkiye'nin 36°-42° Kuzey paralelleri arasında bulunması aşağıdaki sonuçlardan hangisini doğrudan ortaya çıkarır?",
+    "siklar": {
+      "A": "Asya ve Avrupa arasında köprü konumunda olmasını",
+      "B": "Dört mevsimin belirgin şekilde yaşanmasını ve kuzeye gidildikçe güneş ışınlarının eğikleşmesini",
+      "C": "Üç tarafının denizlerle çevrili olmasını",
+      "D": "Ortalama yükseltisinin batıdan doğuya doğru artmasını",
+      "E": "Fay hatları bakımından aktif olmasını"
+    },
+    "dogru": "B",
+    "aciklama": "Enlem (mutlak konum) kuzey yarım küre orta kuşak özelliklerini ve dört mevsimi belirler."
+  },
+  {
+    "sinav_turu": "TYT",
+    "ders_adi": "Felsefe",
+    "konu_adi": "Bilgi Felsefesi",
+    "zorluk": 2,
+    "cesit": "ÖSYM TYT Kazanım",
+    "kaynak_ad": "OGM Materyal TYT Felsefe",
+    "kaynak_url": "https://ogmmateryal.eba.gov.tr/",
+    "soru": "Doğru bilginin kaynağını duyu verilerinde değil yalnızca akıl ve doğuştan gelen ilkelerde arayan felsefi akım aşağıdakilerden hangisidir?",
+    "siklar": {
+      "A": "Rasyonalizm (Akılcılık)",
+      "B": "Empirizm (Deneycilik)",
+      "C": "Pragmatizm (Faydacılık)",
+      "D": "Septisizm (Şüphecilik)",
+      "E": "Nihilizm (Hiççilik)"
+    },
+    "dogru": "A",
+    "aciklama": "Rasyonalizm bilginin kaynağının akıl olduğunu savunur."
+  },
+  {
+    "sinav_turu": "AYT",
+    "ders_adi": "Türk Dili ve Edebiyatı",
+    "konu_adi": "Divan Edebiyatı (Fuzuli / Baki / Nedim)",
+    "zorluk": 3,
+    "cesit": "ÖSYM AYT Çıkmış Tarzı",
+    "kaynak_ad": "OGM Materyal AYT Edebiyat",
+    "kaynak_url": "https://ogmmateryal.eba.gov.tr/",
+    "soru": "18. yüzyılda Lale Devri'nin neşesini, İstanbul yaşamını ve mahallîleşme akımını şarkılarıyla yansıtan Divan şairi kimdir?",
+    "siklar": {
+      "A": "Fuzuli",
+      "B": "Baki",
+      "C": "Nedim",
+      "D": "Nefi",
+      "E": "Nabi"
+    },
+    "dogru": "C",
+    "aciklama": "Nedim Lale Devri şairi olup şarkı türünün ve mahallîleşmenin en önemli temsilcisidir."
+  },
+  {
+    "sinav_turu": "AYT",
+    "ders_adi": "AYT Matematik",
+    "konu_adi": "Türev (Temel Kavramlar / Uygulamalar)",
+    "zorluk": 3,
+    "cesit": "ÖSYM AYT Örnek Tarzı",
+    "kaynak_ad": "OGM Materyal AYT Matematik",
+    "kaynak_url": "https://ogmmateryal.eba.gov.tr/",
+    "soru": "f(x) = x³ - 6x² + 9x + 4 fonksiyonunun yerel maksimum noktası hangi x değerinde gerçekleşir?",
+    "siklar": {
+      "A": "0",
+      "B": "1",
+      "C": "2",
+      "D": "3",
+      "E": "4"
+    },
+    "dogru": "B",
+    "aciklama": "f'(x) = 3x² - 12x + 9 = 3(x-1)(x-3) = 0. x=1'de işaret (+) den (-) ye geçtiği için yerel maksimumdur."
+  },
+  {
+    "sinav_turu": "AYT",
+    "ders_adi": "AYT Fizik",
+    "konu_adi": "Çembersel Hareket ve Kütle Çekimi",
+    "zorluk": 3,
+    "cesit": "ÖSYM AYT Örnek Tarzı",
+    "kaynak_ad": "OGM Materyal AYT Fizik",
+    "kaynak_url": "https://ogmmateryal.eba.gov.tr/",
+    "soru": "2 m yarıçaplı çembersel yörüngede 6 m/s sabit süratle dönen 3 kg kütleli cisme etki eden merkezcil kuvvet kaç Newton'dur?",
+    "siklar": {
+      "A": "18",
+      "B": "36",
+      "C": "54",
+      "D": "72",
+      "E": "108"
+    },
+    "dogru": "C",
+    "aciklama": "F_merkezcil = m · v² / r = 3 · 36 / 2 = 54 N."
+  },
+  {
+    "sinav_turu": "AYT",
+    "ders_adi": "AYT Kimya",
+    "konu_adi": "Kimyasal Denge",
+    "zorluk": 3,
+    "cesit": "ÖSYM AYT Örnek Tarzı",
+    "kaynak_ad": "OGM Materyal AYT Kimya",
+    "kaynak_url": "https://ogmmateryal.eba.gov.tr/",
+    "soru": "Tersinir bir kimyasal tepkimede yalnızca sıcaklığın değiştirilmesi aşağıdaki büyüklüklerden hangisini kesinlikle etkiler?",
+    "siklar": {
+      "A": "Denge sabiti Kc'nin sayısal değerini",
+      "B": "Ürünlerin molekül formülünü",
+      "C": "Toplam atom sayısını",
+      "D": "Aktifleşme enerjisi farkı dışındaki atom kütlesini",
+      "E": "Kapalı kaptaki toplam proton sayısını"
+    },
+    "dogru": "A",
+    "aciklama": "Denge sabiti Kc'nin sayısal değerini değiştiren tek faktör sıcaklıktır."
+  },
+  {
+    "sinav_turu": "AYT",
+    "ders_adi": "AYT Biyoloji",
+    "konu_adi": "Genden Proteine (DNA / Protein Sentezi)",
+    "zorluk": 3,
+    "cesit": "ÖSYM AYT Örnek Tarzı",
+    "kaynak_ad": "OGM Materyal AYT Biyoloji",
+    "kaynak_url": "https://ogmmateryal.eba.gov.tr/",
+    "soru": "Ökaryot bir hücrede protein sentezi sırasında mRNA üzerindeki üçlü nükleotid dizisine ne ad verilir?",
+    "siklar": {
+      "A": "Kodon",
+      "B": "Antikodon",
+      "C": "Peptit bağı",
+      "D": "İntron",
+      "E": "Kromatin"
+    },
+    "dogru": "A",
+    "aciklama": "mRNA'daki üçlü nükleotid birimine kodon, tRNA'dakine antikodon denir."
+  }
+]

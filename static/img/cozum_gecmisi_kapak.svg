@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" role="img" aria-label="İnteraktif Çözüm Geçmişi İllüstrasyonu">
+  <defs>
+    <linearGradient id="bgHistory" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f0f9ff"/>
+      <stop offset="100%" stop-color="#eef2ff"/>
+    </linearGradient>
+    <filter id="histShadow" x="-10%" y="-10%" width="125%" height="125%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0f4c81" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+
+  <rect width="640" height="380" rx="20" fill="url(#bgHistory)"/>
+  <circle cx="545" cy="82" r="48" fill="#bae6fd" opacity="0.5"/>
+  <circle cx="96" cy="296" r="56" fill="#c7d2fe" opacity="0.5"/>
+
+  <!-- History stack card -->
+  <g filter="url(#histShadow)" transform="translate(92, 46)">
+    <rect x="0" y="0" width="456" height="288" rx="20" fill="#ffffff" stroke="#0f4c81" stroke-width="3"/>
+
+    <!-- Top header row -->
+    <rect x="24" y="22" width="190" height="14" rx="7" fill="#0f4c81" opacity="0.88"/>
+    <rect x="24" y="44" width="126" height="9" rx="4.5" fill="#94a3b8" opacity="0.65"/>
+
+    <!-- Clock / archive badge -->
+    <g transform="translate(384, 18)">
+      <circle cx="24" cy="24" r="22" fill="#e0f2fe" stroke="#0ea5e9" stroke-width="2.5"/>
+      <path d="M24 13 V24 L32 28" fill="none" stroke="#0f4c81" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Row 1 (completed high score) -->
+    <g transform="translate(24, 78)">
+      <rect x="0" y="0" width="408" height="54" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+      <circle cx="26" cy="27" r="13" fill="#0f9d58"/>
+      <path d="M20 27 L24 31 L32 22" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="52" y="15" width="168" height="10" rx="5" fill="#065f46" opacity="0.82"/>
+      <rect x="52" y="32" width="110" height="7" rx="3.5" fill="#6ee7b7"/>
+      <rect x="322" y="14" width="68" height="26" rx="13" fill="#0f9d58"/>
+      <rect x="338" y="23" width="36" height="8" rx="4" fill="#ffffff"/>
+    </g>
+
+    <!-- Row 2 -->
+    <g transform="translate(24, 144)">
+      <rect x="0" y="0" width="408" height="54" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+      <circle cx="26" cy="27" r="13" fill="#0ea5e9"/>
+      <path d="M20 27 L24 31 L32 22" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="52" y="15" width="192" height="10" rx="5" fill="#0f4c81" opacity="0.8"/>
+      <rect x="52" y="32" width="128" height="7" rx="3.5" fill="#cbd5e1"/>
+      <rect x="322" y="14" width="68" height="26" rx="13" fill="#4f46e5"/>
+      <rect x="338" y="23" width="36" height="8" rx="4" fill="#ffffff"/>
+    </g>
+
+    <!-- Row 3 -->
+    <g transform="translate(24, 210)">
+      <rect x="0" y="0" width="408" height="54" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+      <circle cx="26" cy="27" r="13" fill="#f59e0b"/>
+      <path d="M20 27 L24 31 L32 22" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="52" y="15" width="150" height="10" rx="5" fill="#334155" opacity="0.8"/>
+      <rect x="52" y="32" width="96" height="7" rx="3.5" fill="#cbd5e1"/>
+      <rect x="322" y="14" width="68" height="26" rx="13" fill="#0284c7"/>
+      <rect x="338" y="23" width="36" height="8" rx="4" fill="#ffffff"/>
+    </g>
+  </g>
+</svg>

@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{{ baslik }} — İnteraktif Çözüm</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/ogrenci_portali.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/ogrenci_portali.css', v='20261225_1') }}" />
 </head>
 <body class="ogrenci-sayfa">
   <header class="ogrenci-header">
     <div class="ogrenci-header-baslik">
       <h1>{{ baslik }}</h1>
-      <p>{{ sinav_turu }} • {{ sorular|length }} Soru</p>
+      <p>{{ sinav_turu }} • {{ sorular|length }} Soru{% if sure_dk %} • ⏱ {{ sure_dk }} Dakika{% endif %}{% if meb_kaynak_bilgi %} • 🌐 {{ meb_kaynak_bilgi }}{% endif %}</p>
     </div>
     <div class="ogrenci-header-aksiyon">
       <a href="{{ url_for('ogrenci_portali_bp.ogrenci_panel_sayfasi') }}" class="nav-pill">← Öğrenci Paneline Dön</a>
@@ -26,7 +26,7 @@
       <section class="panel-kart" id="sonuc-raporu">
         <h3>
           <span>Deneme Sonucun — {{ sonuc.baslik }}</span>
-          <span class="tur-etiket">{{ sonuc.sinav_turu }} • Rehbere Kaydedildi ✓</span>
+          <span class="tur-etiket">{{ sonuc.sinav_turu }} • Rehbere Kaydedildi ✓{% if sonuc.harcanan_sure_metin %} • ⏱ {{ sonuc.harcanan_sure_metin }}{% if sonuc.sure_bitti %} (Süre Doldu){% endif %}{% endif %}</span>
         </h3>
         <div class="kpi-grid">
           <div class="kpi-kart yukselis">
@@ -133,7 +133,7 @@
                   <div class="oge-alt">{{ ek.dogru }}D / {{ ek.yanlis }}Y / {{ ek.bos }}B</div>
                 </div>
                 <div class="buton-grup">
-                  <a href="{{ url_for('ogrenci_portali_bp.ogrenci_konu_coz_sayfasi', sinav_turu=ek_tur, ders=ek.ders_adi, konu=ek.konu_adi, test_no=1) }}" class="btn-portal btn-ana">🖥️ Konuyu Çöz</a>
+                  <a href="{{ url_for('ogrenci_portali_bp.ogrenci_konu_coz_sayfasi', sinav_turu=ek_tur, ders=ek.ders_adi, konu=ek.konu_adi, test_no=1, mod='eksik') }}" class="btn-portal btn-ana">🖥️ Konuyu Çöz</a>
                 </div>
               </div>
             {% endfor %}
@@ -142,7 +142,7 @@
 
         <div class="buton-grup" style="margin-bottom: 18px;">
           <a href="{{ url_for('ogrenci_portali_bp.ogrenci_panel_sayfasi') }}" class="btn-portal btn-yesil">← Öğrenci Paneline Dön &amp; Güncel Durumunu Gör</a>
-          <a href="{{ request.path }}" class="btn-portal btn-acik">🔄 Denemeyi Tekrar Çöz</a>
+          <a href="{{ request.path }}?yeniden=1" class="btn-portal btn-acik">🔄 Denemeyi Tekrar Çöz</a>
         </div>
 
         <h4 style="margin: 12px 0 10px;">Soru Bazlı Çözüm Analizi</h4>
@@ -167,9 +167,66 @@
         {% endfor %}
       </section>
     {% else %}
-      <form method="POST" action="{{ request.path }}">
+      {% set anlik_aktif = anlik_cozum_aktif if anlik_cozum_aktif is defined else (sinav_turu == 'LGS') %}
+      {% set toplam_sure_dk = sure_dk if sure_dk is defined and sure_dk else 155 %}
+      <section class="deneme-sure-cubugu" id="deneme_sure_cubugu" aria-live="polite">
+        <div class="deneme-sure-sol">
+          <span class="deneme-sure-pill" id="deneme_kalan_sure">⏱ {{ '%02d:%02d:00' % (toplam_sure_dk // 60, toplam_sure_dk % 60) }}</span>
+          <div class="deneme-sure-meta">
+            <strong>Süreli Deneme Sınavı ({{ toplam_sure_dk }} Dakika)</strong>
+            <span>Süre bittiğinde işaretlediğin cevaplar otomatik kaydedilir.</span>
+          </div>
+        </div>
+        <div class="deneme-sure-sag">
+          <div class="deneme-sure-bar-wrap" title="Kalan Süre Çubuğu">
+            <div class="deneme-sure-bar-dolgu" id="deneme_sure_bar" style="width: 100%;"></div>
+          </div>
+          <button type="button" class="btn-portal btn-acik" id="btn_sure_duraklat" onclick="denemeSureDuraklatToggle()" style="min-height: 36px; padding: 6px 12px;">⏸ Duraklat</button>
+        </div>
+      </section>
+
+      {% set d_ns = namespace(gruplar=[], son_ders=None, sayac=0) %}
+      {% for q in sorular %}
+        {% set d_ad = q.ders_adi or 'Genel' %}
+        {% if d_ad != d_ns.son_ders %}
+          {% set d_ns.son_ders = d_ad %}
+          {% set d_ns.gruplar = d_ns.gruplar + [{'id': 'ders_grup_' ~ loop.index, 'ders': d_ad, 'adet': 1, 'ilk_no': q.soru_no}] %}
+        {% else %}
+          {% set son_g = d_ns.gruplar[-1] %}
+          {% set _ = son_g.update({'adet': son_g['adet'] + 1}) %}
+        {% endif %}
+      {% endfor %}
+      {% if d_ns.gruplar|length > 1 %}
+        <nav class="ders-atlama-cubugu" aria-label="Ders Bölümleri">
+          <span class="ders-atlama-baslik">Dersler:</span>
+          {% for g in d_ns.gruplar %}
+            <a href="#{{ g.id }}" class="ders-atlama-pill">{{ g.ders }} <strong>({{ g.adet }})</strong></a>
+          {% endfor %}
+        </nav>
+      {% endif %}
+
+      {% if anlik_aktif %}
+        <div class="anlik-bilgi-serit" id="anlik_cozum_bilgi">
+          ⚡ Anlık Çözüm Modu Açık (LGS): Her soruda şıkka tıkladığın anda <strong>yeşil (doğru)</strong> / <strong>kırmızı (yanlış)</strong> yanar ve altında sorunun çözümü görünür.
+        </div>
+      {% endif %}
+      <form method="POST" action="{{ request.path }}" id="denemeCozumForm">
+        <input type="hidden" name="paket_anahtar" value="{{ paket_anahtar if paket_anahtar is defined else '' }}" />
+        <input type="hidden" name="harcanan_sure_sn" id="harcanan_sure_sn" value="0" />
+        <input type="hidden" name="sure_bitti" id="sure_bitti" value="0" />
+        {% set q_ns = namespace(onceki_ders=None) %}
         {% for s in sorular %}
-          <article class="soru-kart">
+          {% set yeni_ders = (s.ders_adi or 'Genel') != q_ns.onceki_ders %}
+          {% if yeni_ders %}{% set q_ns.onceki_ders = (s.ders_adi or 'Genel') %}{% endif %}
+          <article class="soru-kart"
+            {% if yeni_ders %}id="ders_grup_{{ loop.index }}"{% endif %}
+            {% if anlik_aktif %}
+              data-anlik-cozum="1"
+              data-soru-no="{{ s.soru_no }}"
+              data-dogru="{{ (s.dogru or 'A')|upper }}"
+              data-aciklama="{{ s.aciklama or '' }}"
+            {% endif %}
+          >
             <div class="soru-ust">
               <span class="soru-no-rozet">Soru {{ s.soru_no }}</span>
               <span class="soru-konu-rozet">{{ s.ders_adi }} — {{ s.konu_adi }}</span>
@@ -187,15 +244,143 @@
                 <span><strong>Boş Bırak</strong></span>
               </label>
             </div>
+            {% if anlik_aktif %}
+              <div class="anlik-sonuc-kutusu hidden-block" aria-live="polite">
+                <div class="anlik-durum-satir"></div>
+                <div class="cozum-aciklama anlik-cozum-detay"></div>
+              </div>
+            {% endif %}
           </article>
         {% endfor %}
 
-        <div class="gonder-cubugu">
+        <div class="gonder-cubugu" style="gap: 12px; flex-wrap: wrap;">
           <span>Toplam <strong>{{ sorular|length }} soru</strong> • Cevaplarını seçtikten sonra denemeyi bitir.</span>
-          <button type="submit" class="btn-portal btn-yesil">Denemeyi Bitir &amp; Puanımı Hesapla ✓</button>
+          <div style="display:flex; align-items:center; gap:10px; margin-left:auto; flex-wrap:wrap;">
+            <span class="deneme-sure-pill" id="deneme_kalan_sure_alt" style="font-size:0.84rem; padding:5px 10px;">⏱ {{ '%02d:%02d:00' % (toplam_sure_dk // 60, toplam_sure_dk % 60) }}</span>
+            {% if anlik_aktif %}
+              <span class="anlik-sayac-pill" id="canli_anlik_ozet">Anlık: 0D • 0Y</span>
+            {% endif %}
+            <div style="display:inline-flex; align-items:center; gap:6px; padding:4px 8px; border-radius:10px; background:#f8fafc; border:1px solid #cbd5e1;" title="Canlı Deneme İlerleme Grafiği">
+              <svg width="40" height="40" viewBox="0 0 40 40" role="img" aria-label="Canlı Deneme İlerleme Halkası">
+                <circle cx="20" cy="20" r="15" fill="none" stroke="#e2e8f0" stroke-width="4" />
+                <circle id="canli_deneme_halka_dolgu" cx="20" cy="20" r="15" fill="none" stroke="#0f9d58" stroke-width="4"
+                  stroke-dasharray="0 94.25" transform="rotate(-90 20 20)" />
+                <text id="canli_deneme_halka_yazi" x="20" y="23" text-anchor="middle" font-size="9" font-weight="800" fill="#093258">0/{{ sorular|length }}</text>
+              </svg>
+            </div>
+            <button type="submit" class="btn-portal btn-yesil">Denemeyi Bitir &amp; Puanımı Hesapla ✓</button>
+          </div>
         </div>
       </form>
     {% endif %}
   </main>
+  <script>
+    function canliDenemeIlerlemeGuncelle() {
+      var halka = document.getElementById('canli_deneme_halka_dolgu');
+      var yazi = document.getElementById('canli_deneme_halka_yazi');
+      if (!halka || !yazi) return;
+      var toplam = {{ sorular|length if sorular else 0 }};
+      var secilen = document.querySelectorAll('input[type="radio"][name^="cevap_"]:checked');
+      var isaretli = 0;
+      secilen.forEach(function (el) {
+        if (el.value && el.value !== 'BOS') isaretli += 1;
+      });
+      var cevre = 94.25;
+      var dolu = toplam > 0 ? (isaretli / toplam) * cevre : 0;
+      halka.setAttribute('stroke-dasharray', dolu.toFixed(2) + ' ' + cevre);
+      yazi.textContent = isaretli + '/' + toplam;
+    }
+    document.querySelectorAll('input[type="radio"][name^="cevap_"]').forEach(function (r) {
+      r.addEventListener('change', canliDenemeIlerlemeGuncelle);
+    });
+    canliDenemeIlerlemeGuncelle();
+
+    (function () {
+      var form = document.getElementById('denemeCozumForm');
+      if (!form) return;
+      var toplamDk = {{ sure_dk if sure_dk is defined and sure_dk else 155 }};
+      var toplamSn = Math.max(60, toplamDk * 60);
+      var storageKey = 'deneme_timer_' + window.location.pathname;
+      var params = new URLSearchParams(window.location.search || '');
+      if (params.get('yeniden') === '1') {
+        try { sessionStorage.removeItem(storageKey); } catch (e) {}
+      }
+
+      var kalanSn = toplamSn;
+      try {
+        var kayit = parseInt(sessionStorage.getItem(storageKey) || '', 10);
+        if (!isNaN(kayit) && kayit > 0 && kayit <= toplamSn) {
+          kalanSn = kayit;
+        }
+      } catch (e) {}
+
+      var duraklatildi = false;
+      var gonderildi = false;
+      var ustEl = document.getElementById('deneme_kalan_sure');
+      var altEl = document.getElementById('deneme_kalan_sure_alt');
+      var barEl = document.getElementById('deneme_sure_bar');
+      var harcananInp = document.getElementById('harcanan_sure_sn');
+      var bittiInp = document.getElementById('sure_bitti');
+      var durakBtn = document.getElementById('btn_sure_duraklat');
+
+      function bicimle(sn) {
+        var s = Math.max(0, Math.floor(sn));
+        var saat = Math.floor(s / 3600);
+        var dk = Math.floor((s % 3600) / 60);
+        var snK = s % 60;
+        var p = function (n) { return (n < 10 ? '0' : '') + n; };
+        return p(saat) + ':' + p(dk) + ':' + p(snK);
+      }
+
+      function guncelleUI() {
+        var yazi = '⏱ ' + bicimle(kalanSn);
+        if (ustEl) ustEl.textContent = yazi;
+        if (altEl) altEl.textContent = yazi;
+        if (harcananInp) harcananInp.value = String(Math.max(0, toplamSn - kalanSn));
+
+        var yuzde = Math.max(0, Math.min(100, (kalanSn / toplamSn) * 100));
+        if (barEl) barEl.style.width = yuzde.toFixed(1) + '%';
+
+        [ustEl, altEl].forEach(function (el) {
+          if (!el) return;
+          el.classList.remove('sure-uyari', 'sure-kritik');
+          if (kalanSn <= 300) el.classList.add('sure-kritik');
+          else if (kalanSn <= 900) el.classList.add('sure-uyari');
+        });
+      }
+
+      window.denemeSureDuraklatToggle = function () {
+        duraklatildi = !duraklatildi;
+        if (durakBtn) {
+          durakBtn.textContent = duraklatildi ? '▶ Devam Et' : '⏸ Duraklat';
+        }
+      };
+
+      form.addEventListener('submit', function () {
+        gonderildi = true;
+        if (harcananInp) harcananInp.value = String(Math.max(1, toplamSn - kalanSn));
+        try { sessionStorage.removeItem(storageKey); } catch (e) {}
+      });
+
+      guncelleUI();
+      var timerId = setInterval(function () {
+        if (gonderildi || duraklatildi) return;
+        kalanSn = Math.max(0, kalanSn - 1);
+        try { sessionStorage.setItem(storageKey, String(kalanSn)); } catch (e) {}
+        guncelleUI();
+        if (kalanSn <= 0) {
+          clearInterval(timerId);
+          gonderildi = true;
+          if (bittiInp) bittiInp.value = '1';
+          if (harcananInp) harcananInp.value = String(toplamSn);
+          try { sessionStorage.removeItem(storageKey); } catch (e) {}
+          form.submit();
+        }
+      }, 1000);
+    })();
+  </script>
+  {% if not sonuc and (anlik_cozum_aktif if anlik_cozum_aktif is defined else (sinav_turu == 'LGS')) %}
+    <script src="{{ url_for('static', filename='js/anlik_soru_cozum.js', v='20261225_1') }}"></script>
+  {% endif %}
 </body>
 </html>

@@ -108,7 +108,11 @@
             <h1>Kişiselleştirilmiş Haftalık Ders Programı</h1>
             {% include '_ogrenci_header_badge.html' %}
         </div>
+        {% if session.get('aktif_ogrenci_giris_id') %}
+        <a href="/ogrenci-panel" class="back-link">← Öğrenci Paneline Dön</a>
+        {% else %}
         <a href="/exam_score?ogrenci_id={{ ogrenci_id or 1 }}" class="back-link">← Deneme Girişine Dön</a>
+        {% endif %}
     </header>
 
     <main class="test-container" style="max-width: 60rem;">
@@ -124,6 +128,42 @@
                     {{ alt_baslik or ('Test sonucun olan ' ~ alan ~ ' alanındaki hedeflerine odaklanman için önce eksik tamamlama ve test çözme, ardından genel çalışma düzeni planlandı.') }}
                 </p>
             </div>
+
+            {% if gelisim_plani %}
+            <div style="background:linear-gradient(135deg, #EEF2FF 0%, #F0FDF4 100%); border:1.5px solid #C7D2FE; border-radius:0.85rem; padding:1rem 1.15rem; margin-bottom:1.5rem;">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.55rem;">
+                    <strong style="color:#1E1B4B; font-size:1rem;">🧭 {{ gelisim_plani.strateji_baslik }}</strong>
+                    <span style="background:#FFFFFF; border:1px solid #C7D2FE; color:#312E81; padding:0.2rem 0.65rem; border-radius:999px; font-size:0.78rem; font-weight:700;">
+                        {% if gelisim_plani.veri_var_mi %}İlerleme: {{ gelisim_plani.trend_etiket }} • Çaba Skoru: {{ gelisim_plani.caba_puan }}/100{% else %}Başlangıç Programı{% endif %}
+                    </span>
+                </div>
+                <p style="margin:0 0 0.7rem 0; color:#334155; font-size:0.88rem;">{{ gelisim_plani.strateji_aciklama }}</p>
+                {% if gelisim_plani.veri_var_mi %}
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(175px, 1fr)); gap:0.55rem;">
+                    <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:0.6rem; padding:0.55rem 0.75rem;">
+                        <div style="font-size:0.72rem; font-weight:700; color:#64748B;">İLERLEME &amp; BEKLENTİ</div>
+                        <div style="font-size:0.9rem; font-weight:800; color:#0F172A;">{{ gelisim_plani.son_net }} → {{ gelisim_plani.beklenti_tam_net }} Net</div>
+                        <div style="font-size:0.75rem; color:#475569;">Kısa Vade: {{ gelisim_plani.beklenti_kisa_puan }} Puan • Tam Çaba: {{ gelisim_plani.beklenti_tam_puan }} Puan</div>
+                    </div>
+                    <div style="background:#FFFFFF; border:1px solid #86EFAC; border-radius:0.6rem; padding:0.55rem 0.75rem;">
+                        <div style="font-size:0.72rem; font-weight:700; color:#065F46;">ÜST SINIRI ZORLARSA</div>
+                        <div style="font-size:0.95rem; font-weight:800; color:#059669;">{{ gelisim_plani.ust_sinir_puan }} Puan ({{ gelisim_plani.ust_sinir_net }} Net)</div>
+                        <div style="font-size:0.75rem; color:#047857;">Hedef Dilim: ~%{{ gelisim_plani.ust_sinir_dilim }}</div>
+                    </div>
+                    <div style="background:#FFFFFF; border:1px solid #C7D2FE; border-radius:0.6rem; padding:0.55rem 0.75rem;">
+                        <div style="font-size:0.72rem; font-weight:700; color:#312E81;">POTANSİYEL NEDİR?</div>
+                        <div style="font-size:0.86rem; font-weight:800; color:#1E1B4B;">{{ gelisim_plani.potansiyel_duzey }}</div>
+                        <div style="font-size:0.75rem; color:#475569;">{{ gelisim_plani.hedef_bandi }}</div>
+                    </div>
+                    <div style="background:#FFFFFF; border:1px solid #FDE68A; border-radius:0.6rem; padding:0.55rem 0.75rem;">
+                        <div style="font-size:0.72rem; font-weight:700; color:#92400E;">NE KADAR ÇABALARSA?</div>
+                        <div style="font-size:0.82rem; font-weight:700; color:#78350F;">{{ gelisim_plani.caba_baslik }}</div>
+                        <div style="font-size:0.75rem; color:#78350F;">{{ gelisim_plani.caba_tavsiye }}</div>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+            {% endif %}
 
             {% if ozet %}
             <div class="ozet-kpi-grid">
@@ -195,20 +235,46 @@
                     </div>
                 {% endif %}
 
-                {% if zayif_dersler or konu_eksikleri %}
-                <div class="schedule-card" style="border-left-color: #F59E0B;">
-                    <div class="day-header">
-                        <h3 class="day-name">🎯 Denemelerden Gelen Zayıf Ders ve Konu Özeti</h3>
-                        <span class="day-focus" style="background: #FEF3C7; color: #92400E;">Kayıtlı Analiz</span>
+                {% if zayif_ozet_listesi or zayif_dersler or konu_eksikleri %}
+                <div class="schedule-card" style="border-left-color: #F59E0B;" id="tum_zayif_ders_ozet_karti">
+                    <div class="day-header" style="flex-wrap:wrap; gap:0.5rem;">
+                        <h3 class="day-name">🎯 Denemelerden Gelen Tüm Zayıf / Düşüş Gösteren Dersler ve Konu Özeti</h3>
+                        <span class="day-focus" style="background: #FEF3C7; color: #92400E;">
+                            {{ zayif_ozet_listesi | length if zayif_ozet_listesi else 'Kayıtlı' }} Ders Analizi
+                        </span>
                     </div>
-                    {% if zayif_dersler %}
+                    {% if zayif_ozet_listesi %}
+                    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:0.65rem; margin-top:0.65rem;">
+                        {% for oz in zayif_ozet_listesi %}
+                        <div style="background:#FFFFFF; border:1px solid {{ '#FCA5A5' if oz.durum_kod == 'DUSUS' else '#FDE68A' }}; border-radius:0.65rem; padding:0.65rem 0.8rem;">
+                            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem; flex-wrap:wrap;">
+                                <strong style="color:#0F172A; font-size:0.9rem;">{{ oz.ders_adi }}</strong>
+                                <span style="font-size:0.73rem; font-weight:700; padding:0.15rem 0.5rem; border-radius:999px; background:{{ '#FEF2F2' if oz.durum_kod == 'DUSUS' else '#FEF3C7' }}; color:{{ '#B91C1C' if oz.durum_kod == 'DUSUS' else '#92400E' }};">
+                                    {{ oz.durum_etiketi }}
+                                </span>
+                            </div>
+                            <div style="font-size:0.78rem; color:#475569; margin-top:0.25rem;">{{ oz.metrik_ozeti }}</div>
+                            {% if oz.konular %}
+                            <div style="display:flex; flex-wrap:wrap; gap:0.35rem; margin-top:0.4rem;">
+                                {% for k_adi in oz.konular[:3] %}
+                                <a href="/konu-calisma?ogrenci_id={{ ogrenci_id or 1 }}&ders={{ oz.ders_adi | urlencode }}&konu={{ k_adi | urlencode }}"
+                                   style="background:#EEF2FF; color:#312E81; border:1px solid #C7D2FE; border-radius:999px; padding:0.14rem 0.5rem; font-size:0.73rem; font-weight:600; text-decoration:none;">
+                                    📘 {{ k_adi }}
+                                </a>
+                                {% endfor %}
+                            </div>
+                            {% endif %}
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% elif zayif_dersler %}
                     <p class="day-desc">
                         {% for d in zayif_dersler.split(', ') %}<b>{{ d }}</b>{{ ", " if not loop.last }}{% endfor %}
                     </p>
                     {% endif %}
                     {% if konu_eksikleri %}
-                    <div style="display:flex; flex-wrap:wrap; gap:0.4rem; margin-top:0.5rem;">
-                        {% for k in konu_eksikleri[:8] %}
+                    <div style="display:flex; flex-wrap:wrap; gap:0.4rem; margin-top:0.65rem;">
+                        {% for k in konu_eksikleri[:10] %}
                         <span style="background:#EEF2FF; color:#312E81; border:1px solid #C7D2FE; border-radius:999px; padding:0.2rem 0.6rem; font-size:0.78rem; font-weight:600;">
                             {{ k.ders_adi }}: {{ k.konu_adi }} (Y:{{ k.yanlis | int }})
                         </span>

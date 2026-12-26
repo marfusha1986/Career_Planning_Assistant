@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" role="img" aria-label="Hızlı Konu Testi İllüstrasyonu">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f0f9ff"/>
+      <stop offset="100%" stop-color="#e0f2fe"/>
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f4c81"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <filter id="softShadow" x="-10%" y="-10%" width="125%" height="125%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0f4c81" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+
+  <rect width="640" height="380" rx="20" fill="url(#bgGrad)"/>
+
+  <!-- Decorative background shapes -->
+  <circle cx="95" cy="70" r="46" fill="#bae6fd" opacity="0.55"/>
+  <circle cx="560" cy="310" r="64" fill="#a7f3d0" opacity="0.45"/>
+
+  <!-- Subject stack (left notebook) -->
+  <g filter="url(#softShadow)" transform="translate(86, 62) rotate(-5)">
+    <rect x="0" y="0" width="210" height="252" rx="16" fill="#ffffff" stroke="#0f4c81" stroke-width="3"/>
+    <rect x="0" y="0" width="32" height="252" rx="10" fill="url(#cardGrad)"/>
+    <!-- Notebook rings -->
+    <circle cx="16" cy="40" r="5" fill="#e0f2fe"/>
+    <circle cx="16" cy="84" r="5" fill="#e0f2fe"/>
+    <circle cx="16" cy="128" r="5" fill="#e0f2fe"/>
+    <circle cx="16" cy="172" r="5" fill="#e0f2fe"/>
+    <circle cx="16" cy="216" r="5" fill="#e0f2fe"/>
+    <!-- Colored subject tabs -->
+    <rect x="198" y="34" width="22" height="34" rx="6" fill="#0ea5e9"/>
+    <rect x="198" y="80" width="22" height="34" rx="6" fill="#0f9d58"/>
+    <rect x="198" y="126" width="22" height="34" rx="6" fill="#f59e0b"/>
+    <!-- Lines inside notebook -->
+    <rect x="52" y="38" width="110" height="12" rx="6" fill="#0f4c81" opacity="0.85"/>
+    <rect x="52" y="64" width="128" height="8" rx="4" fill="#cbd5e1"/>
+    <rect x="52" y="84" width="96" height="8" rx="4" fill="#cbd5e1"/>
+    <rect x="52" y="114" width="124" height="54" rx="10" fill="#f1f5f9" stroke="#bae6fd" stroke-width="2"/>
+    <path d="M68 152 L92 132 L114 144 L148 124" fill="none" stroke="#0ea5e9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="148" cy="124" r="5" fill="#0f9d58"/>
+    <rect x="52" y="186" width="116" height="8" rx="4" fill="#cbd5e1"/>
+    <rect x="52" y="206" width="88" height="8" rx="4" fill="#cbd5e1"/>
+  </g>
+
+  <!-- Quiz tablet card (right) -->
+  <g filter="url(#softShadow)" transform="translate(292, 54) rotate(3)">
+    <rect x="0" y="0" width="244" height="270" rx="20" fill="#ffffff" stroke="#0f4c81" stroke-width="3"/>
+    <rect x="18" y="18" width="208" height="36" rx="10" fill="url(#cardGrad)"/>
+    <circle cx="38" cy="36" r="8" fill="#38bdf8"/>
+    <rect x="56" y="31" width="118" height="10" rx="5" fill="#ffffff" opacity="0.9"/>
+
+    <!-- Choice rows -->
+    <g transform="translate(18, 70)">
+      <rect x="0" y="0" width="208" height="38" rx="10" fill="#ecfdf5" stroke="#0f9d58" stroke-width="2"/>
+      <circle cx="22" cy="19" r="10" fill="#0f9d58"/>
+      <path d="M17 19 L21 23 L28 15" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="42" y="14" width="136" height="10" rx="5" fill="#065f46" opacity="0.75"/>
+    </g>
+
+    <g transform="translate(18, 120)">
+      <rect x="0" y="0" width="208" height="38" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+      <circle cx="22" cy="19" r="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+      <rect x="42" y="14" width="118" height="10" rx="5" fill="#94a3b8" opacity="0.75"/>
+    </g>
+
+    <g transform="translate(18, 170)">
+      <rect x="0" y="0" width="208" height="38" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+      <circle cx="22" cy="19" r="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+      <rect x="42" y="14" width="144" height="10" rx="5" fill="#94a3b8" opacity="0.75"/>
+    </g>
+
+    <!-- Bottom pill indicator -->
+    <rect x="64" y="224" width="116" height="24" rx="12" fill="#0ea5e9"/>
+    <circle cx="84" cy="236" r="5" fill="#ffffff"/>
+    <rect x="96" y="232" width="64" height="8" rx="4" fill="#ffffff"/>
+  </g>
+
+  <!-- Stylized Pen -->
+  <g filter="url(#softShadow)" transform="translate(534, 152) rotate(26)">
+    <rect x="0" y="0" width="20" height="136" rx="8" fill="#0f4c81"/>
+    <rect x="0" y="18" width="20" height="14" fill="#38bdf8"/>
+    <polygon points="0,136 20,136 10,158" fill="#fde68a"/>
+    <polygon points="7,151 13,151 10,158" fill="#0f4c81"/>
+    <rect x="18" y="22" width="5" height="44" rx="2.5" fill="#0f9d58"/>
+  </g>
+</svg>

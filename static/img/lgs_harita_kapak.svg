@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" role="img" aria-label="LGS Sınav Stresi Yönetimi, Yanlış Kontrolü ve 4 Adımlı Yol Haritası İllüstrasyonu">
+  <defs>
+    <linearGradient id="bgRoadmap" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fffbeb"/>
+      <stop offset="100%" stop-color="#eef2ff"/>
+    </linearGradient>
+    <filter id="mapShadow" x="-10%" y="-10%" width="125%" height="125%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#4338ca" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+
+  <rect width="640" height="380" rx="20" fill="url(#bgRoadmap)"/>
+  <circle cx="96" cy="80" r="46" fill="#fde68a" opacity="0.55"/>
+  <circle cx="548" cy="296" r="54" fill="#c7d2fe" opacity="0.55"/>
+
+  <g filter="url(#mapShadow)" transform="translate(86, 48)">
+    <rect x="0" y="0" width="468" height="284" rx="20" fill="#ffffff" stroke="#4f46e5" stroke-width="3"/>
+
+    <!-- Top left: Stress shield -->
+    <g transform="translate(24, 24)">
+      <rect x="0" y="0" width="204" height="106" rx="14" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+      <circle cx="28" cy="30" r="14" fill="#10b981"/>
+      <path d="M22 30 L26 34 L34 25" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="52" y="20" width="128" height="10" rx="5" fill="#065f46" opacity="0.85"/>
+      <rect x="52" y="36" width="94" height="7" rx="3.5" fill="#34d399"/>
+      <rect x="16" y="58" width="172" height="12" rx="6" fill="#a7f3d0" opacity="0.7"/>
+      <rect x="16" y="78" width="144" height="10" rx="5" fill="#a7f3d0" opacity="0.55"/>
+    </g>
+
+    <!-- Top right: 3Y=1D balance scale -->
+    <g transform="translate(240, 24)">
+      <rect x="0" y="0" width="204" height="106" rx="14" fill="#fff7ed" stroke="#f59e0b" stroke-width="2"/>
+      <circle cx="28" cy="30" r="14" fill="#f59e0b"/>
+      <rect x="21" y="28" width="14" height="4" rx="2" fill="#ffffff"/>
+      <rect x="52" y="20" width="132" height="10" rx="5" fill="#9a3412" opacity="0.85"/>
+      <rect x="52" y="36" width="102" height="7" rx="3.5" fill="#fbbf24"/>
+      <rect x="16" y="58" width="172" height="12" rx="6" fill="#fed7aa" opacity="0.8"/>
+      <rect x="16" y="78" width="132" height="10" rx="5" fill="#fed7aa" opacity="0.6"/>
+    </g>
+
+    <!-- Bottom: 4-step roadmap -->
+    <g transform="translate(24, 148)">
+      <rect x="0" y="0" width="420" height="112" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+      <line x1="42" y1="56" x2="378" y2="56" stroke="#6366f1" stroke-width="4" stroke-dasharray="8,6"/>
+
+      <g transform="translate(24, 34)">
+        <circle cx="18" cy="22" r="18" fill="#4f46e5"/>
+        <rect x="12" y="18" width="12" height="8" rx="4" fill="#ffffff"/>
+        <rect x="-4" y="48" width="44" height="8" rx="4" fill="#312e81" opacity="0.7"/>
+      </g>
+      <g transform="translate(132, 34)">
+        <circle cx="18" cy="22" r="18" fill="#0f766e"/>
+        <rect x="12" y="18" width="12" height="8" rx="4" fill="#ffffff"/>
+        <rect x="-4" y="48" width="44" height="8" rx="4" fill="#0f766e" opacity="0.7"/>
+      </g>
+      <g transform="translate(240, 34)">
+        <circle cx="18" cy="22" r="18" fill="#f59e0b"/>
+        <rect x="12" y="18" width="12" height="8" rx="4" fill="#ffffff"/>
+        <rect x="-4" y="48" width="44" height="8" rx="4" fill="#92400e" opacity="0.7"/>
+      </g>
+      <g transform="translate(348, 34)">
+        <circle cx="18" cy="22" r="18" fill="#10b981"/>
+        <path d="M12 22 L16 26 L25 17" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="-4" y="48" width="44" height="8" rx="4" fill="#065f46" opacity="0.7"/>
+      </g>
+    </g>
+  </g>
+</svg>
