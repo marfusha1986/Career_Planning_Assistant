@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>OBP ile Lise Seçimi (Yalnızca OBP ile Alan Liseler)</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/obp_liseler.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/obp_liseler.css', v='20261231_2') }}" />
 </head>
 <body>
   <header class="test-header">
@@ -102,15 +102,14 @@
         </div>
 
         <div class="filter-actions">
-          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:14px;">
-            <input id="obp_arama" type="text" placeholder="Hızlı okul adı veya branş ara..." oninput="tabloAra()"
-                   style="padding:8px 12px; border:1px solid #cbd5e1; border-radius:8px; font-size:16px; width:100%; max-width:300px; min-width:0; flex:1 1 200px;" />
+          <div class="sx-361">
+            <input id="obp_arama" type="text" placeholder="Hızlı okul adı veya branş ara..." oninput="tabloAra()" class="sx-362" />
             <label class="checkbox-label">
               <input type="checkbox" name="sadece_uygun" value="1" {{ 'checked' if sadece_uygun else '' }} onchange="this.form.submit()" />
               Yalnızca OBP puanımın yettiği liseleri göster
             </label>
           </div>
-          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <div class="sx-363">
             {% if ilce_filtre or tur_filtre != 'TUMU' or sadece_uygun or sirala != 'obp_azalan' %}
               <a href="/obp-liseler?ogrenci_id={{ ogrenci_id or 1 }}" class="btn-nav-secondary">Filtreleri Sıfırla</a>
             {% endif %}
@@ -177,7 +176,7 @@
             </tr>
             {% else %}
             <tr>
-              <td colspan="7" style="text-align:center; padding:24px; color:#64748b;">
+              <td colspan="7" class="sx-364">
                 Seçilen ilçe veya OBP filtresine uygun OBP lisesi bulunamadı.
                 <a href="/obp-liseler?ogrenci_id={{ ogrenci_id or 1 }}">Tüm OBP liselerini göster</a>.
               </td>

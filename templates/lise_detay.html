@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{{ lise.ad }} — Lise Detayı</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/lise_secimi.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/lise_secimi.css', v='20261231_2') }}" />
 </head>
 <body>
   <header class="test-header">
@@ -55,25 +55,25 @@
       </div>
 
       <div class="section-subhead">Hangi Branş Ağırlıklı?</div>
-      <p style="font-size: 0.95rem; color: #1E293B; line-height: 1.6;">
+      <p class="sx-345">
         {{ lise.agirlikli_brans }}
         {% if lise.hazirlik_dili %} — <strong>Dil / Hazırlık:</strong> {{ lise.hazirlik_dili }}{% endif %}
       </p>
 
       <div class="section-subhead">Bir Günü Nasıl Geçiyor?</div>
-      <p style="font-size: 0.95rem; color: #1E293B; line-height: 1.6;">{{ lise.gun_akisi }}</p>
+      <p class="sx-345">{{ lise.gun_akisi }}</p>
 
       {% if lise.kulup_proje %}
       <div class="section-subhead">Kulüpler, Projeler &amp; Akademik Ortam</div>
-      <p style="font-size: 0.95rem; color: #1E293B; line-height: 1.6;">{{ lise.kulup_proje }}</p>
+      <p class="sx-345">{{ lise.kulup_proje }}</p>
       {% endif %}
 
       {% if lise.kimler_icin_uygun %}
       <div class="section-subhead">Hangi Öğrenci Profili İçin Uygun?</div>
-      <p style="font-size: 0.95rem; color: #1E293B; line-height: 1.6;">{{ lise.kimler_icin_uygun }}</p>
+      <p class="sx-345">{{ lise.kimler_icin_uygun }}</p>
       {% endif %}
 
-      <div class="rota-uyari {{ 'alternatif' if projeksiyon.alternatif_rota.aktif else '' }}" style="margin-top: 1.25rem;">
+      <div class="rota-uyari {{ 'alternatif' if projeksiyon.alternatif_rota.aktif else '' }} sx-028">
         <strong>Gelişim &amp; Eksik Tamamlama Projeksiyonu:</strong> {{ lise.projeksiyon_notu }}
       </div>
     </section>

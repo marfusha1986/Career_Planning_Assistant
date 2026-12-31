@@ -4,16 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Veli Takip Girişi — Kariyer &amp; Sınav Planlama Platformu</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/exam_score.css', v='20261224_2') }}" />
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/ogrenci_kayit.css', v='20261224_2') }}" />
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/rehber_giris.css', v='20261224_2') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/exam_score.css', v='20261231_2') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/ogrenci_kayit.css', v='20261231_2') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/rehber_giris.css', v='20261231_2') }}" />
 </head>
 <body class="kampus-bg kampus-sayfa">
   <header class="test-header">
     <div class="header-content">
       <h1>Veli Takip Portalı</h1>
     </div>
-    <div class="rehber-header-actions" style="display:flex; gap:8px; flex-wrap:wrap;">
+    <div class="rehber-header-actions sx-635">
       <a href="{{ url_for('main_routes.giris') }}" class="btn btn-secondary rehber-ogrenci-btn">← Ana Sayfa</a>
       <a href="{{ url_for('ogrenci_portali_bp.ogrenci_giris_sayfasi') }}" class="btn btn-secondary rehber-ogrenci-btn">👨‍🎓 Öğrenci Girişi</a>
       <a href="{{ url_for('ogretmen_bp.ogretmen_giris_sayfasi') }}" class="btn btn-secondary rehber-ogrenci-btn">👩‍🏫 Öğretmen Girişi</a>
@@ -55,7 +55,7 @@
           <label for="veli_giris_password">Şifre</label>
           <input id="veli_giris_password" name="password" type="password" placeholder="Şifrenizi girin" required />
         </div>
-        <button type="submit" class="btn-indigo" style="background:#b45309;">Veli Paneline Giriş Yap →</button>
+        <button type="submit" class="btn-indigo sx-739">Veli Paneline Giriş Yap →</button>
 
         <div class="demo-kutu">
           <strong>Hazır Örnek Veli Hesabı (Test için):</strong>
@@ -117,7 +117,7 @@
           </div>
         </div>
 
-        <button type="submit" class="btn-indigo" style="background:#b45309; margin-top:0.5rem;">Veli Hesabını Oluştur &amp; Takibe Başla →</button>
+        <button type="submit" class="btn-indigo sx-740">Veli Hesabını Oluştur &amp; Takibe Başla →</button>
       </form>
     </section>
   </main>

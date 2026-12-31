@@ -1,0 +1,202 @@
+@use "tokens";
+@use "mixins";
+.lgs-skill-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.lgs-skill-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.9rem;
+  padding: 1rem 1.1rem;
+}
+
+.lgs-skill-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: #0f172a;
+}
+
+.lgs-skill-track {
+  height: 10px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 0.45rem;
+}
+
+.lgs-skill-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.yonelim-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.yonelim-kart {
+  border: 1.5px solid #cbd5e1;
+  border-radius: 1rem;
+  padding: 1.15rem;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.7rem;
+}
+
+.yonelim-kart.birincil {
+  border-color: #0f766e;
+  background: linear-gradient(135deg, #f0fdfa 0%, #ffffff 100%);
+  box-shadow: 0 6px 20px rgba(15, 118, 110, 0.1);
+}
+
+.yonelim-ust {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.uyum-rozet {
+  background: #0f766e;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.82rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.okul-chip-liste {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-top: 0.35rem;
+}
+
+.okul-chip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.65rem;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.6rem;
+  text-decoration: none;
+  color: #0f172a;
+  font-size: 0.82rem;
+}
+
+.okul-chip:hover {
+  border-color: #4f46e5;
+}
+
+.ders-chip-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.9rem;
+}
+
+.ders-chip-kart {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.8rem;
+  padding: 0.8rem 0.95rem;
+}
+
+.hidden-block {
+  display: none !important;
+}
+
+.yonelim-kart-kapsayici {
+  background: linear-gradient(135deg, #ffffff 0%, #f0fdfa 100%);
+  border: 1.5px solid #99f6e4;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.yonelim-kart-kapsayici.acik {
+  background: #f8fafc;
+  border-color: #0f766e;
+}
+
+.yonelim-kapak {
+  display: grid;
+  grid-template-columns: minmax(210px, 300px) 1fr;
+  gap: 1.35rem;
+  align-items: center;
+}
+
+.yonelim-kapak-gorsel {
+  border-radius: 0.9rem;
+  overflow: hidden;
+  border: 1px solid #ccfbf1;
+  background: #f0fdfa;
+  box-shadow: 0 6px 18px rgba(15, 118, 110, 0.1);
+}
+
+.yonelim-kapak-img {
+  display: block;
+  width: 100%;
+  height: 182px;
+  object-fit: cover;
+}
+
+.yonelim-kapak-icerik {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.yonelim-rozet {
+  align-self: flex-start;
+  background: #ccfbf1;
+  color: #115e59;
+  border: 1px solid #99f6e4;
+  border-radius: 999px;
+  padding: 0.24rem 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.yonelim-ust-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px dashed #cbd5e1;
+  margin-bottom: 0.95rem;
+}
+
+@media (max-width: 768px) {
+  .yonelim-kapak {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .yonelim-kapak-img {
+    height: 165px;
+  }
+}
+
+@include mixins.tablet-landscape {
+  .yonelim-kapak {
+    grid-template-columns: minmax(210px, 300px) 1fr;
+    gap: 1.35rem;
+  }
+}

@@ -1,0 +1,251 @@
+@use "tokens";
+@use "mixins";
+.veli-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  padding: 0.35rem 0.78rem;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.takip-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 0.8rem;
+  margin-top: 0.85rem;
+}
+
+.takip-kpi {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.85rem;
+  padding: 0.85rem 0.95rem;
+}
+
+.takip-kpi-baslik {
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #475569;
+  font-weight: 700;
+}
+
+.takip-kpi-deger {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-top: 0.25rem;
+}
+
+.grafik-panel-blok {
+  margin-top: 1rem;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.9rem;
+  padding: 0.95rem 1.05rem;
+}
+
+.grafik-baslik-satir {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.55rem;
+}
+
+.grafik-kutu {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.veli-grafik-svg {
+  width: 100%;
+  min-width: 560px;
+  height: auto;
+  max-height: 245px;
+  display: block;
+}
+
+.ikili-panel {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.15rem;
+}
+
+.odev-kart {
+  background: #fffbeb;
+  border: 1px solid #fcd34d;
+  border-radius: 0.8rem;
+  padding: 0.85rem 0.95rem;
+  margin-bottom: 0.65rem;
+}
+
+.odev-kart.tamam {
+  background: #ecfdf5;
+  border-color: #86efac;
+}
+
+.ders-kapak-duzen {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.ders-kapak-gorsel-wrap {
+  width: 135px;
+  flex-shrink: 0;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+}
+
+.ders-kapak-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.ders-kapak-icerik {
+  flex: 1;
+  min-width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.hidden-block {
+  display: none;
+}
+
+.tablo-sarici {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.deneme-tablo {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+}
+
+.deneme-tablo th,
+.deneme-tablo td {
+  text-align: left;
+  padding: 0.55rem 0.65rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.deneme-tablo th {
+  background: #f1f5f9;
+  color: #334155;
+  font-weight: 700;
+}
+
+.sonuc-grafik-kart {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.75rem;
+  padding: 0.85rem 1rem;
+}
+
+.sonuc-grafik-kart h4 {
+  margin: 0 0 0.5rem;
+  font-size: 0.9rem;
+  color: #0f172a;
+}
+
+.grafik-kutu svg {
+  width: 100%;
+  min-width: 320px;
+  height: auto;
+  display: block;
+}
+
+.gecmis-tablo-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.75rem;
+  background: #ffffff;
+}
+
+.gecmis-tablo {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+}
+
+.gecmis-tablo th,
+.gecmis-tablo td {
+  padding: 8px 11px;
+  text-align: left;
+  border-bottom: 1px solid #e2e8f0;
+  white-space: nowrap;
+}
+
+.gecmis-tablo thead th {
+  background: #f1f5f9;
+  color: #0f172a;
+  font-weight: 700;
+  font-size: 0.78rem;
+}
+
+.gecmis-tablo tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.gecmis-tablo.arsiv-tablo thead th {
+  background: #ecfdf5;
+  color: #065f46;
+}
+
+.renk-nokta {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.tur-etiket {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .ikili-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .takip-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ders-kapak-gorsel-wrap {
+    width: 100%;
+    max-width: 210px;
+  }
+}
+
+@include mixins.tablet-landscape {
+  .ikili-panel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .takip-kpi-grid {
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  }
+}

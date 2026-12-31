@@ -1,8 +1,16 @@
-const CACHE_NAME = 'kariyer-sinav-v4';
+const CACHE_NAME = 'kariyer-sinav-v7';
 const STATIC_ASSETS = [
+  '/static/css/extracted.css',
   '/static/css/style.css',
-  '/static/css/exam_score.css',
+  '/static/css/ana_sayfa.css',
+  '/static/css/ogrenci_kayit.css',
+  '/static/css/ogrenci_portali.css',
   '/static/css/ogrenci_profili.css',
+  '/static/css/exam_score.css',
+  '/static/css/ogretmen_panel.css',
+  '/static/css/veli_panel.css',
+  '/static/css/lgs_skill_gaps.css',
+  '/static/css/ders_programi.css',
   '/static/css/obp_liseler.css',
   '/static/css/lise_secimi.css',
   '/static/img/icon-192.png',

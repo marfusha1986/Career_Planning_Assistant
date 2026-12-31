@@ -1,6 +1,7 @@
 from datetime import datetime
 import math
-from flask import Blueprint, render_template, redirect, url_for, flash, request
+import re
+from flask import Blueprint, g, jsonify, render_template, redirect, url_for, flash, request
 
 from database import get_db_connection
 from fonk import (
@@ -16,6 +17,8 @@ from ogrenci_soru_takip import (
     _norm_tr as _takip_norm_tr,
     ogrenci_cozulmus_arsivi_getir,
     ogrenci_konu_cozum_durum_zamanlari,
+    ogrenci_konu_giderilme_tarihleri_getir,
+    rehber_konu_tekrar_cozdur,
 )
 from rehber_yonetimi import aktif_ogrenci_id_coz
 
@@ -119,7 +122,14 @@ def _ogrenci_verilerini_yukle(ogrenci_id):
             """,
             (int(ogrenci_id),),
         )
-        for idx, r in enumerate(cursor.fetchall(), start=1):
+        def _kurum_denemesi_mi(ad_str):
+            d_n = _takip_norm_tr(ad_str or "")
+            return ("ozgun deneme" not in d_n) and ("(ogrenci cozumu)" not in d_n)
+
+        for r in cursor.fetchall():
+            if not _kurum_denemesi_mi(r[2]):
+                continue
+            idx = len(denemeler) + 1
             sinav_turu = (r[1] or "YKS").strip().upper()
             tyt_net = _float_veya_none(r[3])
             ayt_net = _float_veya_none(r[4])
@@ -154,13 +164,15 @@ def _ogrenci_verilerini_yukle(ogrenci_id):
                     "toplam_yanlis": float(r[13] or 0),
                     "toplam_bos": float(r[14] or 0),
                     "tarih": _tarih_str(r[15]),
+                    "created_at": r[15],
                 }
             )
 
         cursor.execute(
             f"""
             SELECT s.score_id, e.deneme_adi, s.oturum, s.ders_adi,
-                   s.dogru_sayisi, s.yanlis_sayisi, NVL(s.bos_sayisi, 0), s.ders_neti
+                   s.dogru_sayisi, s.yanlis_sayisi, NVL(s.bos_sayisi, 0), s.ders_neti,
+                   e.created_at
             FROM {SCHEMA}.exam_score_subjects s
             JOIN {SCHEMA}.exam_scores e ON e.score_id = s.score_id
             WHERE e.ogrenci_id = :1
@@ -169,6 +181,8 @@ def _ogrenci_verilerini_yukle(ogrenci_id):
             (int(ogrenci_id),),
         )
         for r in cursor.fetchall():
+            if not _kurum_denemesi_mi(r[1]):
+                continue
             ders_satirlari.append(
                 {
                     "score_id": int(r[0]),
@@ -179,6 +193,7 @@ def _ogrenci_verilerini_yukle(ogrenci_id):
                     "yanlis": float(r[5] or 0),
                     "bos": float(r[6] or 0),
                     "net": round(float(r[7] or 0), 2),
+                    "deneme_tarihi": r[8],
                 }
             )
 
@@ -244,19 +259,32 @@ def _ogrenci_cozumlerini_yukle(ogrenci_id):
         if not connection:
             return []
         cursor = connection.cursor()
-        cursor.execute(
-            f"""
-            SELECT cozum_id, cozum_turu, baslik, sinav_turu, ders_adi, konu_adi,
-                   toplam_soru, dogru_sayisi, yanlis_sayisi, bos_sayisi,
-                   net_sayisi, basari_yuzde, puan, yuzdelik_dilim, created_at,
-                   NVL(test_no, 1)
-            FROM {SCHEMA}.ogrenci_cozum_kayitlari
-            WHERE ogrenci_id = :1
-            ORDER BY cozum_id DESC
-            FETCH FIRST 200 ROWS ONLY
-            """,
-            (int(ogrenci_id),),
-        )
+        try:
+            cursor.execute(
+                f"""
+                SELECT cozum_id, cozum_turu, baslik, sinav_turu, ders_adi, konu_adi,
+                       toplam_soru, dogru_sayisi, yanlis_sayisi, bos_sayisi,
+                       net_sayisi, basari_yuzde, puan, yuzdelik_dilim, created_at,
+                       NVL(test_no, 1), cozum_modu
+                FROM {SCHEMA}.ogrenci_cozum_kayitlari
+                WHERE ogrenci_id = :1
+                ORDER BY cozum_id DESC
+                """,
+                (int(ogrenci_id),),
+            )
+        except Exception:
+            cursor.execute(
+                f"""
+                SELECT cozum_id, cozum_turu, baslik, sinav_turu, ders_adi, konu_adi,
+                       toplam_soru, dogru_sayisi, yanlis_sayisi, bos_sayisi,
+                       net_sayisi, basari_yuzde, puan, yuzdelik_dilim, created_at,
+                       NVL(test_no, 1)
+                FROM {SCHEMA}.ogrenci_cozum_kayitlari
+                WHERE ogrenci_id = :1
+                ORDER BY cozum_id DESC
+                """,
+                (int(ogrenci_id),),
+            )
         sonuc = []
         for r in cursor.fetchall():
             sonuc.append(
@@ -268,6 +296,7 @@ def _ogrenci_cozumlerini_yukle(ogrenci_id):
                     "ders_adi": r[4],
                     "konu_adi": r[5],
                     "test_no": int(r[15] or 1) if len(r) > 15 else 1,
+                    "cozum_modu": (str(r[16]).strip().upper() if len(r) > 16 and r[16] else None),
                     "toplam_soru": int(r[6] or 0),
                     "dogru": int(r[7] or 0),
                     "yanlis": int(r[8] or 0),
@@ -277,6 +306,7 @@ def _ogrenci_cozumlerini_yukle(ogrenci_id):
                     "puan": round(float(r[12]), 2) if r[12] is not None else None,
                     "dilim": round(float(r[13]), 2) if r[13] is not None else None,
                     "tarih": _tarih_str(r[14]) if r[14] else "",
+                    "created_at": r[14],
                 }
             )
         return sonuc
@@ -391,13 +421,19 @@ def _katalog_konulari_ders_icin(ders_adi, oturum=None, ogrenci_turu="LGS"):
     return ot_ham or ("LGS" if tur == "LGS" else "TYT"), ham_d, []
 
 
-def _kronik_konulari_analiz_et(konu_kayitlari, ders_satirlari=None, ogrenci_turu="LGS"):
+def _kronik_konulari_analiz_et(
+    konu_kayitlari,
+    ders_satirlari=None,
+    ogrenci_turu="LGS",
+    giderilme_tarihleri=None,
+):
     """
-    Birden fazla denemede tekrarlanan veya çözülen konuları ayırır.
-    Ayrıca karnelerde yalnızca Matematik/Türkçe konu detayı bulunsa bile
-    ders_satirlari üzerinden tüm derslerdeki tekrarlayan eksikleri çıkarır
-    ve tüm derslerden dengeli dağılım üretir.
+    Birden fazla denemede tekrarlanan veya çözülen konuları tarihe göre ayırır.
+    Giderilmiş (IYI / giderildi_mi=1 / giderilme_tarihi >= deneme_tarihi) kayıtlar
+    gelecekteki denemelerde kısır döngü oluşturmaz; yalnızca son giderilmeden sonraki
+    yeni hatalar kronik eksik olarak değerlendirilir.
     """
+    giderilme_map = giderilme_tarihleri or {}
     konu_haritasi = {}
     for k in konu_kayitlari or []:
         anahtar = ((k.get("ders_adi") or "").strip(), (k.get("konu_adi") or "").strip())
@@ -407,37 +443,71 @@ def _kronik_konulari_analiz_et(konu_kayitlari, ders_satirlari=None, ogrenci_turu
     duzelen = []
     duzelen_anahtar = set()
     aktif_kronik_dersler = set()
+    ders_giderilme_son_dt: dict[str, Any] = {}
+    for (gd_d, _gd_k), gd_dt in giderilme_map.items():
+        if gd_d and gd_dt is not None:
+            if gd_d not in ders_giderilme_son_dt or gd_dt > ders_giderilme_son_dt[gd_d]:
+                ders_giderilme_son_dt[gd_d] = gd_dt
 
     for (ders, konu), kayitlar in konu_haritasi.items():
         if not konu:
             continue
         # konu_eksiklerini_getir score_id DESC sırasıyla döner -> ters çevirip kronolojik yap
         kronolojik = list(reversed(kayitlar))
-        eksik_sayisi = sum(1 for x in kronolojik if x.get("eksik_durumu") != "IYI")
-        son_durum = kronolojik[-1].get("eksik_durumu")
-        top_yanlis = sum(float(x.get("yanlis") or 0) for x in kronolojik)
-        top_bos = sum(float(x.get("bos") or 0) for x in kronolojik)
+        d_norm = _takip_norm_tr(ders)
+        k_norm = _takip_norm_tr(konu)
+        gid_dt = giderilme_map.get((d_norm, k_norm))
+
+        def _satir_giderildi_mi(x):
+            if int(x.get("giderildi_mi") or 0) == 1:
+                return True
+            d_t = x.get("deneme_tarihi")
+            if gid_dt is not None and d_t is not None and d_t <= gid_dt:
+                return True
+            if x.get("eksik_durumu") == "IYI":
+                not_m = str(x.get("soru_notu") or "").strip()
+                if not not_m.startswith("Öğrenci interaktif çözümü:"):
+                    return True
+            return False
+
+        son_iyilesme_idx = -1
+        for idx_k, x_k in enumerate(kronolojik):
+            if _satir_giderildi_mi(x_k):
+                son_iyilesme_idx = idx_k
+
+        aktif_kayitlar = kronolojik[son_iyilesme_idx + 1:] if son_iyilesme_idx >= 0 else kronolojik
+        eksik_sayisi = sum(1 for x in aktif_kayitlar if not _satir_giderildi_mi(x))
+        son_durum = (
+            "IYI"
+            if (not aktif_kayitlar or _satir_giderildi_mi(aktif_kayitlar[-1]))
+            else ("EKSIK" if aktif_kayitlar[-1].get("eksik_durumu") == "IYI" else aktif_kayitlar[-1].get("eksik_durumu"))
+        )
+        hesap_kaynak = aktif_kayitlar if aktif_kayitlar else kronolojik
+        top_yanlis = sum(float(x.get("yanlis") or 0) for x in hesap_kaynak)
+        top_bos = sum(float(x.get("bos") or 0) for x in hesap_kaynak)
         veri = {
             "ders_adi": ders,
             "konu_adi": konu,
             "oturum": (kronolojik[-1].get("oturum") or "").strip().upper() or None,
-            "tekrar_sayisi": len(kronolojik),
+            "tekrar_sayisi": len(hesap_kaynak),
             "eksik_sayisi": eksik_sayisi,
             "toplam_yanlis": round(top_yanlis, 1),
             "toplam_bos": round(top_bos, 1),
             "son_durum": son_durum,
         }
-        if eksik_sayisi >= 2 or (eksik_sayisi >= 1 and son_durum != "IYI"):
+        if eksik_sayisi >= 1 and son_durum != "IYI":
             kronik.append(veri)
             if ders:
                 aktif_kronik_dersler.add(ders.strip().lower())
+                aktif_kronik_dersler.add(d_norm)
         elif son_durum == "IYI":
             duzelen_anahtar.add((ders.strip().lower(), konu.strip().lower()))
-            if any(x.get("eksik_durumu") != "IYI" for x in kronolojik[:-1]):
+            duzelen_anahtar.add((d_norm, k_norm))
+            if any(x.get("eksik_durumu") != "IYI" or int(x.get("giderildi_mi") or 0) == 1 for x in kronolojik):
                 duzelen.append(veri)
 
-    # Konu kaydı hiç bulunmayan (veya yalnızca başka derslere konu girilmiş) tüm diğer derslerden
-    # yanlış/boş performansına göre otomatik kronik konu çıkarımı yap
+    # Konu kaydı bulunmayan derslerden tarihe göre kronik konu çıkarımı:
+    # Son denemede hatasız (0Y/0B) olan veya son hatası giderilme tarihinden önce kalmış dersler tekrar üretilmez.
     if ders_satirlari:
         ders_ozet = {}
         for sat in ders_satirlari:
@@ -452,37 +522,70 @@ def _kronik_konulari_analiz_et(konu_kayitlari, ders_satirlari=None, ogrenci_turu
                 {
                     "ders_adi": ham_d,
                     "oturum": ot_s,
-                    "deneme_set": set(),
-                    "eksik_deneme_set": set(),
-                    "top_y": 0.0,
-                    "top_b": 0.0,
+                    "satirlar": [],
                 },
             )
-            sc_id = sat.get("score_id") or len(bilgi["deneme_set"]) + 1
-            bilgi["deneme_set"].add(sc_id)
-            y_v = max(0.0, float(sat.get("yanlis") or 0.0))
-            b_v = max(0.0, float(sat.get("bos") or 0.0))
-            if (y_v + b_v) > 0:
-                bilgi["eksik_deneme_set"].add(sc_id)
-            bilgi["top_y"] += y_v
-            bilgi["top_b"] += b_v
+            bilgi["satirlar"].append(sat)
 
         for (_ot_s, d_low), bilgi in ders_ozet.items():
-            eksik_d_say = len(bilgi["eksik_deneme_set"])
-            if eksik_d_say <= 0 and (bilgi["top_y"] + bilgi["top_b"]) <= 0:
+            satirlar_sirali = sorted(
+                bilgi["satirlar"],
+                key=lambda s: int(s.get("score_id") or 0),
+            )
+            son_satir = satirlar_sirali[-1]
+            if max(0.0, float(son_satir.get("yanlis") or 0.0)) + max(0.0, float(son_satir.get("bos") or 0.0)) <= 0:
                 continue
+
             eff_ot, kanonik_ders, konular = _katalog_konulari_ders_icin(
                 bilgi["ders_adi"],
                 oturum=bilgi["oturum"],
                 ogrenci_turu=ogrenci_turu,
             )
-            if d_low in aktif_kronik_dersler or kanonik_ders.strip().lower() in aktif_kronik_dersler:
+            kd_low = kanonik_ders.strip().lower()
+            kd_norm = _takip_norm_tr(kanonik_ders)
+            d_norm_s = _takip_norm_tr(bilgi["ders_adi"])
+            if d_low in aktif_kronik_dersler or kd_low in aktif_kronik_dersler or d_norm_s in aktif_kronik_dersler or kd_norm in aktif_kronik_dersler:
                 continue
-            aday_konular = [
-                k for k in konular
-                if (kanonik_ders.strip().lower(), k.strip().lower()) not in duzelen_anahtar
-                and (d_low, k.strip().lower()) not in duzelen_anahtar
-            ]
+
+            ders_gid_dt = ders_giderilme_son_dt.get(kd_norm) or ders_giderilme_son_dt.get(d_norm_s)
+            aktif_satirlar = []
+            for sat in satirlar_sirali:
+                s_dt = sat.get("deneme_tarihi")
+                if ders_gid_dt is not None and s_dt is not None and s_dt <= ders_gid_dt:
+                    continue
+                aktif_satirlar.append(sat)
+            if not aktif_satirlar:
+                continue
+
+            eksik_deneme_set = set()
+            top_y = 0.0
+            top_b = 0.0
+            for sat in aktif_satirlar:
+                sc_id = sat.get("score_id") or (len(eksik_deneme_set) + 1)
+                y_v = max(0.0, float(sat.get("yanlis") or 0.0))
+                b_v = max(0.0, float(sat.get("bos") or 0.0))
+                if (y_v + b_v) > 0:
+                    eksik_deneme_set.add(sc_id)
+                top_y += y_v
+                top_b += b_v
+
+            eksik_d_say = len(eksik_deneme_set)
+            if eksik_d_say <= 0 and (top_y + top_b) <= 0:
+                continue
+
+            son_satir_dt = aktif_satirlar[-1].get("deneme_tarihi")
+            aday_konular = []
+            for k_kat in konular:
+                k_kat_norm = _takip_norm_tr(k_kat)
+                if (kd_low, k_kat.strip().lower()) in duzelen_anahtar or (d_low, k_kat.strip().lower()) in duzelen_anahtar:
+                    continue
+                if (kd_norm, k_kat_norm) in duzelen_anahtar or (d_norm_s, k_kat_norm) in duzelen_anahtar:
+                    continue
+                k_gid = giderilme_map.get((kd_norm, k_kat_norm)) or giderilme_map.get((d_norm_s, k_kat_norm))
+                if k_gid is not None and (son_satir_dt is None or son_satir_dt <= k_gid):
+                    continue
+                aday_konular.append(k_kat)
+
             if not aday_konular:
                 if not konular:
                     aday_konular = [f"{kanonik_ders} — Temel Kazanımlar"]
@@ -495,10 +598,10 @@ def _kronik_konulari_analiz_et(konu_kayitlari, ders_satirlari=None, ogrenci_turu
                         "ders_adi": kanonik_ders,
                         "konu_adi": aday_konular[k_idx],
                         "oturum": eff_ot,
-                        "tekrar_sayisi": max(1, len(bilgi["deneme_set"])),
+                        "tekrar_sayisi": max(1, len(aktif_satirlar)),
                         "eksik_sayisi": max(1, eksik_d_say),
-                        "toplam_yanlis": round(bilgi["top_y"] / secim_say, 1),
-                        "toplam_bos": round(bilgi["top_b"] / secim_say, 1),
+                        "toplam_yanlis": round(top_y / secim_say, 1),
+                        "toplam_bos": round(top_b / secim_say, 1),
                         "son_durum": "EKSIK",
                         "kaynak": "Ders Analizi",
                     }
@@ -617,6 +720,8 @@ def _konu_sinav_turu_coz(
     if ot in ("LGS", "TYT", "AYT"):
         if ot in KONU_KATALOGU and any(k.lower() == d_norm for k in KONU_KATALOGU[ot].keys()):
             return ot
+        if d_norm == "paragraf":
+            return ot
         if ot != "LGS":
             return ot
 
@@ -632,29 +737,55 @@ def _konu_sinav_turu_coz(
     return "LGS"
 
 
+def _konu_test_no_coz(kayit: dict) -> int:
+    """Kayıttan geçerli test numarasını (1-20) çıkarır; eksikse başlıktan ayrıştırır."""
+    ham_no = kayit.get("test_no")
+    if ham_no is not None:
+        try:
+            n = int(ham_no)
+            if 1 <= n <= 20:
+                return n
+        except (TypeError, ValueError):
+            pass
+    baslik = str(kayit.get("baslik") or "")
+    m = re.search(r"\(\s*Test\s*(\d+)\s*\)", baslik, flags=re.IGNORECASE)
+    if m:
+        return max(1, min(20, int(m.group(1))))
+    return 1
+
+
 def _konu_test_ilerleme_bilgisi(cozum_gecmisi: list[dict]) -> dict[tuple[str, str], dict]:
     """
     Her (ders_adi, konu_adi) için çözülen testleri, seri ilerlemesini ve öğrenme/başarı yükselişini döndürür.
-    Boş bırakılan (`bos > 0`) veya başarısı %75'in altında kalan (sallama / eksik) denemeler
-    tamamlanan test (`cozulen_set`) olarak işaretlenmez.
+    Çözülen her test (eksik tamamlama / hızlı konu testi, başarı yüzdesi veya boş durumuna bakılmaksızın)
+    `cozulen_set` içinde işaretlenir. Eksik konunun arşive kalkması için kullanılan ustalık kümesi
+    (`tamamlanan_set`) ayrıca tutulur.
     """
     harita: dict[tuple[str, str], dict] = {}
     for c in cozum_gecmisi or []:
         if (c.get("cozum_turu") or "").upper() != "KONU":
             continue
-        d_ad = (c.get("ders_adi") or "").strip().lower()
-        k_ad = (c.get("konu_adi") or "").strip().lower()
+        if (c.get("cozum_modu") or "").strip().upper() == "REHBER_TEKRAR":
+            continue
+        d_ad = " ".join(str(c.get("ders_adi") or "").strip().lower().split())
+        k_ad = " ".join(str(c.get("konu_adi") or "").strip().lower().split())
         if not d_ad or not k_ad:
             continue
-        t_no = max(1, min(20, int(c.get("test_no") or 1)))
+        t_no = _konu_test_no_coz(c)
         basari = round(float(c.get("basari_yuzde") or 0.0), 1)
         bos_say = int(c.get("bos") or 0)
         kayit = harita.setdefault(
             (d_ad, k_ad),
-            {"cozulen_set": set(), "test_basari": {}, "gecmis_tersten": []},
+            {
+                "cozulen_set": set(),
+                "tamamlanan_set": set(),
+                "test_basari": {},
+                "gecmis_tersten": [],
+            },
         )
+        kayit["cozulen_set"].add(t_no)
         if bos_say == 0 and basari >= 75.0:
-            kayit["cozulen_set"].add(t_no)
+            kayit["tamamlanan_set"].add(t_no)
         kayit["gecmis_tersten"].append({"test_no": t_no, "basari_yuzde": basari})
         if t_no not in kayit["test_basari"]:
             kayit["test_basari"][t_no] = basari
@@ -681,6 +812,216 @@ def _konu_test_ilerleme_bilgisi(cozum_gecmisi: list[dict]) -> dict[tuple[str, st
             kayit["yukselis_puani"] = 0.0
             kayit["trend_noktalari"] = ""
     return harita
+
+
+def _konu_ilerleme_bul(
+    ilerleme_haritasi: dict[tuple[str, str], dict],
+    ders_adi: str | None,
+    konu_adi: str | None,
+) -> dict:
+    """Türkçe büyük/küçük harf farklarına takılmadan konu ilerleme kaydını döndürür."""
+    bos_kayit = {
+        "cozulen_set": set(),
+        "tamamlanan_set": set(),
+        "test_basari": {},
+        "ilk_basari": None,
+        "son_basari": None,
+        "ortalama_basari": None,
+        "cozulen_toplam_deneme": 0,
+        "yukselis_puani": 0.0,
+        "trend_noktalari": "",
+    }
+    if not ilerleme_haritasi:
+        return bos_kayit
+    d_low = " ".join(str(ders_adi or "").strip().lower().split())
+    k_low = " ".join(str(konu_adi or "").strip().lower().split())
+    if (d_low, k_low) in ilerleme_haritasi:
+        return ilerleme_haritasi[(d_low, k_low)]
+
+    d_norm = _takip_norm_tr(ders_adi or "")
+    k_norm = _takip_norm_tr(konu_adi or "")
+    if not d_norm or not k_norm:
+        return bos_kayit
+
+    birlesik_cozulen: set[int] = set()
+    birlesik_tamamlanan: set[int] = set()
+    birlesik_basari: dict[int, float] = {}
+    birlesik_tersten: list[dict] = []
+    bulundu = False
+    for (hd, hk), kayit in ilerleme_haritasi.items():
+        if _takip_norm_tr(hd) == d_norm and _takip_norm_tr(hk) == k_norm:
+            bulundu = True
+            birlesik_cozulen.update(kayit.get("cozulen_set") or ())
+            birlesik_tamamlanan.update(kayit.get("tamamlanan_set") or ())
+            for tn, val in (kayit.get("test_basari") or {}).items():
+                birlesik_basari.setdefault(tn, val)
+            birlesik_tersten.extend(kayit.get("gecmis_tersten") or [])
+    if not bulundu:
+        return bos_kayit
+
+    kronolojik = list(reversed(birlesik_tersten))
+    degerler = [x["basari_yuzde"] for x in kronolojik]
+    ilk = degerler[0] if degerler else None
+    son = degerler[-1] if degerler else None
+    yukselis = round(son - ilk, 1) if len(degerler) >= 2 else 0.0
+    return {
+        "cozulen_set": birlesik_cozulen,
+        "tamamlanan_set": birlesik_tamamlanan,
+        "test_basari": birlesik_basari,
+        "ilk_basari": ilk,
+        "son_basari": son,
+        "ortalama_basari": round(sum(degerler) / len(degerler), 1) if degerler else None,
+        "cozulen_toplam_deneme": len(degerler),
+        "yukselis_puani": yukselis,
+        "trend_noktalari": _trend_polyline_noktalari(degerler[-10:]) if degerler else "",
+    }
+
+
+def konu_cozulen_harita_hazirla(cozum_gecmisi: list[dict]) -> dict[str, dict[str, float | None]]:
+    """JS seçici kutuları için `norm(ders)|norm(konu) -> {test_no_str: basari}` haritası üretir."""
+    harita = _konu_test_ilerleme_bilgisi(cozum_gecmisi)
+    sonuc: dict[str, dict[str, float | None]] = {}
+    for (d_ad, k_ad), kayit in harita.items():
+        anahtar = f"{_takip_norm_tr(d_ad)}|{_takip_norm_tr(k_ad)}"
+        hedef = sonuc.setdefault(anahtar, {})
+        test_basari = kayit.get("test_basari") or {}
+        for t_no in sorted(kayit.get("cozulen_set") or ()):
+            hedef[str(t_no)] = test_basari.get(t_no)
+    return sonuc
+
+
+def deneme_cozumlerini_esle_ve_isaretle(
+    cozum_gecmisi: list[dict] | None,
+    hazir_denemeler: list[dict] | None = None,
+    meb_sinav_havuzu: list[dict] | None = None,
+    sistem_denemeleri: list[dict] | None = None,
+    ek_deneme_kayitlari: list[dict] | None = None,
+) -> dict[str, int]:
+    """
+    Öğrencinin çözdüğü tüm denemeleri (Özgün Deneme, MEB Sınav Havuzu, Rehber Sistem Denemesi)
+    istisnasız olarak eşleştirip her öğe üzerinde `cozuldu` ve `cozum_ozet` alanlarını işaretler.
+    """
+    kayitlar: list[dict] = []
+
+    def _kayit_ekle(ham: dict, varsayilan_mod: str = ""):
+        baslik_raw = str(ham.get("baslik") or ham.get("deneme_adi") or "").strip()
+        if not baslik_raw:
+            return
+        baslik_temiz = re.sub(r"\s*\(\s*Öğrenci Çözümü\s*\)\s*$", "", baslik_raw, flags=re.IGNORECASE).strip()
+        baslik_norm = _takip_norm_tr(baslik_temiz)
+        tur = str(ham.get("sinav_turu") or "").strip().upper()
+        if tur == "ARA":
+            tur = "SDS"
+        m_no = re.search(r"#\s*(\d+)\b", baslik_temiz)
+        numara = int(m_no.group(1)) if m_no else None
+        raw_tno = ham.get("test_no")
+        try:
+            t_no = int(raw_tno) if raw_tno is not None else None
+        except (TypeError, ValueError):
+            t_no = None
+        ozet = None
+        if ham.get("basari_yuzde") is not None or ham.get("net") is not None or ham.get("ana_net") is not None or ham.get("puan") is not None:
+            net_v = ham.get("net") if ham.get("net") is not None else ham.get("ana_net")
+            ozet = {
+                "basari_yuzde": round(float(ham.get("basari_yuzde")), 1) if ham.get("basari_yuzde") is not None else None,
+                "net": round(float(net_v), 2) if net_v is not None else None,
+                "puan": round(float(ham.get("puan")), 2) if ham.get("puan") is not None else None,
+                "tarih": ham.get("tarih") or "",
+            }
+        kayitlar.append(
+            {
+                "tur": tur,
+                "baslik_norm": baslik_norm,
+                "numara": numara,
+                "test_no": t_no,
+                "cozum_modu": str(ham.get("cozum_modu") or varsayilan_mod).strip().upper(),
+                "ozet": ozet,
+            }
+        )
+
+    for c in cozum_gecmisi or []:
+        if (c.get("cozum_turu") or "").strip().upper() == "DENEME":
+            _kayit_ekle(c)
+
+    for ek in ek_deneme_kayitlari or []:
+        _kayit_ekle(ek)
+
+    ozgun_say = 0
+    for d in hazir_denemeler or []:
+        d_tur = str(d.get("sinav_turu") or "").strip().upper()
+        if d_tur == "ARA":
+            d_tur = "SDS"
+        d_no = int(d.get("deneme_no") or 0)
+        d_baslik_norm = _takip_norm_tr(d.get("baslik") or "")
+        eslesen = None
+        for rec in kayitlar:
+            tur_uyumlu = (not rec["tur"]) or (rec["tur"] == d_tur)
+            if not tur_uyumlu:
+                continue
+            if rec["baslik_norm"] == d_baslik_norm:
+                eslesen = rec
+                break
+            if "ozgun deneme" in rec["baslik_norm"] and (rec["numara"] == d_no or rec["test_no"] == d_no):
+                eslesen = rec
+                break
+            if rec["cozum_modu"] == "OZGUN_DENEME" and (rec["numara"] == d_no or rec["test_no"] == d_no):
+                eslesen = rec
+                break
+        d["cozuldu"] = eslesen is not None
+        d["cozum_ozet"] = (eslesen or {}).get("ozet")
+        if d["cozuldu"]:
+            ozgun_say += 1
+
+    meb_say = 0
+    for ms in meb_sinav_havuzu or []:
+        ms_id = int(ms.get("sinav_id") or 0)
+        ms_tur = str(ms.get("sinav_turu") or ms.get("kademe") or "").strip().upper()
+        ms_baslik_norm = _takip_norm_tr(ms.get("baslik") or "")
+        eslesen = None
+        for rec in kayitlar:
+            tur_uyumlu = (not rec["tur"]) or (not ms_tur) or (rec["tur"] == ms_tur)
+            if tur_uyumlu and rec["baslik_norm"] == ms_baslik_norm:
+                eslesen = rec
+                break
+            if rec["baslik_norm"] == f"meb guncel sinav #{ms_id}":
+                eslesen = rec
+                break
+            if rec["cozum_modu"] == "MEB_DENEME" and rec["test_no"] == ms_id and tur_uyumlu:
+                eslesen = rec
+                break
+        ms["cozuldu"] = eslesen is not None
+        ms["cozum_ozet"] = (eslesen or {}).get("ozet")
+        if ms["cozuldu"]:
+            meb_say += 1
+
+    sistem_say = 0
+    for sd in sistem_denemeleri or []:
+        sd_id = int(sd.get("deneme_id") or 0)
+        sd_tur = str(sd.get("sinav_turu") or "").strip().upper()
+        sd_baslik_norm = _takip_norm_tr(sd.get("deneme_adi") or "")
+        eslesen = None
+        for rec in kayitlar:
+            tur_uyumlu = (not rec["tur"]) or (not sd_tur) or (rec["tur"] == sd_tur)
+            if tur_uyumlu and rec["baslik_norm"] == sd_baslik_norm:
+                eslesen = rec
+                break
+            if rec["baslik_norm"] == f"sistem denemesi #{sd_id}":
+                eslesen = rec
+                break
+            if rec["cozum_modu"] == "SISTEM_DENEME" and rec["test_no"] == sd_id:
+                eslesen = rec
+                break
+        sd["cozuldu"] = eslesen is not None
+        sd["cozum_ozet"] = (eslesen or {}).get("ozet")
+        if sd["cozuldu"]:
+            sistem_say += 1
+
+    return {
+        "ozgun": ozgun_say,
+        "meb": meb_say,
+        "sistem": sistem_say,
+        "toplam": ozgun_say + meb_say + sistem_say,
+    }
 
 
 def eksik_ve_tamamlanan_konulari_planla(
@@ -748,6 +1089,7 @@ def eksik_ve_tamamlanan_konulari_planla(
     konu_arsiv_harita = soru_takip_arsiv.get("konu_durum_haritasi") or {}
     zaman_bilgileri = ogrenci_konu_cozum_durum_zamanlari(ogrenci_id) if ogrenci_id else {}
     son_arsiv_dt = zaman_bilgileri.get("son_arsiv_tarihleri") or {}
+    son_giderilme_dt = zaman_bilgileri.get("son_giderilme_tarihleri") or {}
     son_konu_dt = zaman_bilgileri.get("son_konu_test_tarihleri") or {}
     son_konu_hata_dt = zaman_bilgileri.get("son_konu_hata_tarihleri") or {}
     son_ders_hata_dt = zaman_bilgileri.get("son_ders_hata_tarihleri") or {}
@@ -758,26 +1100,30 @@ def eksik_ve_tamamlanan_konulari_planla(
     gorulen_konu_anahtari = set()
     tamamlanan_anahtarlar = set()
 
-    def _konu_plan_ogesi_olustur(k_obj, e_tur_v):
-        d_low = (k_obj.get("ders_adi") or "").strip().lower()
-        k_low = (k_obj.get("konu_adi") or "").strip().lower()
+    def _konu_plan_ogesi_olustur(k_obj, e_tur_v, min_tarih=None):
         d_norm = _takip_norm_tr(k_obj.get("ders_adi") or "")
         k_norm = _takip_norm_tr(k_obj.get("konu_adi") or "")
-        bilgi_v = ilerleme_haritasi.get(
-            (d_low, k_low),
-            {
-                "cozulen_set": set(),
-                "test_basari": {},
-                "ilk_basari": None,
-                "son_basari": None,
-                "ortalama_basari": None,
-                "cozulen_toplam_deneme": 0,
-                "yukselis_puani": 0.0,
-                "trend_noktalari": "",
-            },
-        )
+        if min_tarih is not None:
+            filtreli_gecmis = [
+                c for c in gecmis
+                if c.get("created_at") is None or c.get("created_at") > min_tarih
+            ]
+            yerel_harita = _konu_test_ilerleme_bilgisi(filtreli_gecmis)
+            bilgi_v = _konu_ilerleme_bul(
+                yerel_harita,
+                k_obj.get("ders_adi"),
+                k_obj.get("konu_adi"),
+            )
+        else:
+            bilgi_v = _konu_ilerleme_bul(
+                ilerleme_haritasi,
+                k_obj.get("ders_adi"),
+                k_obj.get("konu_adi"),
+            )
         cozulen_set_v = bilgi_v["cozulen_set"]
+        tamamlanan_set_v = bilgi_v.get("tamamlanan_set", cozulen_set_v)
         cozulen_10_v = sum(1 for t in range(1, 11) if t in cozulen_set_v)
+        tamamlanan_10_v = sum(1 for t in range(1, 11) if t in tamamlanan_set_v)
         siradaki_v = next((i for i in range(1, 21) if i not in cozulen_set_v), 1)
         durum_b = konu_arsiv_harita.get((d_norm, k_norm)) or {}
         arsiv_say = int(durum_b.get("arsiv_sayisi") or 0)
@@ -787,8 +1133,10 @@ def eksik_ve_tamamlanan_konulari_planla(
             "konu": k_obj,
             "sinav_turu": e_tur_v,
             "cozulen_testler": sorted(cozulen_set_v),
+            "tamamlanan_testler": sorted(tamamlanan_set_v),
             "test_basari": bilgi_v["test_basari"],
             "cozulen_ilk10_sayisi": cozulen_10_v,
+            "tamamlanan_ilk10_sayisi": tamamlanan_10_v,
             "ilerleme_yuzde": int(round((cozulen_10_v / 10.0) * 100.0)),
             "ilk_basari": bilgi_v.get("ilk_basari"),
             "son_basari": bilgi_v.get("son_basari"),
@@ -797,10 +1145,37 @@ def eksik_ve_tamamlanan_konulari_planla(
             "yukselis_puani": bilgi_v.get("yukselis_puani", 0.0),
             "trend_noktalari": bilgi_v.get("trend_noktalari", ""),
             "siradaki_test_no": siradaki_v,
+            "son_cozulen_test_no": max(cozulen_set_v) if cozulen_set_v else 1,
             "arsiv_soru_sayisi": arsiv_say,
             "bekleyen_yanlis_sayisi": bekleyen_y,
             "bekleyen_bos_sayisi": bekleyen_b,
         }
+
+    # Rehber tarafından tekrar çözme atanan konular (sınav kaydı olmasa da) aktif listeye eklenir
+    mevcut_anahtar = {
+        (_takip_norm_tr(x.get("ders_adi") or ""), _takip_norm_tr(x.get("konu_adi") or ""))
+        for x in kaynak_konular
+    }
+    for c in gecmis:
+        if (c.get("cozum_modu") or "").strip().upper() != "REHBER_TEKRAR":
+            continue
+        d_ad = (c.get("ders_adi") or "").strip()
+        k_ad = (c.get("konu_adi") or "").strip()
+        d_low_r, k_low_r = _takip_norm_tr(d_ad), _takip_norm_tr(k_ad)
+        if not d_low_r or not k_low_r or (d_low_r, k_low_r) in mevcut_anahtar:
+            continue
+        mevcut_anahtar.add((d_low_r, k_low_r))
+        kaynak_konular.append(
+            {
+                "ders_adi": d_ad,
+                "konu_adi": k_ad,
+                "oturum": c.get("sinav_turu") or tur,
+                "tekrar_sayisi": 1,
+                "toplam_yanlis": int(c.get("yanlis") or 0),
+                "toplam_bos": int(c.get("bos") or 0),
+                "kaynak": "Rehber Tekrar Görevi",
+            }
+        )
 
     for k in kaynak_konular:
         e_tur = _konu_sinav_turu_coz(k.get("ders_adi"), tur, k.get("oturum"))
@@ -811,19 +1186,38 @@ def eksik_ve_tamamlanan_konulari_planla(
             continue
         gorulen_konu_anahtari.add(k_anahtar)
 
-        kt = _konu_plan_ogesi_olustur(k, e_tur)
-        dt_adaylari = [dt for dt in (son_arsiv_dt.get((d_low, k_low)), son_konu_dt.get((d_low, k_low))) if dt is not None]
+        son_gid_v = son_giderilme_dt.get((d_low, k_low))
+        dt_adaylari = [
+            dt for dt in (son_gid_v, son_arsiv_dt.get((d_low, k_low)), son_konu_dt.get((d_low, k_low)))
+            if dt is not None
+        ]
         son_cozum_v = max(dt_adaylari) if dt_adaylari else None
-        son_hata_v = (
-            son_konu_hata_dt.get((d_low, k_low))
-            or son_ders_hata_dt.get(d_low)
-            or (None if k.get("onerilen") else son_deneme_dt)
+        if k.get("kaynak") == "Ders Analizi":
+            son_hata_v = son_konu_hata_dt.get((d_low, k_low)) or son_ders_hata_dt.get(d_low)
+        elif k.get("onerilen"):
+            son_hata_v = None
+        else:
+            son_hata_v = son_konu_hata_dt.get((d_low, k_low))
+
+        yeni_dongu_min_dt = (
+            son_gid_v if (son_gid_v is not None and son_hata_v is not None and son_hata_v > son_gid_v) else None
+        )
+        kt = _konu_plan_ogesi_olustur(k, e_tur, min_tarih=yeni_dongu_min_dt)
+
+        giderildi_onayi = (
+            son_gid_v is not None
+            and (son_hata_v is None or son_gid_v >= son_hata_v)
         )
         cozulmus_mu = (
             kt["bekleyen_yanlis_sayisi"] == 0
             and kt["bekleyen_bos_sayisi"] == 0
-            and kt["cozulen_ilk10_sayisi"] >= 10
-            and (son_hata_v is None or (son_cozum_v is not None and son_cozum_v >= son_hata_v))
+            and (
+                giderildi_onayi
+                or (
+                    kt["tamamlanan_ilk10_sayisi"] >= 10
+                    and (son_hata_v is None or (son_cozum_v is not None and son_cozum_v >= son_hata_v))
+                )
+            )
         )
         if cozulmus_mu:
             tamamlanan_konu_plani.append(kt)
@@ -840,7 +1234,10 @@ def eksik_ve_tamamlanan_konulari_planla(
         if (e_tur, d_low, k_low) in gorulen_konu_anahtari:
             continue
         kt_dk = _konu_plan_ogesi_olustur(dk, e_tur)
-        if kt_dk["bekleyen_yanlis_sayisi"] == 0 and kt_dk["bekleyen_bos_sayisi"] == 0 and kt_dk["cozulen_ilk10_sayisi"] >= 10:
+        son_gid_dk = son_giderilme_dt.get((d_low, k_low))
+        if kt_dk["bekleyen_yanlis_sayisi"] == 0 and kt_dk["bekleyen_bos_sayisi"] == 0 and (
+            son_gid_dk is not None or kt_dk["tamamlanan_ilk10_sayisi"] >= 10
+        ):
             tamamlanan_konu_plani.append(kt_dk)
             tamamlanan_anahtarlar.add((d_low, k_low))
 
@@ -859,11 +1256,136 @@ def eksik_ve_tamamlanan_konulari_planla(
             {"ders_adi": d_ad, "konu_adi": k_ad, "oturum": e_tur, "tekrar_sayisi": 1, "toplam_yanlis": 0, "toplam_bos": 0},
             e_tur,
         )
-        if kt_c["bekleyen_yanlis_sayisi"] == 0 and kt_c["bekleyen_bos_sayisi"] == 0 and kt_c["cozulen_ilk10_sayisi"] >= 10:
+        if kt_c["bekleyen_yanlis_sayisi"] == 0 and kt_c["bekleyen_bos_sayisi"] == 0 and kt_c["tamamlanan_ilk10_sayisi"] >= 10:
             tamamlanan_konu_plani.append(kt_c)
             tamamlanan_anahtarlar.add((d_low, k_low))
 
     return kronik_test_plani, tamamlanan_konu_plani, soru_takip_arsiv
+
+
+def cozulen_eksik_testler_arsivi_hazirla(
+    cozum_gecmisi: list[dict] | None,
+    ogrenci_turu: str = "LGS",
+    limit: int = 100,
+) -> list[dict]:
+    """
+    Eksik giderme testlerinde çözülen her testi 'Çözüldü ✓' durumuyla arşive kaldırılmak
+    üzere tekilleştirilmiş (en güncel deneme bazlı) liste olarak döndürür.
+    """
+    tur_v = (ogrenci_turu or "LGS").strip().upper()
+    arsiv: list[dict] = []
+    gorulen: set[tuple[str, str, int]] = set()
+    for c in cozum_gecmisi or []:
+        if (c.get("cozum_turu") or "").strip().upper() != "KONU":
+            continue
+        mod_u = (c.get("cozum_modu") or "").strip().upper()
+        if mod_u in ("HIZLI_KONU", "REHBER_TEKRAR"):
+            continue
+        toplam_s = int(c.get("toplam_soru") or 0)
+        if mod_u in ("EKSIK_GIDERME", "EKSIK"):
+            if toplam_s <= 0:
+                continue
+        elif toplam_s < 20:
+            continue
+        d_ad = str(c.get("ders_adi") or "").strip()
+        k_ad = str(c.get("konu_adi") or "").strip()
+        if not d_ad or not k_ad:
+            continue
+        t_no = _konu_test_no_coz(c)
+        anahtar = (_takip_norm_tr(d_ad), _takip_norm_tr(k_ad), t_no)
+        if anahtar in gorulen:
+            continue
+        gorulen.add(anahtar)
+        e_tur = _konu_sinav_turu_coz(d_ad, tur_v, c.get("sinav_turu"))
+        arsiv.append(
+            {
+                "sinav_turu": e_tur,
+                "ders_adi": d_ad,
+                "konu_adi": k_ad,
+                "test_no": t_no,
+                "dogru": int(c.get("dogru") or 0),
+                "yanlis": int(c.get("yanlis") or 0),
+                "bos": int(c.get("bos") or 0),
+                "basari_yuzde": round(float(c.get("basari_yuzde") or 0.0), 1),
+                "tarih": c.get("tarih") or "",
+                "durum": "Çözüldü ✓",
+            }
+        )
+        if len(arsiv) >= max(5, int(limit or 30)):
+            break
+    return arsiv
+
+
+def _ders_bazli_svg_bar_grafik_olustur(
+    ogeler: list[dict],
+    basari_anahtari: str = "basari",
+    telafi_anahtari: str | None = None,
+    min_genislik: int = 680,
+    slot_genislik: int = 82,
+    yukseklik: int = 220,
+) -> dict | None:
+    """Ders bazlı SVG sütun grafik koordinatlarını tek merkezden üretir."""
+    if not ogeler:
+        return None
+    pad_l, pad_r, pad_t, pad_b = 42, 18, 22, 46
+    ic_h = yukseklik - pad_t - pad_b
+    n = len(ogeler)
+    w = max(min_genislik, n * slot_genislik + pad_l + pad_r)
+    ic_w = w - pad_l - pad_r
+    slot_w = ic_w / max(1, n)
+    bar_w = max(24.0, min(58.0, slot_w * 0.56))
+    taban_y = round(pad_t + ic_h, 1)
+
+    barlar = []
+    for i, item in enumerate(ogeler):
+        ham_b = item.get(basari_anahtari)
+        if ham_b is None and telafi_anahtari:
+            ham_b = item.get(telafi_anahtari) or 0.0
+        bas = max(0.0, min(100.0, float(ham_b or 0.0)))
+        bh = max(3.0, (bas / 100.0) * ic_h)
+        cx = pad_l + (i + 0.5) * slot_w
+        x = round(cx - bar_w / 2.0, 1)
+        y = round(pad_t + ic_h - bh, 1)
+        ad = str(item.get("ders_adi") or "Genel")
+        kisa = (ad[:12] + "…") if len(ad) > 13 else ad
+        kayit = {
+            "x": x,
+            "y": y,
+            "cx": round(cx, 1),
+            "bar_w": round(bar_w, 1),
+            "bar_h": round(bh, 1),
+            "ders_adi": ad,
+            "kisa_ad": kisa,
+            "basari": round(bas, 1),
+            "dogru": int(item.get("dogru") or 0),
+            "yanlis": int(item.get("yanlis") or 0),
+            "bos": int(item.get("bos") or 0),
+            "cozum_sayisi": int(item.get("cozum_sayisi") or 0),
+            "renk": item.get("renk") or "#0ea5e9",
+        }
+        if "ort_net" in item:
+            kayit["ort_net"] = item["ort_net"]
+        if telafi_anahtari:
+            kayit["telafi_yuzde"] = int(item.get(telafi_anahtari) or 0)
+        barlar.append(kayit)
+
+    yatay = [
+        {"y": round(pad_t + ic_h - (val / 100.0) * ic_h, 1), "val": f"%{val}"}
+        for val in (0, 25, 50, 75, 100)
+    ]
+    return {
+        "width": w,
+        "height": yukseklik,
+        "ders_width": w,
+        "pad_l": pad_l,
+        "pad_r": pad_r,
+        "pad_t": pad_t,
+        "pad_b": pad_b,
+        "taban_y": taban_y,
+        "barlar": barlar,
+        "yatay": yatay,
+        "yatay_izgiler": yatay,
+    }
 
 
 def interaktif_cozum_grafik_hazirla(cozumler):
@@ -959,57 +1481,595 @@ def interaktif_cozum_grafik_hazirla(cozumler):
         grp["ort_net"] = round(grp["toplam_net"] / say, 2)
         grp["basari"] = round(max(0.0, min(100.0, grp["toplam_basari"] / say)), 1)
 
-    d_n = max(1, len(ders_listesi))
-    d_w = max(680, d_n * 82 + pad_l + pad_r)
-    d_ic_w = d_w - pad_l - pad_r
-    d_slot_w = d_ic_w / d_n
-    d_bar_w = max(24.0, min(58.0, d_slot_w * 0.56))
-    ders_barlari = []
-    for i, grp in enumerate(ders_listesi):
-        bas = grp["basari"]
-        bh = max(3.0, (bas / 100.0) * ic_h)
-        cx = pad_l + (i + 0.5) * d_slot_w
-        x = round(cx - d_bar_w / 2.0, 1)
-        y = round(pad_t + ic_h - bh, 1)
-        ad = grp["ders_adi"]
-        kisa = (ad[:12] + "…") if len(ad) > 13 else ad
-        ders_barlari.append(
-            {
-                "x": x,
-                "y": y,
-                "cx": round(cx, 1),
-                "bar_w": round(d_bar_w, 1),
-                "bar_h": round(bh, 1),
-                "ders_adi": ad,
-                "kisa_ad": kisa,
-                "basari": bas,
-                "dogru": grp["dogru"],
-                "yanlis": grp["yanlis"],
-                "bos": grp["bos"],
-                "ort_net": grp["ort_net"],
-                "cozum_sayisi": grp["cozum_sayisi"],
-                "renk": grp["renk"],
-            }
-        )
-
-    yatay_izgiler = []
-    for val in (0, 25, 50, 75, 100):
-        y = round(pad_t + ic_h - (val / 100.0) * ic_h, 1)
-        yatay_izgiler.append({"y": y, "val": f"%{val}"})
-
+    ders_svg = _ders_bazli_svg_bar_grafik_olustur(
+        ders_listesi,
+        basari_anahtari="basari",
+        min_genislik=680,
+        slot_genislik=82,
+        yukseklik=h,
+    ) or {}
     return {
         "width": w,
         "height": h,
-        "ders_width": d_w,
+        "ders_width": ders_svg.get("ders_width", w),
         "pad_l": pad_l,
         "pad_r": pad_r,
         "pad_t": pad_t,
         "pad_b": pad_b,
-        "taban_y": round(pad_t + ic_h, 1),
+        "taban_y": ders_svg.get("taban_y", round(pad_t + ic_h, 1)),
         "barlar": barlar,
-        "ders_barlari": ders_barlari,
+        "ders_barlari": ders_svg.get("barlar", []),
         "ders_tablosu": ders_listesi,
-        "yatay_izgiler": yatay_izgiler,
+        "yatay_izgiler": ders_svg.get("yatay_izgiler", []),
+    }
+
+
+def ogrenci_interaktif_analiz_ozeti_hazirla(
+    cozum_gecmisi: list[dict] | None,
+    kronik_test_plani: list[dict] | None = None,
+    tamamlanan_konu_plani: list[dict] | None = None,
+    soru_takip_arsiv: dict | None = None,
+    interaktif_grafik: dict | None = None,
+) -> dict:
+    """
+    Öğrencinin portalda çözdüğü interaktif telafi (eksik giderme) testleri, hızlı konu testleri,
+    interaktif denemeler ve soru takip havuzu verilerinden ilerleme & başarı analizi üretir.
+    """
+    gecmis = list(cozum_gecmisi or [])
+    kronik = list(kronik_test_plani or [])
+    tamam = list(tamamlanan_konu_plani or [])
+    arsiv = dict(soru_takip_arsiv or {})
+    grafik_v = interaktif_grafik if interaktif_grafik is not None else interaktif_cozum_grafik_hazirla(gecmis)
+
+    toplam_test_deneme = len(gecmis)
+    konu_say = sum(1 for c in gecmis if (c.get("cozum_turu") or "").upper() == "KONU")
+    deneme_say = sum(1 for c in gecmis if (c.get("cozum_turu") or "").upper() != "KONU")
+    rehber_tekrar_say = sum(
+        1 for c in gecmis if (c.get("cozum_modu") or "").strip().upper() == "REHBER_TEKRAR"
+    )
+
+    toplam_soru = sum(int(c.get("toplam_soru") or 0) for c in gecmis)
+    toplam_dogru = sum(int(c.get("dogru") or 0) for c in gecmis)
+    toplam_yanlis = sum(int(c.get("yanlis") or 0) for c in gecmis)
+    toplam_bos = sum(int(c.get("bos") or 0) for c in gecmis)
+    genel_basari = round((toplam_dogru / max(1, toplam_soru)) * 100.0, 1) if toplam_soru > 0 else 0.0
+
+    aktif_eksik_say = len(kronik)
+    tamamlanan_say = len(tamam)
+    toplam_telafi_konu = aktif_eksik_say + tamamlanan_say
+    telafi_tamamlama_yuzde = (
+        int(round((tamamlanan_say / toplam_telafi_konu) * 100.0)) if toplam_telafi_konu > 0 else 0
+    )
+
+    takip_cozulen = int(arsiv.get("toplam_cozulen") or 0)
+    arsivlenen_soru = int(arsiv.get("toplam_arsivlenen") or 0)
+    bekleyen_hata = int(arsiv.get("toplam_bekleyen_yanlis") or 0)
+
+    kronolojik = list(reversed(gecmis))
+    basarilar = [round(float(c.get("basari_yuzde") or 0.0), 1) for c in kronolojik]
+    n_k = len(basarilar)
+    ilk_basari = basarilar[0] if n_k else None
+    son_basari = basarilar[-1] if n_k else None
+    ort_basari = round(sum(basarilar) / n_k, 1) if n_k else 0.0
+
+    if n_k >= 4:
+        yari = n_k // 2
+        ilk_y = sum(basarilar[:yari]) / max(1, yari)
+        son_y = sum(basarilar[yari:]) / max(1, n_k - yari)
+    elif n_k >= 2:
+        ilk_y = basarilar[0]
+        son_y = basarilar[-1]
+    else:
+        ilk_y = basarilar[0] if n_k else 0.0
+        son_y = ilk_y
+    basari_farki = round(son_y - ilk_y, 1) if n_k >= 2 else 0.0
+
+    # Eğilim etiketi ve azme göre kişiselleştirilmiş yorum ders_ilerlemeleri sonrasında üretilir
+    egilim_etiket = "🎯 İnteraktif Çözüm Bekleniyor"
+    egilim_renk = "notr"
+    egilim_ozet = ""
+
+    # Ders bazlı SVG bar grafiği oluşturmak için ders_ilerlemeleri hazırlandıktan sonra üretilecek
+    svg_grafik = None
+
+    # Konu bazlı telafi & soru takip ilerleme listesi
+    konu_ilerlemeleri: list[dict] = []
+    gorulen_k: set[tuple[str, str]] = set()
+    for tamamlandi_mi, kaynak_liste in ((False, kronik), (True, tamam)):
+        for item in kaynak_liste:
+            k_obj = item.get("konu") or {}
+            d_ad = str(k_obj.get("ders_adi") or "").strip()
+            k_ad = str(k_obj.get("konu_adi") or "").strip()
+            if not d_ad or not k_ad:
+                continue
+            anahtar = (_takip_norm_tr(d_ad), _takip_norm_tr(k_ad))
+            if anahtar in gorulen_k:
+                continue
+            gorulen_k.add(anahtar)
+            bek_say = int(item.get("bekleyen_yanlis_sayisi") or 0) + int(item.get("bekleyen_bos_sayisi") or 0)
+            coz_10 = int(item.get("cozulen_ilk10_sayisi") or 0)
+            arsiv_s = int(item.get("arsiv_soru_sayisi") or 0)
+            rehber_mi = str(k_obj.get("kaynak") or "") == "Rehber Tekrar Görevi"
+            if tamamlandi_mi:
+                durum_et = "Çözüldü ✓"
+                durum_sinif = "tamam"
+            elif bek_say > 0:
+                durum_et = f"Hata Tekrarı ({bek_say})"
+                durum_sinif = "uyari"
+            elif rehber_mi:
+                durum_et = "Rehber Tekrarı"
+                durum_sinif = "uyari"
+            elif coz_10 > 0:
+                durum_et = "Devam Ediyor"
+                durum_sinif = "aktif"
+            else:
+                durum_et = "Başlanmadı"
+                durum_sinif = "bekliyor"
+            konu_ilerlemeleri.append(
+                {
+                    "sinav_turu": item.get("sinav_turu") or "LGS",
+                    "ders_adi": d_ad,
+                    "konu_adi": k_ad,
+                    "cozulen_10": coz_10,
+                    "ilerleme_yuzde": int(item.get("ilerleme_yuzde") or 0),
+                    "ilk_basari": item.get("ilk_basari"),
+                    "son_basari": item.get("son_basari"),
+                    "yukselis_puani": round(float(item.get("yukselis_puani") or 0.0), 1),
+                    "bekleyen_hata": bek_say,
+                    "arsiv_soru": arsiv_s,
+                    "siradaki_test_no": int(item.get("siradaki_test_no") or 1),
+                    "tamamlandi_mi": tamamlandi_mi,
+                    "durum_etiket": durum_et,
+                    "durum_sinif": durum_sinif,
+                }
+            )
+
+    konu_ilerlemeleri.sort(
+        key=lambda x: (
+            1 if x["tamamlandi_mi"] else 0,
+            -x["bekleyen_hata"],
+            -x["cozulen_10"],
+            -x["arsiv_soru"],
+        )
+    )
+
+    # Ders bazlı özet (konular arttıkça ekranın karışmaması için tüm yüzdeler ders düzeyinde toplanır)
+    ders_map: dict[str, dict] = {}
+
+    def _ders_kaydi(d_isim: str, s_tur: str = "LGS") -> dict:
+        anahtar_d = _takip_norm_tr(d_isim)
+        if anahtar_d not in ders_map:
+            renk_d = _DERS_BAR_RENKLERI.get(d_isim.strip().lower()) or _YEDEK_BAR_PALETI[len(ders_map) % len(_YEDEK_BAR_PALETI)]
+            ders_map[anahtar_d] = {
+                "ders_adi": d_isim,
+                "sinav_turu": s_tur,
+                "renk": renk_d,
+                "cozum_sayisi": 0,
+                "toplam_soru": 0,
+                "dogru": 0,
+                "yanlis": 0,
+                "bos": 0,
+                "toplam_konu": 0,
+                "tamamlanan_konu": 0,
+                "aktif_konu": 0,
+                "telafi_yuzde_toplam": 0,
+                "arsiv_soru": 0,
+                "bekleyen_hata": 0,
+                "hedef_konu": "",
+                "hedef_test_no": 1,
+                "hedef_sinav_turu": s_tur,
+            }
+        return ders_map[anahtar_d]
+
+    for c in gecmis:
+        ham_d = str(c.get("ders_adi") or "").strip()
+        etiket_d = ham_d if ham_d else f"{(c.get('sinav_turu') or 'Genel').strip().upper()} Deneme"
+        s_tur_c = str(c.get("sinav_turu") or "LGS").strip().upper()
+        dk = _ders_kaydi(etiket_d, s_tur_c)
+        dk["cozum_sayisi"] += 1
+        dk["toplam_soru"] += int(c.get("toplam_soru") or 0)
+        dk["dogru"] += int(c.get("dogru") or 0)
+        dk["yanlis"] += int(c.get("yanlis") or 0)
+        dk["bos"] += int(c.get("bos") or 0)
+
+    for ki in konu_ilerlemeleri:
+        dk = _ders_kaydi(ki["ders_adi"], ki["sinav_turu"])
+        dk["toplam_konu"] += 1
+        if ki["tamamlandi_mi"]:
+            dk["tamamlanan_konu"] += 1
+            dk["telafi_yuzde_toplam"] += 100
+        else:
+            dk["aktif_konu"] += 1
+            dk["telafi_yuzde_toplam"] += int(ki["ilerleme_yuzde"] or 0)
+            if not dk["hedef_konu"]:
+                dk["hedef_konu"] = ki["konu_adi"]
+                dk["hedef_test_no"] = ki["siradaki_test_no"]
+                dk["hedef_sinav_turu"] = ki["sinav_turu"]
+        dk["arsiv_soru"] += int(ki["arsiv_soru"] or 0)
+        dk["bekleyen_hata"] += int(ki["bekleyen_hata"] or 0)
+
+    ders_ilerlemeleri: list[dict] = []
+    for dk in ders_map.values():
+        top_s = dk["toplam_soru"]
+        basari_d = round((dk["dogru"] / max(1, top_s)) * 100.0, 1) if top_s > 0 else None
+        top_k = dk["toplam_konu"]
+        if top_k > 0:
+            telafi_y = int(round(dk["telafi_yuzde_toplam"] / top_k))
+        elif basari_d is not None:
+            telafi_y = int(round(basari_d))
+        else:
+            telafi_y = 0
+        if top_k > 0 and dk["aktif_konu"] == 0:
+            d_et, d_sn = "Tamamlandı ✓", "tamam"
+        elif dk["bekleyen_hata"] > 0:
+            d_et, d_sn = f"Hata Tekrarı ({dk['bekleyen_hata']})", "uyari"
+        elif dk["cozum_sayisi"] > 0 or dk["tamamlanan_konu"] > 0:
+            d_et, d_sn = "Devam Ediyor", "aktif"
+        else:
+            d_et, d_sn = "Başlanmadı", "bekliyor"
+        ders_ilerlemeleri.append(
+            {
+                **dk,
+                "basari_yuzde": basari_d,
+                "telafi_yuzde": max(0, min(100, telafi_y)),
+                "durum_etiket": d_et,
+                "durum_sinif": d_sn,
+            }
+        )
+
+    ders_ilerlemeleri.sort(
+        key=lambda x: (
+            -x["cozum_sayisi"],
+            -x["bekleyen_hata"],
+            -x["aktif_konu"],
+            x["ders_adi"],
+        )
+    )
+
+    svg_grafik = _ders_bazli_svg_bar_grafik_olustur(
+        ders_ilerlemeleri,
+        basari_anahtari="basari_yuzde",
+        telafi_anahtari="telafi_yuzde",
+        min_genislik=680,
+        slot_genislik=88,
+        yukseklik=216,
+    )
+
+    toplam_telafi_ders = sum(1 for d in ders_ilerlemeleri if d["toplam_konu"] > 0)
+    tamamlanan_ders_say = sum(
+        1 for d in ders_ilerlemeleri if d["toplam_konu"] > 0 and d["aktif_konu"] == 0
+    )
+    ders_telafi_yuzde = (
+        int(round(sum(d["telafi_yuzde"] for d in ders_ilerlemeleri if d["toplam_konu"] > 0) / max(1, toplam_telafi_ders)))
+        if toplam_telafi_ders > 0
+        else telafi_tamamlama_yuzde
+    )
+
+    cozulen_dersler = [d for d in ders_ilerlemeleri if d["basari_yuzde"] is not None]
+    en_guclu_d = max(cozulen_dersler, key=lambda d: (d["basari_yuzde"], d["toplam_soru"])) if cozulen_dersler else None
+    en_zayif_d = min(cozulen_dersler, key=lambda d: (d["basari_yuzde"], -d["bekleyen_hata"])) if len(cozulen_dersler) >= 2 else (cozulen_dersler[0] if cozulen_dersler and cozulen_dersler[0]["basari_yuzde"] < 70.0 else None)
+
+    yuksek_azim = toplam_test_deneme >= 20 or toplam_soru >= 400
+    orta_azim = toplam_test_deneme >= 6 or toplam_soru >= 120
+
+    kritik_notlar: list[str] = []
+    if bekleyen_hata > 0:
+        kritik_notlar.append(
+            f"Ancak hata havuzunda çözülmeyi bekleyen {bekleyen_hata} yanlış/boş sorun var; "
+            "bunları temizlemeden konuyu gerçekten kapatmış sayılmazsın."
+        )
+    if rehber_tekrar_say > 0:
+        kritik_notlar.append(
+            f"Rehber öğretmenin yetersiz görüp yeniden açtığı {rehber_tekrar_say} tekrar görevi seni bekliyor — "
+            "bu testlerde dikkat ve özeni artırmalısın."
+        )
+    if en_zayif_d and en_zayif_d["basari_yuzde"] < 70.0 and (not en_guclu_d or en_zayif_d["ders_adi"] != en_guclu_d["ders_adi"] or en_zayif_d["basari_yuzde"] < 65.0):
+        kritik_notlar.append(
+            f"Öte yandan {en_zayif_d['ders_adi']} dersinde %{en_zayif_d['basari_yuzde']} oranıyla geridesin; "
+            "iyi olduğun derslere sığınmak yerine doğrudan bu açığın üzerine gitmelisin."
+        )
+    if toplam_bos >= max(5, int(toplam_soru * 0.15)) and toplam_soru >= 20:
+        kritik_notlar.append(
+            f"Toplam {toplam_bos} boş bıraktığın soru dikkat çekiyor; bilmediğin kavramları pas geçmek yerine temel özete dön."
+        )
+
+    if n_k == 0:
+        egilim_etiket = "🎯 İnteraktif Çözüm Bekleniyor"
+        egilim_renk = "notr"
+        if aktif_eksik_say > 0:
+            egilim_ozet = (
+                f"Şu an {aktif_eksik_say} eksik konun çözüm bekliyor ama henüz ilk adımı atmadın. "
+                "Ertelemeden ilk 20 soruluk testini başlat ki azmini somut netlere dönüştürelim."
+            )
+        else:
+            egilim_ozet = (
+                "Henüz interaktif telafi veya konu testi çözmedin. İlk 20 soruluk testini çözdüğünde "
+                "çabana özel değerlendirme ve ders bazlı grafik burada açılır."
+            )
+    elif n_k == 1:
+        egilim_etiket = "🎯 İlk Adım Atıldı" if (son_basari or 0) >= 60.0 else "⚠️ Zorlu Başlangıç — Azmi Artır"
+        egilim_renk = "notr" if (son_basari or 0) >= 60.0 else "dusus"
+        temel_1 = (
+            f"İlk interaktif oturumda %{son_basari} başarı elde ettin ({toplam_soru} soru). "
+            + (
+                "İyi bir kıvılcım yakaladın ama tek test gerçek istikrarı göstermez; seri devam etmeli."
+                if (son_basari or 0) >= 60.0
+                else "İlk ölçümün düşük gelmesi moralini bozmasın; yanlışlarını gözden geçirip temponu sertleştir."
+            )
+        )
+        egilim_ozet = " ".join([temel_1] + kritik_notlar[:1])
+    elif basari_farki >= 5.0 or (son_y >= 75.0 and basari_farki >= 0.0):
+        egilim_etiket = "🚀 İnteraktif Başarı Yükseliyor"
+        egilim_renk = "yukselis"
+        if yuksek_azim:
+            ovgu = (
+                f"Tam {toplam_test_deneme} oturumda {toplam_soru} soru çözerek gerçek bir çalışma azmi ortaya koydun ve "
+                f"başarını {basari_farki:+.1f} puan yukarı taşıdın (son ortalama %{round(son_y, 1)})."
+            )
+        elif orta_azim:
+            ovgu = (
+                f"{toplam_test_deneme} oturumluk düzenli emeğin karşılığını vermeye başladı; "
+                f"başarın {basari_farki:+.1f} puan yükselerek %{round(son_y, 1)} bandına çıktı."
+            )
+        else:
+            ovgu = (
+                f"Başarın {basari_farki:+.1f} puan yükseldi (son ölçüm %{round(son_y, 1)}) ancak henüz {toplam_test_deneme} oturum ({toplam_soru} soru) "
+                "ile azmin başlangıç aşamasında; bu çıkışı kalıcı kılmak için hacmi artırmalısın."
+            )
+        ekstra = []
+        if en_guclu_d and en_guclu_d["basari_yuzde"] >= 75.0:
+            ekstra.append(f"Özellikle {en_guclu_d['ders_adi']} dersindeki %{en_guclu_d['basari_yuzde']} performansın lokomotif görevi görüyor.")
+        if kritik_notlar:
+            ekstra.append(kritik_notlar[0])
+        elif son_y < 75.0:
+            ekstra.append(f"Yükseliş güzel olsa da %{round(son_y, 1)} seviyesi hedef için yeterli değil; %80 üstünü zorlamalısın.")
+        elif aktif_eksik_say > 0:
+            ekstra.append(f"Şimdi sırada bekleyen {aktif_eksik_say} eksik konuyu da aynı kararlılıkla kapatmak var.")
+        egilim_ozet = " ".join([ovgu] + ekstra)
+    elif son_y >= 75.0:
+        egilim_etiket = "🛡️ Güçlü Telafi İstikrarı"
+        egilim_renk = "yukselis"
+        if yuksek_azim:
+            ovgu = (
+                f"Disiplinin takdire değer: {toplam_test_deneme} oturum ({toplam_soru} soru) boyunca tempoyu hiç düşürmedin, "
+                f"son çözümlerde %{round(son_y, 1)} ile kaya gibi bir istikrar kurup {arsivlenen_soru} soruyu kalıcı arşive kazıdın."
+            )
+            if en_guclu_d:
+                ovgu += f" {en_guclu_d['ders_adi']} (%{en_guclu_d['basari_yuzde']}) başta olmak üzere kontrol sende."
+            if kritik_notlar:
+                yorum_ek = kritik_notlar[0]
+            elif aktif_eksik_say > 0:
+                yorum_ek = (
+                    f"Yine de önünde hâlâ {aktif_eksik_say} açık eksik konu duruyor; bu yüksek azmini gevşetmeden hepsini sıfırla."
+                )
+            else:
+                yorum_ek = "Bu azim ve istikrarla zor denemelerde bile sürprizlere yer bırakmazsın; süreli tam denemelerde hızını keskinleştir."
+        elif orta_azim:
+            ovgu = (
+                f"{toplam_test_deneme} oturumda %{round(son_y, 1)} ortalama yakalaman güzel bir kararlılık göstergesi "
+                f"({arsivlenen_soru} soru arşivlendi)."
+            )
+            if kritik_notlar:
+                yorum_ek = kritik_notlar[0]
+            else:
+                yorum_ek = (
+                    "Ancak bu istikrarın tesadüf kalmaması için soru hacmini günlük yeni 20'li setlerle biraz daha büyütmelisin."
+                )
+        else:
+            ovgu = (
+                f"Son testlerde %{round(son_y, 1)} gibi yüksek bir oran yakalasan da toplamda sadece {toplam_test_deneme} oturum ({toplam_soru} soru) çözdün."
+            )
+            yorum_ek = kritik_notlar[0] if kritik_notlar else (
+                "Az soru çözerek yüksek yüzde korumak seni yanıltmasın; gerçek azim farklı ders ve zorluklarda da bu oranı sürdürebilmektir."
+            )
+        egilim_ozet = f"{ovgu} {yorum_ek}".strip()
+    elif basari_farki <= -5.0:
+        egilim_etiket = "⚠️ Telafi Tekrarı Önerilir"
+        egilim_renk = "dusus"
+        if yuksek_azim:
+            govde = (
+                f"Çok emek veriyorsun ({toplam_test_deneme} oturum, {toplam_soru} soru) fakat son testlerde başarın "
+                f"{basari_farki:+.1f} puan düşerek %{round(son_y, 1)} seviyesine indi. Yorulup dikkatsiz veya hızlı işaretlemeye kaymış olabilirsin; "
+                "nicelik değil, hata analizi yaparak çözüm kalitesini geri kazanma zamanı."
+            )
+        elif orta_azim:
+            govde = (
+                f"Son çözümlerinde {basari_farki:+.1f} puanlık bir gerileme var (%{round(son_y, 1)}). "
+                "Konuları tam sindirmeden sıradaki teste geçiyor olabilirsin; acele etmek yerine konu özetine dönüp sindirerek ilerle."
+            )
+        else:
+            govde = (
+                f"Hem az sayıda test çözdün ({toplam_test_deneme} oturum) hem de son çözümlerde {basari_farki:+.1f} puan geriledin (%{round(son_y, 1)}). "
+                "Çalışma düzenini ciddiye alıp her gün en az bir 20 soruluk telafi setini eksiksiz tamamlamalısın."
+            )
+        egilim_ozet = " ".join([govde] + kritik_notlar[:1])
+    else:
+        egilim_etiket = "⚖️ Dengeli İlerleme"
+        egilim_renk = "notr"
+        if yuksek_azim:
+            govde = (
+                f"Tam {toplam_test_deneme} oturum ({toplam_soru} soru) çözerek çok ciddi bir gayret gösterdin, fakat %{ort_basari} ortalama "
+                "emeklerinin henüz tam nete dönüşmediğini gösteriyor. Aynı tempoyla soru eritmek yerine yanlış yaptığın mantıkları tek tek deşifre etmelisin."
+            )
+        elif orta_azim:
+            govde = (
+                f"{toplam_test_deneme} oturumda %{ort_basari} ortalamayla istikrarlı ama orta viteste ilerliyorsun "
+                f"({tamamlanan_say}/{max(1, toplam_telafi_konu)} konu tamam)."
+            )
+        else:
+            govde = (
+                f"Şu ana kadar {toplam_test_deneme} oturumda %{ort_basari} ortalama yakaladın; mevcut azmin daha yüksek bir sıçrama için henüz yeterli değil."
+            )
+        ekstra_d = []
+        if en_guclu_d and en_zayif_d and en_guclu_d["ders_adi"] != en_zayif_d["ders_adi"]:
+            ekstra_d.append(
+                f"{en_guclu_d['ders_adi']} (%{en_guclu_d['basari_yuzde']}) iyi giderken {en_zayif_d['ders_adi']} (%{en_zayif_d['basari_yuzde']}) seni aşağı çekiyor."
+            )
+        elif kritik_notlar:
+            ekstra_d.append(kritik_notlar[0])
+        elif bekleyen_hata == 0:
+            ekstra_d.append("Temponu bir kademe artırıp günlük çözümlerini %80 barajının üzerine taşımayı hedefle.")
+        egilim_ozet = " ".join([govde] + ekstra_d)
+
+    return {
+        "veri_var_mi": bool(gecmis or takip_cozulen > 0 or toplam_telafi_konu > 0),
+        "toplam_test_deneme": toplam_test_deneme,
+        "konu_test_sayisi": konu_say,
+        "deneme_sayisi": deneme_say,
+        "rehber_tekrar_sayisi": rehber_tekrar_say,
+        "toplam_soru": toplam_soru,
+        "toplam_dogru": toplam_dogru,
+        "toplam_yanlis": toplam_yanlis,
+        "toplam_bos": toplam_bos,
+        "genel_basari_yuzde": genel_basari,
+        "ortalama_basari_yuzde": ort_basari,
+        "ilk_basari": ilk_basari,
+        "son_basari": son_basari,
+        "basari_farki": basari_farki,
+        "aktif_eksik_sayisi": aktif_eksik_say,
+        "tamamlanan_konu_sayisi": tamamlanan_say,
+        "toplam_telafi_konu": toplam_telafi_konu,
+        "telafi_tamamlama_yuzde": telafi_tamamlama_yuzde,
+        "tamamlanan_ders_sayisi": tamamlanan_ders_say,
+        "toplam_telafi_ders": toplam_telafi_ders,
+        "ders_telafi_yuzde": ders_telafi_yuzde,
+        "takip_toplam_soru": takip_cozulen,
+        "arsivlenen_soru": arsivlenen_soru,
+        "bekleyen_hata_sayisi": bekleyen_hata,
+        "bekleyen_hatalar": list(arsiv.get("bekleyen_yanlis_listesi") or [])[:6],
+        "egilim_etiket": egilim_etiket,
+        "egilim_renk": egilim_renk,
+        "egilim_ozet": egilim_ozet,
+        "svg_grafik": svg_grafik,
+        "ders_ilerlemeleri": ders_ilerlemeleri,
+        "konu_ilerlemeleri": konu_ilerlemeleri[:14],
+        "ders_ozetleri": list((grafik_v or {}).get("ders_tablosu") or []),
+    }
+
+
+def _rehber_konu_tekrari_yorumu_olustur(
+    ogrenci_cozumleri=None,
+    cozulen_eksik_testler=None,
+    tamamlanan_eksik_konular=None,
+    aktif_eksik_plani=None,
+    soru_takip_arsiv=None,
+):
+    """Rehber ekranındaki interaktif çözüm kartı için konu tekrarı odaklı değerlendirme üretir."""
+    gecmis = list(ogrenci_cozumleri or [])
+    testler = list(cozulen_eksik_testler or [])
+    tamamlanan = list(tamamlanan_eksik_konular or [])
+    aktif_eksik = list(aktif_eksik_plani or [])
+    arsiv = dict(soru_takip_arsiv or {})
+
+    cozum_say = len(gecmis)
+    konu_say = sum(1 for g in gecmis if str(g.get("cozum_turu") or "").upper() != "DENEME")
+    deneme_say = cozum_say - konu_say
+    rehber_tekrar_say = sum(1 for g in gecmis if str(g.get("cozum_modu") or "").upper() == "REHBER_TEKRAR")
+
+    toplam_soru = sum(int(g.get("toplam_soru") or 0) for g in gecmis)
+    toplam_dogru = sum(int(g.get("dogru") or 0) for g in gecmis)
+    toplam_yanlis = sum(int(g.get("yanlis") or 0) for g in gecmis)
+    genel_basari = round((toplam_dogru / toplam_soru) * 100.0, 1) if toplam_soru > 0 else 0.0
+
+    bekleyen_hata = int(arsiv.get("toplam_bekleyen_yanlis") or 0)
+    arsivlenen_soru = int(arsiv.get("toplam_arsivlenen") or 0)
+    aktif_say = len(aktif_eksik)
+
+    zayif_adaylar = []
+    gorulen_zayif = set()
+    for t in testler:
+        bas = float(t.get("basari_yuzde") if t.get("basari_yuzde") is not None else 100.0)
+        if bas < 75.0:
+            anahtar = (_takip_norm_tr(t.get("ders_adi")), _takip_norm_tr(t.get("konu_adi")))
+            if anahtar not in gorulen_zayif:
+                gorulen_zayif.add(anahtar)
+                zayif_adaylar.append({
+                    "ders_adi": t.get("ders_adi") or "Ders",
+                    "konu_adi": t.get("konu_adi") or "Konu",
+                    "basari": round(bas, 1),
+                    "etiket": f"{t.get('ders_adi')} — {t.get('konu_adi')} (%{int(round(bas))})",
+                })
+    for tk in tamamlanan:
+        k = tk.get("konu") if isinstance(tk, dict) else None
+        if not k:
+            continue
+        bas = float(tk.get("son_basari") if tk.get("son_basari") is not None else 100.0)
+        if bas < 75.0:
+            anahtar = (_takip_norm_tr(k.get("ders_adi")), _takip_norm_tr(k.get("konu_adi")))
+            if anahtar not in gorulen_zayif:
+                gorulen_zayif.add(anahtar)
+                zayif_adaylar.append({
+                    "ders_adi": k.get("ders_adi") or "Ders",
+                    "konu_adi": k.get("konu_adi") or "Konu",
+                    "basari": round(bas, 1),
+                    "etiket": f"{k.get('ders_adi')} — {k.get('konu_adi')} (%{int(round(bas))})",
+                })
+    zayif_adaylar.sort(key=lambda x: x["basari"])
+    zayif_etiketler = [x["etiket"] for x in zayif_adaylar[:3]]
+
+    if cozum_say == 0 and not testler and not tamamlanan:
+        ozet = (
+            f"Öğrenci henüz interaktif konu testi veya deneme çözmemiş görünüyor"
+            + (
+                f"; telafi planında {aktif_say} aktif eksik konu bekliyor. Öğrenciye ilk 20 soruluk konu tekrar testini başlatması için yönlendirme yapılması önerilir."
+                if aktif_say > 0
+                else ". İlk interaktif testini çözdüğünde konu tekrarı ve pekiştirme yorumları burada otomatik oluşacaktır."
+            )
+        )
+        return {
+            "baslik": "⏳ Henüz İnteraktif Konu Tekrarı Kaydı Yok",
+            "renk": "notr",
+            "ozet": ozet,
+            "tekrar_onerilen_konular": [],
+        }
+
+    parcalar = [
+        f"Öğrenci şu ana kadar {konu_say} konu testi ve {deneme_say} interaktif deneme (toplam {toplam_soru} soru) tamamlayıp %{genel_basari} başarı ortalaması yakaladı ({len(tamamlanan)} konu kapatıldı, {len(testler)} telafi testi arşivlendi)."
+    ]
+    if zayif_etiketler:
+        en_dusuk = zayif_adaylar[0]["basari"]
+        baslik = "⚠️ Düşük Başarılı Konularda Tekrar Önerilir" if en_dusuk < 60.0 else "🔁 Konu Tekrarı & Tekrar Çözdürme Önerisi"
+        renk = "dusus" if en_dusuk < 60.0 else "uyari"
+        konu_eki = "konusunda" if len(zayif_etiketler) == 1 else "konularında"
+        parcalar.append(
+            f"Özellikle {', '.join(zayif_etiketler)} {konu_eki} doğruluk %75'in altında kaldığı için bilgi kalıcılığı henüz tam oluşmamış olabilir; bu başlıkta '🔄 Tekrar Çözdür' butonuyla ek pekiştirme testi açmanız önerilir."
+        )
+    elif rehber_tekrar_say > 0:
+        baslik = "📈 Rehber Tekrarı Takibi Sürüyor"
+        renk = "yukselis" if genel_basari >= 75.0 else "uyari"
+        parcalar.append(
+            f"Rehber olarak yeniden açtığınız konularda {rehber_tekrar_say} ek tekrar oturumu çözüldü; güncel başarı %{genel_basari} düzeyinde."
+        )
+    elif genel_basari >= 80.0 and bekleyen_hata == 0 and (len(testler) >= 5 or konu_say >= 5):
+        baslik = "✅ Konu Tekrarı & Telafi İstikrarı Yüksek"
+        renk = "yukselis"
+        parcalar.append(
+            f"Soru takip havuzunda bekleyen hata kalmamış ({arsivlenen_soru} soru kalıcı arşive geçmiş). Konu tekrarlarında kalıcılık yüksek; "
+            + (
+                f"sırada bekleyen {aktif_say} aktif eksik konu için aynı temponun korunması yeterli."
+                if aktif_say > 0
+                else "öğrenciyi süreli tam deneme tekrarına yönlendirebilirsiniz."
+            )
+        )
+    else:
+        baslik = "🧭 Konu Tekrarı Gelişimi Takipte"
+        renk = "uyari" if (bekleyen_hata > 0 or genel_basari < 70.0) else "notr"
+        parcalar.append(
+            f"Kapanan konu sayısının artırılması ve öğrenilenlerin kalıcı olması için yanlış yapılan ({toplam_yanlis}Y) soruların yeni tekrar setleriyle pekiştirilmesi faydalı olur."
+        )
+
+    if bekleyen_hata > 0:
+        parcalar.append(
+            f"Not: Soru takip havuzunda hâlâ {bekleyen_hata} bekleyen yanlış soru bulunuyor; aynı konuda ek test çözülerek bu hataların temizlenmesi önerilir."
+        )
+    elif aktif_say > 0 and not zayif_etiketler:
+        parcalar.append(f"Eksik telafi listesinde hâlâ {aktif_say} konu çözüm bekliyor.")
+
+    return {
+        "baslik": baslik,
+        "renk": renk,
+        "ozet": " ".join(parcalar),
+        "tekrar_onerilen_konular": zayif_etiketler,
     }
 
 
@@ -1394,6 +2454,41 @@ def _svg_ders_tekil_bar_grafikler(ders_degisim_grafik):
     return grafikler
 
 
+def _ozgun_deneme_grafik_verisi_hazirla(ogrenci_cozumleri):
+    """Çözülen Özgün (ve interaktif) denemelerden kronolojik SVG net grafiği ve özet üretir."""
+    ozgunler = []
+    for c in reversed(list(ogrenci_cozumleri or [])):
+        if str(c.get("cozum_turu") or "").upper() != "DENEME":
+            continue
+        mod = str(c.get("cozum_modu") or "").strip().upper()
+        baslik = str(c.get("baslik") or "")
+        baslik_n = _takip_norm_tr(baslik)
+        if mod in ("MEB_DENEME", "SISTEM_DENEME", "KITAPCIK") and "ozgun" not in baslik_n:
+            continue
+        net_val = float(c.get("net") if c.get("net") is not None else 0.0)
+        puan_val = c.get("puan")
+        ozgunler.append(
+            {
+                "ana_net": round(net_val, 2),
+                "puan": round(float(puan_val), 2) if puan_val is not None else "-",
+                "deneme_adi": baslik or "Özgün Deneme",
+                "tarih": str(c.get("tarih") or "-"),
+            }
+        )
+    if not ozgunler:
+        return None, {"sayi": 0, "ilk_net": None, "son_net": None, "net_farki": 0.0}
+    grafik = _svg_grafik_verisi_hazirla(ozgunler)
+    ilk_n = ozgunler[0]["ana_net"]
+    son_n = ozgunler[-1]["ana_net"]
+    ozet = {
+        "sayi": len(ozgunler),
+        "ilk_net": ilk_n,
+        "son_net": son_n,
+        "net_farki": round(son_n - ilk_n, 2),
+    }
+    return grafik, ozet
+
+
 def ogrenci_profil_analizi_olustur(
     ogrenci_id,
     denemeler_override=None,
@@ -1449,29 +2544,50 @@ def ogrenci_profil_analizi_olustur(
         maks_net = float(baz_soru_say) if baz_soru_say >= 140.0 else 200.0
     n = len(denemeler)
     ders_trendleri = _ders_trendlerini_hesapla(ders_satirlari, denemeler)
+    giderilme_tarihleri = (
+        ogrenci_konu_giderilme_tarihleri_getir(ogrenci_id)
+        if (denemeler_override is None and ogrenci_id)
+        else {}
+    )
     kronik_konular, duzelen_konular = _kronik_konulari_analiz_et(
         konu_kayitlari,
         ders_satirlari=ders_satirlari,
         ogrenci_turu=ogrenci_turu,
+        giderilme_tarihleri=giderilme_tarihleri,
     )
     grafik = _svg_grafik_verisi_hazirla(denemeler)
     ders_degisim_grafik = _svg_ders_degisim_grafik_hazirla(ders_satirlari, denemeler)
     ders_tekil_grafikler = _svg_ders_tekil_bar_grafikler(ders_degisim_grafik)
 
+    aktif_eksik_plani = []
     if tamamlanan_eksik_konular_override is not None:
         tamamlanan_eksik_konular = list(tamamlanan_eksik_konular_override)
     elif denemeler_override is None and ogrenci_id:
         try:
-            _, tamamlanan_eksik_konular, _ = eksik_ve_tamamlanan_konulari_planla(
+            aktif_eksik_plani, tamamlanan_eksik_konular, _ = eksik_ve_tamamlanan_konulari_planla(
                 ogrenci_id,
                 ogrenci_turu,
                 {"kronik_konular": kronik_konular, "duzelen_konular": duzelen_konular},
                 ogrenci_cozumleri,
             )
         except Exception:
-            tamamlanan_eksik_konular = []
+            aktif_eksik_plani, tamamlanan_eksik_konular = [], []
     else:
         tamamlanan_eksik_konular = []
+
+    cozulen_eksik_testler = cozulen_eksik_testler_arsivi_hazirla(ogrenci_cozumleri, ogrenci_turu=ogrenci_turu)
+    try:
+        arsiv_ozet = ogrenci_cozulmus_arsivi_getir(ogrenci_id) if (denemeler_override is None and ogrenci_id) else {}
+    except Exception:
+        arsiv_ozet = {}
+    konu_tekrari_yorumu = _rehber_konu_tekrari_yorumu_olustur(
+        ogrenci_cozumleri=ogrenci_cozumleri,
+        cozulen_eksik_testler=cozulen_eksik_testler,
+        tamamlanan_eksik_konular=tamamlanan_eksik_konular,
+        aktif_eksik_plani=aktif_eksik_plani,
+        soru_takip_arsiv=arsiv_ozet,
+    )
+    ozgun_deneme_grafik, ozgun_deneme_ozet = _ozgun_deneme_grafik_verisi_hazirla(ogrenci_cozumleri)
 
     if n == 0:
         return {
@@ -1488,7 +2604,13 @@ def ogrenci_profil_analizi_olustur(
             "kariyer_ozeti": kariyer_ozeti,
             "ogrenci_cozumleri": ogrenci_cozumleri,
             "interaktif_grafik": interaktif_cozum_grafik_hazirla(ogrenci_cozumleri),
+            "aktif_eksik_plani": aktif_eksik_plani,
             "tamamlanan_eksik_konular": tamamlanan_eksik_konular,
+            "cozulen_eksik_testler": cozulen_eksik_testler,
+            "soru_takip_arsiv": arsiv_ozet,
+            "konu_tekrari_yorumu": konu_tekrari_yorumu,
+            "ozgun_deneme_grafik": ozgun_deneme_grafik,
+            "ozgun_deneme_ozet": ozgun_deneme_ozet,
             "grafik": None,
             "ders_degisim_grafik": None,
             "ders_tekil_grafikler": [],
@@ -1933,7 +3055,13 @@ def ogrenci_profil_analizi_olustur(
         "kariyer_ozeti": kariyer_ozeti,
         "ogrenci_cozumleri": ogrenci_cozumleri,
         "interaktif_grafik": interaktif_cozum_grafik_hazirla(ogrenci_cozumleri),
+        "aktif_eksik_plani": aktif_eksik_plani,
         "tamamlanan_eksik_konular": tamamlanan_eksik_konular,
+        "cozulen_eksik_testler": cozulen_eksik_testler,
+        "soru_takip_arsiv": arsiv_ozet,
+        "konu_tekrari_yorumu": konu_tekrari_yorumu,
+        "ozgun_deneme_grafik": ozgun_deneme_grafik,
+        "ozgun_deneme_ozet": ozgun_deneme_ozet,
         "grafik": grafik,
         "ders_degisim_grafik": ders_degisim_grafik,
         "ders_tekil_grafikler": ders_tekil_grafikler,
@@ -2013,9 +3141,57 @@ def ogrenci_profili_sayfasi():
         flash("Öğrenci profili analizini görmek için önce bir öğrenci ekleyin veya seçin.", "info")
         return redirect(url_for("main_routes.ogrenci_kayit_sayfasi"))
 
+    from yanlis_tekrar_pdf import ogrenci_yanlis_havuz_ozeti
+
     analiz = ogrenci_profil_analizi_olustur(ogrenci_id)
+    yanlis_havuz_ozet = ogrenci_yanlis_havuz_ozeti(ogrenci_id)
     return render_template(
         "ogrenci_profili.html",
         ogrenci_id=ogrenci_id,
         analiz=analiz,
+        yanlis_havuz_ozet=yanlis_havuz_ozet,
     )
+
+
+@ogrenci_profili_bp.route("/rehber-tekrar-cozdur", methods=["POST"])
+def rehber_tekrar_cozdur():
+    rehber = getattr(g, "aktif_rehber", None)
+    istek_json = request.is_json or ("application/json" in (request.headers.get("Accept") or ""))
+    if not rehber:
+        if istek_json:
+            return jsonify({"ok": False, "hata": "Bu işlem yalnızca rehber oturumuyla yapılabilir."}), 401
+        flash("Bu işlem için rehber girişi gereklidir.", "error")
+        return redirect(url_for("main_routes.rehber_giris_sayfasi"))
+
+    ogrenci_id = aktif_ogrenci_id_coz()
+    if not ogrenci_id:
+        if istek_json:
+            return jsonify({"ok": False, "hata": "Geçersiz öğrenci."}), 403
+        flash("Öğrenci seçimi bulunamadı.", "error")
+        return redirect(url_for("main_routes.ogrenci_kayit_sayfasi"))
+
+    veri = request.get_json(silent=True) if request.is_json else request.form
+    ders_adi = str((veri or {}).get("ders_adi") or "").strip()
+    konu_adi = str((veri or {}).get("konu_adi") or "").strip()
+    raw_tno = (veri or {}).get("test_no")
+    test_no = int(raw_tno) if (raw_tno is not None and str(raw_tno).strip().isdigit() and int(raw_tno) > 0) else None
+
+    sonuc = rehber_konu_tekrar_cozdur(
+        ogrenci_id=ogrenci_id,
+        ders_adi=ders_adi,
+        konu_adi=konu_adi,
+        test_no=test_no,
+    )
+    if istek_json:
+        return jsonify(sonuc), (200 if sonuc.get("ok") else 400)
+
+    if sonuc.get("ok"):
+        hedef_etiket = f"{ders_adi} — {konu_adi}" + (f" (Test {test_no})" if test_no else "")
+        flash(
+            f"🔄 '{hedef_etiket}' çözülecek eksik giderme listesine geri eklendi. "
+            "Öğrenci bu testi eski soruları tekrarlamadan yeni MEB sorularıyla tekrar çözecektir.",
+            "success",
+        )
+    else:
+        flash(f"⚠️ Tekrar çözme atanamadı: {sonuc.get('hata') or 'Bilinmeyen hata'}", "error")
+    return redirect(url_for("ogrenci_profili_bp.ogrenci_profili_sayfasi", ogrenci_id=ogrenci_id))

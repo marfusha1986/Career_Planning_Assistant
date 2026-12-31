@@ -1,7 +1,7 @@
 {% if ig_cozum_var %}
-  {% if ig_grafik and ig_grafik.ders_barlari %}
-    <div class="sonuc-grafik-kart" style="margin-bottom: 14px;">
-      <h4>Derslere Göre İnteraktif Çözüm Başarı Grafiği (%)</h4>
+  {% if not ig_grafik_gizle and ig_grafik and ig_grafik.ders_barlari %}
+    <div class="sonuc-grafik-kart sx-002">
+      <h4>{{ ig_grafik_baslik or 'Derslere Göre İnteraktif Çözüm Başarı Grafiği (%)' }}</h4>
       <div class="grafik-kutu">
         <svg viewBox="0 0 {{ ig_grafik.ders_width }} {{ ig_grafik.height }}" role="img" aria-label="İnteraktif Çözüm Başarı Grafiği">
           {% for g in ig_grafik.yatay_izgiler %}
@@ -18,7 +18,7 @@
           {% endfor %}
         </svg>
       </div>
-      <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:8px; font-size:0.8rem;">
+      <div class="sx-003">
         {% for dt in ig_grafik.ders_tablosu %}
           <span><span class="renk-nokta" style="background:{{ dt.renk }};"></span><strong>{{ dt.ders_adi }}</strong> (%{{ dt.basari }})</span>
         {% endfor %}
@@ -46,8 +46,8 @@
             <tr>
               <td><span class="renk-nokta" style="background:{{ dt.renk }};"></span><strong>{{ dt.ders_adi }}</strong></td>
               <td>{{ dt.cozum_sayisi }} {{ 'Deneme' if dt.tur == 'DENEME' else 'Test' }}</td>
-              <td style="color:#059669; font-weight:700;">{{ dt.dogru }}</td>
-              <td style="color:#dc2626; font-weight:700;">{{ dt.yanlis }}</td>
+              <td class="sx-004">{{ dt.dogru }}</td>
+              <td class="sx-005">{{ dt.yanlis }}</td>
               <td>{{ dt.bos }}</td>
               <td><strong>{{ dt.ort_net }}</strong></td>
               <td><strong>%{{ dt.basari }}</strong></td>
@@ -62,11 +62,107 @@
   <p class="oge-alt">{{ ig_bos_mesaj }}</p>
 {% endif %}
 
+{% if ig_cozulen_testler %}
+  <div id="{{ ig_arsiv_id }}_testler" class="sx-006">
+    <button
+      type="button"
+      id="btn_{{ ig_arsiv_id }}_testler_toggle"
+      aria-expanded="true"
+      aria-controls="{{ ig_arsiv_id }}_testler_icerik"
+      onclick="(function(btn){var el=document.getElementById('{{ ig_arsiv_id }}_testler_icerik');if(!el)return;var gizli=el.style.display==='none'||window.getComputedStyle(el).display==='none';el.style.display=gizli?'block':'none';btn.setAttribute('aria-expanded',gizli?'true':'false');var ok=btn.querySelector('.arsiv-ok-ikon');if(ok)ok.textContent=gizli?'▴ Gizle':'▾ Göster';})(this)" class="sx-007">
+      <span>🗄️ Çözülen Eksik Giderme Testleri Arşivi</span>
+      <span class="tur-etiket sx-008">{{ ig_cozulen_testler|length }} Test Çözüldü ✓</span>
+      <span class="arsiv-ok-ikon sx-009">▴ Gizle</span>
+    </button>
+    <div id="{{ ig_arsiv_id }}_testler_icerik" class="sx-010">
+      <div class="gecmis-tablo-wrap">
+        <table class="gecmis-tablo arsiv-tablo">
+          <thead>
+            <tr>
+              <th>Kademe</th>
+              <th>Ders</th>
+              <th>Konu</th>
+              <th>Test</th>
+              <th>D / Y / B</th>
+              <th>Başarı</th>
+              <th>Durum</th>
+              {% if ig_linkli %}
+                <th>Yanlış &amp; Boş Tekrar</th>
+              {% endif %}
+              {% if ig_rehber_tekrar_url %}
+                <th>Rehber İşlemi</th>
+              {% endif %}
+            </tr>
+          </thead>
+          <tbody>
+            {% for ct in ig_cozulen_testler %}
+              {% set ct_hata_say = (ct.yanlis or 0) + (ct.bos or 0) %}
+              <tr>
+                <td><strong>{{ ct.sinav_turu }}</strong></td>
+                <td>{{ ct.ders_adi }}</td>
+                <td>
+                  {% if ig_linkli %}
+                    <a href="{{ url_for('ogrenci_portali_bp.ogrenci_konu_coz_sayfasi', sinav_turu=ct.sinav_turu, ders=ct.ders_adi, konu=ct.konu_adi, test_no=ct.test_no, mod='eksik') }}" class="sx-011">
+                      {{ ct.konu_adi }}
+                    </a>
+                  {% else %}
+                    <strong class="sx-012">{{ ct.konu_adi }}</strong>
+                  {% endif %}
+                </td>
+                <td>Test {{ ct.test_no }}</td>
+                <td>{{ ct.dogru }}D / {{ ct.yanlis }}Y / {{ ct.bos }}B</td>
+                <td>%{{ ct.basari_yuzde|int }}</td>
+                <td><span class="tur-etiket sx-008">Çözüldü ✓ • Arşivde</span></td>
+                {% if ig_linkli %}
+                  <td>
+                    {% if ct_hata_say > 0 %}
+                      <a
+                        href="{{ url_for('ogrenci_portali_bp.ogrenci_konu_coz_sayfasi', sinav_turu=ct.sinav_turu, ders=ct.ders_adi, konu=ct.konu_adi, test_no=ct.test_no, mod='eksik', tekrar=1, sadece_yanlis=1) }}"
+                        class="btn-portal btn-yesil sx-013"
+                       
+                      >
+                        🔁 Yanlış &amp; Boşları Çöz ({{ ct_hata_say }})
+                      </a>
+                    {% else %}
+                      <span class="tur-etiket sx-008">✅ Tamamı Doğru</span>
+                    {% endif %}
+                  </td>
+                {% endif %}
+                {% if ig_rehber_tekrar_url %}
+                  <td>
+                    <form method="post" action="{{ ig_rehber_tekrar_url }}" class="sx-014">
+                      <input type="hidden" name="ogrenci_id" value="{{ ig_ogrenci_id or 1 }}" />
+                      <input type="hidden" name="ders_adi" value="{{ ct.ders_adi }}" />
+                      <input type="hidden" name="konu_adi" value="{{ ct.konu_adi }}" />
+                      <input type="hidden" name="test_no" value="{{ ct.test_no }}" />
+                      {% if ct_hata_say > 0 %}
+                        <span class="sx-015">⚠️ {{ ct_hata_say }} Hata Bekliyor</span>
+                      {% endif %}
+                      <button
+                        type="submit"
+                        class="rehber-tekrar-btn sx-016"
+                       
+                        title="Öğrenci çözmezse bu testi yeni sorularla tekrar çözdür"
+                      >
+                        🔄 Tekrar Çözdür
+                      </button>
+                    </form>
+                  </td>
+                {% endif %}
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+{% endif %}
+
 {% if ig_tamamlanan %}
-  <div style="margin-top: 16px;" id="{{ ig_arsiv_id }}">
-    <h4 style="margin: 0 0 8px; color: #065f46; display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:0.95rem;">
+  <div id="{{ ig_arsiv_id }}" class="sx-017">
+    <h4 class="sx-018">
       <span>✅ Çözülen Eksik Giderme Konuları</span>
-      <span class="tur-etiket" style="background:#dcfce7; color:#166534;">{{ ig_tamamlanan|length }} Konu Çözüldü ✓</span>
+      <span class="tur-etiket sx-008">{{ ig_tamamlanan|length }} Konu Çözüldü ✓</span>
     </h4>
     <div class="gecmis-tablo-wrap">
       <table class="gecmis-tablo arsiv-tablo">
@@ -78,6 +174,9 @@
             <th>Seri</th>
             <th>Son Başarı</th>
             <th>Durum</th>
+            {% if ig_rehber_tekrar_url %}
+              <th>Rehber İşlemi</th>
+            {% endif %}
           </tr>
         </thead>
         <tbody>
@@ -89,16 +188,33 @@
               <td>{{ k.ders_adi }}</td>
               <td>
                 {% if ig_linkli %}
-                  <a href="{{ url_for('ogrenci_portali_bp.ogrenci_konu_coz_sayfasi', sinav_turu=e_tur, ders=k.ders_adi, konu=k.konu_adi, test_no=1, mod='eksik') }}" style="color:#065f46; font-weight:700; text-decoration:none;">
+                  <a href="{{ url_for('ogrenci_portali_bp.ogrenci_konu_coz_sayfasi', sinav_turu=e_tur, ders=k.ders_adi, konu=k.konu_adi, test_no=1, mod='eksik') }}" class="sx-011">
                     {{ k.konu_adi }}
                   </a>
                 {% else %}
-                  <strong style="color:#065f46;">{{ k.konu_adi }}</strong>
+                  <strong class="sx-012">{{ k.konu_adi }}</strong>
                 {% endif %}
               </td>
               <td>{{ item.cozulen_ilk10_sayisi }}/10 Test</td>
               <td>%{{ (item.son_basari if item.son_basari is not none else 100)|int }}</td>
-              <td><span class="tur-etiket" style="background:#dcfce7; color:#166534;">Çözüldü ✓</span></td>
+              <td><span class="tur-etiket sx-008">Çözüldü ✓</span></td>
+              {% if ig_rehber_tekrar_url %}
+                <td>
+                  <form method="post" action="{{ ig_rehber_tekrar_url }}" class="sx-019">
+                    <input type="hidden" name="ogrenci_id" value="{{ ig_ogrenci_id or 1 }}" />
+                    <input type="hidden" name="ders_adi" value="{{ k.ders_adi }}" />
+                    <input type="hidden" name="konu_adi" value="{{ k.konu_adi }}" />
+                    <button
+                      type="submit"
+                      class="rehber-tekrar-konu-btn sx-020"
+                     
+                      title="Bu konunun test serisini öğrenciye tekrar çözdür"
+                    >
+                      🔄 Tekrar Çözdür
+                    </button>
+                  </form>
+                </td>
+              {% endif %}
             </tr>
           {% endfor %}
         </tbody>

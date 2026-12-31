@@ -1,4 +1,5 @@
 __pycache__/
 *.py[cod]
 pdf/_cache/
+node_modules/
 

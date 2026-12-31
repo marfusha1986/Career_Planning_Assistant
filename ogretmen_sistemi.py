@@ -12,7 +12,11 @@ from werkzeug.security import check_password_hash, generate_password_hash
 
 from database import get_db_connection
 from ogrenci_coz import ogrenci_ozet_bilgisi_getir, ogrenci_turunu_getir
-from ogrenci_profili import ogrenci_profil_analizi_olustur
+from ogrenci_profili import (
+    _rehber_konu_tekrari_yorumu_olustur,
+    interaktif_cozum_grafik_hazirla,
+    ogrenci_profil_analizi_olustur,
+)
 from rehber_yonetimi import (
     GECERLI_OGRENCI_TURLERI,
     sorumlu_turleri_coz,
@@ -23,14 +27,15 @@ from rehber_yonetimi import (
 SCHEMA = '"C##CAREER_PLANNING_ASSISTANT"'
 ogretmen_bp = Blueprint("ogretmen_bp", __name__)
 
-IZINLI_GORSEL_UZANTILAR = {".png", ".jpg", ".jpeg", ".webp"}
+IZINLI_GORSEL_UZANTILAR = {".png", ".jpg", ".jpeg", ".webp", ".gif"}
 IZINLI_GORSEL_MIME = {
     ".png": "image/png",
     ".jpg": "image/jpeg",
     ".jpeg": "image/jpeg",
     ".webp": "image/webp",
+    ".gif": "image/gif",
 }
-MAKS_GORSEL_BOYUT = 3 * 1024 * 1024  # 3 MB
+MAKS_GORSEL_BOYUT = 10 * 1024 * 1024  # 10 MB
 
 VARSAYILAN_BRANSLAR = [
     "Matematik",
@@ -121,31 +126,239 @@ def brans_ders_eslesir_mi(brans: str, ders_adi: str) -> bool:
     return len(b) >= 4 and (b in d_cekirdek or d_cekirdek in b)
 
 
-def ogretmen_brans_analiz_filtrele(brans: str, analiz: dict | None) -> dict:
-    """Öğrencinin analiz verisinden sadece öğretmenin branşına ait grafik, trend ve konuları süzer."""
-    if not analiz or not analiz.get("veri_var_mi"):
+def _interaktif_deneme_brans_kayitlari_yukle(ogrenci_id: int | None, brans: str) -> list[dict]:
+    """Öğrencinin çözdüğü interaktif denemelerden yalnızca öğretmenin branşına ait ders özetlerini çıkarır."""
+    if not ogrenci_id or not brans:
+        return []
+    kayitlar: list[dict] = []
+    gorulen_basliklar: set[str] = set()
+    conn = None
+    cur = None
+    try:
+        conn = get_db_connection()
+        if not conn:
+            return []
+        cur = conn.cursor()
+
+        # 1) exam_scores + exam_score_subjects (MEB / Sistem / Kitapçık çözümleri)
+        try:
+            cur.execute(
+                f"""
+                SELECT e.deneme_adi, e.sinav_turu, s.ders_adi,
+                       s.dogru_sayisi, s.yanlis_sayisi, NVL(s.bos_sayisi, 0), s.ders_neti,
+                       e.created_at
+                FROM {SCHEMA}.exam_scores e
+                JOIN {SCHEMA}.exam_score_subjects s ON s.score_id = e.score_id
+                WHERE e.ogrenci_id = :1
+                  AND (LOWER(e.deneme_adi) LIKE '%(öğrenci çözümü)%'
+                       OR LOWER(e.deneme_adi) LIKE '%(ogrenci cozumu)%')
+                ORDER BY e.score_id DESC
+                """,
+                (int(ogrenci_id),),
+            )
+            for r in cur.fetchall():
+                d_adi = str(r[2] or "").strip()
+                if not brans_ders_eslesir_mi(brans, d_adi):
+                    continue
+                ham_baslik = str(r[0] or "İnteraktif Deneme").replace("(Öğrenci Çözümü)", "").strip()
+                st = (r[1] or "LGS").strip().upper()
+                dogru = int(round(float(r[3] or 0)))
+                yanlis = int(round(float(r[4] or 0)))
+                bos = int(round(float(r[5] or 0)))
+                toplam = max(0, dogru + yanlis + bos)
+                net = round(float(r[6] or 0), 2)
+                basari = round((dogru / toplam) * 100.0, 1) if toplam > 0 else 0.0
+                gorulen_basliklar.add(_tr_norm(ham_baslik))
+                kayitlar.append(
+                    {
+                        "cozum_turu": "DENEME",
+                        "baslik": ham_baslik,
+                        "sinav_turu": st,
+                        "ders_adi": f"{brans} (İnteraktif Deneme)",
+                        "konu_adi": None,
+                        "toplam_soru": toplam,
+                        "dogru": dogru,
+                        "yanlis": yanlis,
+                        "bos": bos,
+                        "net": net,
+                        "basari_yuzde": basari,
+                        "tarih": _tarih_str(r[7]),
+                    }
+                )
+        except Exception:
+            pass
+
+        # 2) ogrenci_soru_takip (Özgün Deneme ve henüz exam_scores'a yansımamış interaktif denemeler)
+        try:
+            cur.execute(
+                f"""
+                SELECT kaynak_etiket, sinav_turu, ders_adi, son_sonuc, olusturma_tarihi
+                FROM {SCHEMA}.ogrenci_soru_takip
+                WHERE ogrenci_id = :1
+                  AND cozum_modu IN ('OZGUN_DENEME', 'MEB_DENEME', 'SISTEM_DENEME', 'KITAPCIK')
+                ORDER BY olusturma_tarihi DESC
+                """,
+                (int(ogrenci_id),),
+            )
+            gruplar: dict[str, dict] = {}
+            for r in cur.fetchall():
+                etiket = str(r[0] or "İnteraktif Deneme").strip()
+                if _tr_norm(etiket) in gorulen_basliklar:
+                    continue
+                d_adi = str(r[2] or "").strip()
+                if not brans_ders_eslesir_mi(brans, d_adi):
+                    continue
+                anahtar = _tr_norm(etiket)
+                grp = gruplar.setdefault(
+                    anahtar,
+                    {
+                        "baslik": etiket,
+                        "sinav_turu": (r[1] or "LGS").strip().upper(),
+                        "dogru": 0,
+                        "yanlis": 0,
+                        "bos": 0,
+                        "tarih": _tarih_str(r[4]),
+                    },
+                )
+                sonuc = (r[3] or "").strip().upper()
+                if sonuc == "DOGRU":
+                    grp["dogru"] += 1
+                elif sonuc == "YANLIS":
+                    grp["yanlis"] += 1
+                else:
+                    grp["bos"] += 1
+            for grp in gruplar.values():
+                toplam = grp["dogru"] + grp["yanlis"] + grp["bos"]
+                if toplam <= 0:
+                    continue
+                katsayi = 3.0 if grp["sinav_turu"] == "LGS" else 4.0
+                net = round(grp["dogru"] - (grp["yanlis"] / katsayi), 2)
+                basari = round((grp["dogru"] / toplam) * 100.0, 1)
+                kayitlar.append(
+                    {
+                        "cozum_turu": "DENEME",
+                        "baslik": grp["baslik"],
+                        "sinav_turu": grp["sinav_turu"],
+                        "ders_adi": f"{brans} (İnteraktif Deneme)",
+                        "konu_adi": None,
+                        "toplam_soru": toplam,
+                        "dogru": grp["dogru"],
+                        "yanlis": grp["yanlis"],
+                        "bos": grp["bos"],
+                        "net": net,
+                        "basari_yuzde": basari,
+                        "tarih": grp["tarih"],
+                    }
+                )
+        except Exception:
+            pass
+        return kayitlar
+    except Exception:
+        return []
+    finally:
+        if cur:
+            cur.close()
+        if conn:
+            conn.close()
+
+
+def ogretmen_brans_analiz_filtrele(brans: str, analiz: dict | None, ogrenci_id: int | None = None) -> dict:
+    """Öğrencinin analiz verisinden sadece öğretmenin branşına ait grafik, trend, konu, eksik tekrar ve interaktif çözüm geçmişini süzer."""
+    if not analiz:
         return {
             "grafikler": [],
             "trendler": [],
             "kronik_konular": [],
+            "interaktif_cozumler": [],
+            "interaktif_grafik": None,
+            "aktif_eksik_plani": [],
+            "cozulen_eksik_testler": [],
+            "tamamlanan_eksik_konular": [],
+            "konu_tekrari_yorumu": None,
         }
 
-    grafikler = [
-        dg for dg in (analiz.get("ders_tekil_grafikler") or [])
-        if brans_ders_eslesir_mi(brans, dg.get("ders_adi", ""))
+    if analiz.get("veri_var_mi"):
+        grafikler = [
+            dg for dg in (analiz.get("ders_tekil_grafikler") or [])
+            if brans_ders_eslesir_mi(brans, dg.get("ders_adi", ""))
+        ]
+        trendler = [
+            dt for dt in (analiz.get("ders_trendleri") or [])
+            if brans_ders_eslesir_mi(brans, dt.get("ders_adi", ""))
+        ]
+        kronik_konular = [
+            kk for kk in (analiz.get("kronik_konular") or [])
+            if brans_ders_eslesir_mi(brans, kk.get("ders_adi", ""))
+        ]
+    else:
+        grafikler = []
+        trendler = []
+        kronik_konular = []
+
+    tum_cozumler = list(analiz.get("ogrenci_cozumleri") or [])
+    brans_konu_cozumleri = [
+        c for c in tum_cozumler
+        if brans_ders_eslesir_mi(brans, c.get("ders_adi", ""))
     ]
-    trendler = [
-        dt for dt in (analiz.get("ders_trendleri") or [])
-        if brans_ders_eslesir_mi(brans, dt.get("ders_adi", ""))
+    deneme_var_mi = any((c.get("cozum_turu") or "").strip().upper() == "DENEME" for c in tum_cozumler)
+    brans_deneme_cozumleri = (
+        _interaktif_deneme_brans_kayitlari_yukle(ogrenci_id, brans)
+        if (ogrenci_id and deneme_var_mi)
+        else []
+    )
+    brans_interaktif_cozumler = brans_deneme_cozumleri + brans_konu_cozumleri
+    brans_interaktif_grafik = interaktif_cozum_grafik_hazirla(brans_interaktif_cozumler)
+    brans_aktif_eksik = [
+        it for it in (analiz.get("aktif_eksik_plani") or [])
+        if brans_ders_eslesir_mi(brans, (it.get("konu") or {}).get("ders_adi", ""))
     ]
-    kronik_konular = [
-        kk for kk in (analiz.get("kronik_konular") or [])
-        if brans_ders_eslesir_mi(brans, kk.get("ders_adi", ""))
+    brans_cozulen_testler = [
+        ct for ct in (analiz.get("cozulen_eksik_testler") or [])
+        if brans_ders_eslesir_mi(brans, ct.get("ders_adi", ""))
     ]
+    brans_tamamlanan = [
+        it for it in (analiz.get("tamamlanan_eksik_konular") or [])
+        if brans_ders_eslesir_mi(brans, (it.get("konu") or {}).get("ders_adi", ""))
+    ]
+
+    ham_arsiv = analiz.get("soru_takip_arsiv") or {}
+    konu_harita = ham_arsiv.get("konu_durum_haritasi") or {}
+    if konu_harita:
+        brans_arsivlenen = 0
+        brans_bekleyen_yanlis = 0
+        for (d_key, _k_key), val in konu_harita.items():
+            if brans_ders_eslesir_mi(brans, d_key):
+                brans_arsivlenen += int(val.get("arsiv_sayisi") or 0)
+                brans_bekleyen_yanlis += int(val.get("bekleyen_yanlis") or 0)
+    else:
+        brans_arsivlenen = sum(
+            int(x.get("arsiv_soru_sayisi") or 0) for x in (brans_aktif_eksik + brans_tamamlanan)
+        )
+        brans_bekleyen_yanlis = sum(
+            int(x.get("bekleyen_yanlis_sayisi") or 0) for x in (brans_aktif_eksik + brans_tamamlanan)
+        )
+    brans_arsiv = {
+        "toplam_arsivlenen": brans_arsivlenen,
+        "toplam_bekleyen_yanlis": brans_bekleyen_yanlis,
+    }
+    brans_konu_tekrari_yorumu = _rehber_konu_tekrari_yorumu_olustur(
+        ogrenci_cozumleri=brans_interaktif_cozumler,
+        cozulen_eksik_testler=brans_cozulen_testler,
+        tamamlanan_eksik_konular=brans_tamamlanan,
+        aktif_eksik_plani=brans_aktif_eksik,
+        soru_takip_arsiv=brans_arsiv,
+    )
+
     return {
         "grafikler": grafikler,
         "trendler": trendler,
         "kronik_konular": kronik_konular,
+        "interaktif_cozumler": brans_interaktif_cozumler,
+        "interaktif_grafik": brans_interaktif_grafik,
+        "aktif_eksik_plani": brans_aktif_eksik,
+        "cozulen_eksik_testler": brans_cozulen_testler,
+        "tamamlanan_eksik_konular": brans_tamamlanan,
+        "konu_tekrari_yorumu": brans_konu_tekrari_yorumu,
     }
 
 
@@ -232,10 +445,38 @@ def ogretmen_semasi_hazirla() -> bool:
                     gorsel_mime VARCHAR2(80),
                     gorsel_blob BLOB,
                     okundu_mu NUMBER(1) DEFAULT 0,
+                    yanitlanan_mesaj_id NUMBER,
                     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
                 )
                 """
             )
+        else:
+            cur.execute(
+                """
+                SELECT COUNT(*)
+                FROM all_tab_columns
+                WHERE owner = 'C##CAREER_PLANNING_ASSISTANT'
+                  AND table_name = 'OGRETMEN_MESAJLARI'
+                  AND column_name = 'YANITLANAN_MESAJ_ID'
+                """
+            )
+            if int(cur.fetchone()[0] or 0) == 0:
+                cur.execute(f"ALTER TABLE {SCHEMA}.OGRETMEN_MESAJLARI ADD (yanitlanan_mesaj_id NUMBER)")
+                cur.execute(
+                    f"""
+                    UPDATE {SCHEMA}.OGRETMEN_MESAJLARI m1
+                    SET okundu_mu = 1
+                    WHERE UPPER(m1.gonderen_rol) = 'OGRENCI'
+                      AND NVL(m1.okundu_mu, 0) = 0
+                      AND EXISTS (
+                          SELECT 1 FROM {SCHEMA}.OGRETMEN_MESAJLARI m2
+                          WHERE m2.ogretmen_id = m1.ogretmen_id
+                            AND m2.ogrenci_id = m1.ogrenci_id
+                            AND UPPER(m2.gonderen_rol) = 'OGRETMEN'
+                            AND m2.mesaj_id > m1.mesaj_id
+                      )
+                    """
+                )
 
         cur.execute(f"SELECT COUNT(*) FROM {SCHEMA}.OGRETMENLER")
         if int(cur.fetchone()[0] or 0) == 0:
@@ -556,7 +797,7 @@ def ogretmen_odevi_kaydet(
             INSERT INTO {SCHEMA}.OGRETMEN_ODEVLERI
                 (ogretmen_id, ogrenci_id, ders_adi, kitap_adi, sayfa_araligi,
                  soru_hedefi, aciklama, teslim_tarihi, durum, okundu_mu, created_at)
-            VALUES (:1, :2, :3, :4, :5, :6, :7, :8, 'BEKLIYOR', 0, SYSTIMESTAMP)
+            VALUES (:1, :2, :3, :4, :5, :6, :7, :8, 'BEKLIYOR', 0, CURRENT_TIMESTAMP)
             RETURNING odev_id INTO :9
             """,
             (
@@ -699,13 +940,20 @@ def ogretmen_mesaji_kaydet(
     gorsel_adi: str | None = None,
     gorsel_mime: str | None = None,
     gorsel_bytes: bytes | None = None,
+    yanit_mesaj_id: int | None = None,
 ) -> int:
     rol = (gonderen_rol or "").strip().upper()
     if rol not in ("OGRETMEN", "OGRENCI"):
         raise ValueError("Geçersiz gönderen rolü.")
     metin = (mesaj_metni or "").strip()
+    if not metin and gorsel_adi:
+        metin = "Soru görseli ektedir."
     if not metin:
         raise ValueError("Lütfen mesaj veya soru metni yazın.")
+
+    hedef_yanit_id = None
+    if yanit_mesaj_id is not None and str(yanit_mesaj_id).strip().isdigit():
+        hedef_yanit_id = int(yanit_mesaj_id)
 
     conn = None
     cur = None
@@ -715,30 +963,82 @@ def ogretmen_mesaji_kaydet(
             raise RuntimeError("Veritabanına bağlanılamadı.")
         cur = conn.cursor()
         id_var = cur.var(int)
-        cur.execute(
-            f"""
-            INSERT INTO {SCHEMA}.OGRETMEN_MESAJLARI
-                (ogretmen_id, ogrenci_id, gonderen_rol, ders_adi, baslik,
-                 mesaj_metni, gorsel_adi, gorsel_mime, gorsel_blob, okundu_mu, created_at)
-            VALUES (:1, :2, :3, :4, :5, :6, :7, :8, :9, 0, SYSTIMESTAMP)
-            RETURNING mesaj_id INTO :10
-            """,
-            (
-                int(ogretmen_id),
-                int(ogrenci_id),
-                rol,
-                (ders_adi or "").strip()[:100] or None,
-                (baslik or "").strip()[:200] or None,
-                metin,
-                gorsel_adi,
-                gorsel_mime,
-                gorsel_bytes,
-                id_var,
-            ),
-        )
-        conn.commit()
+        try:
+            cur.execute(
+                f"""
+                INSERT INTO {SCHEMA}.OGRETMEN_MESAJLARI
+                    (ogretmen_id, ogrenci_id, gonderen_rol, ders_adi, baslik,
+                     mesaj_metni, gorsel_adi, gorsel_mime, gorsel_blob, okundu_mu,
+                     yanitlanan_mesaj_id, created_at)
+                VALUES (:1, :2, :3, :4, :5, :6, :7, :8, :9, 0, :10, CURRENT_TIMESTAMP)
+                RETURNING mesaj_id INTO :11
+                """,
+                (
+                    int(ogretmen_id),
+                    int(ogrenci_id),
+                    rol,
+                    (ders_adi or "").strip()[:100] or None,
+                    (baslik or "").strip()[:200] or None,
+                    metin,
+                    gorsel_adi,
+                    gorsel_mime,
+                    gorsel_bytes,
+                    hedef_yanit_id,
+                    id_var,
+                ),
+            )
+        except Exception:
+            cur.execute(
+                f"""
+                INSERT INTO {SCHEMA}.OGRETMEN_MESAJLARI
+                    (ogretmen_id, ogrenci_id, gonderen_rol, ders_adi, baslik,
+                     mesaj_metni, gorsel_adi, gorsel_mime, gorsel_blob, okundu_mu, created_at)
+                VALUES (:1, :2, :3, :4, :5, :6, :7, :8, :9, 0, CURRENT_TIMESTAMP)
+                RETURNING mesaj_id INTO :10
+                """,
+                (
+                    int(ogretmen_id),
+                    int(ogrenci_id),
+                    rol,
+                    (ders_adi or "").strip()[:100] or None,
+                    (baslik or "").strip()[:200] or None,
+                    metin,
+                    gorsel_adi,
+                    gorsel_mime,
+                    gorsel_bytes,
+                    id_var,
+                ),
+            )
         raw_id = id_var.getvalue()
-        return int(raw_id[0] if isinstance(raw_id, list) else raw_id)
+        yeni_id = int(raw_id[0] if isinstance(raw_id, list) else raw_id)
+        if rol == "OGRETMEN":
+            if hedef_yanit_id:
+                cur.execute(
+                    f"""
+                    UPDATE {SCHEMA}.OGRETMEN_MESAJLARI
+                    SET okundu_mu = 1
+                    WHERE mesaj_id = :1
+                      AND ogretmen_id = :2
+                      AND ogrenci_id = :3
+                      AND UPPER(gonderen_rol) = 'OGRENCI'
+                    """,
+                    (hedef_yanit_id, int(ogretmen_id), int(ogrenci_id)),
+                )
+            else:
+                cur.execute(
+                    f"""
+                    UPDATE {SCHEMA}.OGRETMEN_MESAJLARI
+                    SET okundu_mu = 1
+                    WHERE ogretmen_id = :1
+                      AND ogrenci_id = :2
+                      AND UPPER(gonderen_rol) = 'OGRENCI'
+                      AND NVL(okundu_mu, 0) = 0
+                      AND mesaj_id < :3
+                    """,
+                    (int(ogretmen_id), int(ogrenci_id), yeni_id),
+                )
+        conn.commit()
+        return yeni_id
     except Exception:
         if conn:
             conn.rollback()
@@ -917,11 +1217,19 @@ def ogretmen_panel_sayfasi():
         return redirect(url_for("ogretmen_bp.ogretmen_giris_sayfasi"))
 
     ogrenciler = ogretmen_ogrencilerini_getir(ogretmen)
+    tum_gelen_sorular = [
+        m for m in ogretmen_mesajlarini_getir(ogrenci_id=None, ogretmen_id=ogretmen["ogretmen_id"])
+        if (m.get("gonderen_rol") or "").upper() == "OGRENCI"
+        and not int(m.get("okundu_mu") or 0)
+    ]
     raw_oid = request.args.get("ogrenci_id") or session.get("aktif_ogretmen_ogrenci_id")
     secili_ogrenci = None
     if raw_oid and str(raw_oid).strip().isdigit():
         aday_id = int(raw_oid)
         secili_ogrenci = next((o for o in ogrenciler if int(o["ogrenci_id"]) == aday_id), None)
+    if not secili_ogrenci and tum_gelen_sorular:
+        ilk_soru_oid = int(tum_gelen_sorular[0]["ogrenci_id"])
+        secili_ogrenci = next((o for o in ogrenciler if int(o["ogrenci_id"]) == ilk_soru_oid), None)
     if not secili_ogrenci and ogrenciler:
         secili_ogrenci = ogrenciler[0]
 
@@ -930,9 +1238,14 @@ def ogretmen_panel_sayfasi():
         session["aktif_ogretmen_ogrenci_id"] = secili_oid
 
     analiz = ogrenci_profil_analizi_olustur(secili_oid) if secili_oid else None
-    brans_verisi = ogretmen_brans_analiz_filtrele(ogretmen.get("brans", ""), analiz)
+    brans_verisi = ogretmen_brans_analiz_filtrele(ogretmen.get("brans", ""), analiz, ogrenci_id=secili_oid)
     odevler = ogretmen_odevlerini_getir(ogrenci_id=secili_oid, ogretmen_id=ogretmen["ogretmen_id"]) if secili_oid else []
     mesajlar = ogretmen_mesajlarini_getir(ogrenci_id=secili_oid, ogretmen_id=ogretmen["ogretmen_id"]) if secili_oid else []
+    raw_ymid = request.args.get("yanit_mesaj_id")
+    secili_yanit_soru = None
+    if raw_ymid and str(raw_ymid).strip().isdigit():
+        ymid = int(raw_ymid)
+        secili_yanit_soru = next((m for m in mesajlar if int(m["mesaj_id"]) == ymid), None)
 
     return render_template(
         "ogretmen_panel.html",
@@ -944,8 +1257,16 @@ def ogretmen_panel_sayfasi():
         brans_grafikler=brans_verisi["grafikler"],
         brans_trendler=brans_verisi["trendler"],
         brans_kronik_konular=brans_verisi["kronik_konular"],
+        brans_interaktif_grafik=brans_verisi["interaktif_grafik"],
+        brans_interaktif_cozumler=brans_verisi["interaktif_cozumler"],
+        brans_aktif_eksik_plani=brans_verisi["aktif_eksik_plani"],
+        brans_cozulen_testler=brans_verisi["cozulen_eksik_testler"],
+        brans_tamamlanan_konular=brans_verisi["tamamlanan_eksik_konular"],
+        brans_konu_tekrari_yorumu=brans_verisi["konu_tekrari_yorumu"],
         odevler=odevler,
         mesajlar=mesajlar,
+        gelen_ogrenci_sorulari=tum_gelen_sorular,
+        secili_yanit_soru=secili_yanit_soru,
         branslar=VARSAYILAN_BRANSLAR,
     )
 
@@ -984,7 +1305,7 @@ def ogretmen_odev_gonder():
         flash("✅ Ödev öğrenci panosuna iletildi.")
     except Exception as e:
         flash(f"⚠️ {e}")
-    return redirect(url_for("ogretmen_bp.ogretmen_panel_sayfasi", ogrenci_id=ogrenci_id))
+    return redirect(url_for("ogretmen_bp.ogretmen_panel_sayfasi", ogrenci_id=ogrenci_id) + "#ogretmen_odev_karti")
 
 
 @ogretmen_bp.route("/ogretmen-mesaj-gonder", methods=["POST"])
@@ -999,6 +1320,8 @@ def ogretmen_mesaj_gonder():
         return redirect(url_for("ogretmen_bp.ogretmen_panel_sayfasi"))
 
     ogrenci_id = int(raw_oid)
+    raw_ymid = request.form.get("yanit_mesaj_id")
+    yanit_mesaj_id = int(raw_ymid) if raw_ymid and str(raw_ymid).strip().isdigit() else None
     try:
         g_ad, g_mime, g_veri = _gorsel_dosyasini_dogrula(request.files.get("soru_gorseli"))
         ogretmen_mesaji_kaydet(
@@ -1011,11 +1334,12 @@ def ogretmen_mesaj_gonder():
             gorsel_adi=g_ad,
             gorsel_mime=g_mime,
             gorsel_bytes=g_veri,
+            yanit_mesaj_id=yanit_mesaj_id,
         )
         flash("📨 Mesajınız öğrencinin okuma panosuna iletildi.")
     except Exception as e:
         flash(f"⚠️ {e}")
-    return redirect(url_for("ogretmen_bp.ogretmen_panel_sayfasi", ogrenci_id=ogrenci_id))
+    return redirect(url_for("ogretmen_bp.ogretmen_panel_sayfasi", ogrenci_id=ogrenci_id) + "#ogretmen_mesajlasma_karti")
 
 
 @ogretmen_bp.route("/ogretmen-mesaj-gorsel/<int:mesaj_id>", methods=["GET"])

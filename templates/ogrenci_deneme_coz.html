@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{{ baslik }} — İnteraktif Çözüm</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/ogrenci_portali.css', v='20261225_1') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/ogrenci_portali.css', v='20261231_2') }}" />
 </head>
 <body class="ogrenci-sayfa">
   <header class="ogrenci-header">
     <div class="ogrenci-header-baslik">
-      <h1>{{ baslik }}</h1>
+      <h1>{{ baslik }}{% if onceki_cozum is defined and onceki_cozum %} <span class="tur-etiket sx-365">✓ Çözüldü</span>{% endif %}</h1>
       <p>{{ sinav_turu }} • {{ sorular|length }} Soru{% if sure_dk %} • ⏱ {{ sure_dk }} Dakika{% endif %}{% if meb_kaynak_bilgi %} • 🌐 {{ meb_kaynak_bilgi }}{% endif %}</p>
     </div>
     <div class="ogrenci-header-aksiyon">
@@ -52,7 +52,7 @@
         </div>
 
         {% if sonuc.grafik %}
-          <div class="iki-sutun" style="margin-bottom: 18px;">
+          <div class="iki-sutun sx-366">
             <div class="sonuc-grafik-kart">
               <h4>Genel Doğru / Yanlış / Boş Dağılımı</h4>
               <div class="donut-duzen">
@@ -80,9 +80,9 @@
                   <text x="90" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="#486581">{{ sonuc.net }} Net</text>
                 </svg>
                 <div class="lejant-liste">
-                  <div class="lejant-oge"><span class="lejant-nokta" style="background:#0f9d58;"></span><strong>Doğru:</strong> {{ sonuc.dogru }} (%{{ sonuc.grafik.donut.d_yuzde }})</div>
-                  <div class="lejant-oge"><span class="lejant-nokta" style="background:#dc2626;"></span><strong>Yanlış:</strong> {{ sonuc.yanlis }} (%{{ sonuc.grafik.donut.y_yuzde }})</div>
-                  <div class="lejant-oge"><span class="lejant-nokta" style="background:#94a3b8;"></span><strong>Boş:</strong> {{ sonuc.bos }} (%{{ sonuc.grafik.donut.b_yuzde }})</div>
+                  <div class="lejant-oge"><span class="lejant-nokta sx-367"></span><strong>Doğru:</strong> {{ sonuc.dogru }} (%{{ sonuc.grafik.donut.d_yuzde }})</div>
+                  <div class="lejant-oge"><span class="lejant-nokta sx-368"></span><strong>Yanlış:</strong> {{ sonuc.yanlis }} (%{{ sonuc.grafik.donut.y_yuzde }})</div>
+                  <div class="lejant-oge"><span class="lejant-nokta sx-369"></span><strong>Boş:</strong> {{ sonuc.bos }} (%{{ sonuc.grafik.donut.b_yuzde }})</div>
                 </div>
               </div>
             </div>
@@ -111,8 +111,8 @@
         {% endif %}
 
         {% if sonuc.ders_sonuclari %}
-          <h4 style="margin: 12px 0 8px;">Ders Bazlı Performans</h4>
-          <div class="liste-grid" style="margin-bottom: 16px;">
+          <h4 class="sx-370">Ders Bazlı Performans</h4>
+          <div class="liste-grid sx-371">
             {% for ds in sonuc.ders_sonuclari %}
               <div class="oge-kart">
                 <div class="oge-baslik">{{ ds.ders_adi }} ({{ ds.oturum }})</div>
@@ -123,8 +123,8 @@
         {% endif %}
 
         {% if sonuc.eksik_konular %}
-          <h4 style="margin: 12px 0 8px;">Hemen Telafi Edilecek Eksik Konular</h4>
-          <div class="liste-grid" style="margin-bottom: 16px;">
+          <h4 class="sx-370">Hemen Telafi Edilecek Eksik Konular</h4>
+          <div class="liste-grid sx-371">
             {% for ek in sonuc.eksik_konular %}
               {% set ek_tur = 'AYT' if ek.ders_adi.startswith('AYT ') else ('LGS' if sonuc.sinav_turu == 'LGS' else ('TYT' if sonuc.sinav_turu == 'TYT' else 'AYT')) %}
               <div class="oge-kart eksik">
@@ -140,12 +140,12 @@
           </div>
         {% endif %}
 
-        <div class="buton-grup" style="margin-bottom: 18px;">
+        <div class="buton-grup sx-366">
           <a href="{{ url_for('ogrenci_portali_bp.ogrenci_panel_sayfasi') }}" class="btn-portal btn-yesil">← Öğrenci Paneline Dön &amp; Güncel Durumunu Gör</a>
           <a href="{{ request.path }}?yeniden=1" class="btn-portal btn-acik">🔄 Denemeyi Tekrar Çöz</a>
         </div>
 
-        <h4 style="margin: 12px 0 10px;">Soru Bazlı Çözüm Analizi</h4>
+        <h4 class="sx-372">Soru Bazlı Çözüm Analizi</h4>
         {% for d in sonuc.detaylar %}
           <div class="soru-kart {{ 'sonuc-dogru' if d.durum == 'DOGRU' else ('sonuc-yanlis' if d.durum == 'YANLIS' else 'sonuc-bos') }}">
             <div class="soru-ust">
@@ -167,7 +167,7 @@
         {% endfor %}
       </section>
     {% else %}
-      {% set anlik_aktif = anlik_cozum_aktif if anlik_cozum_aktif is defined else (sinav_turu == 'LGS') %}
+      {% set anlik_aktif = anlik_cozum_aktif if anlik_cozum_aktif is defined else true %}
       {% set toplam_sure_dk = sure_dk if sure_dk is defined and sure_dk else 155 %}
       <section class="deneme-sure-cubugu" id="deneme_sure_cubugu" aria-live="polite">
         <div class="deneme-sure-sol">
@@ -179,9 +179,9 @@
         </div>
         <div class="deneme-sure-sag">
           <div class="deneme-sure-bar-wrap" title="Kalan Süre Çubuğu">
-            <div class="deneme-sure-bar-dolgu" id="deneme_sure_bar" style="width: 100%;"></div>
+            <div class="deneme-sure-bar-dolgu sx-373" id="deneme_sure_bar"></div>
           </div>
-          <button type="button" class="btn-portal btn-acik" id="btn_sure_duraklat" onclick="denemeSureDuraklatToggle()" style="min-height: 36px; padding: 6px 12px;">⏸ Duraklat</button>
+          <button type="button" class="btn-portal btn-acik sx-374" id="btn_sure_duraklat" onclick="denemeSureDuraklatToggle()">⏸ Duraklat</button>
         </div>
       </section>
 
@@ -205,9 +205,17 @@
         </nav>
       {% endif %}
 
+      {% if onceki_cozum is defined and onceki_cozum %}
+        <div class="anlik-bilgi-serit sx-375" id="onceki_deneme_cozum_bilgi">
+          ✅ <strong>Çözüldü ✓:</strong> Bu denemeyi daha önce çözdün
+          {% if onceki_cozum.basari_yuzde is not none or onceki_cozum.net is not none %}
+            ({% if onceki_cozum.basari_yuzde is not none %}Başarı: %{{ onceki_cozum.basari_yuzde }}{% endif %}{% if onceki_cozum.net is not none %} • Net: {{ onceki_cozum.net }}{% endif %}{% if onceki_cozum.puan is not none %} • Puan: {{ onceki_cozum.puan }}{% endif %})
+          {% endif %}. İstersen tekrar çözüp sonucunu güncelleyebilirsin.
+        </div>
+      {% endif %}
       {% if anlik_aktif %}
         <div class="anlik-bilgi-serit" id="anlik_cozum_bilgi">
-          ⚡ Anlık Çözüm Modu Açık (LGS): Her soruda şıkka tıkladığın anda <strong>yeşil (doğru)</strong> / <strong>kırmızı (yanlış)</strong> yanar ve altında sorunun çözümü görünür.
+          ⚡ Anlık Çözüm Modu Açık ({{ sinav_turu }}): Her soruda şıkka tıkladığın anda <strong>yeşil (doğru)</strong> / <strong>kırmızı (yanlış)</strong> yanar ve altında çözümü görünür. <strong>Hatalı işaretlenen cevap sonradan değiştirilemez (yanlış olarak kilitlenir).</strong>
         </div>
       {% endif %}
       <form method="POST" action="{{ request.path }}" id="denemeCozumForm">
@@ -218,33 +226,52 @@
         {% for s in sorular %}
           {% set yeni_ders = (s.ders_adi or 'Genel') != q_ns.onceki_ders %}
           {% if yeni_ders %}{% set q_ns.onceki_ders = (s.ders_adi or 'Genel') %}{% endif %}
-          <article class="soru-kart"
+          {% set s_no_val = s.soru_no if s.soru_no is defined and s.soru_no else loop.index %}
+          {% set kilitli_secim = (kilitli_cevaplar.get(s_no_val|string, '') if kilitli_cevaplar is defined and kilitli_cevaplar else '') %}
+          <article class="soru-kart sx-375"
             {% if yeni_ders %}id="ders_grup_{{ loop.index }}"{% endif %}
-            {% if anlik_aktif %}
+            {% if onceki_cozum is defined and onceki_cozum %}
+        <div class="anlik-bilgi-serit" id="onceki_deneme_cozum_bilgi">
+          ✅ <strong>Çözüldü ✓:</strong> Bu denemeyi daha önce çözdün
+          {% if onceki_cozum.basari_yuzde is not none or onceki_cozum.net is not none %}
+            ({% if onceki_cozum.basari_yuzde is not none %}Başarı: %{{ onceki_cozum.basari_yuzde }}{% endif %}{% if onceki_cozum.net is not none %} • Net: {{ onceki_cozum.net }}{% endif %}{% if onceki_cozum.puan is not none %} • Puan: {{ onceki_cozum.puan }}{% endif %})
+          {% endif %}. İstersen tekrar çözüp sonucunu güncelleyebilirsin.
+        </div>
+      {% endif %}
+      {% if anlik_aktif %}
               data-anlik-cozum="1"
-              data-soru-no="{{ s.soru_no }}"
+              data-soru-no="{{ s_no_val }}"
               data-dogru="{{ (s.dogru or 'A')|upper }}"
               data-aciklama="{{ s.aciklama or '' }}"
+              {% if kilitli_secim %}data-kilitli-secim="{{ kilitli_secim }}"{% endif %}
             {% endif %}
           >
             <div class="soru-ust">
-              <span class="soru-no-rozet">Soru {{ s.soru_no }}</span>
+              <span class="soru-no-rozet">Soru {{ s_no_val }}</span>
               <span class="soru-konu-rozet">{{ s.ders_adi }} — {{ s.konu_adi }}</span>
             </div>
             <div class="soru-metni">{{ s.soru }}</div>
             <div class="siklar-grid">
               {% for harf, metin in s.siklar.items() %}
                 <label class="sik-label">
-                  <input type="radio" name="cevap_{{ s.soru_no }}" value="{{ harf }}" />
+                  <input type="radio" name="cevap_{{ s_no_val }}" value="{{ harf }}" {{ 'checked' if kilitli_secim == harf else '' }} />
                   <span><strong>{{ harf }})</strong> {{ metin }}</span>
                 </label>
               {% endfor %}
               <label class="sik-label">
-                <input type="radio" name="cevap_{{ s.soru_no }}" value="BOS" checked />
+                <input type="radio" name="cevap_{{ s_no_val }}" value="BOS" {{ 'checked' if not kilitli_secim else '' }} />
                 <span><strong>Boş Bırak</strong></span>
               </label>
             </div>
-            {% if anlik_aktif %}
+            {% if onceki_cozum is defined and onceki_cozum %}
+        <div class="anlik-bilgi-serit sx-375" id="onceki_deneme_cozum_bilgi">
+          ✅ <strong>Çözüldü ✓:</strong> Bu denemeyi daha önce çözdün
+          {% if onceki_cozum.basari_yuzde is not none or onceki_cozum.net is not none %}
+            ({% if onceki_cozum.basari_yuzde is not none %}Başarı: %{{ onceki_cozum.basari_yuzde }}{% endif %}{% if onceki_cozum.net is not none %} • Net: {{ onceki_cozum.net }}{% endif %}{% if onceki_cozum.puan is not none %} • Puan: {{ onceki_cozum.puan }}{% endif %})
+          {% endif %}. İstersen tekrar çözüp sonucunu güncelleyebilirsin.
+        </div>
+      {% endif %}
+      {% if anlik_aktif %}
               <div class="anlik-sonuc-kutusu hidden-block" aria-live="polite">
                 <div class="anlik-durum-satir"></div>
                 <div class="cozum-aciklama anlik-cozum-detay"></div>
@@ -253,14 +280,22 @@
           </article>
         {% endfor %}
 
-        <div class="gonder-cubugu" style="gap: 12px; flex-wrap: wrap;">
+        <div class="gonder-cubugu sx-376">
           <span>Toplam <strong>{{ sorular|length }} soru</strong> • Cevaplarını seçtikten sonra denemeyi bitir.</span>
-          <div style="display:flex; align-items:center; gap:10px; margin-left:auto; flex-wrap:wrap;">
-            <span class="deneme-sure-pill" id="deneme_kalan_sure_alt" style="font-size:0.84rem; padding:5px 10px;">⏱ {{ '%02d:%02d:00' % (toplam_sure_dk // 60, toplam_sure_dk % 60) }}</span>
-            {% if anlik_aktif %}
+          <div class="sx-377">
+            <span class="deneme-sure-pill sx-378" id="deneme_kalan_sure_alt">⏱ {{ '%02d:%02d:00' % (toplam_sure_dk // 60, toplam_sure_dk % 60) }}</span>
+            {% if onceki_cozum is defined and onceki_cozum %}
+        <div class="anlik-bilgi-serit sx-375" id="onceki_deneme_cozum_bilgi">
+          ✅ <strong>Çözüldü ✓:</strong> Bu denemeyi daha önce çözdün
+          {% if onceki_cozum.basari_yuzde is not none or onceki_cozum.net is not none %}
+            ({% if onceki_cozum.basari_yuzde is not none %}Başarı: %{{ onceki_cozum.basari_yuzde }}{% endif %}{% if onceki_cozum.net is not none %} • Net: {{ onceki_cozum.net }}{% endif %}{% if onceki_cozum.puan is not none %} • Puan: {{ onceki_cozum.puan }}{% endif %})
+          {% endif %}. İstersen tekrar çözüp sonucunu güncelleyebilirsin.
+        </div>
+      {% endif %}
+      {% if anlik_aktif %}
               <span class="anlik-sayac-pill" id="canli_anlik_ozet">Anlık: 0D • 0Y</span>
             {% endif %}
-            <div style="display:inline-flex; align-items:center; gap:6px; padding:4px 8px; border-radius:10px; background:#f8fafc; border:1px solid #cbd5e1;" title="Canlı Deneme İlerleme Grafiği">
+            <div title="Canlı Deneme İlerleme Grafiği" class="sx-379">
               <svg width="40" height="40" viewBox="0 0 40 40" role="img" aria-label="Canlı Deneme İlerleme Halkası">
                 <circle cx="20" cy="20" r="15" fill="none" stroke="#e2e8f0" stroke-width="4" />
                 <circle id="canli_deneme_halka_dolgu" cx="20" cy="20" r="15" fill="none" stroke="#0f9d58" stroke-width="4"
@@ -379,8 +414,8 @@
       }, 1000);
     })();
   </script>
-  {% if not sonuc and (anlik_cozum_aktif if anlik_cozum_aktif is defined else (sinav_turu == 'LGS')) %}
-    <script src="{{ url_for('static', filename='js/anlik_soru_cozum.js', v='20261225_1') }}"></script>
+  {% if not sonuc and (anlik_cozum_aktif if anlik_cozum_aktif is defined else true) %}
+    <script src="{{ url_for('static', filename='js/anlik_soru_cozum.js', v='20261228_2') }}"></script>
   {% endif %}
 </body>
 </html>

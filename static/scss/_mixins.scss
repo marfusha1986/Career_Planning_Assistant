@@ -1,0 +1,30 @@
+// Ortak Responsive & Yerleşim Mixinleri
+@mixin full-width-viewport {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+@mixin tablet-down($bp: 1024px) {
+  @media (max-width: $bp) {
+    @content;
+  }
+}
+
+@mixin mobile-down($bp: 640px) {
+  @media (max-width: $bp) {
+    @content;
+  }
+}
+
+@mixin tablet-landscape($min: 768px) {
+  @media (orientation: landscape) and (min-width: $min) {
+    @content;
+  }
+}
+
+@mixin landscape-all {
+  @media (orientation: landscape) {
+    @content;
+  }
+}

@@ -309,16 +309,100 @@ def _konu_tahmin_et(sinav_turu: str, ders_adi: str, soru_metni: str) -> str:
         return f"{ders_adi} MEB Kazanım"
 
     s_norm = _norm_tr(soru_metni)
-    en_iyi = konular[0]
+    d_norm = _norm_tr(ders_adi)
+
+    # Türkçe soruları için doğrudan kavram ve soru kökü eşleştirme
+    if "turkce" in d_norm:
+        sozcuk_ipuclari = (
+            "sozcuk", "sozcugu", "sozcugun", "sozcukler", "kelime",
+            "alti cizili soz", "deyim", "atasoz", "mecaz", "gercek anlam",
+            "terim anlam", "es anlam", "zit anlam", "karsit anlam", "sestes",
+            "kazandigi anlam", "numaralanmis anlam", "hangi anlamda", "anlamina gel",
+            "ikileme", "yansima", "ad aktarma", "dolaylama",
+        )
+        cumle_ipuclari = (
+            "neden-sonuc", "amac-sonuc", "kosul-sonuc", "sart", "karsilastirma",
+            "oznel", "nesnel", "yakinma", "hayiflanma", "sitem", "oneri", "varsayim",
+            "numaralanmis cumlelerden hangisi", "cumlenin anlami",
+        )
+        if any(p in s_norm for p in ("yazim yanlis", "yazimi", "buyuk harf", "baglac", "birlesik sozcuk")):
+            for k in konular:
+                if "yazim" in _norm_tr(k):
+                    return k
+        if any(p in s_norm for p in ("fiilimsi", "eylemsi", "isim-fiil", "sifat-fiil", "zarf-fiil", "ortac", "ulac", "mastar")):
+            for k in konular:
+                if "fiilimsi" in _norm_tr(k):
+                    return k
+        if any(p in s_norm for p in ("anlatim bozuk", "duruluk", "gereksiz sozcuk", "ozne yuklem uyum")):
+            for k in konular:
+                if "bozuklu" in _norm_tr(k):
+                    return k
+        if any(p in s_norm for p in ("ozne", "yuklem", "nesne", "dolayli tumlec", "zarf tamlayicisi", "ogelerin")):
+            for k in konular:
+                if "oge" in _norm_tr(k):
+                    return k
+        if any(p in s_norm for p in sozcuk_ipuclari) and "cumlelerin hangisinde" not in s_norm[:45]:
+            for k in konular:
+                if "sozcukte anlam" in _norm_tr(k):
+                    return k
+        if any(p in s_norm for p in ("sozcugun", "sozcugu", "alti cizili soz", "deyim", "atasoz")):
+            for k in konular:
+                if "sozcukte anlam" in _norm_tr(k):
+                    return k
+        if any(p in s_norm for p in ("noktalama", "virgul", "noktali virgul", "iki nokta", "kesme isaret", "tirnak")) or (
+            "yay ayrac" in s_norm and "anlam" not in s_norm
+        ):
+            for k in konular:
+                if "noktalama" in _norm_tr(k):
+                    return k
+        if any(p in s_norm for p in cumle_ipuclari):
+            for k in konular:
+                if "cumlede anlam" in _norm_tr(k):
+                    return k
+        if any(
+            p in s_norm
+            for p in (
+                "paragraf", "ana dusunce", "ana fikir", "ana fikri", "asil anlatilmak",
+                "metinde", "metne gore", "metnin", "parcadan", "parcada", "parcaya gore",
+                "deginilmemis", "cikarilamaz", "ulasilamaz", "soylenemez",
+                "akisini boz", "dusuncenin akis", "iki paragraf",
+                "anlatim bicim", "dusunceyi gelistir", "betimleme", "oykuleme",
+                "tanik gosterme", "orneklendirme", "sayisal veri",
+            )
+        ):
+            if any(p in s_norm for p in ("akisini boz", "dusuncenin akis", "iki paragraf", "bos birakilan", "siralam")):
+                for k in konular:
+                    if "yapi" in _norm_tr(k) or "akis" in _norm_tr(k):
+                        return k
+            if any(p in s_norm for p in ("anlatim bicim", "dusunceyi gelistir", "betimleme", "oykuleme", "tartisma", "aciklama", "tanik gosterme", "soz sanat", "kisilestirme")):
+                for k in konular:
+                    if "anlatim" in _norm_tr(k) or "soz sanat" in _norm_tr(k):
+                        return k
+            for k in konular:
+                if "paragraf" in _norm_tr(k):
+                    return k
+
+    stop_kelimeler = {"temel", "kavramlar", "veya", "anlam", "turleri", "kurallari", "bilgisi", "ifadeler"}
+    en_iyi = None
     en_skor = 0
     for k in konular:
         k_norm = _norm_tr(k)
-        kelimeler = [w for w in re.findall(r"[a-z0-9]{4,}", k_norm) if w not in ("temel", "kavramlar", "veya")]
+        kelimeler = [w for w in re.findall(r"[a-z0-9]{4,}", k_norm) if w not in stop_kelimeler]
         skor = sum(1 for w in kelimeler if w in s_norm)
         if skor > en_skor:
             en_skor = skor
             en_iyi = k
-    return en_iyi
+
+    if en_iyi:
+        return en_iyi
+    if "turkce" in d_norm:
+        for k in konular:
+            if "paragraf" in _norm_tr(k) and len(s_norm) >= 160:
+                return k
+        for k in konular:
+            if "cumlede anlam" in _norm_tr(k):
+                return k
+    return konular[0]
 
 
 def _meb_ders_ve_kademe_coz(ham_baslik: str, varsayilan_ortaokul_mu: bool) -> tuple[str, str, str] | None:
@@ -455,6 +539,36 @@ def meb_pdf_sorularini_ayristir(
             return {}
         txt_raw = r_raw.stdout
         txt_lay = r_lay.stdout or txt_raw
+        # İki sütunlu MEB kitapçıklarında sütun karışmasını önlemek için sayfa ortasından bölerek birleştir
+        try:
+            r_info = subprocess.run(["pdfinfo", tpath], capture_output=True, text=True, timeout=10)
+            m_sz = re.search(r"Page size:\s*([\d.]+)\s*x\s*([\d.]+)", r_info.stdout or "")
+            if m_sz:
+                pg_w, pg_h = float(m_sz.group(1)), float(m_sz.group(2))
+                mid_x = int(pg_w // 2)
+                if mid_x >= 200:
+                    r_col_l = subprocess.run(
+                        ["pdftotext", "-x", "0", "-y", "0", "-W", str(mid_x), "-H", str(int(pg_h) + 10), tpath, "-"],
+                        capture_output=True,
+                        text=True,
+                        timeout=25,
+                    )
+                    r_col_r = subprocess.run(
+                        ["pdftotext", "-x", str(mid_x), "-y", "0", "-W", str(int(pg_w - mid_x) + 10), "-H", str(int(pg_h) + 10), tpath, "-"],
+                        capture_output=True,
+                        text=True,
+                        timeout=25,
+                    )
+                    if r_col_l.returncode == 0 and r_col_r.returncode == 0 and r_col_l.stdout:
+                        merged_pages = [
+                            pl + "\n" + pr
+                            for pl, pr in zip(r_col_l.stdout.split("\f"), r_col_r.stdout.split("\f"))
+                        ]
+                        txt_merged = "\n".join(merged_pages)
+                        if len(txt_merged) > len(txt_raw) * 0.6:
+                            txt_raw = txt_merged
+        except Exception:
+            pass
     except Exception:
         return {}
     finally:
@@ -468,9 +582,13 @@ def meb_pdf_sorularini_ayristir(
         return {}
 
     varsayilan_ortaokul = "ortaokul" in _norm_tr(kaynak_url + " " + txt_raw[:1500])
-    body_start = txt_raw.find("BAŞLAYINIZ DENMEDEN")
-    if body_start == -1:
-        body_start = min(len(txt_raw), 1200)
+    body_start = txt_raw.find("AÇMAYINIZ.")
+    if body_start != -1:
+        body_start += len("AÇMAYINIZ.")
+    else:
+        body_start = txt_raw.find("BAŞLAYINIZ DENMEDEN")
+        if body_start == -1:
+            body_start = min(len(txt_raw), 1200)
     body_end = txt_raw.find("CEVAP ANAHTARI", max(body_start, len(txt_raw) // 2))
     if body_end == -1:
         body_end = len(txt_raw)
@@ -560,7 +678,7 @@ def meb_pdf_sorularini_ayristir(
     return kademe_sorulari
 
 
-def meb_sinav_kaynaklarini_kesfet(max_sayfa: int = 8) -> list[dict[str, str]]:
+def meb_sinav_kaynaklarini_kesfet(max_sayfa: int = 12) -> list[dict[str, str]]:
     """
     MEB ODSGM RSS akışı ve resmi sınav sayfalarından güncel sınav PDF bağlantılarını keşfeder.
     Dönüş: [{'baslik': ..., 'page_url': ..., 'pdf_url': ..., 'yayin_tarihi': ...}, ...]
@@ -568,7 +686,13 @@ def meb_sinav_kaynaklarini_kesfet(max_sayfa: int = 8) -> list[dict[str, str]]:
     kesif_sayfalari: list[tuple[str, str, str]] = []
     gorulen_sayfa: set[str] = set()
 
-    # 1) Resmi ODSGM RSS akışı
+    # 1) Öncelikle doğrudan PDF kitapçığı barındıran resmi MEB arşiv sayfaları
+    for sabit in MEB_KESIF_SAYFALARI:
+        if sabit not in gorulen_sayfa:
+            gorulen_sayfa.add(sabit)
+            kesif_sayfalari.append(("MEB ODSGM Sınav Arşivi", sabit, ""))
+
+    # 2) Resmi ODSGM RSS akışı (yalnızca soru kitapçığı / örnek soru içeren sayfalar)
     try:
         rss_bytes = _http_get_bytes(MEB_RSS_URL, timeout=6, max_bytes=500_000)
         root = ET.fromstring(rss_bytes)
@@ -577,18 +701,14 @@ def meb_sinav_kaynaklarini_kesfet(max_sayfa: int = 8) -> list[dict[str, str]]:
             link = (it.findtext("link") or "").strip()
             pub = (it.findtext("pubDate") or "").strip()[:25]
             t_low = _norm_tr(title)
+            if any(x in t_low for x in ("kilavuz", "tarih", "toplanti", "uzman", "burs", "basvuru")):
+                continue
             if link and any(k in t_low for k in ("soru kitap", "cevap anahtar", "lgs", "bursluluk", "ornek soru", "yazili sinav")):
                 if link not in gorulen_sayfa:
                     gorulen_sayfa.add(link)
                     kesif_sayfalari.append((title or "MEB ODSGM Sınav Duyurusu", link, pub))
     except Exception:
         pass
-
-    # 2) Sabit güvenilir MEB arşiv sayfaları
-    for sabit in MEB_KESIF_SAYFALARI:
-        if sabit not in gorulen_sayfa:
-            gorulen_sayfa.add(sabit)
-            kesif_sayfalari.append(("MEB ODSGM Sınav Arşivi", sabit, ""))
 
     pdf_kayitlari: list[dict[str, str]] = []
     gorulen_pdf: set[str] = set()
@@ -1116,7 +1236,7 @@ def meb_eksik_denemeleri_temizle(json_guncelle: bool = True) -> int:
 def meb_sinavlari_cek_ve_havuzu_guncelle(
     web_tara: bool = True,
     zorla: bool = False,
-    max_pdf: int = 4,
+    max_pdf: int = 8,
     json_guncelle: bool = True,
 ) -> dict[str, Any]:
     """

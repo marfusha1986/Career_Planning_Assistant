@@ -1,3 +1,4 @@
+@charset "UTF-8";
 :root {
   --bg: #f4f7fb;
   --surface: #ffffff;
@@ -20,9 +21,13 @@
   box-sizing: border-box;
 }
 
+html,
 body.ogrenci-sayfa {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
   margin: 0;
-  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
   background: var(--bg);
   color: var(--text);
   line-height: 1.5;
@@ -211,6 +216,8 @@ body.ogrenci-sayfa {
   padding: 20px;
   box-shadow: var(--shadow);
   margin-bottom: 20px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .panel-kart h3 {
@@ -486,6 +493,14 @@ body.ogrenci-sayfa {
   box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.16);
 }
 
+.sik-label.sik-kilitli {
+  cursor: not-allowed;
+}
+
+.soru-kart.soru-kilitli .sik-label.sik-kilitli:not(.sik-dogru):not(.sik-yanlis) {
+  opacity: 0.72;
+}
+
 .anlik-sonuc-kutusu {
   margin-top: 12px;
   padding-top: 10px;
@@ -529,7 +544,7 @@ body.ogrenci-sayfa {
   font-weight: 600;
 }
 
-.sik-label input[type="radio"] {
+.sik-label input[type=radio] {
   margin-top: 3px;
   accent-color: var(--primary);
   width: 18px;
@@ -733,46 +748,37 @@ details.konu-ozet-detay summary {
   .kpi-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
   .iki-sutun {
     grid-template-columns: 1fr;
   }
-
   .form-secim-satir {
     grid-template-columns: 1fr 1fr;
   }
 }
-
 @media (max-width: 640px) {
   .ogrenci-header {
     padding: 14px 14px;
   }
-
   .portal-wrap {
     padding: 0 12px;
     margin-top: 14px;
   }
-
   .kpi-grid,
   .siklar-grid,
   .form-secim-satir {
     grid-template-columns: 1fr;
   }
-
   .panel-kart {
     padding: 14px;
   }
-
   .btn-portal {
     width: 100%;
   }
-
   .gonder-cubugu {
     flex-direction: column;
     align-items: stretch;
   }
 }
-
 .hidden-block {
   display: none !important;
 }
@@ -814,6 +820,7 @@ details.konu-ozet-detay summary {
   flex-direction: column;
   gap: 8px;
   align-items: flex-start;
+  min-width: 0;
 }
 
 .konu-kapak-icerik h3 {
@@ -842,10 +849,33 @@ details.konu-ozet-detay summary {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
   margin-bottom: 20px;
+  align-items: start;
 }
 
 .panel-kart-iki-sutun > .panel-kart {
   margin-bottom: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.panel-kart-iki-sutun .konu-kart-kapak {
+  grid-template-columns: minmax(150px, 210px) minmax(0, 1fr);
+}
+
+.panel-kart-iki-sutun .form-secim-satir {
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+}
+
+.panel-kart-iki-sutun .form-secim-satir > * {
+  min-width: 0;
+}
+
+.panel-kart-iki-sutun .meb-havuz-satir {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.panel-kart-iki-sutun .meb-buton-grup {
+  flex-wrap: wrap;
 }
 
 .panel-kart-genis {
@@ -889,18 +919,19 @@ details.konu-ozet-detay summary {
   font-size: 0.8rem;
 }
 
-@media (max-width: 980px) {
+@media (max-width: 1200px) {
   .panel-kart-iki-sutun {
     grid-template-columns: 1fr;
   }
+  .panel-kart-iki-sutun .konu-kart-kapak {
+    grid-template-columns: minmax(180px, 260px) minmax(0, 1fr);
+  }
 }
-
 @media (max-width: 900px) {
   .meb-havuz-satir {
     grid-template-columns: 1fr;
   }
 }
-
 @media (max-width: 640px) {
   .deneme-secim-satir {
     grid-template-columns: 1fr;
@@ -909,18 +940,16 @@ details.konu-ozet-detay summary {
     flex-wrap: wrap;
   }
 }
-
 @media (max-width: 768px) {
-  .konu-kart-kapak {
+  .konu-kart-kapak,
+  .panel-kart-iki-sutun .konu-kart-kapak {
     grid-template-columns: 1fr;
     gap: 12px;
   }
-
   .konu-kapak-img {
     height: 160px;
   }
 }
-
 /* Süreli Deneme Sınavı Zamanlayıcı & Ders Atlama Çubuğu */
 .deneme-sure-cubugu {
   position: sticky;
@@ -1093,4 +1122,45 @@ details.konu-ozet-detay summary {
   border-radius: 50%;
   margin-right: 6px;
   vertical-align: middle;
+}
+
+.alan-kutu.mental-adet-kutu {
+  max-width: 170px;
+}
+
+@media (orientation: landscape) {
+  .portal-wrap {
+    width: 100%;
+    max-width: none;
+    padding: 0 20px;
+  }
+}
+@media (orientation: landscape) and (min-width: 768px) {
+  .portal-wrap {
+    width: 100%;
+    max-width: none;
+    padding: 0 24px;
+  }
+  .kpi-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .iki-sutun,
+  .panel-kart-iki-sutun {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .konu-kart-kapak {
+    grid-template-columns: minmax(210px, 290px) minmax(0, 1fr);
+  }
+  .panel-kart-iki-sutun .konu-kart-kapak {
+    grid-template-columns: minmax(150px, 210px) minmax(0, 1fr);
+  }
+  .meb-havuz-satir {
+    grid-template-columns: minmax(180px, 0.85fr) minmax(240px, 1.45fr) auto;
+  }
+  .panel-kart-iki-sutun .meb-havuz-satir {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .siklar-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }

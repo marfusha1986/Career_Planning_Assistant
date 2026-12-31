@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ara Sınıf Hedef Alan, Meslek &amp; Simülasyon Yönlendirmesi</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/skill_gaps.css') }}" />
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/ara_sinif_yonelim.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/skill_gaps.css', v='20261231_2') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/ara_sinif_yonelim.css', v='20261231_2') }}" />
 </head>
 <body>
   <header class="test-header">
@@ -29,7 +29,7 @@
             <span class="potansiyel-tag">🎯 {{ onerilen_yks_turu }}</span>
             <span class="alan-etiketi">{{ onerilen_alan }}</span>
             {% if simulasyon_modu %}
-              <span class="uyum-chip" style="margin-left:0.5rem;">Anlık Ders Simülasyonu</span>
+              <span class="uyum-chip sx-026">Anlık Ders Simülasyonu</span>
             {% endif %}
           </div>
           {% if onerilen_meslekler %}
@@ -38,7 +38,7 @@
             </a>
           {% endif %}
         </div>
-        <p style="color:#1E293B; font-size:0.96rem; line-height:1.6;">
+        <p class="sx-027">
           {{ aciklama }}
         </p>
       </div>
@@ -58,10 +58,10 @@
         </div>
       </div>
 
-      <div class="split-grid" style="margin-top:1.25rem;">
+      <div class="split-grid sx-028">
         <div class="guclu-card">
-          <h3 style="color:#065F46; font-size:1.02rem; margin-bottom:0.35rem;">💪 Güçlü Olduğun Dersler</h3>
-          <p style="font-size:0.82rem; color:#047857;">Meslek ve alan yönelimin bu derslerdeki başarın üzerinden şekillendi.</p>
+          <h3 class="sx-029">💪 Güçlü Olduğun Dersler</h3>
+          <p class="sx-030">Meslek ve alan yönelimin bu derslerdeki başarın üzerinden şekillendi.</p>
           {% if guclu_dersler %}
             {% for d in guclu_dersler %}
               <div class="ders-satir">
@@ -75,15 +75,15 @@
               </div>
             {% endfor %}
           {% else %}
-            <p style="margin-top:0.65rem; font-size:0.86rem; color:#065F46;">
+            <p class="sx-031">
               Henüz kayıtlı deneme dersi bulunmuyor. Aşağıdaki simülatörden güçlü derslerini seçebilir veya deneme girebilirsin.
             </p>
           {% endif %}
         </div>
 
         <div class="eksik-card">
-          <h3 style="color:#991B1B; font-size:1.02rem; margin-bottom:0.35rem;">🎯 Eksik / Güçlendirilmesi Gerekenler</h3>
-          <p style="font-size:0.82rem; color:#B91C1C;">Hedefine giderken dengeyi korumak için desteklemen gereken ders ve konular.</p>
+          <h3 class="sx-032">🎯 Eksik / Güçlendirilmesi Gerekenler</h3>
+          <p class="sx-033">Hedefine giderken dengeyi korumak için desteklemen gereken ders ve konular.</p>
           {% if eksik_dersler %}
             {% for d in eksik_dersler %}
               <div class="ders-satir">
@@ -106,14 +106,14 @@
               </div>
             {% endfor %}
           {% else %}
-            <p style="margin-top:0.65rem; font-size:0.86rem; color:#991B1B;">
+            <p class="sx-034">
               Belirgin eksik ders kaydı görünmüyor. Tüm derslerde düzenli deneme takibini sürdür.
             </p>
           {% endif %}
 
           {% if konu_eksikleri or eksik_dersler %}
-            <div style="margin-top:0.85rem;">
-              <a href="/konu-calisma?ogrenci_id={{ ogrenci_id }}" class="btn-nav-secondary" style="display:inline-block; padding:0.5rem 0.9rem; font-size:0.82rem;">
+            <div class="sx-035">
+              <a href="/konu-calisma?ogrenci_id={{ ogrenci_id }}" class="btn-nav-secondary sx-036">
                 📚 Eksik Konular İçin Tekrar, Test &amp; PDF →
               </a>
             </div>
@@ -124,7 +124,7 @@
 
     <section class="panel-card">
       <h3 class="panel-card-title">🧪 Güçlü Derslere Göre Anlık Yönelim &amp; Simülasyon Test Et</h3>
-      <p style="color:#64748B; font-size:0.88rem;">
+      <p class="sx-037">
         Örneğin <strong>Fizik</strong> ve <strong>Biyoloji</strong> derslerin iyiyse ikisini işaretleyip hangi mesleklere yönlendirildiğini ve rol simülasyonunu anında görebilirsin:
       </p>
       <form method="POST" action="/ara-sinif-yonelim?ogrenci_id={{ ogrenci_id }}">
@@ -138,8 +138,8 @@
             </label>
           {% endfor %}
         </div>
-        <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
-          <button type="submit" class="btn-nav-primary" style="border:none; cursor:pointer;">
+        <div class="sx-038">
+          <button type="submit" class="btn-nav-primary sx-039">
             Seçili Derslere Göre Hedef &amp; Meslek Belirle →
           </button>
           <a href="/ara-sinif-yonelim?ogrenci_id={{ ogrenci_id }}" class="btn-nav-secondary">
@@ -151,7 +151,7 @@
 
     <section class="panel-card">
       <h3 class="panel-card-title">💼 Güçlü Derslerine Göre Önerilen Meslekler ve Rol Simülasyonu</h3>
-      <p style="color:#64748B; font-size:0.88rem;">
+      <p class="sx-037">
         Aşağıdaki mesleklerden birini seçerek o mesleğin eğitim zorlukları ve günlük iş temposu simülasyonunu başlatabilirsin.
       </p>
 
@@ -162,27 +162,27 @@
             <div class="meslek-ust">
               <div class="meslek-ikon">{{ m.ikon if m.ikon else '💼' }}</div>
               <div>
-                <h4 style="font-size:1.02rem; color:#0F172A; margin-bottom:0.2rem;">{{ m.ad }}</h4>
+                <h4 class="sx-040">{{ m.ad }}</h4>
                 <span class="alan-chip">{{ m.alan }}</span>
               </div>
             </div>
-            <div style="margin-top:0.6rem;">
+            <div class="sx-041">
               <span class="uyum-chip">✓ {{ m.eslesme_nedeni }}</span>
             </div>
-            <p style="font-size:0.84rem; color:#334155; margin-top:0.6rem; line-height:1.5;">
+            <p class="sx-042">
               <strong>Eğitim:</strong> {{ m.egitim_zorluklari }}
             </p>
-            <p style="font-size:0.84rem; color:#475569; margin-top:0.35rem; line-height:1.5;">
+            <p class="sx-043">
               <strong>Tempo:</strong> {{ m.is_temposu }}
             </p>
           </div>
-          <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:0.25rem;">
+          <div class="sx-044">
             <a href="/rol-simulasyonu?ogrenci_id={{ ogrenci_id }}&alan={{ m.alan | urlencode }}&meslek={{ m.ad | urlencode }}&kaynak=ara_sinif"
-               class="btn-nav-primary" style="padding:0.55rem 0.9rem; font-size:0.82rem; flex:1; text-align:center;">
+               class="btn-nav-primary sx-045">
               ⚡ Mesleği Simüle Et →
             </a>
             <a href="/yol-haritasi?meslek={{ m.ad | urlencode }}&alan={{ m.alan | urlencode }}"
-               class="btn-nav-secondary" style="padding:0.55rem 0.85rem; font-size:0.82rem;">
+               class="btn-nav-secondary sx-046">
               Yol Haritası
             </a>
           </div>

@@ -22,11 +22,16 @@ from __future__ import annotations
 import hashlib
 import math
 import random
+import re
 import threading
 import unicodedata
 
 from database import get_db_connection
-from internet_soru_havuzu import internet_havuzdan_sorular_getir, soru_cekirdek_hash_hesapla
+from internet_soru_havuzu import (
+    internet_havuzdan_sorular_getir,
+    sablon_dolgu_soru_mu,
+    soru_cekirdek_hash_hesapla,
+)
 from konu_bankasi import KONU_ICERIK_BANKASI, _soru
 from meb_cikmis_sorular import meb_konu_sorularini_getir
 from turkce_sozel_havuz import sozel_alan_sorulari_uret
@@ -200,6 +205,28 @@ def oturum_gorulen_sorulari_ekle(ogrenci_id: int | None, sorular: list[dict] | N
                     liste.append(val)
         if len(liste) > _OTURUM_GORULEN_MAKS:
             _OTURUM_GORULEN_HASHLER[oid] = liste[-_OTURUM_GORULEN_MAKS:]
+
+
+def oturum_gorulen_sorulari_cikar(ogrenci_id: int | None, sorular: list[dict] | None) -> None:
+    """Eksik gidermede yanlış/boş bırakılan soruların hash'lerini oturum engel listesinden çıkarır."""
+    if not ogrenci_id or not sorular:
+        return
+    oid = int(ogrenci_id)
+    cikarilacak: set[str] = set()
+    for s in sorular:
+        metin = s.get("soru") or s.get("soru_metni") or ""
+        h = s.get("soru_hash") or (soru_imzasi_uret(metin) if metin else "")
+        ch = s.get("cekirdek_hash") or (soru_cekirdek_hash_hesapla(metin) if metin else "")
+        if h:
+            cikarilacak.add(str(h).strip())
+        if ch:
+            cikarilacak.add(str(ch).strip())
+    if not cikarilacak:
+        return
+    with _OTURUM_GORULEN_LOCK:
+        mevcut = _OTURUM_GORULEN_HASHLER.get(oid)
+        if mevcut:
+            _OTURUM_GORULEN_HASHLER[oid] = [val for val in mevcut if val not in cikarilacak]
 
 
 def ogrenci_gorulen_sorulari_getir(ogrenci_id: int | None) -> set[str]:
@@ -539,44 +566,66 @@ def _mat_senaryo_havuzu(
 
     # 2) ÜSLÜ İFADELER
     if any(k in konu_norm for k in ("uslu", "ustel", "bilimsel")):
-        for i in range(60):
+        taban_setleri = (
+            (8, 4, 16, 2, 3, 2, 4),
+            (27, 9, 81, 3, 3, 2, 4),
+            (125, 25, 5, 5, 3, 2, 1),
+            (16, 8, 4, 2, 4, 3, 2),
+        )
+        for i in range(100):
             s_no = seed_offset + i
             if i % 4 == 0:
-                taban = rng.choice([2, 3, 5])
-                m, n = rng.randint(3, 6), rng.randint(2, 4)
-                sonuc = m + n
-                sik, d = _siklar_olustur(
-                    f"{taban}^{sonuc}",
-                    [f"{taban}^{m*n}", f"{taban}^{m-n}", f"{taban}^{sonuc+2}", f"{taban*2}^{sonuc}"],
-                    tur_temiz,
-                    s_no,
-                )
-                havuz.append(_zengin_soru(
-                    f"{taban}^{m} · {taban}^{n} işleminin sonucu aşağıdakilerden hangisidir?",
-                    sik, d, f"Tabanlar aynı olduğundan çarpımda üsler toplanır: {taban}^({m}+{n}) = {taban}^{sonuc}.",
-                    zorluk=1, cesit="Temel İşlem",
-                ))
+                taban = rng.choice([2, 3, 5, 7, 10])
+                m, n = rng.randint(2, 11), rng.randint(2, 9)
+                if (i // 4) % 2 == 0:
+                    sonuc = m + n
+                    sik, d = _siklar_olustur(
+                        f"{taban}^{sonuc}",
+                        [f"{taban}^{m*n}", f"{taban}^{abs(m-n)+1}", f"{taban}^{sonuc+2}", f"{taban*2}^{sonuc}"],
+                        tur_temiz,
+                        s_no,
+                    )
+                    havuz.append(_zengin_soru(
+                        f"{taban}^{m} · {taban}^{n} işleminin sonucu aşağıdakilerden hangisidir?",
+                        sik, d, f"Tabanlar aynı olduğundan çarpımda üsler toplanır: {taban}^({m}+{n}) = {taban}^{sonuc}.",
+                        zorluk=1, cesit="Temel İşlem",
+                    ))
+                else:
+                    ust = m + n
+                    sonuc = m
+                    sik, d = _siklar_olustur(
+                        f"{taban}^{sonuc}",
+                        [f"{taban}^{ust+n}", f"{taban}^{sonuc+1}", f"{taban}^{max(1, sonuc-1)}", f"{taban*2}^{sonuc}"],
+                        tur_temiz,
+                        s_no,
+                    )
+                    havuz.append(_zengin_soru(
+                        f"{taban}^{ust} / {taban}^{n} işleminin sonucu aşağıdakilerden hangisidir?",
+                        sik, d, f"Tabanlar aynı olduğundan bölmede üsler çıkarılır: {taban}^({ust}-{n}) = {taban}^{sonuc}.",
+                        zorluk=1, cesit="Temel İşlem",
+                    ))
             elif i % 4 == 1:
-                u1, u2, u3 = rng.randint(2, 4), rng.randint(2, 4), rng.randint(1, 3)
-                net = 3 * u1 + 2 * u2 - 4 * u3
+                b1, b2, b3, kok, k1, k2, k3 = taban_setleri[(i // 4) % len(taban_setleri)]
+                u1, u2, u3 = rng.randint(2, 7), rng.randint(2, 7), rng.randint(1, 5)
+                net = k1 * u1 + k2 * u2 - k3 * u3
                 sik, d = _siklar_olustur(
-                    f"2^{net}",
-                    [f"2^{net + 2}", f"2^{net - 2}", f"2^{abs(net) + 4}", f"2^{3*u1 - 2*u2}"],
+                    f"{kok}^{net}",
+                    [f"{kok}^{net + 2}", f"{kok}^{net - 2}", f"{kok}^{abs(net) + 5}", f"{kok}^{k1*u1 - k2*u2}"],
                     tur_temiz,
                     s_no,
                 )
                 havuz.append(_zengin_soru(
-                    f"(8^{u1} · 4^{u2}) / 16^{u3} işleminin 2 tabanındaki eşiti aşağıdakilerden hangisidir?",
-                    sik, d, f"8=2³, 4=2², 16=2⁴ yazıldığında (2^{3*u1} · 2^{2*u2}) / 2^{4*u3} = 2^{net}.",
+                    f"({b1}^{u1} · {b2}^{u2}) / {b3}^{u3} işleminin {kok} tabanındaki eşiti aşağıdakilerden hangisidir?",
+                    sik, d, f"{b1}={kok}^{k1}, {b2}={kok}^{k2}, {b3}={kok}^{k3} yazıldığında ({kok}^{k1*u1} · {kok}^{k2*u2}) / {kok}^{k3*u3} = {kok}^{net}.",
                     zorluk=2, cesit="Uygulama",
                 ))
             elif i % 4 == 2:
                 # Yeni nesil bilimsel gösterim / katlama / bakteri senaryosu
-                if i % 2 == 0:
-                    saat = rng.choice([3, 4, 5])
-                    bolunme_dk = rng.choice([20, 30])
+                if (i // 4) % 2 == 0:
+                    saat = rng.choice([2, 3, 4, 5, 6, 8])
+                    bolunme_dk = rng.choice([10, 12, 15, 20, 30, 60])
                     adim = (saat * 60) // bolunme_dk
-                    baslangic = rng.choice([4, 8, 16])
+                    baslangic = rng.choice([2, 4, 8, 16, 32, 64])
                     bas_us = int(math.log2(baslangic))
                     toplam_us = bas_us + adim
                     sik, d = _siklar_olustur(
@@ -591,9 +640,9 @@ def _mat_senaryo_havuzu(
                         zorluk=3, cesit="Deney Senaryosu",
                     ))
                 else:
-                    gunluk_kw = rng.choice([25, 45, 75, 125])
-                    panel = rng.choice([40, 80, 160])
-                    gun = rng.choice([20, 30, 50])
+                    gunluk_kw = rng.choice([15, 25, 35, 45, 55, 75, 85, 125])
+                    panel = rng.choice([20, 40, 60, 80, 120, 160, 200])
+                    gun = rng.choice([10, 15, 20, 30, 40, 50, 60])
                     toplam_wh = gunluk_kw * panel * gun * 1000
                     kat_s = f"{toplam_wh:.2e}"
                     mantissa, exp = kat_s.split("e+")
@@ -613,19 +662,31 @@ def _mat_senaryo_havuzu(
                     ))
             else:
                 # Seviye 4: Basamak sayısı + 2^m · 5^n & işaret karşılaştırması
-                m = rng.randint(6, 11)
-                n = m - rng.randint(2, 4)
-                kats = 2 ** (m - n)
-                basamak = len(str(kats)) + n
+                if (i // 4) % 2 == 0:
+                    m = rng.randint(5, 24)
+                    fark = rng.randint(1, min(5, m - 2))
+                    n = m - fark
+                    kats = 2 ** fark
+                    basamak = len(str(kats)) + n
+                    ortak_us = n
+                    kats_acik = f"2^{fark} · (2^{n} · 5^{n})"
+                else:
+                    n = rng.randint(5, 22)
+                    fark = rng.randint(1, min(4, n - 2))
+                    m = n - fark
+                    kats = 5 ** fark
+                    basamak = len(str(kats)) + m
+                    ortak_us = m
+                    kats_acik = f"5^{fark} · (2^{m} · 5^{m})"
                 sik, d = _siklar_olustur(
                     f"{basamak} basamaklıdır",
-                    [f"{basamak - 1} basamaklıdır", f"{basamak + 1} basamaklıdır", f"{m + n} basamaklıdır", f"{n} basamaklıdır"],
+                    [f"{basamak - 1} basamaklıdır", f"{basamak + 1} basamaklıdır", f"{m + n} basamaklıdır", f"{ortak_us} basamaklıdır"],
                     tur_temiz,
                     s_no,
                 )
                 havuz.append(_zengin_soru(
                     f"A = 2^{m} · 5^{n} sayısı için bir öğrenci aşağıdaki yorumları yapıyor. A sayısının kaç basamaklı olduğu hangi seçenekte doğru verilmiştir?",
-                    sik, d, f"A = 2^{m-n} · (2^{n} · 5^{n}) = {kats} · 10^{n}. {kats} sayısı {len(str(kats))} basamaklı olup yanına {n} sıfır gelir ⇒ {basamak} basamaklıdır.",
+                    sik, d, f"A = {kats_acik} = {kats} · 10^{ortak_us}. {kats} sayısı {len(str(kats))} basamaklı olup yanına {ortak_us} sıfır gelir ⇒ {basamak} basamaklıdır.",
                     zorluk=4, cesit="Zor Analiz",
                 ))
         return havuz
@@ -1320,8 +1381,9 @@ def _sozel_yorum_havuzu(
         ("Ada", "Kaan", "Nehir"),
         ("Deniz", "Yusuf", "Ece"),
     ]
-    for idx in range(24):
-        g_idx = mod_kayma + (t_no - 1) * 24 + idx
+    seviye3_adet = max(len(tum_bilgiler), 6)
+    for idx in range(seviye3_adet):
+        g_idx = mod_kayma + (t_no - 1) * seviye3_adet + idx
         s_no = seed_offset + 140 + idx
         yil = _MEB_YILLARI[(t_no + idx) % len(_MEB_YILLARI)]
         dogru_bilgi = tum_bilgiler[g_idx % len(tum_bilgiler)]
@@ -1362,8 +1424,9 @@ def _sozel_yorum_havuzu(
             ))
 
     # 4) Seviye 4 (Zor: I, II, III Öncüllü Analiz ve Sınav Tuzağı Avı)
-    for idx in range(24):
-        g_idx = mod_kayma + (t_no - 1) * 24 + idx
+    seviye4_adet = max(len(ozetler), 4)
+    for idx in range(seviye4_adet):
+        g_idx = mod_kayma + (t_no - 1) * seviye4_adet + idx
         s_no = seed_offset + 210 + idx
         yil = _MEB_YILLARI[(t_no + idx) % len(_MEB_YILLARI)]
         b1 = ozetler[g_idx % len(ozetler)]
@@ -1547,32 +1610,62 @@ def konu_icin_zengin_sorular_uret(
             havuz_modu=mod,
         )
         adaylar.extend(alan_sozel)
-        adaylar.extend(sozel_adaylar)
 
-    # 2. Tekrarsızlık & Öğrenci Geçmişi Filtrelemesi (tam hash + çekirdek kök kontrolü)
+    # 2. Tekrarsızlık & Öğrenci Geçmişi Filtrelemesi (tam hash + çekirdek kök + şablon kontrolü)
     kovalar: dict[int, list[dict]] = {1: [], 2: [], 3: [], 4: []}
     bu_test_hashleri: set[str] = set()
     bu_test_cekirdekler: set[str] = set()
+    bu_test_sablonlar: set[str] = set()
+
+    def _sablon_imzasi(metin_s: str) -> str:
+        from ogrenci_soru_takip import soru_saf_govde_hashi
+        s_t = str(metin_s or "").strip()
+        s_t = re.sub(r"#\d+(?:\.\d+)?", "", s_t)
+        s_t = re.sub(r"\b20(?:1[89]|2[0-9])\b", "", s_t)
+        return _norm_tr(s_t)[:180] + "|" + soru_saf_govde_hashi(metin_s)
 
     def _kovaya_ekle(liste: list[dict]) -> None:
+        from ogrenci_soru_takip import soru_saf_govde_hashi
+
         for s in liste:
+            if sablon_dolgu_soru_mu(s.get("soru") or ""):
+                continue
             h = s.get("soru_hash") or soru_imzasi_uret(s["soru"])
             ch = s.get("cekirdek_hash") or soru_cekirdek_hash_hesapla(s["soru"])
-            if h in bu_test_hashleri or ch in bu_test_cekirdekler:
+            saf_h = soru_saf_govde_hashi(s["soru"])
+            sab_imza = _sablon_imzasi(s["soru"])
+            if h in bu_test_hashleri or ch in bu_test_cekirdekler or saf_h in bu_test_cekirdekler or sab_imza in bu_test_sablonlar:
                 continue
-            if h in haric_set or ch in haric_set:
+            if h in haric_set or ch in haric_set or saf_h in haric_set:
                 continue
             bu_test_hashleri.add(h)
             bu_test_cekirdekler.add(ch)
+            bu_test_cekirdekler.add(saf_h)
+            bu_test_sablonlar.add(sab_imza)
             s["cekirdek_hash"] = ch
             z = int(s.get("zorluk") or 2)
             kovalar[z].append(s)
 
     _kovaya_ekle(adaylar)
 
+    hedefler_on = eksik_temelli_zorluk_hedefleri(
+        toplam_soru=hedef_sayisi,
+        dogru=dogru,
+        yanlis=yanlis,
+        bos=bos,
+        test_no=t_no,
+    )
+    if not sayisal_mi:
+        eksik_sozel = [
+            s for s in sozel_adaylar
+            if len(kovalar[int(s.get("zorluk") or 2)]) < hedefler_on.get(int(s.get("zorluk") or 2), 0)
+            or sum(len(v) for v in kovalar.values()) < hedef_sayisi
+        ]
+        _kovaya_ekle(eksik_sozel)
+
     # Geçmiş/çapraz mod nedeniyle havuz eksilirse tekrar kullanmak yerine YENİ varyasyon üret
     ek_tur = 0
-    while sum(len(v) for v in kovalar.values()) < hedef_sayisi and ek_tur < 6:
+    while sum(len(v) for v in kovalar.values()) < hedef_sayisi and ek_tur < 14:
         ek_tur += 1
         ek_offset = seed_offset + (ek_tur * 7000) + len(haric_set) * 13
         ek_mod = f"{mod if mod != 'genel' else 'ek'}_v{ek_tur}"

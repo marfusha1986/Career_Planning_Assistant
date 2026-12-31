@@ -4,218 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Öğretmen Portalı — Öğrenci Takibi, Ödevlendirme &amp; Soru-Cevap</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/exam_score.css', v='20261224_3') }}" />
-  <style>
-    .ogretmen-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      background: #ecfdf5;
-      color: #065f46;
-      border: 1px solid #86efac;
-      padding: 0.3rem 0.85rem;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 700;
-    }
-    .takip-kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-      gap: 0.75rem;
-      margin-top: 0.85rem;
-    }
-    .takip-kpi {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-top: 3px solid #0f766e;
-      border-radius: 0.75rem;
-      padding: 0.8rem 0.95rem;
-    }
-    .takip-kpi-baslik {
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: #64748b;
-    }
-    .takip-kpi-deger {
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: #0f172a;
-      margin-top: 0.2rem;
-    }
-    .ikili-panel {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 1.25rem;
-    }
-    .odev-liste {
-      display: flex;
-      flex-direction: column;
-      gap: 0.65rem;
-      margin-top: 0.9rem;
-    }
-    .odev-kart {
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      border-left: 4px solid #0f766e;
-      border-radius: 0.7rem;
-      padding: 0.75rem 0.9rem;
-    }
-    .odev-kart.tamam {
-      border-left-color: #10b981;
-      background: #f0fdf4;
-    }
-    .mesaj-akis {
-      display: flex;
-      flex-direction: column;
-      gap: 0.65rem;
-      max-height: 440px;
-      overflow-y: auto;
-      margin-top: 0.9rem;
-    }
-    .mesaj-balon {
-      border-radius: 0.8rem;
-      padding: 0.75rem 0.95rem;
-      border: 1px solid #cbd5e1;
-      font-size: 0.86rem;
-    }
-    .mesaj-balon.ogretmen {
-      background: #f0fdfa;
-      border-color: #99f6e4;
-    }
-    .mesaj-balon.ogrenci {
-      background: #eef2ff;
-      border-color: #a5b4fc;
-    }
-    .ogrenci-hizli-secim {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      margin-top: 0.75rem;
-    }
-    .ogrenci-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      padding: 0.34rem 0.75rem;
-      border-radius: 999px;
-      border: 1px solid #cbd5e1;
-      background: #f8fafc;
-      color: #0f172a;
-      font-size: 0.82rem;
-      font-weight: 600;
-      text-decoration: none;
-      transition: all 0.15s ease;
-    }
-    .ogrenci-chip:hover {
-      border-color: #0f766e;
-      background: #f0fdfa;
-    }
-    .ogrenci-chip.aktif {
-      background: #0f766e;
-      border-color: #0f766e;
-      color: #ffffff;
-    }
-    .grafik-panel-blok {
-      margin-top: 1.05rem;
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      border-radius: 0.9rem;
-      padding: 0.95rem 1.05rem;
-    }
-    .grafik-baslik-satir {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 0.55rem;
-    }
-    .grafik-kutu {
-      width: 100%;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-    }
-    .ogretmen-grafik-svg {
-      width: 100%;
-      min-width: 560px;
-      height: auto;
-      max-height: 250px;
-      display: block;
-    }
-    .sonuc-grafik-kart {
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 0.75rem;
-      padding: 0.85rem 1rem;
-    }
-    .sonuc-grafik-kart h4 {
-      margin: 0 0 0.5rem;
-      font-size: 0.9rem;
-      color: #0f172a;
-    }
-    .grafik-kutu svg {
-      width: 100%;
-      min-width: 320px;
-      height: auto;
-      display: block;
-    }
-    .gecmis-tablo-wrap {
-      width: 100%;
-      overflow-x: auto;
-      border: 1px solid #cbd5e1;
-      border-radius: 0.75rem;
-      background: #ffffff;
-    }
-    .gecmis-tablo {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.84rem;
-    }
-    .gecmis-tablo th,
-    .gecmis-tablo td {
-      padding: 8px 11px;
-      text-align: left;
-      border-bottom: 1px solid #e2e8f0;
-      white-space: nowrap;
-    }
-    .gecmis-tablo thead th {
-      background: #f1f5f9;
-      color: #0f172a;
-      font-weight: 700;
-      font-size: 0.78rem;
-    }
-    .gecmis-tablo tbody tr:last-child td {
-      border-bottom: none;
-    }
-    .gecmis-tablo.arsiv-tablo thead th {
-      background: #ecfdf5;
-      color: #065f46;
-    }
-    .renk-nokta {
-      display: inline-block;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      margin-right: 6px;
-      vertical-align: middle;
-    }
-    .tur-etiket {
-      display: inline-block;
-      padding: 2px 9px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 700;
-    }
-    @media (max-width: 640px) {
-      .ikili-panel {
-        grid-template-columns: 1fr;
-      }
-      .takip-kpi-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/exam_score.css', v='20261231_2') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/ogretmen_panel.css', v='20261231_2') }}" />
 </head>
 <body>
   <header class="test-header">
@@ -237,11 +27,106 @@
       {% endif %}
     {% endwith %}
 
+    {% if gelen_ogrenci_sorulari is defined %}
+      <section class="panel-card sx-636" id="ogretmen_gelen_sorular_karti">
+        <div class="ders-kapak-duzen" id="ogretmen_gelen_sorular_kapak">
+          <div class="ders-kapak-gorsel-wrap sx-637">
+            <span aria-hidden="true" class="sx-638">📩</span>
+          </div>
+          <div class="ders-kapak-icerik">
+            <div class="sx-247">
+              <h3 class="sx-639">📩 Öğrencilerden Gelen Sorular</h3>
+              <span class="tur-etiket" style="background:{{ '#fef3c7' if gelen_ogrenci_sorulari else '#dcfce7' }}; color:{{ '#92400e' if gelen_ogrenci_sorulari else '#166534' }};">
+                {{ gelen_ogrenci_sorulari|length }} Bekleyen Soru
+              </span>
+            </div>
+            <p class="sx-640">
+              {% if gelen_ogrenci_sorulari %}
+                Öğrencilerin gönderdiği yanıt bekleyen soruları görmek ve açıp yanıtlamak için kartı çevirin; yanıtladığınız sorular bu listeden otomatik kaldırılır.
+              {% else %}
+                Yanıt bekleyen öğrenci sorusu kalmadı; tüm gelen sorular yanıtlandı.
+              {% endif %}
+            </p>
+            <div>
+              <button
+                type="button"
+                id="btn_ogretmen_gelen_sorular_goster"
+                class="btn-indigo sx-641"
+               
+                aria-expanded="false"
+                aria-controls="ogretmen_gelen_sorular_icerik"
+                onclick="ogretmenKartAcKapat('ogretmen_gelen_sorular_kapak', 'ogretmen_gelen_sorular_icerik', 'btn_ogretmen_gelen_sorular_goster', true)"
+              >
+                📩 Gelen Soruları Göster ({{ gelen_ogrenci_sorulari|length }}) →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="hidden-block" id="ogretmen_gelen_sorular_icerik">
+          <div id="ogretmen_gelen_sorular_kutusu">
+            <div class="sx-642">
+              <div class="sx-247">
+                <h3 class="sx-639">📩 Öğrencilerden Gelen Sorular ({{ gelen_ogrenci_sorulari|length }})</h3>
+                <span class="tur-etiket sx-440">Yanıt Bekleyenler</span>
+              </div>
+              <button
+                type="button"
+                id="btn_ogretmen_gelen_sorular_geri"
+                class="btn-indigo sx-643"
+               
+                onclick="ogretmenKartAcKapat('ogretmen_gelen_sorular_kapak', 'ogretmen_gelen_sorular_icerik', 'btn_ogretmen_gelen_sorular_goster', false)"
+              >
+                ← Ön Yüze Dön
+              </button>
+            </div>
+            {% if gelen_ogrenci_sorulari %}
+              <div class="sx-644">
+                {% for gm in gelen_ogrenci_sorulari[:12] %}
+                  <div class="sx-645">
+                    <div class="sx-103">
+                      <strong class="sx-646">👨‍🎓 {{ gm.ogrenci_ad_soyad }}</strong>
+                      <small class="sx-327">{{ gm.tarih }}</small>
+                    </div>
+                    <div class="sx-647">
+                      {% if gm.ders_adi %}[{{ gm.ders_adi }}] {% endif %}{{ gm.baslik or 'Anlamadığı Soru' }}
+                    </div>
+                    <p class="sx-648">{{ gm.mesaj_metni[:180] }}{{ '...' if gm.mesaj_metni|length > 180 else '' }}</p>
+                    <div class="sx-649">
+                      <a
+                        href="{{ url_for('ogretmen_bp.ogretmen_panel_sayfasi', ogrenci_id=gm.ogrenci_id, yanit_mesaj_id=gm.mesaj_id) }}#ogretmen_mesajlasma_karti"
+                        class="btn-indigo sx-650"
+                       
+                        {% if gm.ogrenci_id == ogrenci_id %}
+                          onclick="return ogretmenSoruyuAcVeOdakla(event, {{ (gm.baslik or 'Anlamadığı Soru')|tojson }}, {{ (gm.ders_adi or ogretmen.brans)|tojson }}, {{ gm.mesaj_id }});"
+                        {% endif %}
+                      >
+                        💬 Soruyu Aç &amp; Yanıtla →
+                      </a>
+                      {% if gm.gorsel_var %}
+                        <a href="{{ url_for('ogretmen_bp.ogretmen_mesaj_gorsel_indir', mesaj_id=gm.mesaj_id) }}" target="_blank" class="sx-651">
+                          📷 Görseli Aç
+                        </a>
+                      {% endif %}
+                    </div>
+                  </div>
+                {% endfor %}
+              </div>
+            {% else %}
+              <p class="sx-652">
+                ✅ Yanıt bekleyen öğrenci sorusu bulunmuyor.
+              </p>
+            {% endif %}
+          </div>
+        </div>
+      </section>
+    {% endif %}
+
     <section class="panel-card">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.85rem;">
+      <div class="sx-653">
         <div>
-          <h3 style="margin-bottom:0.2rem;">Öğrenci Takibi (Rehberlik İle Ortak Öğrenci Verisi)</h3>
-          <p style="font-size:0.86rem; color:#475569; margin:0;">
+          <h3 class="sx-124">Öğrenci Takibi (Rehberlik İle Ortak Öğrenci Verisi)</h3>
+          <p class="sx-654">
             Rehberlikte kayıtlı öğrencinin sınav netlerini ve eksik konularını takip edip kitap/sayfa ödevi ve mesaj gönderebilirsiniz.
           </p>
         </div>
@@ -249,9 +134,7 @@
         {% if ogrenciler %}
           <select
             id="ogretmen_ogrenci_secici"
-            onchange="if(this.value){ window.location.href='/ogretmen-panel?ogrenci_id=' + this.value; }"
-            style="padding: 0.5rem 0.85rem; border-radius: 0.6rem; border: 1.5px solid #0f766e; font-size: 0.92rem; font-weight: 600; min-width: 240px;"
-          >
+            onchange="if(this.value){ window.location.href='/ogretmen-panel?ogrenci_id=' + this.value; }" class="sx-655">
             {% for ogr in ogrenciler %}
               <option value="{{ ogr.ogrenci_id }}" {% if ogr.ogrenci_id == ogrenci_id %}selected{% endif %}>
                 {{ ogr.ad }} {{ ogr.soyad }} ({{ ogr.ogrenci_turu or 'Genel' }})
@@ -268,7 +151,7 @@
               href="{{ url_for('ogretmen_bp.ogretmen_panel_sayfasi', ogrenci_id=ogr.ogrenci_id) }}"
               class="ogrenci-chip {{ 'aktif' if ogr.ogrenci_id == ogrenci_id else '' }}"
             >
-              👨‍🎓 {{ ogr.ad }} {{ ogr.soyad }} <small style="opacity:0.8;">({{ ogr.ogrenci_turu or 'Genel' }})</small>
+              👨‍🎓 {{ ogr.ad }} {{ ogr.soyad }} <small class="sx-656">({{ ogr.ogrenci_turu or 'Genel' }})</small>
             </a>
           {% endfor %}
         </div>
@@ -280,17 +163,17 @@
           <div class="takip-kpi">
             <div class="takip-kpi-baslik">Öğrenci</div>
             <div class="takip-kpi-deger">{{ secili_ogrenci.ad }} {{ secili_ogrenci.soyad }}</div>
-            <small style="color:#475569;">Kademe: {{ analiz.ogrenci_turu }}</small>
+            <small class="sx-468">Kademe: {{ analiz.ogrenci_turu }}</small>
           </div>
           <div class="takip-kpi">
             <div class="takip-kpi-baslik">Son Deneme ({{ son_d.deneme_adi }})</div>
             <div class="takip-kpi-deger">{{ son_d.puan }} Puan • {{ son_d.ana_net }} Net</div>
-            <small style="color:#475569;">{% if son_d.yuzdelik_dilim is not none %}Dilim: %{{ son_d.yuzdelik_dilim }}{% else %}-{% endif %}</small>
+            <small class="sx-468">{% if son_d.yuzdelik_dilim is not none %}Dilim: %{{ son_d.yuzdelik_dilim }}{% else %}-{% endif %}</small>
           </div>
           <div class="takip-kpi">
             <div class="takip-kpi-baslik">Gelişim Yönü ({{ analiz.deneme_sayisi }} Deneme)</div>
             <div class="takip-kpi-deger">{{ "%+.2f"|format(analiz.yol_ozeti.net_farki) }} Net</div>
-            <small style="color:#475569;">{{ analiz.trend.etiket }}</small>
+            <small class="sx-468">{{ analiz.trend.etiket }}</small>
           </div>
           <div class="takip-kpi">
             <div class="takip-kpi-baslik">Bekleyen / Tamamlanan Ödev</div>
@@ -298,12 +181,12 @@
               {{ odevler | selectattr('durum', 'equalto', 'BEKLIYOR') | list | length }} Bekleyen •
               {{ odevler | selectattr('durum', 'equalto', 'TAMAMLANDI') | list | length }} Tamam
             </div>
-            <small style="color:#475569;">Mesaj: {{ mesajlar | length }} kayıt</small>
+            <small class="sx-468">Mesaj: {{ mesajlar | length }} kayıt</small>
           </div>
         </div>
 
         {% if brans_trendler %}
-          <div style="margin-top:0.95rem; display:flex; flex-wrap:wrap; gap:0.45rem;">
+          <div class="sx-657">
             {% for dt in brans_trendler %}
               <span style="background:{{ '#fef2f2' if dt.renk == 'dusus' else ('#ecfdf5' if dt.renk == 'yukselis' else '#f8fafc') }}; border:1px solid {{ '#fecaca' if dt.renk == 'dusus' else ('#86efac' if dt.renk == 'yukselis' else '#cbd5e1') }}; border-radius:999px; padding:0.22rem 0.65rem; font-size:0.78rem; font-weight:600; color:#0f172a;">
                 {{ dt.ders_adi }}: Son {{ dt.son_net }}N (Ort: {{ dt.ort_net }}N • {{ dt.durum }})
@@ -316,10 +199,10 @@
           <div class="grafik-panel-blok" id="ogretmen_gelisim_grafigi">
             <div class="grafik-baslik-satir">
               <div>
-                <strong style="font-size:0.98rem; color:#0f172a;">📈 Denemeler Boyunca Net Gelişim Eğrisi (Kronolojik)</strong>
-                <div style="font-size:0.8rem; color:#475569; margin-top:0.15rem;">{{ analiz.trend.aciklama }}</div>
+                <strong class="sx-322">📈 Denemeler Boyunca Net Gelişim Eğrisi (Kronolojik)</strong>
+                <div class="sx-658">{{ analiz.trend.aciklama }}</div>
               </div>
-              <span style="font-size:0.78rem; font-weight:700; padding:0.25rem 0.65rem; border-radius:999px; background:#e0e7ff; color:#3730a3;">
+              <span class="sx-659">
                 {{ analiz.trend.etiket }} • {{ analiz.denemeler | length }} Deneme
               </span>
             </div>
@@ -353,14 +236,14 @@
 
         <div class="grafik-panel-blok" id="ogretmen_ders_ilerleme_karti">
           <div class="grafik-baslik-satir">
-            <strong style="font-size:0.98rem; color:#0f172a;">📊 {{ ogretmen.brans }} Branşı Gelişim Grafiği</strong>
+            <strong class="sx-322">📊 {{ ogretmen.brans }} Branşı Gelişim Grafiği</strong>
           </div>
           {% if brans_grafikler %}
-            <div style="display:flex; flex-direction:column; gap:0.75rem;">
+            <div class="sx-660">
               {% for dg in brans_grafikler %}
-                <div style="background:#ffffff; border:1px solid #cbd5e1; border-radius:0.75rem; padding:0.75rem 0.85rem;">
-                  <div class="grafik-baslik-satir" style="margin-bottom:0.35rem;">
-                    <strong style="font-size:0.92rem; color:#0f172a;">{{ dg.ders_adi }}</strong>
+                <div class="sx-661">
+                  <div class="grafik-baslik-satir sx-662">
+                    <strong class="sx-532">{{ dg.ders_adi }}</strong>
                     <span style="font-size:0.8rem; font-weight:700; color:{{ dg.deg_renk }}; background:#f8fafc; border:1px solid #cbd5e1; border-radius:999px; padding:0.15rem 0.6rem;">
                       {{ dg.ilk_net }} → {{ dg.son_net }} Net{% if dg.deg_metin %} ({{ dg.deg_metin }}){% endif %}
                     </span>
@@ -385,18 +268,18 @@
               {% endfor %}
             </div>
           {% else %}
-            <p style="margin:0.35rem 0 0; font-size:0.86rem; color:#64748b;">
+            <p class="sx-663">
               Bu öğrencinin deneme kayıtlarında <strong>{{ ogretmen.brans }}</strong> branşına ait ders bazlı net verisi henüz oluşmamış.
             </p>
           {% endif %}
         </div>
 
         {% if brans_kronik_konular %}
-          <div style="margin-top:0.85rem; background:#fff7ed; border:1px solid #fed7aa; border-radius:0.75rem; padding:0.75rem 0.9rem;">
-            <strong style="font-size:0.86rem; color:#9a3412;">📌 {{ ogretmen.brans }} — En Çok Hata Yapılan Konular (Ödev Önceliği):</strong>
-            <div style="display:flex; flex-wrap:wrap; gap:0.4rem; margin-top:0.45rem;">
+          <div class="sx-664">
+            <strong class="sx-665">📌 {{ ogretmen.brans }} — En Çok Hata Yapılan Konular (Ödev Önceliği):</strong>
+            <div class="sx-666">
               {% for k in brans_kronik_konular[:6] %}
-                <span style="background:#ffffff; border:1px solid #fdba74; border-radius:999px; padding:0.2rem 0.6rem; font-size:0.77rem; color:#7c2d12; font-weight:600;">
+                <span class="sx-667">
                   {{ k.ders_adi }} — {{ k.konu_adi }} ({{ k.toplam_yanlis }}Y / {{ k.toplam_bos }}B)
                 </span>
               {% endfor %}
@@ -404,32 +287,163 @@
           </div>
         {% endif %}
       {% elif secili_ogrenci %}
-        <p style="margin-top:0.75rem; color:#64748b; font-size:0.88rem;">
+        <p class="sx-668">
           {{ secili_ogrenci.ad }} {{ secili_ogrenci.soyad }} için henüz deneme kaydı girilmemiş; yine de ödev ve mesaj gönderebilirsiniz.
         </p>
       {% else %}
-        <p style="margin-top:0.75rem; color:#64748b;">Takip edilebilecek kayıtlı öğrenci bulunamadı.</p>
+        <p class="sx-669">Takip edilebilecek kayıtlı öğrenci bulunamadı.</p>
       {% endif %}
 
-      {% if secili_ogrenci and analiz and (analiz.ogrenci_cozumleri or analiz.tamamlanan_eksik_konular) %}
-        <div class="grafik-panel-blok" id="ogretmen_interaktif_cozum_alani">
-          <div class="grafik-baslik-satir">
-            <strong style="font-size:0.98rem; color:#0f172a;">📋 İnteraktif Deneme &amp; Konu Testi Geçmişi</strong>
-            <span style="font-size:0.78rem; font-weight:700; padding:0.2rem 0.65rem; border-radius:999px; background:#e0f2fe; color:#075985;">
-              {{ analiz.ogrenci_cozumleri|length }} Kayıt
+      {% set ogrt_ig_cozumler = brans_interaktif_cozumler|default([]) %}
+      {% set ogrt_ig_grafik = brans_interaktif_grafik|default(none) %}
+      {% set ogrt_ig_aktif_eksik = brans_aktif_eksik_plani|default([]) %}
+      {% set ogrt_ig_testler = brans_cozulen_testler|default([]) %}
+      {% set ogrt_ig_konular = brans_tamamlanan_konular|default([]) %}
+      {% set ogrt_tekrar_yorumu = brans_konu_tekrari_yorumu|default(none) %}
+
+      {% if secili_ogrenci and analiz %}
+        <div class="grafik-panel-blok sx-670" id="ogretmen_eksik_konu_tekrari_alani">
+          <div class="grafik-baslik-satir sx-671">
+            <strong class="sx-672">🎯 {{ ogretmen.brans }} — Eksik Konu Tekrarı &amp; Telafi Durumu</strong>
+            <span class="sx-673">
+              {{ ogrt_ig_aktif_eksik|length }} Aktif Konu • {{ ogrt_ig_konular|length }} Tamamlandı • {{ ogrt_ig_testler|length }} Test Çözüldü
             </span>
           </div>
-          {% with
-            ig_grafik=analiz.interaktif_grafik,
-            ig_cozum_var=(analiz.ogrenci_cozumleri|length > 0),
-            ig_tamamlanan=analiz.tamamlanan_eksik_konular,
-            ig_tablo_id='ogretmen_ders_cozum_ozet_tablosu',
-            ig_arsiv_id='ogretmen_tamamlanan_eksik_konular',
-            ig_linkli=False,
-            ig_bos_mesaj=''
-          %}
-            {% include '_interaktif_gecmis_blok.html' %}
-          {% endwith %}
+
+          {% if ogrt_tekrar_yorumu %}
+            {% set y_renk = ogrt_tekrar_yorumu.renk %}
+            <div
+              id="ogretmen_konu_tekrari_yorumu_kutusu"
+              style="margin-bottom:0.75rem; padding:0.75rem 0.9rem; border-radius:0.75rem; background:#ffffff; border:1px solid {{ '#fecaca' if y_renk == 'dusus' else ('#86efac' if y_renk == 'yukselis' else ('#fde68a' if y_renk == 'uyari' else '#cbd5e1')) }}; border-left:4px solid {{ '#dc2626' if y_renk == 'dusus' else ('#16a34a' if y_renk == 'yukselis' else ('#d97706' if y_renk == 'uyari' else '#64748b')) }};"
+            >
+              <strong class="sx-674">{{ ogrt_tekrar_yorumu.baslik }}</strong>
+              <p class="sx-675">{{ ogrt_tekrar_yorumu.ozet }}</p>
+            </div>
+          {% endif %}
+
+          {% if ogrt_ig_aktif_eksik %}
+            <div class="sx-676">
+              {% for item in ogrt_ig_aktif_eksik %}
+                {% set k = item.konu %}
+                {% set bekleyen_top = (item.bekleyen_yanlis_sayisi or 0) + (item.bekleyen_bos_sayisi or 0) %}
+                <div style="background:#ffffff; border:1px solid #cbd5e1; border-left:4px solid {{ '#dc2626' if bekleyen_top > 0 else '#4f46e5' }}; border-radius:0.75rem; padding:0.7rem 0.85rem;">
+                  <div class="sx-677">
+                    <strong class="sx-674">[{{ item.sinav_turu }}] {{ k.ders_adi }} — {{ k.konu_adi }}</strong>
+                    <span class="sx-678">
+                      {{ item.cozulen_ilk10_sayisi }}/10 Test (%{{ item.ilerleme_yuzde }})
+                    </span>
+                  </div>
+                  <div class="sx-679">
+                    <div style="height:100%; width:{{ item.ilerleme_yuzde }}%; background:{{ '#16a34a' if item.ilerleme_yuzde >= 70 else '#4f46e5' }};"></div>
+                  </div>
+                  <div class="sx-680">
+                    {% if item.son_basari is not none %}
+                      <span>Son Başarı: <strong>%{{ item.son_basari|int }}</strong></span>
+                    {% endif %}
+                    {% if item.ortalama_basari is not none %}
+                      <span>• Ort: <strong>%{{ item.ortalama_basari|int }}</strong></span>
+                    {% endif %}
+                    {% if item.arsiv_soru_sayisi %}
+                      <span class="sx-004">• ✓ {{ item.arsiv_soru_sayisi }} Soru Arşiv</span>
+                    {% endif %}
+                    {% if bekleyen_top > 0 %}
+                      <span class="sx-005">• 🔁 {{ bekleyen_top }} Soru Tekrar Bekliyor</span>
+                    {% endif %}
+                  </div>
+                </div>
+              {% endfor %}
+            </div>
+          {% endif %}
+
+          {% if ogrt_ig_konular %}
+            <div class="sx-160">
+              <strong class="sx-681">✅ Tamamlanan {{ ogretmen.brans }} Konuları ({{ ogrt_ig_konular|length }}):</strong>
+              <div class="sx-682">
+                {% for tk in ogrt_ig_konular %}
+                  <span class="sx-683">
+                    ✓ {{ tk.konu.konu_adi }} ({{ tk.cozulen_ilk10_sayisi }}/10 • %{{ (tk.son_basari if tk.son_basari is not none else 100)|int }})
+                  </span>
+                {% endfor %}
+              </div>
+            </div>
+          {% endif %}
+
+          {% if not ogrt_ig_aktif_eksik and not ogrt_ig_konular and not ogrt_ig_testler %}
+            <p class="sx-684">
+              Bu öğrencinin <strong>{{ ogretmen.brans }}</strong> branşına ait aktif veya tamamlanmış eksik konu tekrarı kaydı henüz bulunmuyor.
+            </p>
+          {% endif %}
+        </div>
+      {% endif %}
+
+      {% if secili_ogrenci and analiz and (ogrt_ig_cozumler or ogrt_ig_testler or ogrt_ig_konular or analiz.ogrenci_cozumleri or analiz.tamamlanan_eksik_konular) %}
+        <div class="grafik-panel-blok" id="ogretmen_interaktif_cozum_karti">
+          <div class="ders-kapak-duzen" id="ogretmen_interaktif_cozum_kapak">
+            <div class="ders-kapak-gorsel-wrap">
+              <img
+                src="{{ url_for('static', filename='img/cozum_gecmisi_kapak.svg') }}"
+                alt="{{ ogretmen.brans }} İnteraktif Deneme ve Konu Testi Grafiği"
+                class="ders-kapak-img"
+              />
+            </div>
+            <div class="ders-kapak-icerik">
+              <div class="sx-247">
+                <strong class="sx-322">📋 {{ ogretmen.brans }} İnteraktif Deneme &amp; Konu Testi Geçmişi</strong>
+                <span class="sx-685">
+                  {{ ogrt_ig_cozumler|length }} {{ ogretmen.brans }} Kaydı
+                </span>
+              </div>
+              <p class="sx-640">
+                Öğrencinin yalnızca <strong>{{ ogretmen.brans }}</strong> branşına ait interaktif deneme ve konu testi başarı grafiğini, özet tablosunu ve çözülen testlerini görmek için kartı çevirin.
+              </p>
+              <div>
+                <button
+                  type="button"
+                  id="btn_ogretmen_interaktif_goster"
+                  class="btn-indigo sx-686"
+                 
+                  aria-expanded="false"
+                  aria-controls="ogretmen_interaktif_cozum_alani"
+                  onclick="ogretmenKartAcKapat('ogretmen_interaktif_cozum_kapak', 'ogretmen_interaktif_cozum_alani', 'btn_ogretmen_interaktif_goster', true)"
+                >
+                  📊 {{ ogretmen.brans }} İnteraktif Grafiğini Göster →
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="hidden-block" id="ogretmen_interaktif_cozum_alani">
+            <div class="grafik-baslik-satir sx-687">
+              <div>
+                <strong class="sx-322">📊 {{ ogretmen.brans }} Branşı İnteraktif Deneme &amp; Konu Testi Geçmişi</strong>
+                <span class="sx-688">
+                  {{ ogrt_ig_cozumler|length }} Kayıt
+                </span>
+              </div>
+              <button
+                type="button"
+                id="btn_ogretmen_interaktif_geri"
+                class="btn-indigo sx-643"
+               
+                onclick="ogretmenKartAcKapat('ogretmen_interaktif_cozum_kapak', 'ogretmen_interaktif_cozum_alani', 'btn_ogretmen_interaktif_goster', false)"
+              >
+                ← Ön Yüze Dön
+              </button>
+            </div>
+            {% with
+              ig_grafik=ogrt_ig_grafik,
+              ig_grafik_baslik=(ogretmen.brans ~ ' Branşı İnteraktif Başarı Grafiği (%)'),
+              ig_cozum_var=(ogrt_ig_cozumler|length > 0),
+              ig_cozulen_testler=ogrt_ig_testler,
+              ig_tamamlanan=ogrt_ig_konular,
+              ig_tablo_id='ogretmen_ders_cozum_ozet_tablosu',
+              ig_arsiv_id='ogretmen_tamamlanan_eksik_konular',
+              ig_linkli=False,
+              ig_bos_mesaj=('Bu öğrencinin ' ~ ogretmen.brans ~ ' branşına ait interaktif deneme veya konu testi çözümü henüz bulunmuyor.')
+            %}
+              {% include '_interaktif_gecmis_blok.html' %}
+            {% endwith %}
+          </div>
         </div>
       {% endif %}
     </section>
@@ -437,127 +451,232 @@
     {% if secili_ogrenci %}
     <div class="ikili-panel">
       <!-- SOL: ÖDEVLENDİRME (KİTAP / SAYFA GÖREVİ) -->
-      <section class="panel-card">
-        <h3>📚 Kitap &amp; Sayfa Ödevlendirmesi Gönder</h3>
-        <p style="font-size:0.84rem; color:#475569; margin-bottom:0.85rem;">
-          Öğrenciye çözeceği kitabı ve sayfa aralığını yazın; doğrudan öğrencinin ödev panosuna iletilsin.
-        </p>
+      <section class="panel-card" id="ogretmen_odev_karti">
+        <div class="ders-kapak-duzen" id="ogretmen_odev_kapak">
+          <div class="ders-kapak-gorsel-wrap sx-689">
+            <span aria-hidden="true" class="sx-638">📚</span>
+          </div>
+          <div class="ders-kapak-icerik">
+            <div class="sx-247">
+              <h3 class="sx-690">📚 Kitap &amp; Sayfa Ödevlendirmesi</h3>
+              <span class="tur-etiket sx-691">
+                {{ odevler | selectattr('durum', 'equalto', 'BEKLIYOR') | list | length }} Bekleyen • {{ odevler | selectattr('durum', 'equalto', 'TAMAMLANDI') | list | length }} Tamam
+              </span>
+            </div>
+            <p class="sx-640">
+              Öğrenciye çözeceği kitabı ve sayfa aralığını göndermek, verilen ödevlerin durumunu görmek için kartı çevirin.
+            </p>
+            <div>
+              <button
+                type="button"
+                id="btn_ogretmen_odev_goster"
+                class="btn-indigo sx-692"
+               
+                aria-expanded="false"
+                aria-controls="ogretmen_odev_icerik"
+                onclick="ogretmenKartAcKapat('ogretmen_odev_kapak', 'ogretmen_odev_icerik', 'btn_ogretmen_odev_goster', true)"
+              >
+                📚 Ödev Panosunu Göster →
+              </button>
+            </div>
+          </div>
+        </div>
 
-        <form method="POST" action="{{ url_for('ogretmen_bp.ogretmen_odev_gonder') }}">
-          <input type="hidden" name="ogrenci_id" value="{{ ogrenci_id }}" />
-          <div class="grid-2">
-            <div class="field-group" style="margin-top:0;">
-              <label for="odev_ders">Ders</label>
-              <input id="odev_ders" name="ders_adi" type="text" value="{{ ogretmen.brans }}" required />
-            </div>
-            <div class="field-group" style="margin-top:0;">
-              <label for="odev_teslim">Son Teslim (Opsiyonel)</label>
-              <input id="odev_teslim" name="teslim_tarihi" type="text" placeholder="Örn: Cuma 18:00" />
-            </div>
+        <div class="hidden-block" id="ogretmen_odev_icerik">
+          <div class="sx-693">
+            <h3 class="sx-019">📚 Kitap &amp; Sayfa Ödevlendirmesi Gönder</h3>
+            <button
+              type="button"
+              id="btn_ogretmen_odev_geri"
+              class="btn-indigo sx-643"
+             
+              onclick="ogretmenKartAcKapat('ogretmen_odev_kapak', 'ogretmen_odev_icerik', 'btn_ogretmen_odev_goster', false)"
+            >
+              ← Ön Yüze Dön
+            </button>
           </div>
-          <div class="grid-2" style="margin-top:0.65rem;">
-            <div class="field-group" style="margin-top:0;">
-              <label for="odev_kitap">Kitap / Kaynak Adı</label>
-              <input id="odev_kitap" name="kitap_adi" type="text" placeholder="Örn: Okyanus Master Matematik" required />
-            </div>
-            <div class="field-group" style="margin-top:0;">
-              <label for="odev_sayfa">Sayfa Aralığı / Test</label>
-              <input id="odev_sayfa" name="sayfa_araligi" type="text" placeholder="Örn: Sayfa 42–48 (Test 3-4)" required />
-            </div>
-          </div>
-          <div class="grid-2" style="margin-top:0.65rem;">
-            <div class="field-group" style="margin-top:0;">
-              <label for="odev_soru">Soru Hedefi (Opsiyonel)</label>
-              <input id="odev_soru" name="soru_hedefi" type="number" min="1" max="500" placeholder="Örn: 40" />
-            </div>
-            <div class="field-group" style="margin-top:0;">
-              <label for="odev_aciklama">Öğretmen Notu</label>
-              <input id="odev_aciklama" name="aciklama" type="text" placeholder="Örn: Yanlış çıkanları mesajla gönder" />
-            </div>
-          </div>
-          <button type="submit" class="btn-indigo" style="background:#0f766e; margin-top:0.85rem;">📚 Ödevi Öğrenciye Gönder</button>
-        </form>
+          <p class="sx-694">
+            Öğrenciye çözeceği kitabı ve sayfa aralığını yazın; doğrudan öğrencinin ödev panosuna iletilsin.
+          </p>
 
-        <div class="odev-liste">
-          <strong style="font-size:0.88rem; color:#1e293b;">Gönderilen Ödevler ({{ odevler | length }})</strong>
-          {% for od in odevler %}
-            <div class="odev-kart {{ 'tamam' if od.durum == 'TAMAMLANDI' else '' }}">
-              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.4rem;">
-                <strong>{{ od.ders_adi }} — {{ od.kitap_adi or 'Kaynak Ödevi' }}</strong>
-                <span style="font-size:0.74rem; font-weight:700; padding:0.15rem 0.5rem; border-radius:999px; background:{{ '#dcfce7' if od.durum == 'TAMAMLANDI' else '#fef3c7' }}; color:{{ '#166534' if od.durum == 'TAMAMLANDI' else '#92400e' }};">
-                  {{ '✅ Tamamlandı' if od.durum == 'TAMAMLANDI' else '⏳ Öğrencide Bekliyor' }}
-                </span>
+          <form method="POST" action="{{ url_for('ogretmen_bp.ogretmen_odev_gonder') }}">
+            <input type="hidden" name="ogrenci_id" value="{{ ogrenci_id }}" />
+            <div class="grid-2">
+              <div class="field-group sx-157">
+                <label for="odev_ders">Ders</label>
+                <input id="odev_ders" name="ders_adi" type="text" value="{{ ogretmen.brans }}" required />
               </div>
-              <div style="font-size:0.83rem; color:#334155; margin-top:0.25rem;">
-                {% if od.sayfa_araligi %}<strong>Sayfa / Bölüm:</strong> {{ od.sayfa_araligi }}{% endif %}
-                {% if od.soru_hedefi %} • <strong>Hedef:</strong> {{ od.soru_hedefi }} soru{% endif %}
-                {% if od.teslim_tarihi %} • <strong>Teslim:</strong> {{ od.teslim_tarihi }}{% endif %}
+              <div class="field-group sx-157">
+                <label for="odev_teslim">Son Teslim (Opsiyonel)</label>
+                <input id="odev_teslim" name="teslim_tarihi" type="text" placeholder="Örn: Cuma 18:00" />
               </div>
-              {% if od.aciklama %}<div style="font-size:0.8rem; color:#475569; margin-top:0.2rem;">{{ od.aciklama }}</div>{% endif %}
-              <small style="color:#64748b;">{{ od.tarih }}</small>
             </div>
-          {% else %}
-            <p style="font-size:0.84rem; color:#64748b;">Bu öğrenciye henüz ödev gönderilmemiş.</p>
-          {% endfor %}
+            <div class="grid-2 sx-695">
+              <div class="field-group sx-157">
+                <label for="odev_kitap">Kitap / Kaynak Adı</label>
+                <input id="odev_kitap" name="kitap_adi" type="text" placeholder="Örn: Okyanus Master Matematik" required />
+              </div>
+              <div class="field-group sx-157">
+                <label for="odev_sayfa">Sayfa Aralığı / Test</label>
+                <input id="odev_sayfa" name="sayfa_araligi" type="text" placeholder="Örn: Sayfa 42–48 (Test 3-4)" required />
+              </div>
+            </div>
+            <div class="grid-2 sx-695">
+              <div class="field-group sx-157">
+                <label for="odev_soru">Soru Hedefi (Opsiyonel)</label>
+                <input id="odev_soru" name="soru_hedefi" type="number" min="1" max="500" placeholder="Örn: 40" />
+              </div>
+              <div class="field-group sx-157">
+                <label for="odev_aciklama">Öğretmen Notu</label>
+                <input id="odev_aciklama" name="aciklama" type="text" placeholder="Örn: Yanlış çıkanları mesajla gönder" />
+              </div>
+            </div>
+            <button type="submit" class="btn-indigo sx-696">📚 Ödevi Öğrenciye Gönder</button>
+          </form>
+
+          <div class="odev-liste">
+            <strong class="sx-697">Gönderilen Ödevler ({{ odevler | length }})</strong>
+            {% for od in odevler %}
+              <div class="odev-kart {{ 'tamam' if od.durum == 'TAMAMLANDI' else '' }}">
+                <div class="sx-698">
+                  <strong>{{ od.ders_adi }} — {{ od.kitap_adi or 'Kaynak Ödevi' }}</strong>
+                  <span style="font-size:0.74rem; font-weight:700; padding:0.15rem 0.5rem; border-radius:999px; background:{{ '#dcfce7' if od.durum == 'TAMAMLANDI' else '#fef3c7' }}; color:{{ '#166534' if od.durum == 'TAMAMLANDI' else '#92400e' }};">
+                    {{ '✅ Tamamlandı' if od.durum == 'TAMAMLANDI' else '⏳ Öğrencide Bekliyor' }}
+                  </span>
+                </div>
+                <div class="sx-699">
+                  {% if od.sayfa_araligi %}<strong>Sayfa / Bölüm:</strong> {{ od.sayfa_araligi }}{% endif %}
+                  {% if od.soru_hedefi %} • <strong>Hedef:</strong> {{ od.soru_hedefi }} soru{% endif %}
+                  {% if od.teslim_tarihi %} • <strong>Teslim:</strong> {{ od.teslim_tarihi }}{% endif %}
+                </div>
+                {% if od.aciklama %}<div class="sx-700">{{ od.aciklama }}</div>{% endif %}
+                <small class="sx-327">{{ od.tarih }}</small>
+              </div>
+            {% else %}
+              <p class="sx-701">Bu öğrenciye henüz ödev gönderilmemiş.</p>
+            {% endfor %}
+          </div>
         </div>
       </section>
 
       <!-- SAĞ: ÖĞRENCİ SORU-CEVAP & MESAJLAŞMA -->
-      <section class="panel-card">
-        <h3>💬 Öğrenci Soru–Cevap &amp; Direkt Mesajlaşma</h3>
-        <p style="font-size:0.84rem; color:#475569; margin-bottom:0.85rem;">
-          Öğrencinin anlamadığı soruları burada görün, çözüm veya sayfa yönlendirmesini doğrudan gönderin.
-        </p>
-
-        <form method="POST" action="{{ url_for('ogretmen_bp.ogretmen_mesaj_gonder') }}" enctype="multipart/form-data">
-          <input type="hidden" name="ogrenci_id" value="{{ ogrenci_id }}" />
-          <div class="grid-2">
-            <div class="field-group" style="margin-top:0;">
-              <label for="msg_ders">Ders</label>
-              <input id="msg_ders" name="ders_adi" type="text" value="{{ ogretmen.brans }}" />
+      <section class="panel-card" id="ogretmen_mesajlasma_karti">
+        <div class="{{ 'hidden-block' if secili_yanit_soru else '' }}" id="ogretmen_mesajlasma_kapak">
+          <div class="ders-kapak-duzen">
+            <div class="ders-kapak-gorsel-wrap sx-702">
+              <span aria-hidden="true" class="sx-638">💬</span>
             </div>
-            <div class="field-group" style="margin-top:0;">
-              <label for="msg_baslik">Konu / Kitap &amp; Sayfa</label>
-              <input id="msg_baslik" name="baslik" type="text" placeholder="Örn: Matematik Soru 7 Çözümü / Sayfa 42" />
-            </div>
-          </div>
-          <div class="field-group" style="margin-top:0.65rem;">
-            <label for="msg_metin">Öğrenciye Mesajınız / Çözüm Açıklamanız</label>
-            <textarea id="msg_metin" name="mesaj_metni" rows="3" required placeholder="Örn: Şu kitaptan 45-50. sayfaları çöz; 7. soruda önce üsleri eşitlemelisin." style="width:100%; padding:0.55rem; border:1px solid #cbd5e1; border-radius:0.6rem; font-size:0.86rem;"></textarea>
-          </div>
-          <div class="field-group" style="margin-top:0.5rem;">
-            <label for="msg_gorsel">Çözüm Görseli / Fotoğrafı Ekle (Opsiyonel, PNG/JPG)</label>
-            <input id="msg_gorsel" name="soru_gorseli" type="file" accept=".png,.jpg,.jpeg,.webp" />
-          </div>
-          <button type="submit" class="btn-indigo" style="margin-top:0.75rem;">📨 Öğrenci Panosuna Gönder</button>
-        </form>
-
-        <div class="mesaj-akis">
-          {% for m in mesajlar %}
-            <div class="mesaj-balon {{ 'ogretmen' if m.gonderen_rol == 'OGRETMEN' else 'ogrenci' }}">
-              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.4rem;">
-                <strong>
-                  {{ '👩‍🏫 Siz (' ~ m.ogretmen_brans ~ ')' if m.gonderen_rol == 'OGRETMEN' else '👨‍🎓 ' ~ m.ogrenci_ad_soyad }}
-                </strong>
-                <small style="color:#64748b;">{{ m.tarih }}</small>
+            <div class="ders-kapak-icerik">
+              <div class="sx-247">
+                <h3 class="sx-639">💬 Öğrenci Soru–Cevap &amp; Mesajlaşma</h3>
+                <span class="tur-etiket sx-703">
+                  {{ mesajlar | length }} Mesaj
+                </span>
               </div>
-              {% if m.baslik or m.ders_adi %}
-                <div style="font-size:0.8rem; font-weight:700; color:#312e81; margin-top:0.2rem;">
-                  {% if m.ders_adi %}[{{ m.ders_adi }}] {% endif %}{{ m.baslik }}
-                </div>
-              {% endif %}
-              <p style="margin:0.35rem 0 0; color:#0f172a; white-space:pre-line;">{{ m.mesaj_metni }}</p>
-              {% if m.gorsel_var %}
-                <div style="margin-top:0.5rem;">
-                  <a href="{{ url_for('ogretmen_bp.ogretmen_mesaj_gorsel_indir', mesaj_id=m.mesaj_id) }}" target="_blank" style="display:inline-block;">
-                    <img src="{{ url_for('ogretmen_bp.ogretmen_mesaj_gorsel_indir', mesaj_id=m.mesaj_id) }}" alt="{{ m.gorsel_adi }}" style="max-width:220px; max-height:160px; border-radius:0.5rem; border:1px solid #cbd5e1;" />
+              <p class="sx-640">
+                Öğrencinin sorularını yanıtlamak, çözüm görseli paylaşmak ve mesaj geçmişini görmek için kartı çevirin.
+              </p>
+              <div>
+                <button
+                  type="button"
+                  id="btn_ogretmen_mesajlasma_goster"
+                  class="btn-indigo sx-641"
+                 
+                  aria-expanded="{{ 'true' if secili_yanit_soru else 'false' }}"
+                  aria-controls="ogretmen_mesajlasma_icerik"
+                  onclick="ogretmenKartAcKapat('ogretmen_mesajlasma_kapak', 'ogretmen_mesajlasma_icerik', 'btn_ogretmen_mesajlasma_goster', true)"
+                >
+                  💬 Soru–Cevap Panosunu Göster →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="{{ '' if secili_yanit_soru else 'hidden-block' }}" id="ogretmen_mesajlasma_icerik">
+          <div class="sx-693">
+            <h3 class="sx-019">💬 Öğrenci Soru–Cevap &amp; Direkt Mesajlaşma</h3>
+            <button
+              type="button"
+              id="btn_ogretmen_mesajlasma_geri"
+              class="btn-indigo sx-643"
+             
+              onclick="ogretmenKartAcKapat('ogretmen_mesajlasma_kapak', 'ogretmen_mesajlasma_icerik', 'btn_ogretmen_mesajlasma_goster', false)"
+            >
+              ← Ön Yüze Dön
+            </button>
+          </div>
+          <p class="sx-694">
+            Öğrencinin anlamadığı soruları burada görün, çözüm veya sayfa yönlendirmesini doğrudan gönderin.
+          </p>
+
+          {% if secili_yanit_soru %}
+            <div id="ogretmen_yanitlanan_soru_bilgi" class="sx-704">
+              <div class="sx-705">
+                🎯 Yanıtlanan Soru — 👨‍🎓 {{ secili_yanit_soru.ogrenci_ad_soyad }}{% if secili_yanit_soru.baslik %} • {{ secili_yanit_soru.baslik }}{% endif %}
+              </div>
+              <div class="sx-706">{{ secili_yanit_soru.mesaj_metni }}</div>
+              {% if secili_yanit_soru.gorsel_var %}
+                <div class="sx-146">
+                  <a href="{{ url_for('ogretmen_bp.ogretmen_mesaj_gorsel_indir', mesaj_id=secili_yanit_soru.mesaj_id) }}" target="_blank" class="sx-707">
+                    📷 Öğrencinin Gönderdiği Soru Görselini Aç →
                   </a>
                 </div>
               {% endif %}
             </div>
-          {% else %}
-            <p style="font-size:0.84rem; color:#64748b;">Henüz mesajlaşma yok. Öğrencinin soruları burada görünecektir.</p>
-          {% endfor %}
+          {% endif %}
+
+          <form method="POST" action="{{ url_for('ogretmen_bp.ogretmen_mesaj_gonder') }}" enctype="multipart/form-data">
+            <input type="hidden" name="ogrenci_id" value="{{ ogrenci_id }}" />
+            <input type="hidden" id="msg_yanit_mesaj_id" name="yanit_mesaj_id" value="{{ secili_yanit_soru.mesaj_id if secili_yanit_soru else '' }}" />
+            <div class="grid-2">
+              <div class="field-group sx-157">
+                <label for="msg_ders">Ders</label>
+                <input id="msg_ders" name="ders_adi" type="text" value="{{ (secili_yanit_soru.ders_adi if secili_yanit_soru and secili_yanit_soru.ders_adi else ogretmen.brans) }}" />
+              </div>
+              <div class="field-group sx-157">
+                <label for="msg_baslik">Konu / Kitap &amp; Sayfa</label>
+                <input id="msg_baslik" name="baslik" type="text" value="{{ ('Yanıt: ' ~ secili_yanit_soru.baslik) if secili_yanit_soru and secili_yanit_soru.baslik else '' }}" placeholder="Örn: Matematik Soru 7 Çözümü / Sayfa 42" />
+              </div>
+            </div>
+            <div class="field-group sx-695">
+              <label for="msg_metin">Öğrenciye Mesajınız / Çözüm Açıklamanız</label>
+              <textarea id="msg_metin" name="mesaj_metni" rows="3" placeholder="Örn: Şu kitaptan 45-50. sayfaları çöz; 7. soruda önce üsleri eşitlemelisin." class="sx-708"></textarea>
+            </div>
+            <div class="field-group sx-219">
+              <label for="msg_gorsel">Çözüm Görseli / Fotoğrafı Ekle (Opsiyonel, PNG/JPG/WEBP/GIF, maks. 10 MB)</label>
+              <input id="msg_gorsel" name="soru_gorseli" type="file" accept=".png,.jpg,.jpeg,.webp,.gif" />
+            </div>
+            <button type="submit" class="btn-indigo sx-160">📨 Öğrenci Panosuna Gönder</button>
+          </form>
+
+          <div class="mesaj-akis">
+            {% for m in mesajlar %}
+              <div id="mesaj_kart_{{ m.mesaj_id }}" class="mesaj-balon {{ 'ogretmen' if m.gonderen_rol == 'OGRETMEN' else 'ogrenci' }}{{ ' secili' if secili_yanit_soru and m.mesaj_id == secili_yanit_soru.mesaj_id else '' }}">
+                <div class="sx-698">
+                  <strong>
+                    {{ '👩‍🏫 Siz (' ~ m.ogretmen_brans ~ ')' if m.gonderen_rol == 'OGRETMEN' else '👨‍🎓 ' ~ m.ogrenci_ad_soyad }}
+                  </strong>
+                  <small class="sx-327">{{ m.tarih }}</small>
+                </div>
+                {% if m.baslik or m.ders_adi %}
+                  <div class="sx-709">
+                    {% if m.ders_adi %}[{{ m.ders_adi }}] {% endif %}{{ m.baslik }}
+                  </div>
+                {% endif %}
+                <p class="sx-710">{{ m.mesaj_metni }}</p>
+                {% if m.gorsel_var %}
+                  <div class="sx-219">
+                    <a href="{{ url_for('ogretmen_bp.ogretmen_mesaj_gorsel_indir', mesaj_id=m.mesaj_id) }}" target="_blank" class="sx-391">
+                      <img src="{{ url_for('ogretmen_bp.ogretmen_mesaj_gorsel_indir', mesaj_id=m.mesaj_id) }}" alt="{{ m.gorsel_adi }}" class="sx-711" />
+                    </a>
+                  </div>
+                {% endif %}
+              </div>
+            {% else %}
+              <p class="sx-701">Henüz mesajlaşma yok. Öğrencinin soruları burada görünecektir.</p>
+            {% endfor %}
+          </div>
         </div>
       </section>
     </div>
@@ -567,5 +686,52 @@
   <footer class="test-footer">
     Kariyer &amp; Sınav Planlama Platformu • Öğretmen Takip, Ödevlendirme &amp; Soru-Cevap Sistemi
   </footer>
+  <script>
+    function ogretmenKartAcKapat(kapakId, icerikId, btnId, ac) {
+      var kapak = document.getElementById(kapakId);
+      var icerik = document.getElementById(icerikId);
+      var btn = document.getElementById(btnId);
+      if (!kapak || !icerik) return;
+      var goster = Boolean(ac);
+      kapak.classList.toggle('hidden-block', goster);
+      icerik.classList.toggle('hidden-block', !goster);
+      if (btn) btn.setAttribute('aria-expanded', goster ? 'true' : 'false');
+    }
+
+    function ogretmenSoruyuAcVeOdakla(ev, baslik, ders, mesajId) {
+      var kart = document.getElementById('ogretmen_mesajlasma_karti');
+      var dersEl = document.getElementById('msg_ders');
+      var baslikEl = document.getElementById('msg_baslik');
+      var yanitIdEl = document.getElementById('msg_yanit_mesaj_id');
+      var metinEl = document.getElementById('msg_metin');
+      if (!kart || !metinEl) return true;
+      if (ev && ev.preventDefault) ev.preventDefault();
+      ogretmenKartAcKapat('ogretmen_mesajlasma_kapak', 'ogretmen_mesajlasma_icerik', 'btn_ogretmen_mesajlasma_goster', true);
+      if (yanitIdEl) yanitIdEl.value = mesajId ? String(mesajId) : '';
+      if (dersEl && ders) dersEl.value = ders;
+      if (baslikEl && baslik) baslikEl.value = 'Yanıt: ' + baslik;
+      var msgKart = mesajId ? document.getElementById('mesaj_kart_' + mesajId) : null;
+      if (msgKart) {
+        msgKart.style.boxShadow = '0 0 0 2px #6366f1';
+      }
+      kart.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(function () { metinEl.focus(); }, 250);
+      return false;
+    }
+
+    (function () {
+      if (window.location.hash === '#ogretmen_mesajlasma_karti') {
+        ogretmenKartAcKapat('ogretmen_mesajlasma_kapak', 'ogretmen_mesajlasma_icerik', 'btn_ogretmen_mesajlasma_goster', true);
+        var kart = document.getElementById('ogretmen_mesajlasma_karti');
+        var metinEl = document.getElementById('msg_metin');
+        if (kart) kart.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (metinEl) setTimeout(function () { metinEl.focus(); }, 200);
+      } else if (window.location.hash === '#ogretmen_odev_karti') {
+        ogretmenKartAcKapat('ogretmen_odev_kapak', 'ogretmen_odev_icerik', 'btn_ogretmen_odev_goster', true);
+        var odevKart = document.getElementById('ogretmen_odev_karti');
+        if (odevKart) odevKart.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    })();
+  </script>
 </body>
 </html>

@@ -5,53 +5,53 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Eğitim ve İş Temposu Simülasyonu - Kariyer Asistani</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v='20261231_2') }}">
 </head>
 
 <body class="test-body">
 
     <header class="test-header">
         <div class="header-content">
-            <span class="badge-pill" style="background: #EEF2FF; color: #4F46E5;">⏳ Eğitim & İş Temposu</span>
+            <span class="badge-pill sx-225">⏳ Eğitim & İş Temposu</span>
             <h1>İlk 10 Meslek: Eğitim ve Çalışma Hayatı Simülasyonu</h1>
             {% include '_ogrenci_header_badge.html' %}
         </div>
         <a href="/karsilastirma?ogrenci_id={{ ogrenci_id or 1 }}&alan={{ alan }}" class="back-link">← Matrise Dön</a>
     </header>
 
-    <main class="test-container" style="max-width: 75rem;">
+    <main class="test-container">
 
-        <div class="quiz-card" style="padding: 2.5rem 2rem;">
+        <div class="quiz-card sx-057">
 
-            <div style="text-align: center; margin-bottom: 2.5rem;">
-                <span style="color: #64748B; font-size: 0.9rem;">
+            <div class="sx-226">
+                <span class="sx-059">
                     {% if kaynak == 'ara_sinif' %}Deneme Güçlü Ders Analizine Göre Seçilen Alan:{% else %}Test Sonucunuza Göre İncelenen Alan:{% endif %}
                 </span>
-                <h2 style="color: #1E293B; font-size: 1.75rem; margin: 0.25rem 0;">{{ alan }}</h2>
-                <p style="color: #64748B; font-size: 0.95rem; margin-top: 0.5rem;">
+                <h2 class="sx-237">{{ alan }}</h2>
+                <p class="sx-238">
                     Bu alandaki mesleklerin seni okulda ne kadar zorlayacağı ve iş hayatında nasıl bir tempoyla çalışacağın aşağıda net bir şekilde özetlenmiştir.
                 </p>
             </div>
 
             {% if secilen_meslek_adi and secilen_meslek %}
-            <div style="background: linear-gradient(135deg, #EEF2FF 0%, #ECFDF5 100%); border: 2px solid #4F46E5; border-radius: 1rem; padding: 1.5rem; margin-bottom: 2rem;">
-                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:0.75rem;">
-                    <span style="background:#4F46E5; color:#FFFFFF; padding:0.3rem 0.85rem; border-radius:999px; font-size:0.78rem; font-weight:700;">
+            <div class="sx-712">
+                <div class="sx-713">
+                    <span class="sx-714">
                         🎯 Aktif Hedef Meslek Simülasyonu (Kaydedildi)
                     </span>
-                    <a href="/yol-haritasi?meslek={{ secilen_meslek.ad | urlencode }}&alan={{ alan | urlencode }}" style="color:#312E81; font-weight:700; text-decoration:none; font-size:0.9rem;">
+                    <a href="/yol-haritasi?meslek={{ secilen_meslek.ad | urlencode }}&alan={{ alan | urlencode }}" class="sx-715">
                         Bu Mesleğin Yol Haritasını Gör ➔
                     </a>
                 </div>
-                <h3 style="font-size:1.35rem; color:#0F172A; margin-bottom:0.75rem;">
+                <h3 class="sx-716">
                     {{ secilen_meslek.ikon if secilen_meslek.ikon else '💼' }} {{ secilen_meslek.ad }}
                 </h3>
-                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:1rem;">
-                    <div style="background:#FFFFFF; border:1px solid #C7D2FE; border-radius:0.75rem; padding:0.9rem 1rem;">
+                <div class="sx-717">
+                    <div class="sx-718">
                         <span class="timeline-label">🎓 Eğitim Sürecindeki Zorluklar</span>
                         <p class="timeline-text">{{ secilen_meslek.egitim_zorluklari }}</p>
                     </div>
-                    <div style="background:#FFFFFF; border:1px solid #A7F3D0; border-radius:0.75rem; padding:0.9rem 1rem;">
+                    <div class="sx-719">
                         <span class="timeline-label">⚡ İş Temposu ve Günlük Yaşam</span>
                         <p class="timeline-text">{{ secilen_meslek.is_temposu }}</p>
                     </div>
@@ -67,7 +67,7 @@
                         <div class="sim-icon">{{ meslek.ikon if meslek.ikon else '💼' }}</div>
                         <div class="sim-title">
                             <!-- Tıklandığında meslek adını ve alanı yol-haritasi sayfasına taşıyor -->
-                            <h3><a href="/yol-haritasi?ogrenci_id={{ ogrenci_id or 1 }}&meslek={{ meslek.ad }}&alan={{ alan }}" style="color: #1E293B; text-decoration: none;" onmouseover="this.style.color='#4F46E5'" onmouseout="this.style.color='#1E293B'">{{ meslek.ad }} ➔</a></h3>
+                            <h3><a href="/yol-haritasi?ogrenci_id={{ ogrenci_id or 1 }}&meslek={{ meslek.ad }}&alan={{ alan }}" onmouseover="this.style.color='#4F46E5'" onmouseout="this.style.color='#1E293B'" class="sx-239">{{ meslek.ad }} ➔</a></h3>
                         </div>
                     </div>
 
@@ -84,16 +84,16 @@
                 {% endfor %}
             </div>
 
-            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 2rem;">
+            <div class="sx-113">
                 {% if ogrenci_id %}
-                <a href="/ara-sinif-yonelim?ogrenci_id={{ ogrenci_id }}" style="background: #312E81; color: white; padding: 0.75rem 1.75rem; border-radius: 0.5rem; text-decoration: none; font-weight: 600;">
+                <a href="/ara-sinif-yonelim?ogrenci_id={{ ogrenci_id }}" class="sx-720">
                     🧭 Ara Sınıf Hedef Yönelimine Dön
                 </a>
                 {% endif %}
-                <a href="/karsilastirma?ogrenci_id={{ ogrenci_id or 1 }}&alan={{ alan }}" style="background: #4F46E5; color: white; padding: 0.75rem 2rem; border-radius: 0.5rem; text-decoration: none; font-weight: 600;">
+                <a href="/karsilastirma?ogrenci_id={{ ogrenci_id or 1 }}&alan={{ alan }}" class="sx-053">
                     ← Matrise Geri Dön
                 </a>
-                <a href="/sonuclar?ogrenci_id={{ ogrenci_id or 1 }}&alan={{ alan }}" style="background: #10B981; color: white; padding: 0.75rem 2rem; border-radius: 0.5rem; text-decoration: none; font-weight: 600;">
+                <a href="/sonuclar?ogrenci_id={{ ogrenci_id or 1 }}&alan={{ alan }}" class="sx-721">
                     Sonuç Ekranına Dön
                 </a>
             </div>

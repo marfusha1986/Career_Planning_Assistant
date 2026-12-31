@@ -5,28 +5,28 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kariyer ve YKS Çalışma Yol Haritası - Kariyer Asistani</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v='20261231_2') }}">
 </head>
 
 <body class="test-body">
 
     <header class="test-header">
         <div class="header-content">
-            <span class="badge-pill" style="background: #EEF2FF; color: #4F46E5;">🎯 Hedef &amp; Kariyer Pusulası</span>
+            <span class="badge-pill sx-225">🎯 Hedef &amp; Kariyer Pusulası</span>
             <h1>Hedef Meslek Çalışma ve Başarı Yol Haritası</h1>
             {% include '_ogrenci_header_badge.html' %}
         </div>
         <a href="/rol-simulasyonu?ogrenci_id={{ ogrenci_id or 1 }}&alan={{ alan }}" class="back-link">← Simülasyona Dön</a>
     </header>
 
-    <main class="test-container" style="max-width: 60rem;">
+    <main class="test-container">
 
-        <div class="quiz-card" style="padding: 2.5rem 2rem;">
+        <div class="quiz-card sx-057">
 
-            <div style="text-align: center; margin-bottom: 2rem;">
-                <span style="color: #64748B; font-size: 0.9rem;">Seçtiğin Hedef Meslek:</span>
-                <h2 style="color: #4F46E5; font-size: 2rem; margin: 0.25rem 0;">{{ meslek_adi }}</h2>
-                <p style="color: #334155; font-size: 0.95rem; margin-top: 0.5rem;">
+            <div class="sx-058">
+                <span class="sx-059">Seçtiğin Hedef Meslek:</span>
+                <h2 class="sx-790">{{ meslek_adi }}</h2>
+                <p class="sx-061">
                     Bu hedefi yakalamak için YKS'de hangi derslere ağırlık vermen gerektiğini, nasıl çalışacağını ve geçmiş yıllardaki kazananların deneyimlerini aşağıda bulabilirsin.
                 </p>
             </div>
@@ -53,21 +53,21 @@
                 <p class="strategy-text">{{ harita.agirlik_verilmesi_gereken_dersler }}</p>
             </div>
 
-            <div class="strategy-section" style="border-left-color: #10B981;">
+            <div class="strategy-section sx-791">
                 <h3 class="strategy-title">💡 Bu Yolda Nasıl Çalışmalısın? (Strateji)</h3>
                 <p class="strategy-text">{{ harita.nasil_calisilmali }}</p>
             </div>
 
-            <div class="strategy-section" style="border-left-color: #F59E0B;">
+            <div class="strategy-section sx-100">
                 <h3 class="strategy-title">⚠️ Geçen Sene Bu Bölümü Kazananların En Çok Zorlandığı Noktalar</h3>
                 <p class="strategy-text">{{ harita.kazananlarin_zorlandigi_noktalar }}</p>
             </div>
 
-            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 2rem;">
+            <div class="sx-113">
                 <a href="/skill-gaps?ogrenci_id={{ ogrenci_id }}&alan={{ alan }}" class="btn-primary-custom">
                     Potansiyel &amp; Beceri Analizine Geç →
                 </a>
-                <a href="/ders_programi?ogrenci_id={{ ogrenci_id or 1 }}&alan={{ alan }}" style="background: #059669; color: white; padding: 0.75rem 1.5rem; border-radius: 0.5rem; text-decoration: none; font-weight: 600;">
+                <a href="/ders_programi?ogrenci_id={{ ogrenci_id or 1 }}&alan={{ alan }}" class="sx-792">
                     📅 Haftalık Ders Çalışma Programı Hazırla ➔
                 </a>
             </div>

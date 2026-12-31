@@ -1,0 +1,161 @@
+.ozet-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.75rem;
+}
+
+.ozet-kpi-kart {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-top: 3px solid #4F46E5;
+  border-radius: 0.75rem;
+  padding: 0.85rem 0.95rem;
+}
+
+.ozet-kpi-baslik {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #64748B;
+  margin-bottom: 0.25rem;
+}
+
+.ozet-kpi-deger {
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: #0F172A;
+}
+
+.ozet-kpi-alt {
+  font-size: 0.77rem;
+  color: #475569;
+  margin-top: 0.18rem;
+}
+
+.gun-meta-serit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0.55rem 0 0.7rem 0;
+}
+
+.gun-meta-rozet {
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid #CBD5E1;
+  background: #F8FAFC;
+  color: #1E293B;
+}
+
+.rozet-soru {
+  background: #EEF2FF;
+  border-color: #C7D2FE;
+  color: #312E81;
+}
+
+.rozet-saat {
+  background: #F0FDF4;
+  border-color: #BBF7D0;
+  color: #166534;
+}
+
+.rozet-okul {
+  background: #EFF6FF;
+  border-color: #BFDBFE;
+  color: #1E40AF;
+}
+
+.rozet-okuma {
+  background: #FFFBEB;
+  border-color: #FDE68A;
+  color: #92400E;
+}
+
+.rozet-deneme {
+  background: #FEF2F2;
+  border-color: #FECACA;
+  color: #991B1B;
+}
+
+.zaman-cizelgesi {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-top: 0.7rem;
+}
+
+.zaman-blok {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: 0.65rem;
+  align-items: start;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.55rem;
+  border: 1px solid #E2E8F0;
+  background: #FFFFFF;
+  font-size: 0.84rem;
+}
+
+.zaman-saat {
+  font-weight: 800;
+  color: #312E81;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.zaman-okul {
+  border-left: 3px solid #2563EB;
+  background: #F8FBFF;
+}
+
+.zaman-eksik {
+  border-left: 3px solid #DC2626;
+  background: #FFF9F9;
+}
+
+.zaman-deneme {
+  border-left: 3px solid #B91C1C;
+  background: #FEF2F2;
+}
+
+.zaman-soru {
+  border-left: 3px solid #059669;
+  background: #F6FEF9;
+}
+
+.zaman-okuma {
+  border-left: 3px solid #D97706;
+  background: #FFFDF2;
+}
+
+.zaman-mola {
+  border-left: 3px solid #94A3B8;
+  background: #F8FAFC;
+  color: #64748B;
+}
+
+@media (max-width: 900px) {
+  .ozet-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .ozet-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+  .zaman-blok {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .gun-meta-rozet {
+    font-size: 0.72rem;
+  }
+}
+@media (orientation: landscape) and (min-width: 768px) {
+  .ozet-kpi-grid {
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  }
+}

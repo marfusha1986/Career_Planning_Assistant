@@ -1,8 +1,13 @@
+@charset "UTF-8";
 * {
   box-sizing: border-box;
 }
 
+html,
 body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
   background-color: #f4f6fb;
@@ -59,9 +64,10 @@ body {
 }
 
 .page-wrap {
-  max-width: 1040px;
+  width: 100%;
+  max-width: none;
   margin: 28px auto;
-  padding: 0 20px;
+  padding: 0 24px;
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -221,7 +227,6 @@ body {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-
 .field-group {
   display: flex;
   flex-direction: column;
@@ -350,32 +355,26 @@ tbody tr:hover {
     align-items: flex-start;
     padding: 14px 16px;
   }
-
   .back-link {
     width: 100%;
     text-align: center;
   }
-
   .page-wrap {
     margin: 16px auto;
     padding: 0 12px;
   }
-
   .panel-card,
   .hero-box {
     padding: 14px;
   }
-
   .grid-2,
   .grid-4 {
     grid-template-columns: 1fr;
   }
-
   .ozet-serit {
     flex-direction: column;
     gap: 8px;
   }
-
   .field-group input,
   .field-group select,
   .btn-submit,
@@ -384,34 +383,28 @@ tbody tr:hover {
     font-size: 16px;
     min-height: 44px;
   }
-
   .nav-actions {
     flex-direction: column;
     align-items: stretch;
   }
-
   .nav-actions a,
   .filter-actions button,
   .filter-actions a {
     width: 100%;
     text-align: center;
   }
-
   /* Mobilde tablo yerine ekrana tam sığan arkalı önlü kart düzeni */
   .table-wrap {
     overflow-x: visible;
   }
-
   table,
   tbody {
     display: block;
     width: 100%;
   }
-
   thead {
     display: none;
   }
-
   tr.obp-kart-satir {
     display: flex;
     flex-wrap: wrap;
@@ -428,14 +421,12 @@ tbody tr:hover {
     box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
     transition: background-color 0.2s ease, border-color 0.2s ease;
   }
-
   tr.obp-kart-satir td {
     display: block;
     border-bottom: none;
     padding: 0;
     font-size: 0.88rem;
   }
-
   tr.obp-kart-satir td.obp-sira-hucre {
     order: 1;
     font-size: 0.8rem;
@@ -445,7 +436,6 @@ tbody tr:hover {
     padding: 3px 9px;
     border-radius: 999px;
   }
-
   tr.obp-kart-satir td.obp-puan-hucre {
     order: 2;
     font-size: 0.88rem;
@@ -454,25 +444,21 @@ tbody tr:hover {
     padding: 3px 10px;
     border-radius: 999px;
   }
-
   tr.obp-kart-satir td.obp-puan-hucre::after {
     content: " OBP";
     font-size: 0.74rem;
     font-weight: 700;
     color: #4338ca;
   }
-
   tr.obp-kart-satir td.obp-ad-hucre {
     order: 3;
     flex: 1 1 100%;
     margin-top: 2px;
   }
-
   tr.obp-kart-satir:not(.arka-yuz) .obp-brans-detay,
   tr.obp-kart-satir:not(.arka-yuz) .obp-yorum-detay {
     display: none;
   }
-
   tr.obp-kart-satir td.obp-ilce-hucre,
   tr.obp-kart-satir td.obp-tur-hucre {
     order: 4;
@@ -481,13 +467,11 @@ tbody tr:hover {
     gap: 4px;
     font-size: 0.82rem;
   }
-
   tr.obp-kart-satir td.obp-durum-hucre {
     order: 5;
     flex: 1 1 100%;
     margin-top: 2px;
   }
-
   tr.obp-kart-satir td.obp-islem-hucre {
     order: 6;
     flex: 1 1 100%;
@@ -495,14 +479,12 @@ tbody tr:hover {
     padding-top: 8px;
     border-top: 1px dashed #cbd5e1;
   }
-
   .obp-kart-aksiyon {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
     width: 100%;
   }
-
   .obp-cevir-btn {
     display: inline-flex;
     align-items: center;
@@ -518,27 +500,23 @@ tbody tr:hover {
     cursor: pointer;
     width: 100%;
   }
-
   .obp-incele-btn {
     min-height: 40px;
     font-size: 0.82rem;
     width: 100%;
   }
-
   /* Arka Yüz Görünümü */
   tr.obp-kart-satir.arka-yuz {
     background: #f5f3ff;
     border-color: #a5b4fc;
     border-left-color: #312e81;
   }
-
   tr.obp-kart-satir.arka-yuz td.obp-sira-hucre,
   tr.obp-kart-satir.arka-yuz td.obp-ilce-hucre,
   tr.obp-kart-satir.arka-yuz td.obp-tur-hucre,
   tr.obp-kart-satir.arka-yuz td.obp-puan-hucre {
     display: none;
   }
-
   tr.obp-kart-satir.arka-yuz .mobil-arka-etiket {
     display: block;
     font-size: 0.72rem;
@@ -547,7 +525,6 @@ tbody tr:hover {
     color: #4338ca;
     margin-top: 6px;
   }
-
   tr.obp-kart-satir.arka-yuz .obp-brans-detay,
   tr.obp-kart-satir.arka-yuz .obp-yorum-detay {
     display: block;
@@ -559,10 +536,22 @@ tbody tr:hover {
     padding: 7px 9px;
     margin-top: 6px;
   }
-
   tr.obp-kart-satir.arka-yuz .obp-cevir-btn {
     background: #312e81;
     color: #ffffff;
     border-color: #312e81;
+  }
+}
+@media (orientation: landscape) and (min-width: 768px) {
+  .page-wrap {
+    width: 100%;
+    max-width: none;
+    padding: 0 24px;
+  }
+  .grid-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

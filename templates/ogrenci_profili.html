@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Öğrenci Profili &amp; Gelişim Analizi</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/ogrenci_profili.css', v='20261224_4') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/ogrenci_profili.css', v='20261231_2') }}" />
 </head>
 <body>
   <header class="test-header">
@@ -12,13 +12,24 @@
       <h1>Öğrenci Profili &amp; Gelişim Analizi</h1>
       {% include '_ogrenci_header_badge.html' %}
     </div>
-    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+    <div class="sx-363">
       <a href="/exam_score?ogrenci_id={{ ogrenci_id }}" class="back-link">← Denemelere Dön</a>
       <a href="/ogrenci_kayit" class="back-link">Öğrenci Listem</a>
     </div>
   </header>
 
   <main class="page-wrap">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="sx-593">
+          {% for cat, msg in messages %}
+            <div style="padding:10px 14px; border-radius:10px; font-weight:600; font-size:0.9rem; border:1px solid {{ '#86efac' if cat == 'success' else ('#fca5a5' if cat == 'error' else '#93c5fd') }}; background:{{ '#f0fdf4' if cat == 'success' else ('#fef2f2' if cat == 'error' else '#eff6ff') }}; color:{{ '#166534' if cat == 'success' else ('#991b1b' if cat == 'error' else '#1e40af') }};">
+              {{ msg }}
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
     <section class="hero-box">
       <h2>
         {% if analiz.ogrenci_ozet %}
@@ -37,7 +48,7 @@
       <section class="panel-card">
         <h3>{{ analiz.yol_ozeti.baslik }}</h3>
         <p>{{ analiz.yol_ozeti.aciklama }}</p>
-        <div class="nav-actions" style="margin-top:14px;">
+        <div class="nav-actions sx-006">
           <a href="/exam_score?ogrenci_id={{ ogrenci_id }}" class="btn-nav-primary">Deneme Sonucu Ekle →</a>
         </div>
       </section>
@@ -124,6 +135,31 @@
       </section>
       {% endif %}
 
+      {% if analiz.ozgun_deneme_grafik and analiz.ozgun_deneme_grafik.noktalar %}
+      <section class="panel-card sx-594" id="profil_ozgun_deneme_grafigi">
+        <h3>🖥️ Özgün Denemeler Net Gelişim Eğrisi ({{ analiz.ozgun_deneme_ozet.sayi }} Deneme)</h3>
+        <div class="svg-wrap">
+          <svg class="grafik-svg" viewBox="0 0 {{ analiz.ozgun_deneme_grafik.width }} {{ analiz.ozgun_deneme_grafik.height }}" xmlns="http://www.w3.org/2000/svg">
+            {% for iz in analiz.ozgun_deneme_grafik.yatay_izgiler %}
+              <line x1="{{ analiz.ozgun_deneme_grafik.pad_l }}" y1="{{ iz.y }}" x2="{{ analiz.ozgun_deneme_grafik.width - analiz.ozgun_deneme_grafik.pad_r }}" y2="{{ iz.y }}" stroke="#dcfce7" stroke-width="1" />
+              <text x="{{ analiz.ozgun_deneme_grafik.pad_l - 8 }}" y="{{ iz.y + 4 }}" text-anchor="end" font-size="11" fill="#64748b">{{ iz.val }}</text>
+            {% endfor %}
+            {% if analiz.ozgun_deneme_grafik.noktalar | length > 1 %}
+              <polygon points="{{ analiz.ozgun_deneme_grafik.area }}" fill="rgba(5, 150, 105, 0.14)" />
+              <polyline fill="none" stroke="#059669" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="{{ analiz.ozgun_deneme_grafik.polyline }}" />
+            {% endif %}
+            {% for n in analiz.ozgun_deneme_grafik.noktalar %}
+              <circle cx="{{ n.x }}" cy="{{ n.y }}" r="5.5" fill="#059669" stroke="#ffffff" stroke-width="2">
+                <title>{{ n.etiket }} ({{ n.tarih }}): {{ n.net }} Net / {{ n.puan }} Puan</title>
+              </circle>
+              <text x="{{ n.x }}" y="{{ n.y - 10 }}" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">{{ n.net }}</text>
+              <text x="{{ n.x }}" y="{{ analiz.ozgun_deneme_grafik.height - 10 }}" text-anchor="middle" font-size="9.5" font-weight="600" fill="#475569">{{ n.etiket }}</text>
+            {% endfor %}
+          </svg>
+        </div>
+      </section>
+      {% endif %}
+
       <section class="panel-card ders-ilerleme-kart" id="profil_ders_ilerleme_karti">
         <div class="ders-kapak-duzen" id="profil_ders_kapak">
           <div class="ders-kapak-gorsel-wrap">
@@ -135,7 +171,7 @@
           </div>
           <div class="ders-kapak-icerik">
             <span class="ders-kapak-rozet">📊 Ders Bazlı Gelişim Analizi</span>
-            <h3 style="margin:0;">Ders Bazlı İlerleme Grafiği (Renkli Bar Grafik)</h3>
+            <h3 class="sx-019">Ders Bazlı İlerleme Grafiği (Renkli Bar Grafik)</h3>
             <p class="ders-kapak-aciklama">
               Her dersteki deneme performansını, net artış ve azalışlarını renkli bar grafikleriyle detaylı incelemek için grafiği aç.
             </p>
@@ -156,7 +192,7 @@
 
         <div class="hidden-block" id="profil_ders_icerik">
           <div class="ders-icerik-ust">
-            <h3 style="margin:0;">Ders Bazlı İlerleme Grafiği (Renkli Bar Grafik)</h3>
+            <h3 class="sx-019">Ders Bazlı İlerleme Grafiği (Renkli Bar Grafik)</h3>
             <button
               type="button"
               id="btn_profil_ders_geri"
@@ -167,7 +203,7 @@
             </button>
           </div>
           {% if analiz.ders_degisim_grafik and analiz.ders_degisim_grafik.gruplar %}
-            <p style="font-size:0.82rem; color:#64748b; margin:0.4rem 0 0.75rem;">
+            <p class="sx-595">
               Her ders içinde denemeler soldan sağa farklı renkli barlarla gösterilir (bar üzerine gelerek deneme detayını görebilirsiniz).
             </p>
             <div class="svg-wrap">
@@ -199,16 +235,15 @@
               </svg>
             </div>
           {% else %}
-            <p style="font-size:0.88rem; color:#64748b; margin:0.5rem 0 0;">
+            <p class="sx-596">
               Ders bazlı grafik için ders doğru/yanlış bilgileri girilmiş en az 1 deneme sonucu gereklidir.
             </p>
           {% endif %}
         </div>
       </section>
 
-      <section class="grid-2">
-        <div class="panel-card ders-ilerleme-kart" id="profil_ders_yukselis_karti">
-          <div class="ders-kapak-duzen" id="profil_ders_yukselis_kapak">
+      <section class="panel-card ders-ilerleme-kart" id="profil_ders_yukselis_karti">
+        <div class="ders-kapak-duzen" id="profil_ders_yukselis_kapak">
             <div class="ders-kapak-gorsel-wrap">
               <img
                 src="{{ url_for('static', filename='img/lgs_beceri_kapak.svg') }}"
@@ -218,7 +253,7 @@
             </div>
             <div class="ders-kapak-icerik">
               <span class="ders-kapak-rozet">📈 Ders Trendi • {{ analiz.ders_trendleri|length if analiz.ders_trendleri else 0 }} Ders</span>
-              <h3 style="margin:0;">Ders Bazlı Yükseliş / Düşüş Analizi</h3>
+              <h3 class="sx-019">Ders Bazlı Yükseliş / Düşüş Analizi</h3>
               <p class="ders-kapak-aciklama">
                 Her dersin ilk ve son deneme netlerini, net değişimini ve isabet oranlarını karşılaştırmalı görmek için kartı çevir.
               </p>
@@ -238,8 +273,8 @@
           </div>
 
           <div class="hidden-block" id="profil_ders_yukselis_icerik">
-            <div class="ders-icerik-ust" style="margin-bottom: 12px;">
-              <h3 style="margin:0;">Ders Bazlı Yükseliş / Düşüş Analizi</h3>
+            <div class="ders-icerik-ust sx-380">
+              <h3 class="sx-019">Ders Bazlı Yükseliş / Düşüş Analizi</h3>
               <button
                 type="button"
                 id="btn_profil_ders_yukselis_geri"
@@ -266,7 +301,7 @@
                       <tr>
                         <td>
                           <strong>{{ d.ders_adi }}</strong>
-                          {% if d.oturum %}<div style="font-size:0.75rem; color:#64748b;">{{ d.oturum }} ({{ d.deneme_sayisi }} deneme)</div>{% endif %}
+                          {% if d.oturum %}<div class="sx-597">{{ d.oturum }} ({{ d.deneme_sayisi }} deneme)</div>{% endif %}
                         </td>
                         <td>{{ d.ilk_net }} → <strong>{{ d.son_net }}</strong></td>
                         <td><strong>{{ "%+.2f"|format(d.degisim) }}</strong></td>
@@ -278,92 +313,9 @@
                 </table>
               </div>
             {% else %}
-              <p style="font-size:0.88rem; color:#64748b;">Ders bazlı net karşılaştırması için denemelerde ders doğru/yanlışlarını kaydedin.</p>
+              <p class="sx-598">Ders bazlı net karşılaştırması için denemelerde ders doğru/yanlışlarını kaydedin.</p>
             {% endif %}
           </div>
-        </div>
-
-        <div class="panel-card ders-ilerleme-kart" id="profil_kronik_eksikler_karti">
-          <div class="ders-kapak-duzen" id="profil_kronik_eksikler_kapak">
-            <div class="ders-kapak-gorsel-wrap">
-              <img
-                src="{{ url_for('static', filename='img/eksik_konular_kapak.svg') }}"
-                alt="Tekrarlayan Kronik Eksikler & Kapatılan Konular"
-                class="ders-kapak-img"
-              />
-            </div>
-            <div class="ders-kapak-icerik">
-              <span class="ders-kapak-rozet">🎯 Kronik Eksikler • {{ analiz.kronik_konular|length if analiz.kronik_konular else 0 }} Konu</span>
-              <h3 style="margin:0;">Tekrarlayan Kronik Eksikler &amp; Kapatılan Konular</h3>
-              <p class="ders-kapak-aciklama">
-                Denemelerde tekrar eden eksik konuları, yanlış/boş sayılarını ve telafi edilerek kapatılan konuları görmek için kartı çevir.
-              </p>
-              <div>
-                <button
-                  type="button"
-                  id="btn_profil_kronik_eksikler_goster"
-                  class="btn-nav-primary ders-kart-btn"
-                  aria-expanded="false"
-                  aria-controls="profil_kronik_eksikler_icerik"
-                  onclick="profilKronikEksiklerKartAcKapat(true)"
-                >
-                  🎯 Kronik Eksikleri Göster →
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div class="hidden-block" id="profil_kronik_eksikler_icerik">
-            <div class="ders-icerik-ust" style="margin-bottom: 12px;">
-              <h3 style="margin:0;">Tekrarlayan Kronik Eksikler &amp; Kapatılan Konular</h3>
-              <button
-                type="button"
-                id="btn_profil_kronik_eksikler_geri"
-                class="btn-nav-secondary ders-kart-btn"
-                onclick="profilKronikEksiklerKartAcKapat(false)"
-              >
-                ← Geri
-              </button>
-            </div>
-            {% if analiz.kronik_konular %}
-              <div class="table-wrap">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>Ders / Konu</th>
-                      <th>Tekrar</th>
-                      <th>Yanlış / Boş</th>
-                      <th>Durum</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {% for k in analiz.kronik_konular[:24] %}
-                      <tr>
-                        <td><strong>{{ k.ders_adi }}</strong><div style="font-size:0.8rem; color:#475569;">{{ k.konu_adi }}</div></td>
-                        <td>{{ k.eksik_sayisi }} deneme</td>
-                        <td>{{ k.toplam_yanlis }}Y / {{ k.toplam_bos }}B</td>
-                        <td>
-                          <span class="rozet {{ 'dusus' if k.eksik_sayisi >= 2 else 'uyari' }}">
-                            {{ 'Kronik Tekrar' if k.eksik_sayisi >= 2 else 'Eksik Sürüyor' }}
-                          </span>
-                        </td>
-                      </tr>
-                    {% endfor %}
-                  </tbody>
-                </table>
-              </div>
-            {% else %}
-              <p style="font-size:0.88rem; color:#64748b;">Tekrarlayan kronik konu eksiği kaydı bulunmuyor.</p>
-            {% endif %}
-
-            {% if analiz.duzelen_konular %}
-              <div style="margin-top:14px; padding:10px 14px; background:#ecfdf5; border:1px solid #a7f3d0; border-radius:8px; font-size:0.86rem; color:#065f46;">
-                <strong>Kapatılan Konular ({{ analiz.duzelen_konular | length }}):</strong>
-                {% for dk in analiz.duzelen_konular[:6] %}{{ dk.ders_adi }} ({{ dk.konu_adi }}){{ ", " if not loop.last }}{% endfor %}
-              </div>
-            {% endif %}
-          </div>
-        </div>
       </section>
 
       <section class="panel-card ders-ilerleme-kart" id="profil_kronoloji_karti">
@@ -377,7 +329,7 @@
           </div>
           <div class="ders-kapak-icerik">
             <span class="ders-kapak-rozet">🗓️ Deneme Kronolojisi • {{ analiz.denemeler|length }} Deneme</span>
-            <h3 style="margin:0;">Tüm Denemelerin Kronolojik Dökümü</h3>
+            <h3 class="sx-019">Tüm Denemelerin Kronolojik Dökümü</h3>
             <p class="ders-kapak-aciklama">
               Öğrencinin girdiği tüm denemelerin tarih sırasıyla net, puan, yüzdelik dilim, D/Y/B dağılımı ve zayıf ders özetini görmek için kartı çevir.
             </p>
@@ -397,8 +349,8 @@
         </div>
 
         <div class="hidden-block" id="profil_kronoloji_icerik">
-          <div class="ders-icerik-ust" style="margin-bottom: 12px;">
-            <h3 style="margin:0;">Tüm Denemelerin Kronolojik Dökümü ({{ analiz.denemeler|length }} Kayıt)</h3>
+          <div class="ders-icerik-ust sx-380">
+            <h3 class="sx-019">Tüm Denemelerin Kronolojik Dökümü ({{ analiz.denemeler|length }} Kayıt)</h3>
             <button
               type="button"
               id="btn_profil_kronoloji_geri"
@@ -456,9 +408,13 @@
           </div>
           <div class="ders-kapak-icerik">
             <span class="ders-kapak-rozet">📋 İnteraktif Çözüm Geçmişi • {{ analiz.ogrenci_cozumleri|length }} Kayıt</span>
-            <h3 style="margin:0;">Öğrencinin Çözdüğü İnteraktif Deneme ve Konu Testleri</h3>
+            <h3 class="sx-019">Öğrencinin Çözdüğü İnteraktif Deneme ve Konu Testleri</h3>
             <p class="ders-kapak-aciklama">
-              Öğrencinin portalda çözdüğü interaktif denemeleri, ders bazlı özet tablosunu, renkli başarı grafiğini ve çözülen eksik konularını görmek için aç.
+              {% if analiz.konu_tekrari_yorumu %}
+                <strong>{{ analiz.konu_tekrari_yorumu.baslik }}:</strong> {{ analiz.konu_tekrari_yorumu.ozet }}
+              {% else %}
+                Öğrencinin portalda çözdüğü interaktif denemeleri, ders bazlı özet tablosunu, renkli başarı grafiğini ve çözülen eksik konularını görmek için aç.
+              {% endif %}
             </p>
             <div>
               <button
@@ -476,8 +432,8 @@
         </div>
 
         <div class="hidden-block" id="profil_gecmis_icerik">
-          <div class="ders-icerik-ust" style="margin-bottom: 12px;">
-            <h3 style="margin:0;">Öğrencinin Çözdüğü İnteraktif Deneme ve Konu Testleri</h3>
+          <div class="ders-icerik-ust sx-380">
+            <h3 class="sx-019">Öğrencinin Çözdüğü İnteraktif Deneme ve Konu Testleri</h3>
             <button
               type="button"
               id="btn_profil_gecmis_geri"
@@ -487,12 +443,21 @@
               ← Geri
             </button>
           </div>
+          {% if analiz.konu_tekrari_yorumu %}
+            <div class="teshis-kutu {{ analiz.konu_tekrari_yorumu.renk }} sx-599" id="profil_konu_tekrari_yorumu_kutusu">
+              <strong class="sx-475">{{ analiz.konu_tekrari_yorumu.baslik }}</strong>
+              <p class="sx-600">{{ analiz.konu_tekrari_yorumu.ozet }}</p>
+            </div>
+          {% endif %}
           {% with
             ig_grafik=analiz.interaktif_grafik,
             ig_cozum_var=(analiz.ogrenci_cozumleri|length > 0),
+            ig_cozulen_testler=analiz.cozulen_eksik_testler,
             ig_tamamlanan=analiz.tamamlanan_eksik_konular,
             ig_tablo_id='profil_ders_cozum_ozet_tablosu',
             ig_arsiv_id='profil_tamamlanan_eksik_konular_arsivi',
+            ig_rehber_tekrar_url=url_for('ogrenci_profili_bp.rehber_tekrar_cozdur'),
+            ig_ogrenci_id=ogrenci_id,
             ig_linkli=False,
             ig_bos_mesaj=''
           %}
@@ -502,25 +467,150 @@
       </section>
     {% endif %}
 
+    <section class="panel-card sx-601" id="profil_yanlis_havuz_karti">
+      <div class="sx-602">
+        <div>
+          <h3 class="sx-603">🎯 Yanlış Çözülen Sorular Havuzu — Tekrar Testi Oluştur</h3>
+          <p class="sx-604">
+            Öğrencinin denemelerde ve eksik tamamlama testlerinde yanlış çözdüğü soruların havuzundan tek tıkla yeni tekrar testi oluşturup öğrenci portalına gönderin.
+          </p>
+        </div>
+        <div class="sx-605">
+          <span class="sx-606">
+            Havuz: {{ yanlis_havuz_ozet.havuz_toplam if yanlis_havuz_ozet is defined and yanlis_havuz_ozet else 0 }} Soru
+          </span>
+          <span class="sx-607">
+            Yeni: {{ yanlis_havuz_ozet.bekleyen_yeni if yanlis_havuz_ozet is defined and yanlis_havuz_ozet else 0 }} Soru
+          </span>
+        </div>
+      </div>
+
+      <div style="margin-bottom:10px; padding:8px 12px; border-radius:8px; font-size:0.84rem; font-weight:700; {{ 'background:#ecfdf5; border:1px solid #86efac; color:#065f46;' if (not yanlis_havuz_ozet or (yanlis_havuz_ozet.bekleyen_yeni or 0) == 0) else 'background:#fffbeb; border:1px solid #fcd34d; color:#92400e;' }}">
+        {% if not yanlis_havuz_ozet or (yanlis_havuz_ozet.bekleyen_yeni or 0) == 0 %}
+          ✅ Öğrenci bekleyen yanlış/boşlarını kendi panelinden çözdü; rehberin ekstra kitapçık oluşturmasına gerek kalmadı.
+        {% else %}
+          ⚠️ Öğrencinin henüz kendi çözmediği {{ yanlis_havuz_ozet.bekleyen_yeni }} yanlış/boş sorusu bekliyor. Öğrenci çözülen testlerdeki "Yanlış &amp; Boşları Çöz" butonundan tamamlamazsa buradan tekrar testi oluşturup müdahale edebilirsiniz.
+        {% endif %}
+      </div>
+
+      {% if yanlis_havuz_ozet is defined and yanlis_havuz_ozet and yanlis_havuz_ozet.ders_hatalari %}
+        <div class="sx-608">
+          {% for dh in yanlis_havuz_ozet.ders_hatalari %}
+            <span class="sx-609">
+              {{ dh.ders_adi }}: {{ dh.tekil_soru if dh.tekil_soru else dh.hata_agirligi }} yanlış
+            </span>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <form method="POST" action="/api/yanlis-havuzu-tekrar-test-olustur?ogrenci_id={{ ogrenci_id }}" class="sx-610">
+        <input type="hidden" name="ogrenci_id" value="{{ ogrenci_id }}" />
+        <input type="hidden" name="donus_url" value="/ogrenci-profili?ogrenci_id={{ ogrenci_id }}" />
+        <div>
+          <label for="profil_havuz_baslik" class="sx-611">Test Başlığı (Opsiyonel)</label>
+          <input id="profil_havuz_baslik" name="baslik" type="text" placeholder="Örn: Yanlış Havuzu Tekrar Testi" class="sx-592" />
+        </div>
+        <div>
+          <label for="profil_havuz_ders" class="sx-611">Ders Filtresi</label>
+          <select id="profil_havuz_ders" name="ders_filtre" class="sx-592">
+            <option value="TUMU">Tüm Dersler (Karma Havuz)</option>
+            <div style="margin-bottom:10px; padding:8px 12px; border-radius:8px; font-size:0.84rem; font-weight:700; {{ 'background:#ecfdf5; border:1px solid #86efac; color:#065f46;' if (not yanlis_havuz_ozet or (yanlis_havuz_ozet.bekleyen_yeni or 0) == 0) else 'background:#fffbeb; border:1px solid #fcd34d; color:#92400e;' }}">
+        {% if not yanlis_havuz_ozet or (yanlis_havuz_ozet.bekleyen_yeni or 0) == 0 %}
+          ✅ Öğrenci bekleyen yanlış/boşlarını kendi panelinden çözdü; rehberin ekstra kitapçık oluşturmasına gerek kalmadı.
+        {% else %}
+          ⚠️ Öğrencinin henüz kendi çözmediği {{ yanlis_havuz_ozet.bekleyen_yeni }} yanlış/boş sorusu bekliyor. Öğrenci çözülen testlerdeki "Yanlış &amp; Boşları Çöz" butonundan tamamlamazsa buradan tekrar testi oluşturup müdahale edebilirsiniz.
+        {% endif %}
+      </div>
+
+      {% if yanlis_havuz_ozet is defined and yanlis_havuz_ozet and yanlis_havuz_ozet.ders_hatalari %}
+              {% for dh in yanlis_havuz_ozet.ders_hatalari %}
+                <option value="{{ dh.ders_adi }}">{{ dh.ders_adi }}</option>
+              {% endfor %}
+            {% endif %}
+          </select>
+        </div>
+        <div>
+          <label for="profil_havuz_soru_say" class="sx-611">Soru Sayısı</label>
+          <select id="profil_havuz_soru_say" name="hedef_soru" class="sx-592">
+            <option value="">Havuzdaki Tüm Yanlış Sorular</option>
+            <option value="20">En Fazla 20 Soru</option>
+            <option value="30">En Fazla 30 Soru</option>
+            <option value="60">En Fazla 60 Soru</option>
+            <option value="120">En Fazla 120 Soru</option>
+          </select>
+        </div>
+        <div class="sx-612">
+          <button
+            type="submit"
+            name="hemen_gonder"
+            value="0"
+            id="btn_rehber_yanlis_havuz_tekrar_test"
+            class="btn-nav-primary sx-613"
+           
+          >
+            🔁 Yanlış Havuzu ile Tekrar Test Oluştur
+          </button>
+          <button
+            type="submit"
+            formaction="/api/yanlis-havuzu-tekrar-test-olustur?ogrenci_id={{ ogrenci_id }}"
+            name="hemen_gonder"
+            value="1"
+            id="btn_profil_kitapcigi_ogrenciye_gonder"
+            class="btn-nav-primary sx-614"
+           
+          >
+            📤 Oluştur &amp; Öğrenciye Gönder
+          </button>
+        </div>
+      </form>
+
+      {% if yanlis_havuz_ozet is defined and yanlis_havuz_ozet and yanlis_havuz_ozet.gonderilen_kitapciklar %}
+        <div class="sx-399">
+          <strong class="sx-615">Oluşturulan &amp; Öğrenciye Gönderilen Yanlış Havuzu Tekrar Testleri ({{ yanlis_havuz_ozet.gonderilen_kitapciklar|length }}):</strong>
+          <div class="sx-616">
+            {% for kt in yanlis_havuz_ozet.gonderilen_kitapciklar[:6] %}
+              <div class="sx-617">
+                <strong class="sx-433">{{ kt.baslik }}</strong>
+                <span class="sx-468">{{ kt.toplam_soru }} Soru • {{ kt.sinav_turu }} • {{ kt.tarih }}</span>
+                <span style="font-weight:700; color:{{ '#047857' if kt.durum == 'COZULDU' else ('#4338ca' if kt.durum == 'GONDERILDI' else '#b45309') }};">
+                  {% if kt.durum == 'COZULDU' %}✓ Çözüldü ({{ kt.dogru }}D / {{ kt.yanlis }}Y • %{{ kt.basari_yuzde }}){% elif kt.durum == 'HAZIRLANDI' %}📝 Oluşturuldu (Gönderim Bekliyor){% else %}⏳ Öğrenciye Gönderildi (Çözüm Bekleniyor){% endif %}
+                </span>
+                <div class="sx-605">
+                  <a href="/kitapcik-pdf/{{ kt.kitapcik_id }}?ogrenci_id={{ ogrenci_id }}" target="_blank" class="btn-nav-secondary sx-618">⬇ PDF İndir</a>
+                  <form method="POST" action="/api/kitapcik-ogrenciye-gonder/{{ kt.kitapcik_id }}?ogrenci_id={{ ogrenci_id }}" class="sx-619">
+                    <input type="hidden" name="ogrenci_id" value="{{ ogrenci_id }}" />
+                    <input type="hidden" name="donus_url" value="/ogrenci-profili?ogrenci_id={{ ogrenci_id }}" />
+                    <button type="submit" class="btn-nav-primary btn-kitapcik-ogrenciye-gonder sx-620">
+                      📤 {{ 'Tekrar Gönder' if kt.durum == 'GONDERILDI' else 'Öğrenciye Gönder' }}
+                    </button>
+                  </form>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      {% endif %}
+    </section>
+
     {% if analiz.veri_var_mi %}
-      <section class="grid-2" id="profil_potansiyel_ust_sinir_bolumu" style="margin-top: 18px;">
+      <section class="grid-2 sx-621" id="profil_potansiyel_ust_sinir_bolumu">
         <div class="teshis-kutu {{ analiz.caba_teshisi.renk }}">
-          <h3 style="margin-top:0;">Ne Kadar Çabalarsa Başarılı Olur?</h3>
-          <div style="font-size:1.05rem; font-weight:800; color:#0f172a;">{{ analiz.caba_teshisi.baslik }}</div>
+          <h3 class="sx-157">Ne Kadar Çabalarsa Başarılı Olur?</h3>
+          <div class="sx-453">{{ analiz.caba_teshisi.baslik }}</div>
           <div class="skor-bar-dis">
             <div class="skor-bar-ic {{ analiz.caba_teshisi.renk }}" style="width: {{ analiz.caba_teshisi.puan }}%;"></div>
           </div>
-          <p style="margin:0 0 10px; font-size:0.93rem;">{{ analiz.caba_teshisi.ozet }}</p>
+          <p class="sx-622">{{ analiz.caba_teshisi.ozet }}</p>
 
           {% if analiz.caba_teshisi.caba_senaryolari %}
-          <div style="display:flex; flex-direction:column; gap:6px; margin-bottom:10px;">
+          <div class="sx-623">
             {% for sen in analiz.caba_teshisi.caba_senaryolari %}
-              <div style="background:#ffffff; border:1px solid #cbd5e1; border-radius:8px; padding:7px 10px; font-size:0.83rem;">
-                <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+              <div class="sx-624">
+                <div class="sx-625">
                   <strong>{{ sen.etiket }}</strong>
-                  <span style="color:#0f4c81; font-weight:800;">{{ sen.hedef_net }} Net • {{ sen.hedef_puan }} Puan (~%{{ sen.hedef_dilim }})</span>
+                  <span class="sx-626">{{ sen.hedef_net }} Net • {{ sen.hedef_puan }} Puan (~%{{ sen.hedef_dilim }})</span>
                 </div>
-                <div style="color:#475569; margin-top:2px;">{{ sen.gereken_caba }}</div>
+                <div class="sx-627">{{ sen.gereken_caba }}</div>
               </div>
             {% endfor %}
           </div>
@@ -543,21 +633,21 @@
           <h3>Potansiyel, Üst Sınır ve Beklenti Projeksiyonu</h3>
           <div class="beklenti-kutu">
             <strong>Potansiyel Nedir? ({{ analiz.potansiyel.duzey if analiz.potansiyel else '-' }}):</strong>
-            <p style="margin:4px 0 0; font-size:0.9rem;">{{ analiz.potansiyel.ozet if analiz.potansiyel else analiz.trend.aciklama }}</p>
+            <p class="sx-628">{{ analiz.potansiyel.ozet if analiz.potansiyel else analiz.trend.aciklama }}</p>
             {% if analiz.potansiyel and analiz.potansiyel.hedef_bandi %}
-              <p style="margin:4px 0 0; font-size:0.84rem; color:#1e1b4b;">
+              <p class="sx-629">
                 <strong>Hedef Bandı:</strong> {{ analiz.potansiyel.hedef_bandi }}
               </p>
             {% endif %}
           </div>
-          <div class="beklenti-kutu" style="background:#f0fdf4; border-color:#bbf7d0;">
+          <div class="beklenti-kutu sx-630">
             <strong>Üst Sınırı Zorlarsa Kaç Puan Alabilir? → {{ analiz.beklenti.ust_sinir_puan }} Puan (~%{{ analiz.beklenti.ust_sinir_dilim }})</strong>
-            <p style="margin:4px 0 0; font-size:0.88rem; color:#065f46;">{{ analiz.beklenti.ust_sinir_aciklama }}</p>
+            <p class="sx-631">{{ analiz.beklenti.ust_sinir_aciklama }}</p>
           </div>
-          <div class="beklenti-kutu" style="background:#f8fafc; border-color:#cbd5e1;">
+          <div class="beklenti-kutu sx-632">
             <strong>Beklenen Yerleştirme &amp; Hedef Projeksiyonu:</strong>
-            <p style="margin:4px 0 0; font-size:0.9rem;">{{ analiz.beklenti.hedef_ozet }}</p>
-            <p style="margin:6px 0 0; font-size:0.84rem; color:#475569;">
+            <p class="sx-628">{{ analiz.beklenti.hedef_ozet }}</p>
+            <p class="sx-633">
               • Acele/yanlış azaltma ile tahmini geri kazanım: <strong>+{{ analiz.beklenti.yanlis_telafi_potansiyel }} net</strong><br />
               • Kronik konu eksiklerini kapatma kazancı: <strong>+{{ analiz.beklenti.konu_telafi_potansiyel }} net</strong><br />
               • Çözülen telafi soru sayısı: <strong>{{ analiz.telafi_ozet.toplam_soru }} soru</strong>
@@ -568,7 +658,7 @@
           </div>
           <div class="nav-actions">
             {% for adim in analiz.beklenti.eylem_adimlari %}
-              <a href="{{ adim.url }}" class="{{ 'btn-nav-primary' if loop.first else 'btn-nav-secondary' }}" style="font-size:0.83rem; padding:8px 13px;">
+              <a href="{{ adim.url }}" class="{{ 'btn-nav-primary' if loop.first else 'btn-nav-secondary' }} sx-634">
                 {{ adim.metin }} →
               </a>
             {% endfor %}
@@ -602,10 +692,6 @@
 
     function profilDersYukselisKartAcKapat(acik) {
       _profilKartToggle('profil_ders_yukselis_karti', 'profil_ders_yukselis_kapak', 'profil_ders_yukselis_icerik', 'btn_profil_ders_yukselis_goster', acik);
-    }
-
-    function profilKronikEksiklerKartAcKapat(acik) {
-      _profilKartToggle('profil_kronik_eksikler_karti', 'profil_kronik_eksikler_kapak', 'profil_kronik_eksikler_icerik', 'btn_profil_kronik_eksikler_goster', acik);
     }
 
     function profilKronolojiKartAcKapat(acik) {

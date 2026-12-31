@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>İstanbul Nitelikli Lise Seçimi &amp; Projeksiyon</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/lise_secimi.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/lise_secimi.css', v='20261231_2') }}" />
 </head>
 <body>
   <header class="test-header">
@@ -28,15 +28,15 @@
         <span>Deneme Puanı: <strong>{{ projeksiyon.lgs_puan if projeksiyon.lgs_puan is not none else '-' }}</strong></span>
         <span>Yüzdelik Dilim: <strong>{{ '%' ~ projeksiyon.yuzdelik_dilim if projeksiyon.yuzdelik_dilim is not none else '-' }}</strong></span>
         <span>OBP: <strong>{{ projeksiyon.obp if projeksiyon.obp is not none else 'Girilmedi' }}</strong></span>
-        <span>Harmanlanmış Hedef Puan: <strong style="color:#4F46E5;">{{ projeksiyon.harman_puan if projeksiyon.harman_puan is not none else '-' }}</strong></span>
+        <span>Harmanlanmış Hedef Puan: <strong class="sx-346">{{ projeksiyon.harman_puan if projeksiyon.harman_puan is not none else '-' }}</strong></span>
         {% if projeksiyon.hedef_tavan_puan is not none %}
-        <span>Eksikler Kapatılırsa Tavan: <strong style="color:#059669;">{{ projeksiyon.hedef_tavan_puan }}</strong></span>
+        <span>Eksikler Kapatılırsa Tavan: <strong class="sx-347">{{ projeksiyon.hedef_tavan_puan }}</strong></span>
         {% endif %}
       </div>
 
       {% if projeksiyon.konu_eksikleri or projeksiyon.zayif_dersler %}
-      <div style="margin-top:0.9rem; background:#FFFBEB; border:1px solid #FDE68A; border-radius:0.75rem; padding:0.75rem 1rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.65rem;">
-        <div style="font-size:0.86rem; color:#78350F;">
+      <div class="sx-348">
+        <div class="sx-349">
           <strong>🎯 Denemeden Tespit Edilen Eksikler:</strong>
           {% if projeksiyon.konu_eksikleri %}
             {% for k in projeksiyon.konu_eksikleri[:4] %}{{ k.ders_adi }} ({{ k.konu_adi }}){{ ", " if not loop.last }}{% endfor %}
@@ -44,7 +44,7 @@
             {{ projeksiyon.zayif_dersler }}
           {% endif %}
         </div>
-        <a href="/konu-calisma?ogrenci_id={{ ogrenci_id }}" class="btn-nav-secondary" style="padding:0.4rem 0.85rem; font-size:0.8rem;">
+        <a href="/konu-calisma?ogrenci_id={{ ogrenci_id }}" class="btn-nav-secondary sx-350">
           📚 Eksikleri Tamamla &amp; PDF →
         </a>
       </div>
@@ -54,15 +54,15 @@
         <strong>{{ projeksiyon.alternatif_rota.baslik }}:</strong>
         {{ projeksiyon.alternatif_rota.aciklama }}
         {% if projeksiyon.alternatif_rota.aktif %}
-        <div style="margin-top:0.75rem; display:flex; flex-wrap:wrap; gap:0.5rem;">
-          <a href="/obp-liseler?ogrenci_id={{ ogrenci_id }}" class="btn-nav-primary" style="font-size:0.86rem;">
+        <div class="sx-351">
+          <a href="/obp-liseler?ogrenci_id={{ ogrenci_id }}" class="btn-nav-primary sx-352">
             🏫 OBP Lise Seçimine Git (Sadece OBP ile Alan Liseler) →
           </a>
         </div>
         {% endif %}
       </div>
 
-      <form method="POST" action="/lise-secimi?ogrenci_id={{ ogrenci_id }}" class="grid-2" style="align-items:end;">
+      <form method="POST" action="/lise-secimi?ogrenci_id={{ ogrenci_id }}" class="grid-2 sx-165">
         <div class="field-group">
           <label for="obp_puani">6–7–8. Sınıf OBP Puanını Gir / Güncelle (50–100)</label>
           <input id="obp_puani" name="obp_puani" type="number" step="0.01" min="50" max="100"
@@ -76,9 +76,9 @@
     </section>
 
     <section class="panel-card">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:0.85rem;">
+      <div class="sx-353">
         <div>
-          <h3 style="margin-bottom:0.2rem;">
+          <h3 class="sx-124">
             {% if tumunu_goster %}
               Tüm İstanbul Nitelikli Liseler (<span id="gorunen_lise_sayisi">{{ projeksiyon.liseler | length }}</span> Okul)
             {% elif projeksiyon.lgs_puan is not none and not projeksiyon.nitelikli_yetiyor_mu %}
@@ -87,38 +87,37 @@
               🎯 Sana Özel Hedef Liseler (<span id="gorunen_lise_sayisi">{{ projeksiyon.liseler | length }}</span> Okul)
             {% endif %}
           </h3>
-          <p style="font-size:0.83rem; color:#64748B;">
+          <p class="sx-354">
             {% if tumunu_goster %}
               Katalogdaki tüm liseler puan sırasıyla listelenmektedir.
             {% elif projeksiyon.lgs_puan is not none and not projeksiyon.nitelikli_yetiyor_mu %}
-              Mevcut puanınla ({{ projeksiyon.lgs_puan }}) yerleşebileceğin nitelikli lise henüz yok (en düşük taban {{ projeksiyon.min_nitelikli_puan }}). Şu anki yerleştirme için yukarıdan <a href="/obp-liseler?ogrenci_id={{ ogrenci_id }}" style="font-weight:700; color:#4F46E5;">OBP Lise Seçimi</a> ekranını kullanabilir, eksikleri kapatarak aşağıdaki en yakın nitelikli liseleri hedefleyebilirsin.
+              Mevcut puanınla ({{ projeksiyon.lgs_puan }}) yerleşebileceğin nitelikli lise henüz yok (en düşük taban {{ projeksiyon.min_nitelikli_puan }}). Şu anki yerleştirme için yukarıdan <a href="/obp-liseler?ogrenci_id={{ ogrenci_id }}" class="sx-355">OBP Lise Seçimi</a> ekranını kullanabilir, eksikleri kapatarak aşağıdaki en yakın nitelikli liseleri hedefleyebilirsin.
             {% else %}
               Deneme puanın ve OBP'n harmanlanarak puan bandına en uygun Nitelikli Anadolu, Fen ve MTAL okulları otomatik seçildi.
             {% endif %}
           </p>
         </div>
-        <div style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
+        <div class="sx-308">
           <input id="lise_arama" type="text" placeholder="Okul, ilçe veya branş ara..."
-                 oninput="liseleriFiltrele()"
-                 style="padding:0.55rem 0.9rem; border:1.5px solid #CBD5E1; border-radius:0.65rem; font-size:0.9rem; width:100%; max-width:300px; min-width:0; flex:1 1 190px;" />
+                 oninput="liseleriFiltrele()" class="sx-356" />
           {% if tumunu_goster %}
-            <a href="/lise-secimi?ogrenci_id={{ ogrenci_id }}" class="btn-nav-primary" style="padding:0.5rem 0.9rem; font-size:0.82rem;">
+            <a href="/lise-secimi?ogrenci_id={{ ogrenci_id }}" class="btn-nav-primary sx-282">
               🎯 Yalnızca Hedef Liseler ({{ projeksiyon.hedef_liseler | length }})
             </a>
           {% else %}
-            <a href="/lise-secimi?ogrenci_id={{ ogrenci_id }}&tum=1" class="btn-nav-secondary" style="padding:0.5rem 0.9rem; font-size:0.82rem;">
+            <a href="/lise-secimi?ogrenci_id={{ ogrenci_id }}&tum=1" class="btn-nav-secondary sx-282">
               Tüm Listeyi Gör ({{ projeksiyon.toplam_katalog_sayisi }})
             </a>
           {% endif %}
         </div>
       </div>
 
-      <div id="tur_filtreleri" style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:1.15rem;">
-        <button type="button" class="btn-nav-primary filtre-btn" data-tur="TUMU" onclick="turSec('TUMU', this)" style="border:none; cursor:pointer; padding:0.45rem 0.9rem; font-size:0.84rem;">Tümü ({{ projeksiyon.liseler | length }})</button>
-        <button type="button" class="btn-nav-secondary filtre-btn" data-tur="MTAL" onclick="turSec('MTAL', this)" style="cursor:pointer; padding:0.45rem 0.9rem; font-size:0.84rem;">🛠️ Nitelikli MTAL</button>
-        <button type="button" class="btn-nav-secondary filtre-btn" data-tur="FEN" onclick="turSec('FEN', this)" style="cursor:pointer; padding:0.45rem 0.9rem; font-size:0.84rem;">🔬 Fen Lisesi</button>
-        <button type="button" class="btn-nav-secondary filtre-btn" data-tur="ANADOLU" onclick="turSec('ANADOLU', this)" style="cursor:pointer; padding:0.45rem 0.9rem; font-size:0.84rem;">📘 Nitelikli Anadolu</button>
-        <button type="button" class="btn-nav-secondary filtre-btn" data-tur="SOSYAL" onclick="turSec('SOSYAL', this)" style="cursor:pointer; padding:0.45rem 0.9rem; font-size:0.84rem;">📚 Sosyal Bilimler Lisesi</button>
+      <div id="tur_filtreleri" class="sx-357">
+        <button type="button" class="btn-nav-primary filtre-btn sx-358" data-tur="TUMU" onclick="turSec('TUMU', this)">Tümü ({{ projeksiyon.liseler | length }})</button>
+        <button type="button" class="btn-nav-secondary filtre-btn sx-359" data-tur="MTAL" onclick="turSec('MTAL', this)">🛠️ Nitelikli MTAL</button>
+        <button type="button" class="btn-nav-secondary filtre-btn sx-359" data-tur="FEN" onclick="turSec('FEN', this)">🔬 Fen Lisesi</button>
+        <button type="button" class="btn-nav-secondary filtre-btn sx-359" data-tur="ANADOLU" onclick="turSec('ANADOLU', this)">📘 Nitelikli Anadolu</button>
+        <button type="button" class="btn-nav-secondary filtre-btn sx-359" data-tur="SOSYAL" onclick="turSec('SOSYAL', this)">📚 Sosyal Bilimler Lisesi</button>
       </div>
 
       <div class="lise-grid">
@@ -132,7 +131,7 @@
             <div class="lise-ust">
               <span class="lise-sira">#{{ loop.index }}</span>
               {% if kat == 'MTAL' %}
-                <span style="background:#FEF3C7; color:#92400E; border:1px solid #FDE68A; padding:0.18rem 0.55rem; border-radius:999px; font-size:0.74rem; font-weight:700;">🛠️ Nitelikli MTAL</span>
+                <span class="sx-360">🛠️ Nitelikli MTAL</span>
               {% endif %}
               <span class="puan-rozet">{{ lise.ortalama_puan }} Puan • %{{ lise.yerlesim_dilimi }}</span>
             </div>
@@ -145,7 +144,7 @@
             <p class="lise-brans"><strong>Ağırlık:</strong> {{ lise.agirlikli_brans }}</p>
           </div>
             <div class="section-subhead">Okul Yönelimi &amp; Branş Ağırlığı</div>
-      <p style="font-size: 0.95rem; color: #1E293B; line-height: 1.6;">
+      <p class="sx-345">
         <strong>Alan Türü:</strong> {{ lise.alan_turu or lise.tur }} •
         <strong>Ağırlıklı Branşlar:</strong> {{ lise.agirlikli_brans }}
         {% if lise.hazirlik_dili %} • <strong>Dil / Hazırlık:</strong> {{ lise.hazirlik_dili }}{% endif %}

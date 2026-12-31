@@ -1,0 +1,10 @@
+@use "mixins";
+@use "extracted_rules" as ext;
+
+@include ext.inline_extracted_rules;
+
+@include mixins.tablet-landscape {
+  .sx-d-none-landscape-keep {
+    display: none;
+  }
+}

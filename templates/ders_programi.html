@@ -5,104 +5,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kişiselleştirilmiş Haftalık Ders Çalışma Programı - Kariyer Asistani</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-    <style>
-      .ozet-kpi-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-        gap: 0.75rem;
-        margin-bottom: 1.75rem;
-      }
-      .ozet-kpi-kart {
-        background: #F8FAFC;
-        border: 1px solid #E2E8F0;
-        border-top: 3px solid #4F46E5;
-        border-radius: 0.75rem;
-        padding: 0.85rem 0.95rem;
-      }
-      .ozet-kpi-baslik {
-        font-size: 0.74rem;
-        font-weight: 700;
-        text-transform: uppercase;
-        color: #64748B;
-        margin-bottom: 0.25rem;
-      }
-      .ozet-kpi-deger {
-        font-size: 0.98rem;
-        font-weight: 800;
-        color: #0F172A;
-      }
-      .ozet-kpi-alt {
-        font-size: 0.77rem;
-        color: #475569;
-        margin-top: 0.18rem;
-      }
-      .gun-meta-serit {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.45rem;
-        margin: 0.55rem 0 0.7rem 0;
-      }
-      .gun-meta-rozet {
-        font-size: 0.76rem;
-        font-weight: 700;
-        padding: 0.22rem 0.6rem;
-        border-radius: 999px;
-        border: 1px solid #CBD5E1;
-        background: #F8FAFC;
-        color: #1E293B;
-      }
-      .rozet-soru { background: #EEF2FF; border-color: #C7D2FE; color: #312E81; }
-      .rozet-saat { background: #F0FDF4; border-color: #BBF7D0; color: #166534; }
-      .rozet-okul { background: #EFF6FF; border-color: #BFDBFE; color: #1E40AF; }
-      .rozet-okuma { background: #FFFBEB; border-color: #FDE68A; color: #92400E; }
-      .rozet-deneme { background: #FEF2F2; border-color: #FECACA; color: #991B1B; }
-
-      .zaman-cizelgesi {
-        display: flex;
-        flex-direction: column;
-        gap: 0.4rem;
-        margin-top: 0.7rem;
-      }
-      .zaman-blok {
-        display: grid;
-        grid-template-columns: 112px 1fr;
-        gap: 0.65rem;
-        align-items: start;
-        padding: 0.5rem 0.75rem;
-        border-radius: 0.55rem;
-        border: 1px solid #E2E8F0;
-        background: #FFFFFF;
-        font-size: 0.84rem;
-      }
-      .zaman-saat {
-        font-weight: 800;
-        color: #312E81;
-        font-size: 0.8rem;
-        white-space: nowrap;
-      }
-      .zaman-okul { border-left: 3px solid #2563EB; background: #F8FBFF; }
-      .zaman-eksik { border-left: 3px solid #DC2626; background: #FFF9F9; }
-      .zaman-deneme { border-left: 3px solid #B91C1C; background: #FEF2F2; }
-      .zaman-soru { border-left: 3px solid #059669; background: #F6FEF9; }
-      .zaman-okuma { border-left: 3px solid #D97706; background: #FFFDF2; }
-      .zaman-mola { border-left: 3px solid #94A3B8; background: #F8FAFC; color: #64748B; }
-      @media (max-width: 900px) {
-        .ozet-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      }
-      @media (max-width: 640px) {
-        .ozet-kpi-grid { grid-template-columns: 1fr; }
-        .zaman-blok { grid-template-columns: 1fr; gap: 0.25rem; }
-        .gun-meta-rozet { font-size: 0.72rem; }
-      }
-    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v='20261231_2') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/ders_programi.css', v='20261231_2') }}">
 </head>
 
 <body class="test-body">
 
     <header class="test-header">
         <div class="header-content">
-            <span class="badge-pill" style="background: #ECFDF5; color: #059669;">
+            <span class="badge-pill sx-056">
                 📅 {% if ogrenci_turu == 'LGS' %}LGS{% elif ogrenci_turu == 'ARA' %}Ara Sınıf (9–12){% else %}YKS{% endif %} Çalışma Kampı
             </span>
             <h1>Kişiselleştirilmiş Haftalık Ders Programı</h1>
@@ -115,50 +26,50 @@
         {% endif %}
     </header>
 
-    <main class="test-container" style="max-width: 60rem;">
+    <main class="test-container">
 
-        <div class="quiz-card" style="padding: 2.5rem 2rem;">
+        <div class="quiz-card sx-057">
 
-            <div style="text-align: center; margin-bottom: 2rem;">
-                <span style="color: #64748B; font-size: 0.9rem;">
+            <div class="sx-058">
+                <span class="sx-059">
                     {% if ogrenci_turu == 'LGS' %}LGS (8. Sınıf){% elif ogrenci_turu == 'ARA' %}Ara Sınıf (9–12. Sınıf){% else %}YKS{% endif %} Seviyesine Özel 2 Aşamalı Program:
                 </span>
-                <h2 style="color: #059669; font-size: 1.85rem; margin: 0.25rem 0;">{{ program_adi }}</h2>
-                <p style="color: #334155; font-size: 0.95rem; margin-top: 0.5rem;">
+                <h2 class="sx-060">{{ program_adi }}</h2>
+                <p class="sx-061">
                     {{ alt_baslik or ('Test sonucun olan ' ~ alan ~ ' alanındaki hedeflerine odaklanman için önce eksik tamamlama ve test çözme, ardından genel çalışma düzeni planlandı.') }}
                 </p>
             </div>
 
             {% if gelisim_plani %}
-            <div style="background:linear-gradient(135deg, #EEF2FF 0%, #F0FDF4 100%); border:1.5px solid #C7D2FE; border-radius:0.85rem; padding:1rem 1.15rem; margin-bottom:1.5rem;">
-                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.55rem;">
-                    <strong style="color:#1E1B4B; font-size:1rem;">🧭 {{ gelisim_plani.strateji_baslik }}</strong>
-                    <span style="background:#FFFFFF; border:1px solid #C7D2FE; color:#312E81; padding:0.2rem 0.65rem; border-radius:999px; font-size:0.78rem; font-weight:700;">
+            <div class="sx-062">
+                <div class="sx-063">
+                    <strong class="sx-064">🧭 {{ gelisim_plani.strateji_baslik }}</strong>
+                    <span class="sx-065">
                         {% if gelisim_plani.veri_var_mi %}İlerleme: {{ gelisim_plani.trend_etiket }} • Çaba Skoru: {{ gelisim_plani.caba_puan }}/100{% else %}Başlangıç Programı{% endif %}
                     </span>
                 </div>
-                <p style="margin:0 0 0.7rem 0; color:#334155; font-size:0.88rem;">{{ gelisim_plani.strateji_aciklama }}</p>
+                <p class="sx-066">{{ gelisim_plani.strateji_aciklama }}</p>
                 {% if gelisim_plani.veri_var_mi %}
-                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(175px, 1fr)); gap:0.55rem;">
-                    <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:0.6rem; padding:0.55rem 0.75rem;">
-                        <div style="font-size:0.72rem; font-weight:700; color:#64748B;">İLERLEME &amp; BEKLENTİ</div>
-                        <div style="font-size:0.9rem; font-weight:800; color:#0F172A;">{{ gelisim_plani.son_net }} → {{ gelisim_plani.beklenti_tam_net }} Net</div>
-                        <div style="font-size:0.75rem; color:#475569;">Kısa Vade: {{ gelisim_plani.beklenti_kisa_puan }} Puan • Tam Çaba: {{ gelisim_plani.beklenti_tam_puan }} Puan</div>
+                <div class="sx-067">
+                    <div class="sx-068">
+                        <div class="sx-069">İLERLEME &amp; BEKLENTİ</div>
+                        <div class="sx-070">{{ gelisim_plani.son_net }} → {{ gelisim_plani.beklenti_tam_net }} Net</div>
+                        <div class="sx-071">Kısa Vade: {{ gelisim_plani.beklenti_kisa_puan }} Puan • Tam Çaba: {{ gelisim_plani.beklenti_tam_puan }} Puan</div>
                     </div>
-                    <div style="background:#FFFFFF; border:1px solid #86EFAC; border-radius:0.6rem; padding:0.55rem 0.75rem;">
-                        <div style="font-size:0.72rem; font-weight:700; color:#065F46;">ÜST SINIRI ZORLARSA</div>
-                        <div style="font-size:0.95rem; font-weight:800; color:#059669;">{{ gelisim_plani.ust_sinir_puan }} Puan ({{ gelisim_plani.ust_sinir_net }} Net)</div>
-                        <div style="font-size:0.75rem; color:#047857;">Hedef Dilim: ~%{{ gelisim_plani.ust_sinir_dilim }}</div>
+                    <div class="sx-072">
+                        <div class="sx-073">ÜST SINIRI ZORLARSA</div>
+                        <div class="sx-074">{{ gelisim_plani.ust_sinir_puan }} Puan ({{ gelisim_plani.ust_sinir_net }} Net)</div>
+                        <div class="sx-075">Hedef Dilim: ~%{{ gelisim_plani.ust_sinir_dilim }}</div>
                     </div>
-                    <div style="background:#FFFFFF; border:1px solid #C7D2FE; border-radius:0.6rem; padding:0.55rem 0.75rem;">
-                        <div style="font-size:0.72rem; font-weight:700; color:#312E81;">POTANSİYEL NEDİR?</div>
-                        <div style="font-size:0.86rem; font-weight:800; color:#1E1B4B;">{{ gelisim_plani.potansiyel_duzey }}</div>
-                        <div style="font-size:0.75rem; color:#475569;">{{ gelisim_plani.hedef_bandi }}</div>
+                    <div class="sx-076">
+                        <div class="sx-077">POTANSİYEL NEDİR?</div>
+                        <div class="sx-078">{{ gelisim_plani.potansiyel_duzey }}</div>
+                        <div class="sx-071">{{ gelisim_plani.hedef_bandi }}</div>
                     </div>
-                    <div style="background:#FFFFFF; border:1px solid #FDE68A; border-radius:0.6rem; padding:0.55rem 0.75rem;">
-                        <div style="font-size:0.72rem; font-weight:700; color:#92400E;">NE KADAR ÇABALARSA?</div>
-                        <div style="font-size:0.82rem; font-weight:700; color:#78350F;">{{ gelisim_plani.caba_baslik }}</div>
-                        <div style="font-size:0.75rem; color:#78350F;">{{ gelisim_plani.caba_tavsiye }}</div>
+                    <div class="sx-079">
+                        <div class="sx-080">NE KADAR ÇABALARSA?</div>
+                        <div class="sx-081">{{ gelisim_plani.caba_baslik }}</div>
+                        <div class="sx-082">{{ gelisim_plani.caba_tavsiye }}</div>
                     </div>
                 </div>
                 {% endif %}
@@ -167,27 +78,27 @@
 
             {% if ozet %}
             <div class="ozet-kpi-grid">
-                <div class="ozet-kpi-kart" style="border-top-color:#4F46E5;">
+                <div class="ozet-kpi-kart sx-083">
                     <div class="ozet-kpi-baslik">🎯 Haftalık Soru Hedefi</div>
                     <div class="ozet-kpi-deger">{{ ozet.haftalik_soru }} Soru</div>
                     <div class="ozet-kpi-alt">Günlük ort. ~{{ ozet.gunluk_ortalama_soru }} soru</div>
                 </div>
-                <div class="ozet-kpi-kart" style="border-top-color:#DC2626;">
+                <div class="ozet-kpi-kart sx-084">
                     <div class="ozet-kpi-baslik">📝 Deneme Günleri (Haftada {{ ozet.deneme_sayisi }} Gün)</div>
                     <div class="ozet-kpi-deger">{{ ozet.deneme_gunleri }}</div>
                     <div class="ozet-kpi-alt">2 hafta içi branş + 2 hafta sonu tam deneme</div>
                 </div>
-                <div class="ozet-kpi-kart" style="border-top-color:#2563EB;">
+                <div class="ozet-kpi-kart sx-085">
                     <div class="ozet-kpi-baslik">🏫 Okul Pekiştirme &amp; Ödev</div>
                     <div class="ozet-kpi-deger">{{ ozet.okul_odev_saati }}</div>
                     <div class="ozet-kpi-alt">Her gün okul ders tekrarı ve ödev zamanı</div>
                 </div>
-                <div class="ozet-kpi-kart" style="border-top-color:#D97706;">
+                <div class="ozet-kpi-kart sx-086">
                     <div class="ozet-kpi-baslik">📖 Günlük Kitap Okuma Saati</div>
                     <div class="ozet-kpi-deger">{{ ozet.kitap_okuma_saati }}</div>
                     <div class="ozet-kpi-alt">Paragraf hızı ve odaklanma rutini</div>
                 </div>
-                <div class="ozet-kpi-kart" style="border-top-color:#059669;">
+                <div class="ozet-kpi-kart sx-087">
                     <div class="ozet-kpi-baslik">⏰ Çalışma Saat Aralığı</div>
                     <div class="ozet-kpi-deger">H.İçi {{ ozet.hafta_ici_saat }}</div>
                     <div class="ozet-kpi-alt">H.Sonu {{ ozet.hafta_sonu_saat }}</div>
@@ -196,36 +107,34 @@
             {% endif %}
 
             <!-- 1. AŞAMA: ÖNCELİKLİ EKSİK TAMAMLAMA VE TEST ÇÖZME -->
-            <div style="margin-bottom: 2rem;">
-                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.85rem;">
-                    <h3 style="color: #991B1B; font-size: 1.15rem; margin: 0;">
+            <div class="sx-088">
+                <div class="sx-089">
+                    <h3 class="sx-090">
                         1. Aşama (Öncelikli): Eksik Tamamlama ve Konu Testi Çözme
                     </h3>
-                    <span class="day-focus" style="background: #FEF2F2; color: #DC2626;">Önce Eksikleri Kapat</span>
+                    <span class="day-focus sx-091">Önce Eksikleri Kapat</span>
                 </div>
 
                 {% if eksik_plani %}
-                    <div class="schedule-container" style="margin-top: 0.5rem; margin-bottom: 1rem;">
+                    <div class="schedule-container sx-092">
                         {% for item in eksik_plani %}
-                        <div class="schedule-card" style="border-left-color: #DC2626; background: #FFFBFB;">
-                            <div class="day-header" style="flex-wrap: wrap; gap: 0.5rem;">
-                                <h3 class="day-name" style="font-size: 1.05rem;">
+                        <div class="schedule-card sx-093">
+                            <div class="day-header sx-094">
+                                <h3 class="day-name sx-095">
                                     {{ loop.index }}. {{ item.ders_adi }} — {{ item.konu_adi }}
                                 </h3>
-                                <span class="day-focus" style="background: #FEF2F2; color: #DC2626;">{{ item.durum }}</span>
+                                <span class="day-focus sx-091">{{ item.durum }}</span>
                             </div>
-                            <p class="day-desc" style="margin-top: 0.35rem;">
+                            <p class="day-desc sx-096">
                                 <b>1) Eksik Tamamlama:</b> {{ item.adim_1 }}<br/>
                                 <b>2) Test Çözme:</b> {{ item.adim_2 }}
                             </p>
                             {% if ogrenci_id %}
-                            <div style="margin-top: 0.5rem; display: flex; flex-wrap: wrap; gap: 0.5rem;">
-                                <a href="/konu-calisma?ogrenci_id={{ ogrenci_id }}&ders={{ item.ders_adi | urlencode }}&konu={{ item.konu_adi | urlencode }}"
-                                   style="background: #EEF2FF; color: #312E81; border: 1px solid #C7D2FE; padding: 0.35rem 0.75rem; border-radius: 0.45rem; text-decoration: none; font-size: 0.8rem; font-weight: 600;">
+                            <div class="sx-097">
+                                <a href="/konu-calisma?ogrenci_id={{ ogrenci_id }}&ders={{ item.ders_adi | urlencode }}&konu={{ item.konu_adi | urlencode }}" class="sx-098">
                                     📘 Konuyu Tekrar Et &amp; Test Çöz
                                 </a>
-                                <a href="/konu-calisma/pdf?ogrenci_id={{ ogrenci_id }}&ders={{ item.ders_adi | urlencode }}&konu={{ item.konu_adi | urlencode }}"
-                                   style="background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA; padding: 0.35rem 0.75rem; border-radius: 0.45rem; text-decoration: none; font-size: 0.8rem; font-weight: 600;">
+                                <a href="/konu-calisma/pdf?ogrenci_id={{ ogrenci_id }}&ders={{ item.ders_adi | urlencode }}&konu={{ item.konu_adi | urlencode }}" class="sx-099">
                                     ⬇ PDF Çıktısı Al
                                 </a>
                             </div>
@@ -236,29 +145,28 @@
                 {% endif %}
 
                 {% if zayif_ozet_listesi or zayif_dersler or konu_eksikleri %}
-                <div class="schedule-card" style="border-left-color: #F59E0B;" id="tum_zayif_ders_ozet_karti">
-                    <div class="day-header" style="flex-wrap:wrap; gap:0.5rem;">
+                <div class="schedule-card sx-100" id="tum_zayif_ders_ozet_karti">
+                    <div class="day-header sx-094">
                         <h3 class="day-name">🎯 Denemelerden Gelen Tüm Zayıf / Düşüş Gösteren Dersler ve Konu Özeti</h3>
-                        <span class="day-focus" style="background: #FEF3C7; color: #92400E;">
+                        <span class="day-focus sx-101">
                             {{ zayif_ozet_listesi | length if zayif_ozet_listesi else 'Kayıtlı' }} Ders Analizi
                         </span>
                     </div>
                     {% if zayif_ozet_listesi %}
-                    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:0.65rem; margin-top:0.65rem;">
+                    <div class="sx-102">
                         {% for oz in zayif_ozet_listesi %}
                         <div style="background:#FFFFFF; border:1px solid {{ '#FCA5A5' if oz.durum_kod == 'DUSUS' else '#FDE68A' }}; border-radius:0.65rem; padding:0.65rem 0.8rem;">
-                            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem; flex-wrap:wrap;">
-                                <strong style="color:#0F172A; font-size:0.9rem;">{{ oz.ders_adi }}</strong>
+                            <div class="sx-103">
+                                <strong class="sx-104">{{ oz.ders_adi }}</strong>
                                 <span style="font-size:0.73rem; font-weight:700; padding:0.15rem 0.5rem; border-radius:999px; background:{{ '#FEF2F2' if oz.durum_kod == 'DUSUS' else '#FEF3C7' }}; color:{{ '#B91C1C' if oz.durum_kod == 'DUSUS' else '#92400E' }};">
                                     {{ oz.durum_etiketi }}
                                 </span>
                             </div>
-                            <div style="font-size:0.78rem; color:#475569; margin-top:0.25rem;">{{ oz.metrik_ozeti }}</div>
+                            <div class="sx-105">{{ oz.metrik_ozeti }}</div>
                             {% if oz.konular %}
-                            <div style="display:flex; flex-wrap:wrap; gap:0.35rem; margin-top:0.4rem;">
+                            <div class="sx-106">
                                 {% for k_adi in oz.konular[:3] %}
-                                <a href="/konu-calisma?ogrenci_id={{ ogrenci_id or 1 }}&ders={{ oz.ders_adi | urlencode }}&konu={{ k_adi | urlencode }}"
-                                   style="background:#EEF2FF; color:#312E81; border:1px solid #C7D2FE; border-radius:999px; padding:0.14rem 0.5rem; font-size:0.73rem; font-weight:600; text-decoration:none;">
+                                <a href="/konu-calisma?ogrenci_id={{ ogrenci_id or 1 }}&ders={{ oz.ders_adi | urlencode }}&konu={{ k_adi | urlencode }}" class="sx-107">
                                     📘 {{ k_adi }}
                                 </a>
                                 {% endfor %}
@@ -273,9 +181,9 @@
                     </p>
                     {% endif %}
                     {% if konu_eksikleri %}
-                    <div style="display:flex; flex-wrap:wrap; gap:0.4rem; margin-top:0.65rem;">
+                    <div class="sx-108">
                         {% for k in konu_eksikleri[:10] %}
-                        <span style="background:#EEF2FF; color:#312E81; border:1px solid #C7D2FE; border-radius:999px; padding:0.2rem 0.6rem; font-size:0.78rem; font-weight:600;">
+                        <span class="sx-109">
                             {{ k.ders_adi }}: {{ k.konu_adi }} (Y:{{ k.yanlis | int }})
                         </span>
                         {% endfor %}
@@ -286,8 +194,8 @@
             </div>
 
             <!-- 2. AŞAMA: HAFTALIK DERS ÇALIŞMA PROGRAMI (SAAT ARALIĞI, SORU HEDEFİ, OKUL/ÖDEV, OKUMA, 4 DENEME GÜNÜ) -->
-            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.5rem;">
-                <h3 style="color: #065F46; font-size: 1.15rem; margin: 0;">
+            <div class="sx-110">
+                <h3 class="sx-111">
                     2. Aşama: 7 Günlük Saat Aralıklı Çalışma, Okul/Ödev, Kitap Okuma &amp; 4 Deneme Programı
                 </h3>
             </div>
@@ -296,7 +204,7 @@
                 {% set deneme_mi = item.deneme_gunu %}
                 {% set oncelik_mi = item.asama and '1.' in item.asama %}
                 <div class="schedule-card" style="border-left-color: {{ '#B91C1C' if deneme_mi else ('#DC2626' if oncelik_mi else '#10B981') }};">
-                    <div class="day-header" style="flex-wrap: wrap; gap: 0.5rem;">
+                    <div class="day-header sx-094">
                         <h3 class="day-name">{{ item.gun }} — {{ item.odak }}</h3>
                         <span class="day-focus" style="{{ 'background: #FEF2F2; color: #B91C1C; border:1px solid #FECACA;' if deneme_mi else ('background: #FEF2F2; color: #DC2626;' if oncelik_mi else '') }}">
                             {{ '📝 ' ~ item.asama if deneme_mi else (item.asama or 'Genel Çalışma') }}
@@ -322,7 +230,7 @@
                             <div class="zaman-saat">{{ b.saat }}</div>
                             <div>
                                 <strong>{{ b.baslik }}</strong>
-                                <div style="color:#475569; font-size:0.8rem; margin-top:0.1rem;">{{ b.aciklama }}</div>
+                                <div class="sx-112">{{ b.aciklama }}</div>
                             </div>
                         </div>
                         {% endfor %}
@@ -332,26 +240,26 @@
                 {% endfor %}
             </div>
 
-            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 2rem;">
+            <div class="sx-113">
                 {% if ogrenci_id %}
-                <a href="/konu-calisma?ogrenci_id={{ ogrenci_id }}" style="background: #DC2626; color: white; padding: 0.75rem 1.5rem; border-radius: 0.5rem; text-decoration: none; font-weight: 600;">
+                <a href="/konu-calisma?ogrenci_id={{ ogrenci_id }}" class="sx-114">
                     📚 Konu Tekrarı, Test &amp; PDF Çıktısı
                 </a>
                 {% endif %}
                 {% if ogrenci_turu == 'LGS' %}
-                <a href="/lise-secimi?ogrenci_id={{ ogrenci_id or 1 }}" style="background: #4F46E5; color: white; padding: 0.75rem 2rem; border-radius: 0.5rem; text-decoration: none; font-weight: 600;">
+                <a href="/lise-secimi?ogrenci_id={{ ogrenci_id or 1 }}" class="sx-053">
                     ← LGS Lise Seçimine Dön
                 </a>
                 {% elif ogrenci_turu == 'ARA' %}
-                <a href="/ara-sinif-yonelim?ogrenci_id={{ ogrenci_id or 1 }}" style="background: #4F46E5; color: white; padding: 0.75rem 2rem; border-radius: 0.5rem; text-decoration: none; font-weight: 600;">
+                <a href="/ara-sinif-yonelim?ogrenci_id={{ ogrenci_id or 1 }}" class="sx-053">
                     ← Ara Sınıf Hedef Yönelimine Dön
                 </a>
                 {% else %}
-                <a href="/yol-haritasi?ogrenci_id={{ ogrenci_id or 1 }}&alan={{ alan }}" style="background: #4F46E5; color: white; padding: 0.75rem 2rem; border-radius: 0.5rem; text-decoration: none; font-weight: 600;">
+                <a href="/yol-haritasi?ogrenci_id={{ ogrenci_id or 1 }}&alan={{ alan }}" class="sx-053">
                     ← Kariyer Yol Haritasına Dön
                 </a>
                 {% endif %}
-                <a href="/bitti?ogrenci_id={{ ogrenci_id or 1 }}&alan={{ alan }}" style="background: #059669; color: white; padding: 0.75rem 2rem; border-radius: 0.5rem; text-decoration: none; font-weight: 600;">
+                <a href="/bitti?ogrenci_id={{ ogrenci_id or 1 }}&alan={{ alan }}" class="sx-115">
                     🏁 Bitti - Başarılar Dileriz! ➔
                 </a>
             </div>

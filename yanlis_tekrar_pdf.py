@@ -126,6 +126,21 @@ def yanlis_tekrar_semasi_hazirla(cursor=None) -> bool:
             f"CREATE INDEX {SCHEMA}.idx_okt_ogr ON {SCHEMA}.ogrenci_kitapciklari (ogrenci_id, kitapcik_id)",
         )
 
+        cur.execute(
+            """
+            SELECT COUNT(*)
+            FROM all_tab_columns
+            WHERE owner = 'C##CAREER_PLANNING_ASSISTANT'
+              AND table_name = 'OGRENCI_YANLIS_HAVUZU'
+              AND column_name = 'COZULDU_MU'
+            """
+        )
+        if int(cur.fetchone()[0] or 0) == 0:
+            try:
+                cur.execute(f"ALTER TABLE {SCHEMA}.ogrenci_yanlis_havuzu ADD (cozuldu_mu NUMBER(1) DEFAULT 0)")
+            except Exception:
+                pass
+
         if kendi_conn:
             kendi_conn.commit()
         return True
@@ -205,6 +220,13 @@ def yanlis_havuzuna_ekle(
                     """,
                     (str(s.get("ogrenci_cevap") or "-")[:5], mevcut_harita[s_hash]),
                 )
+                try:
+                    cur.execute(
+                        f"UPDATE {SCHEMA}.ogrenci_yanlis_havuzu SET cozuldu_mu = 0 WHERE havuz_id = :1",
+                        (mevcut_harita[s_hash],),
+                    )
+                except Exception:
+                    pass
                 continue
 
             siklar = s.get("siklar") if isinstance(s.get("siklar"), dict) and s.get("siklar") else _varsayilan_siklar(tur)
@@ -253,15 +275,14 @@ def yanlis_havuzuna_ekle(
 
 def _havuzu_denemelerden_senkronla(ogrenci_id: int):
     """
-    Daha önce çözülmüş denemelerden (optik_detay_json / exam_score_topics) henüz
-    OGRENCI_YANLIS_HAVUZU'na girmemiş yanlışları varsa havuza tekil biçimde aktarır.
+    Daha önce çözülmüş denemelerden (optik_detay_json / exam_score_topics) ve
+    OGRENCI_SORU_TAKIP yanlışlarından henüz OGRENCI_YANLIS_HAVUZU'na girmemiş
+    yanlışları havuza tekil biçimde aktarır.
     """
     if not ogrenci_id:
         return
     veri = ogrenci_yanlis_sorularini_topla(ogrenci_id, tekrarsiz=False)
-    tum = veri.get("tum_sorular") or []
-    if not tum:
-        return
+    tum = list(veri.get("tum_sorular") or [])
     conn = None
     cur = None
     try:
@@ -276,13 +297,60 @@ def _havuzu_denemelerden_senkronla(ogrenci_id: int):
             (int(ogrenci_id),),
         )
         mevcut = {str(r[0]).strip() for r in cur.fetchall() if r and r[0]}
-        yeni_liste = [s for s in tum if str(s.get("soru_hash") or "").strip() not in mevcut]
+        takip_ekler: list[dict] = []
+        try:
+            cur.execute(
+                f"""
+                SELECT sinav_turu, ders_adi, konu_adi, soru_metni, siklar_json,
+                       dogru_cevap, son_cevap, aciklama, zorluk, soru_hash, kaynak_etiket
+                FROM {SCHEMA}.ogrenci_soru_takip
+                WHERE ogrenci_id = :1
+                  AND son_sonuc = 'YANLIS'
+                  AND NVL(arsivlendi_mi, 0) = 0
+                ORDER BY takip_id DESC
+                """,
+                (int(ogrenci_id),),
+            )
+            for tr in cur.fetchall():
+                sh_t = str(tr[9] or "").strip()
+                met_t = _clob_oku(tr[3]).strip()
+                if not met_t or (sh_t and sh_t in mevcut):
+                    continue
+                try:
+                    sik_t = json.loads(_clob_oku(tr[4]) or "{}")
+                except Exception:
+                    sik_t = {}
+                takip_ekler.append(
+                    {
+                        "oturum": str(tr[0] or "LGS").upper(),
+                        "kaynak_deneme": tr[10] or "Eksik Tamamlama / Soru Takip",
+                        "ders_adi": tr[1] or "Genel",
+                        "konu_adi": tr[2] or (tr[1] or "Genel"),
+                        "soru": met_t,
+                        "siklar": sik_t,
+                        "dogru_cevap": str(tr[5] or "A").upper(),
+                        "ogrenci_cevap": str(tr[6] or "-").upper(),
+                        "aciklama": _clob_oku(tr[7]),
+                        "zorluk": int(tr[8] or 2),
+                        "soru_hash": sh_t or soru_imzasi_uret(met_t),
+                        "durum": "YANLIS",
+                    }
+                )
+        except Exception:
+            pass
+        yeni_liste = [s for s in (tum + takip_ekler) if str(s.get("soru_hash") or "").strip() not in mevcut]
         cur.close()
         conn.close()
         conn = None
         cur = None
         if yeni_liste:
+            gorulen_ek: set[str] = set()
             for s in yeni_liste:
+                sh_v = str(s.get("soru_hash") or "").strip()
+                if sh_v and sh_v in gorulen_ek:
+                    continue
+                if sh_v:
+                    gorulen_ek.add(sh_v)
                 yanlis_havuzuna_ekle(
                     ogrenci_id=ogrenci_id,
                     score_id=s.get("kaynak_score_id"),
@@ -429,17 +497,30 @@ def _ders_kotalarini_dagit(ders_agirliklari: dict[str, float], hedef_soru: int) 
 def kitapcik_120_uret_ve_gonder(
     ogrenci_id: int,
     rehber_id: int | None = None,
-    hedef_soru: int = 120,
+    hedef_soru: int | None = 120,
     baslik: str | None = None,
     sinav_turu: str | None = None,
     seed: int | None = None,
+    sadece_havuz: bool = False,
+    ders_filtre: str | None = None,
+    hemen_gonder: bool = True,
 ) -> dict:
     """
     Öğrencinin yanlış soru havuzundan, en çok hata yaptığı dersten daha fazla
-    soru alacak biçimde orantılı soru seçip yerlerini karıştırarak (varsayılan 120 soruluk)
-    tekrarsız kitapçık üretir, OGRENCI_KITAPCIKLARI'na kaydedip öğrenciye gönderir.
+    soru alacak biçimde orantılı soru seçip yerlerini karıştırarak (varsayılan 120 soruluk,
+    veya `sadece_havuz=True` iken doğrudan yanlış havuzundaki sorulardan tekrar testi olarak)
+    tekrarsız kitapçık/test üretir, OGRENCI_KITAPCIKLARI'na kaydedip öğrenciye gönderir.
     """
-    hedef_n = max(10, min(160, int(hedef_soru or 120)))
+    hedef_raw = int(hedef_soru) if (hedef_soru is not None and str(hedef_soru).strip() != "") else (0 if sadece_havuz else 120)
+    if sadece_havuz and hedef_raw <= 0:
+        hedef_n = 160
+        tum_havuzu_al = True
+    else:
+        hedef_n = max(1, min(160, hedef_raw)) if sadece_havuz else max(10, min(160, hedef_raw or 120))
+        tum_havuzu_al = False
+    ders_filtre_temiz = (ders_filtre or "").strip()
+    if ders_filtre_temiz.upper() in ("", "TUMU", "ALL"):
+        ders_filtre_temiz = ""
     _havuzu_denemelerden_senkronla(ogrenci_id)
 
     conn = None
@@ -491,6 +572,8 @@ def kitapcik_120_uret_ve_gonder(
             except Exception:
                 siklar = _varsayilan_siklar(r[2] or tur)
             ders = (r[5] or "Genel").strip()
+            if ders_filtre_temiz and ders.lower() != ders_filtre_temiz.lower():
+                continue
             konu = (r[6] or ders).strip()
             h_say = int(r[14] or 1)
             ders_agirliklari[ders] = ders_agirliklari.get(ders, 0.0) + float(h_say)
@@ -520,46 +603,58 @@ def kitapcik_120_uret_ve_gonder(
                 }
             )
 
-        # 2) Ders hata ağırlıklarına exam_score_subjects'ten gelen toplam yanlış sayılarını da ekle
-        cur.execute(
-            f"""
-            SELECT ders_adi, SUM(NVL(yanlis_sayisi, 0))
-            FROM {SCHEMA}.exam_score_subjects s
-            JOIN {SCHEMA}.exam_scores e ON e.score_id = s.score_id
-            WHERE e.ogrenci_id = :1 AND NVL(s.yanlis_sayisi, 0) > 0
-            GROUP BY ders_adi
-            """,
-            (int(ogrenci_id),),
-        )
-        for d_ad, y_top in cur.fetchall():
-            d_temiz = (d_ad or "").strip()
-            y_val = float(y_top or 0.0)
-            if d_temiz and y_val > 0:
-                ders_agirliklari[d_temiz] = max(ders_agirliklari.get(d_temiz, 0.0), y_val)
+        if sadece_havuz:
+            if not havuz_by_ders:
+                return {
+                    "ok": False,
+                    "hata": "Öğrencinin yanlış çözülen sorular havuzunda seçili kriterlere uygun soru bulunamadı.",
+                }
+            toplam_havuz_adet = sum(len(v) for v in havuz_by_ders.values())
+            hedef_eff = toplam_havuz_adet if tum_havuzu_al else min(hedef_n, toplam_havuz_adet)
+        else:
+            # 2) Ders hata ağırlıklarına exam_score_subjects'ten gelen toplam yanlış sayılarını da ekle
+            cur.execute(
+                f"""
+                SELECT ders_adi, SUM(NVL(yanlis_sayisi, 0))
+                FROM {SCHEMA}.exam_score_subjects s
+                JOIN {SCHEMA}.exam_scores e ON e.score_id = s.score_id
+                WHERE e.ogrenci_id = :1 AND NVL(s.yanlis_sayisi, 0) > 0
+                GROUP BY ders_adi
+                """,
+                (int(ogrenci_id),),
+            )
+            for d_ad, y_top in cur.fetchall():
+                d_temiz = (d_ad or "").strip()
+                if ders_filtre_temiz and d_temiz.lower() != ders_filtre_temiz.lower():
+                    continue
+                y_val = float(y_top or 0.0)
+                if d_temiz and y_val > 0:
+                    ders_agirliklari[d_temiz] = max(ders_agirliklari.get(d_temiz, 0.0), y_val)
 
-        # Konu katalogundan eksik konu varsa ders_konulari'ni besle
-        cur.execute(
-            f"""
-            SELECT ders_adi, konu_adi
-            FROM {SCHEMA}.exam_score_topics
-            WHERE ogrenci_id = :1 AND (NVL(yanlis_sayisi, 0) > 0 OR NVL(bos_sayisi, 0) > 0)
-            ORDER BY yanlis_sayisi DESC
-            """,
-            (int(ogrenci_id),),
-        )
-        for d_ad, k_ad in cur.fetchall():
-            if d_ad and k_ad:
-                ders_konulari.setdefault(d_ad.strip(), [])
-                if k_ad.strip() not in ders_konulari[d_ad.strip()]:
-                    ders_konulari[d_ad.strip()].append(k_ad.strip())
+            # Konu katalogundan eksik konu varsa ders_konulari'ni besle
+            cur.execute(
+                f"""
+                SELECT ders_adi, konu_adi
+                FROM {SCHEMA}.exam_score_topics
+                WHERE ogrenci_id = :1 AND (NVL(yanlis_sayisi, 0) > 0 OR NVL(bos_sayisi, 0) > 0)
+                ORDER BY yanlis_sayisi DESC
+                """,
+                (int(ogrenci_id),),
+            )
+            for d_ad, k_ad in cur.fetchall():
+                if d_ad and k_ad:
+                    ders_konulari.setdefault(d_ad.strip(), [])
+                    if k_ad.strip() not in ders_konulari[d_ad.strip()]:
+                        ders_konulari[d_ad.strip()].append(k_ad.strip())
 
-        if not ders_agirliklari:
-            return {
-                "ok": False,
-                "hata": "Öğrencinin yanlış soru veya ders hatası kaydı bulunamadı. Önce en az 1 deneme sonucu girin veya çözdürün.",
-            }
+            if not ders_agirliklari:
+                return {
+                    "ok": False,
+                    "hata": "Öğrencinin yanlış soru veya ders hatası kaydı bulunamadı. Önce en az 1 deneme sonucu girin veya çözdürün.",
+                }
+            hedef_eff = hedef_n
 
-        kotalar = _ders_kotalarini_dagit(ders_agirliklari, hedef_n)
+        kotalar = _ders_kotalarini_dagit(ders_agirliklari, hedef_eff)
         secilen_sorular: list[dict] = []
         secilen_hashler: set[str] = set()
         kullanilan_havuz_idler: list[int] = []
@@ -579,8 +674,9 @@ def kitapcik_120_uret_ve_gonder(
                 kullanilan_havuz_idler.append(item["havuz_id"])
                 ders_secilen += 1
 
-            # Havuzdaki birebir yanlış soru sayısı kotayı doldurmadıysa, aynı dersin hatalı konularından tekrarsız takviye üret
-            if ders_secilen < kota:
+            # Havuzdaki birebir yanlış soru sayısı kotayı doldurmadıysa (ve sadece_havuz=False ise),
+            # aynı dersin hatalı konularından tekrarsız takviye üret
+            if not sadece_havuz and ders_secilen < kota:
                 hedef_tur = "LGS" if tur == "LGS" else ("AYT" if ders.startswith("AYT") else "TYT")
                 konu_list = list(ders_konulari.get(ders) or [])
                 for ek_konu in KONU_KATALOGU.get(hedef_tur, {}).get(ders, []):
@@ -636,6 +732,21 @@ def kitapcik_120_uret_ve_gonder(
                         t_no = (t_no % 20) + 1
                     deneme_tur_sayac += 1
 
+        # sadece_havuz modunda ders kotası nedeniyle boş kalan yer varsa diğer derslerin havuzundan tamamla
+        if sadece_havuz and len(secilen_sorular) < hedef_eff:
+            for _ders, liste in havuz_by_ders.items():
+                for item in liste:
+                    if len(secilen_sorular) >= hedef_eff:
+                        break
+                    h = item["soru_hash"]
+                    if h in secilen_hashler:
+                        continue
+                    secilen_hashler.add(h)
+                    secilen_sorular.append(dict(item))
+                    kullanilan_havuz_idler.append(item["havuz_id"])
+                if len(secilen_sorular) >= hedef_eff:
+                    break
+
         if not secilen_sorular:
             return {"ok": False, "hata": "Kitapçık için uygun soru üretilemedi."}
 
@@ -646,17 +757,24 @@ def kitapcik_120_uret_ve_gonder(
             s["soru_no"] = yeni_no
 
         ders_dagilimi = dict(Counter(s["ders_adi"] for s in secilen_sorular))
-        kitapcik_baslik = (baslik or "").strip() or f"Kişisel {len(secilen_sorular)} Soruluk Yanlış Tekrar Kitapçığı"
+        if (baslik or "").strip():
+            kitapcik_baslik = baslik.strip()
+        elif sadece_havuz:
+            ders_ek = f" ({ders_filtre_temiz})" if ders_filtre_temiz else ""
+            kitapcik_baslik = f"Yanlış Havuzu Tekrar Testi{ders_ek} ({len(secilen_sorular)} Soru)"
+        else:
+            kitapcik_baslik = f"Kişisel {len(secilen_sorular)} Soruluk Yanlış Tekrar Kitapçığı"
 
         kitapcik_id_var = cur.var(int)
+        ilk_durum = "GONDERILDI" if hemen_gonder else "HAZIRLANDI"
         cur.execute(
             f"""
             INSERT INTO {SCHEMA}.ogrenci_kitapciklari
                 (ogrenci_id, rehber_id, baslik, sinav_turu, toplam_soru,
                  ders_dagilim_json, sorular_json, durum)
             VALUES
-                (:1, :2, :3, :4, :5, :6, :7, 'GONDERILDI')
-            RETURNING kitapcik_id INTO :8
+                (:1, :2, :3, :4, :5, :6, :7, :8)
+            RETURNING kitapcik_id INTO :9
             """,
             (
                 int(ogrenci_id),
@@ -666,6 +784,7 @@ def kitapcik_120_uret_ve_gonder(
                 len(secilen_sorular),
                 json.dumps(ders_dagilimi, ensure_ascii=False),
                 json.dumps(secilen_sorular, ensure_ascii=False),
+                ilk_durum,
                 kitapcik_id_var,
             ),
         )
@@ -689,6 +808,7 @@ def kitapcik_120_uret_ve_gonder(
             "toplam_soru": len(secilen_sorular),
             "havuzdan_gelen": len(kullanilan_havuz_idler),
             "ders_dagilimi": ders_dagilimi,
+            "durum": ilk_durum,
             "sorular": secilen_sorular,
         }
     except Exception as e:
@@ -703,7 +823,131 @@ def kitapcik_120_uret_ve_gonder(
             conn.close()
 
 
-def ogrenci_kitapciklarini_getir(ogrenci_id: int) -> list[dict]:
+def yanlis_havuzu_tekrar_testi_olustur(
+    ogrenci_id: int,
+    rehber_id: int | None = None,
+    hedef_soru: int | None = None,
+    baslik: str | None = None,
+    sinav_turu: str | None = None,
+    ders_filtre: str | None = None,
+    seed: int | None = None,
+    hemen_gonder: bool = True,
+) -> dict:
+    """
+    Rehber öğretmen tarafından öğrencinin yanlış çözülen sorular havuzundan
+    (yalnızca havuzdaki yanlış sorularla) yeni tekrar testi oluşturur.
+    """
+    return kitapcik_120_uret_ve_gonder(
+        ogrenci_id=ogrenci_id,
+        rehber_id=rehber_id,
+        hedef_soru=hedef_soru,
+        baslik=baslik,
+        sinav_turu=sinav_turu,
+        seed=seed,
+        sadece_havuz=True,
+        ders_filtre=ders_filtre,
+        hemen_gonder=hemen_gonder,
+    )
+
+
+def kitapcik_ogrenciye_gonder(kitapcik_id: int, ogrenci_id: int | None = None) -> dict:
+    """Oluşturulan kitapçığı / tekrar testini öğrenci portalına gönderildi olarak işaretler."""
+    if not kitapcik_id:
+        return {"ok": False, "hata": "Geçersiz kitapçık."}
+    conn = None
+    cur = None
+    try:
+        conn = get_db_connection()
+        if not conn:
+            return {"ok": False, "hata": "Veritabanı bağlantısı kurulamadı."}
+        cur = conn.cursor()
+        if not yanlis_tekrar_semasi_hazirla(cur):
+            return {"ok": False, "hata": "Şema hazırlanamadı."}
+        cur.execute(
+            f"""
+            SELECT kitapcik_id, ogrenci_id, baslik, sinav_turu, toplam_soru, durum
+            FROM {SCHEMA}.ogrenci_kitapciklari
+            WHERE kitapcik_id = :1
+            """,
+            (int(kitapcik_id),),
+        )
+        row = cur.fetchone()
+        if not row:
+            return {"ok": False, "hata": "Kitapçık bulunamadı."}
+        kayit_ogr_id = int(row[1])
+        if ogrenci_id is not None and kayit_ogr_id != int(ogrenci_id):
+            return {"ok": False, "hata": "Bu kitapçık seçili öğrenciye ait değil."}
+        yeni_durum = "GONDERILDI" if str(row[5] or "") != "COZULDU" else "GONDERILDI"
+        cur.execute(
+            f"""
+            UPDATE {SCHEMA}.ogrenci_kitapciklari
+            SET durum = :1
+            WHERE kitapcik_id = :2
+            """,
+            (yeni_durum, int(kitapcik_id)),
+        )
+        conn.commit()
+        return {
+            "ok": True,
+            "kitapcik_id": int(row[0]),
+            "ogrenci_id": kayit_ogr_id,
+            "baslik": row[2] or "",
+            "sinav_turu": row[3] or "LGS",
+            "toplam_soru": int(row[4] or 0),
+            "durum": yeni_durum,
+        }
+    except Exception as e:
+        if conn:
+            conn.rollback()
+        return {"ok": False, "hata": str(e)}
+    finally:
+        if cur:
+            cur.close()
+        if conn:
+            conn.close()
+
+
+def yanlis_havuzu_cozuldu_isaretle(ogrenci_id: int, dogru_hashler: list[str] | set[str]) -> int:
+    """Yanlış havuzu tekrar testinde doğru çözülen soruları havuzda çözüldü olarak işaretler."""
+    if not ogrenci_id or not dogru_hashler:
+        return 0
+    temiz_h = [str(h).strip() for h in dogru_hashler if str(h or "").strip()]
+    if not temiz_h:
+        return 0
+    conn = None
+    cur = None
+    try:
+        conn = get_db_connection()
+        if not conn:
+            return 0
+        cur = conn.cursor()
+        if not yanlis_tekrar_semasi_hazirla(cur):
+            return 0
+        guncellenen = 0
+        for sh in temiz_h:
+            cur.execute(
+                f"""
+                UPDATE {SCHEMA}.ogrenci_yanlis_havuzu
+                SET cozuldu_mu = 1, gonderildi_mi = 1
+                WHERE ogrenci_id = :1 AND soru_hash = :2
+                """,
+                (int(ogrenci_id), sh),
+            )
+            guncellenen += int(cur.rowcount or 0)
+        conn.commit()
+        return guncellenen
+    except Exception:
+        if conn:
+            conn.rollback()
+        return 0
+    finally:
+        if cur:
+            cur.close()
+        if conn:
+            conn.close()
+
+
+def ogrenci_kitapciklarini_getir(ogrenci_id: int, sadece_gonderilen: bool = False) -> list[dict]:
     if not ogrenci_id:
         return []
     conn = None
@@ -715,12 +959,13 @@ def ogrenci_kitapciklarini_getir(ogrenci_id: int) -> list[dict]:
         cur = conn.cursor()
         if not yanlis_tekrar_semasi_hazirla(cur):
             return []
+        durum_filtre = "AND NVL(durum, 'GONDERILDI') <> 'HAZIRLANDI'" if sadece_gonderilen else ""
         cur.execute(
             f"""
             SELECT kitapcik_id, baslik, sinav_turu, toplam_soru, ders_dagilim_json,
                    durum, dogru_sayisi, yanlis_sayisi, bos_sayisi, net, basari_yuzde, created_at
             FROM {SCHEMA}.ogrenci_kitapciklari
-            WHERE ogrenci_id = :1
+            WHERE ogrenci_id = :1 {durum_filtre}
             ORDER BY kitapcik_id DESC
             """,
             (int(ogrenci_id),),

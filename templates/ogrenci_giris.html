@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Öğrenci Girişi — Kariyer &amp; Sınav Takip Portalı</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/ogrenci_portali.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/ogrenci_portali.css', v='20261231_2') }}" />
 </head>
 <body class="ogrenci-sayfa">
   <header class="ogrenci-header">
@@ -20,7 +20,7 @@
     </div>
   </header>
 
-  <main class="portal-wrap" style="max-width: 960px;">
+  <main class="portal-wrap">
     {% with msgs = get_flashed_messages() %}
       {% if msgs %}
         {% for m in msgs %}
@@ -43,11 +43,11 @@
 
         <form id="form-giris" method="POST" action="{{ url_for('ogrenci_portali_bp.ogrenci_giris_sayfasi') }}" style="display: {{ 'block' if aktif_tab == 'giris' else 'none' }};">
           <input type="hidden" name="islem_modu" value="giris" />
-          <div class="alan-kutu" style="margin-bottom: 12px;">
+          <div class="alan-kutu sx-380">
             <label for="giris-tc">TC Kimlik Numaranız (11 Hane)</label>
             <input id="giris-tc" name="tc_kimlik" type="text" maxlength="11" inputmode="numeric" required placeholder="Örn: 61285516846" />
           </div>
-          <div class="alan-kutu" style="margin-bottom: 16px;">
+          <div class="alan-kutu sx-371">
             <label for="giris-sifre">Şifreniz (İlk girişte TC son 6 hanesi)</label>
             <input id="giris-sifre" name="password" type="password" required placeholder="TC son 6 hane veya belirlediğiniz şifre" />
           </div>
@@ -56,15 +56,15 @@
 
         <form id="form-sifre" method="POST" action="{{ url_for('ogrenci_portali_bp.ogrenci_giris_sayfasi') }}" style="display: {{ 'block' if aktif_tab == 'sifre' else 'none' }};">
           <input type="hidden" name="islem_modu" value="sifre" />
-          <div class="alan-kutu" style="margin-bottom: 12px;">
+          <div class="alan-kutu sx-380">
             <label for="sifre-tc">TC Kimlik Numaranız (11 Hane)</label>
             <input id="sifre-tc" name="tc_kimlik" type="text" maxlength="11" inputmode="numeric" required placeholder="Örn: 61285516846" />
           </div>
-          <div class="alan-kutu" style="margin-bottom: 12px;">
+          <div class="alan-kutu sx-380">
             <label for="sifre-ad">Adınız (Doğrulama için)</label>
             <input id="sifre-ad" name="ad" type="text" required placeholder="Sistemde kayıtlı adınız" />
           </div>
-          <div class="alan-kutu" style="margin-bottom: 16px;">
+          <div class="alan-kutu sx-371">
             <label for="sifre-yeni">Yeni Şifre (En az 4 karakter)</label>
             <input id="sifre-yeni" name="new_password" type="password" minlength="4" required placeholder="Yeni şifrenizi girin" />
           </div>
@@ -73,19 +73,19 @@
 
         <form id="form-kayit" method="POST" action="{{ url_for('ogrenci_portali_bp.ogrenci_giris_sayfasi') }}" style="display: {{ 'block' if aktif_tab == 'kayit' else 'none' }};">
           <input type="hidden" name="islem_modu" value="kayit" />
-          <div class="alan-kutu" style="margin-bottom: 10px;">
+          <div class="alan-kutu sx-381">
             <label for="kayit-ad">Adınız</label>
             <input id="kayit-ad" name="ad" type="text" required placeholder="Örn: Zeynep" />
           </div>
-          <div class="alan-kutu" style="margin-bottom: 10px;">
+          <div class="alan-kutu sx-381">
             <label for="kayit-soyad">Soyadınız</label>
             <input id="kayit-soyad" name="soyad" type="text" required placeholder="Örn: Kaya" />
           </div>
-          <div class="alan-kutu" style="margin-bottom: 10px;">
+          <div class="alan-kutu sx-381">
             <label for="kayit-tc">TC Kimlik Numaranız (11 Hane)</label>
             <input id="kayit-tc" name="tc_kimlik" type="text" maxlength="11" inputmode="numeric" required placeholder="11 haneli TC Kimlik No" />
           </div>
-          <div class="alan-kutu" style="margin-bottom: 10px;">
+          <div class="alan-kutu sx-381">
             <label for="kayit-tur">Sınav Kademeniz</label>
             <select id="kayit-tur" name="ogrenci_turu" required>
               <option value="LGS">LGS (8. Sınıf)</option>
@@ -93,7 +93,7 @@
               <option value="ARA">Ara Sınıf (9–12)</option>
             </select>
           </div>
-          <div class="alan-kutu" style="margin-bottom: 14px;">
+          <div class="alan-kutu sx-002">
             <label for="kayit-sifre">Şifre Belirleyin (En az 4 karakter)</label>
             <input id="kayit-sifre" name="new_password" type="password" minlength="4" required placeholder="Giriş şifreniz" />
           </div>
@@ -103,12 +103,12 @@
 
       <section class="panel-kart">
         <h3>Hızlı Test &amp; İlk Giriş Bilgisi</h3>
-        <p class="oge-alt" style="margin-top: 0;">
+        <p class="oge-alt sx-157">
           Rehber öğretmeniniz sizi sisteme eklediğinde <strong>varsayılan şifreniz TC Kimlik Numaranızın son 6 hanesidir</strong>. İsterseniz soldaki <em>İlk Giriş / Şifre Belirle</em> sekmesinden kendi şifrenizi tanımlayabilirsiniz. Kendi başınıza deneme karnesi (SS / PDF) yüklemek istiyorsanız <em>Yeni Öğrenci Kaydı</em> sekmesinden hemen hesap oluşturabilirsiniz.
         </p>
 
         {% if ornek_ogrenciler %}
-          <p style="font-weight: 700; font-size: 0.88rem; margin: 12px 0 8px;">Kayıtlı Öğrenciler (Tek Tıkla Doldur):</p>
+          <p class="sx-382">Kayıtlı Öğrenciler (Tek Tıkla Doldur):</p>
           {% for ogr in ornek_ogrenciler %}
             <button
               type="button"

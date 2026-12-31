@@ -4,16 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Öğretmen Girişi — Takip, Ödev &amp; Soru-Cevap Portalı</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/exam_score.css', v='20261224_2') }}" />
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/ogrenci_kayit.css', v='20261224_2') }}" />
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/rehber_giris.css', v='20261224_2') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/exam_score.css', v='20261231_2') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/ogrenci_kayit.css', v='20261231_2') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/rehber_giris.css', v='20261231_2') }}" />
 </head>
 <body class="kampus-bg kampus-sayfa">
   <header class="test-header">
     <div class="header-content">
       <h1>Branş Öğretmeni Portalı</h1>
     </div>
-    <div class="rehber-header-actions" style="display:flex; gap:8px; flex-wrap:wrap;">
+    <div class="rehber-header-actions sx-635">
       <a href="{{ url_for('ogrenci_portali_bp.ogrenci_giris_sayfasi') }}" class="btn btn-secondary rehber-ogrenci-btn">👨‍🎓 Öğrenci Girişi</a>
       <a href="{{ url_for('veli_bp.veli_giris_sayfasi') }}" class="btn btn-secondary rehber-ogrenci-btn">👪 Veli Girişi</a>
       <a href="{{ url_for('main_routes.rehber_giris_sayfasi') }}" class="btn btn-secondary rehber-ogrenci-btn">👨‍🏫 Rehberlik →</a>
@@ -55,7 +55,7 @@
           <label for="giris_password">Şifre</label>
           <input id="giris_password" name="password" type="password" placeholder="Şifrenizi girin" required />
         </div>
-        <button type="submit" class="btn-indigo" style="background:#0f766e;">Öğretmen Olarak Giriş Yap</button>
+        <button type="submit" class="btn-indigo sx-196">Öğretmen Olarak Giriş Yap</button>
 
         <div class="demo-kutu">
           <strong>Hazır Örnek Öğretmen Hesapları (Test için):</strong>
@@ -124,7 +124,7 @@
           </div>
         </div>
 
-        <button type="submit" class="btn-indigo" style="background:#0f766e;">Öğretmen Kaydını Oluştur ve Giriş Yap</button>
+        <button type="submit" class="btn-indigo sx-196">Öğretmen Kaydını Oluştur ve Giriş Yap</button>
       </form>
 
       <div class="rehber-alt-link">

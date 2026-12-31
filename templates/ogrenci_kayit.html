@@ -4,20 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Öğrenci Kayıt</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/exam_score.css') }}" />
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/ogrenci_kayit.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/exam_score.css', v='20261231_2') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/ogrenci_kayit.css', v='20261231_2') }}" />
 </head>
 <body class="kampus-bg kampus-sayfa">
   <header class="test-header">
     <div class="header-content">
       <h1>Rehber Öğrenci Paneli</h1>
       {% if rehber %}
-        <span class="badge-pill" style="background: #ECFDF5; color: #065F46; border: 1px solid #A7F3D0;">
+        <span class="badge-pill sx-021">
           🎓 {{ rehber.ad_soyad }} • {{ rehber.sorumlu_turu_etiket }}
         </span>
       {% endif %}
     </div>
-    <div style="display:flex; gap:0.6rem; align-items:center; flex-wrap:wrap;">
+    <div class="sx-383">
       {% if ogrenciler %}
         <a href="/exam_score" class="to_back-link">Deneme Girişine Geç →</a>
       {% endif %}
@@ -28,7 +28,7 @@
   <main class="page-wrap">
     <section class="panel-card liste-kart">
       <h3>Sorumlu Olduğum Öğrenciler ({{ ogrenciler | length }})</h3>
-      <p style="color: #E2E8F0; font-size: 0.88rem; margin-bottom: 0.65rem;">
+      <p class="sx-384">
         Bu listede yalnızca size atanan ve sorumluluk alanınızdaki (<strong>{{ rehber.sorumlu_turu_etiket if rehber else '' }}</strong>) öğrenciler görünür.
       </p>
 
@@ -139,7 +139,7 @@
             </label>
             {% endif %}
           </div>
-          <small style="color: #E2E8F0;">Eklediğiniz öğrenci doğrudan sizin rehber hesabınıza atanır ve diğer rehberlerin listesinde görünmez.</small>
+          <small class="sx-385">Eklediğiniz öğrenci doğrudan sizin rehber hesabınıza atanır ve diğer rehberlerin listesinde görünmez.</small>
         </div>
 
         <button
@@ -154,8 +154,8 @@
         <button
           type="submit"
           id="btn_giris"
-          class="btn-nav-secondary"
-          style="margin-top: 10px; width: 100%;"
+          class="btn-nav-secondary sx-386"
+         
           formnovalidate
           onclick="document.getElementById('islem_modu').value='giris'"
         >

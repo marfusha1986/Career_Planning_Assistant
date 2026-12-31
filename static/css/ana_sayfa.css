@@ -1,3 +1,10 @@
+html,
+body.ana-sayfa {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
 body.ana-sayfa .test-header {
   justify-content: center;
 }
@@ -9,9 +16,9 @@ body.ana-sayfa .test-header .header-content {
 .ana-wrap {
   flex: 1;
   width: 100%;
-  max-width: 1120px;
+  max-width: none;
   margin: 0 auto;
-  padding: 2.25rem 1.25rem 3rem;
+  padding: 2rem clamp(1rem, 3vw, 2.75rem) 2.5rem;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -21,13 +28,13 @@ body.ana-sayfa .test-header .header-content {
 
 .ana-mesaj-liste {
   width: 100%;
-  max-width: 780px;
+  max-width: none;
 }
 
 .ana-hero {
   text-align: center;
   color: #FFFFFF;
-  max-width: 640px;
+  max-width: 820px;
   padding: 0.5rem 0.75rem;
 }
 
@@ -65,10 +72,20 @@ body.ana-sayfa .test-header .header-content {
 .secim-grid {
   width: 100%;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 1.25rem;
 }
 
+@media (min-width: 960px) {
+  .secim-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (min-width: 641px) and (max-width: 959px) {
+  .secim-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 .secim-kart {
   background: rgba(15, 23, 42, 0.48);
   backdrop-filter: blur(12px);
@@ -192,46 +209,67 @@ body.ana-sayfa .test-header .header-content {
 }
 
 @media (max-width: 640px) {
+  html,
+  body.ana-sayfa {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
   body.ana-sayfa .test-header {
     align-items: center;
   }
-
   .ana-wrap {
     padding: 1.35rem 0.9rem 2rem;
     gap: 1.1rem;
     justify-content: flex-start;
   }
-
   .ana-hero h2 {
     font-size: 1.48rem;
   }
-
   .ana-hero p {
     font-size: 0.9rem;
   }
-
   .secim-grid {
     grid-template-columns: 1fr;
     gap: 0.95rem;
   }
-
   .secim-kart {
     padding: 1.25rem 1.1rem;
     border-radius: 1rem;
     gap: 1rem;
   }
-
   .secim-ikon {
     width: 2.65rem;
     height: 2.65rem;
     font-size: 1.35rem;
   }
-
   .secim-kart h3 {
     font-size: 1.15rem;
   }
-
   .secim-kart p {
     font-size: 0.86rem;
+  }
+}
+@media (orientation: landscape) {
+  .ana-wrap {
+    width: 100%;
+    max-width: none;
+    padding: 1.25rem 1.5rem 1.75rem;
+    align-items: stretch;
+    justify-content: center;
+  }
+  .ana-hero {
+    max-width: 100%;
+    margin: 0 auto;
+  }
+}
+@media (orientation: landscape) and (min-width: 768px) {
+  .ana-wrap {
+    padding: 1.5rem 2rem 2rem;
+  }
+  .secim-grid {
+    width: 100%;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
   }
 }

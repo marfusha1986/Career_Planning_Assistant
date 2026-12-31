@@ -132,8 +132,8 @@ class Test01OgrenciPortaliFonksiyonel(unittest.TestCase):
             else:
                 form[f"cevap_{s_no}"] = "BOS"
 
-        with patch.object(ogrenci_portali, "exam_score_kaydet", return_value=12345), \
-             patch.object(ogrenci_portali, "ogrenci_cozum_kaydet", return_value=54321), \
+        with patch.object(ogrenci_portali, "exam_score_kaydet", return_value=12345) as m_exam, \
+             patch.object(ogrenci_portali, "ogrenci_cozum_kaydet", return_value=54321) as m_cozum, \
              patch.object(ogrenci_portali, "ogrenci_soru_takip_kaydet", return_value={"kaydedilen": 0, "arsivlenen": 0, "yanlis_bekleyen": 0}):
             sonuc = ogrenci_portali._sorulari_degerlendir_ve_kaydet(1, "LGS", "LGS Özgün Deneme #1", sorular, form)
 
@@ -141,7 +141,9 @@ class Test01OgrenciPortaliFonksiyonel(unittest.TestCase):
         self.assertEqual(sonuc["yanlis"], 15)
         self.assertEqual(sonuc["bos"], 15)
         self.assertEqual(sonuc["net"], 55.0)
-        self.assertEqual(sonuc["score_id"], 12345)
+        self.assertIsNone(sonuc["score_id"])
+        m_exam.assert_not_called()
+        m_cozum.assert_called_once()
         self.assertGreater(sonuc["puan"], 300.0)
         self.assertLess(sonuc["dilim"], 50.0)
         self.assertIn("grafik", sonuc)
@@ -564,10 +566,18 @@ class Test05OgrenciPortaliBirlikteCalisabilirlik(unittest.TestCase):
         sorular = ogrenci_portali._deneme_sorularini_getir("LGS", 1)[:5]
         form = {f"cevap_{s['soru_no']}": s["dogru"] for s in sorular}
         import ogrenci_soru_takip
+        import yanlis_tekrar_pdf
         with patch.object(fonk, "get_db_connection", side_effect=_rollback_conn), \
              patch.object(ogrenci_soru_takip, "get_db_connection", side_effect=_rollback_conn), \
              patch.object(ogrenci_portali, "ogrenci_cozum_kaydet", return_value=991):
-            sonuc = ogrenci_portali._sorulari_degerlendir_ve_kaydet(1, "LGS", "Modül Test", sorular, form)
+            sonuc = ogrenci_portali._sorulari_degerlendir_ve_kaydet(
+                1,
+                "LGS",
+                "Modül Test",
+                sorular,
+                form,
+                kayitli_denemelere_ekle=True,
+            )
         self.assertEqual(sonuc["dogru"], 5)
         self.assertIsNotNone(sonuc["score_id"])
 
@@ -768,9 +778,9 @@ class Test13OgrenciPortaliBigBangAlfaBeta(unittest.TestCase):
             self.assertIn("profil_ders_yukselis_karti", p_html)
             self.assertIn('hidden-block" id="profil_ders_yukselis_icerik"', p_html)
             self.assertIn("profilDersYukselisKartAcKapat(true)", p_html)
-            self.assertIn("profil_kronik_eksikler_karti", p_html)
-            self.assertIn('hidden-block" id="profil_kronik_eksikler_icerik"', p_html)
-            self.assertIn("profilKronikEksiklerKartAcKapat(true)", p_html)
+            self.assertNotIn("profil_kronik_eksikler_karti", p_html)
+            self.assertNotIn("Tekrarlayan Kronik Eksikler", p_html)
+            self.assertIn("profil_konu_tekrari_yorumu_kutusu", p_html)
             idx_kronoloji = p_html.find('id="profil_kronoloji_karti"')
             idx_pot = p_html.find('id="profil_potansiyel_ust_sinir_bolumu"')
             self.assertGreater(idx_pot, idx_kronoloji, "Rehber profilinde potansiyel & üst sınır bölümü sayfa altında olmalı")
@@ -795,59 +805,224 @@ class Test13OgrenciPortaliBigBangAlfaBeta(unittest.TestCase):
                 self.assertGreater(k_pot, k_kron, f"{kademe_kontrol} rehber profilinde potansiyel & üst sınır bölümü sayfa en altında olmalı")
 
     def test_lgs_anlik_yesil_kirmizi_ve_cozum_geri_bildirimi(self):
-        """LGS eksik konu testi ve deneme sınavında tıklandığında anında yeşil/kırmızı + çözüm modu aktif olmalı."""
-        self.assertTrue(ogrenci_portali._anlik_cozum_aktif_mi("LGS", "LGS"))
-        self.assertTrue(ogrenci_portali._anlik_cozum_aktif_mi("LGS", "TYT"))
-        self.assertTrue(ogrenci_portali._anlik_cozum_aktif_mi("ARA", "LGS"))
-        self.assertFalse(ogrenci_portali._anlik_cozum_aktif_mi("YKS", "TYT"))
-        self.assertFalse(ogrenci_portali._anlik_cozum_aktif_mi("ARA", "SDS"))
+        """Tüm soru çözme kademelerinde (LGS, ARA/SDS, TYT, AYT) anlık doğru/yanlış ve yanlış kilitleme aktif olmalı."""
+        for ogr_tur, sinav_tur in (
+            ("LGS", "LGS"),
+            ("LGS", "TYT"),
+            ("ARA", "LGS"),
+            ("ARA", "SDS"),
+            ("YKS", "TYT"),
+            ("YKS", "AYT"),
+        ):
+            self.assertTrue(
+                ogrenci_portali._anlik_cozum_aktif_mi(ogr_tur, sinav_tur),
+                f"{ogr_tur}/{sinav_tur} için anlık çözüm modu açık olmalı",
+            )
 
-        # LGS öğrencisi (id=1) için konu testi ve deneme sınavı anlık çözüm modunda açılmalı
-        with app.test_client() as lgs_client:
-            with lgs_client.session_transaction() as sess:
-                sess["aktif_ogrenci_giris_id"] = 1
+        # LGS (1), ARA (2) ve YKS (3) öğrencileri için konu testi ve deneme sınavı anlık çözüm + kilit modunda açılmalı
+        kademe_test_senaryolari = [
+            (
+                1,
+                (
+                    "/ogrenci-konu-coz?sinav_turu=LGS&ders=Matematik&konu=%C3%87arpanlar%20ve%20Katlar&test_no=1",
+                    "/ogrenci-konu-coz?sinav_turu=LGS&ders=Matematik&konu=%C3%87arpanlar%20ve%20Katlar&test_no=1&mod=eksik",
+                    "/ogrenci-deneme-coz/LGS/1",
+                ),
+            ),
+            (
+                2,
+                (
+                    "/ogrenci-deneme-coz/SDS/1",
+                    "/ogrenci-konu-coz?sinav_turu=TYT&ders=Matematik&konu=Fonksiyonlar&test_no=1",
+                ),
+            ),
+            (
+                3,
+                (
+                    "/ogrenci-deneme-coz/TYT/1",
+                    "/ogrenci-deneme-coz/AYT/1",
+                    "/ogrenci-konu-coz?sinav_turu=TYT&ders=Matematik&konu=Fonksiyonlar&test_no=1",
+                    "/ogrenci-konu-coz?sinav_turu=AYT&ders=Matematik&konu=T%C3%BCrev&test_no=1",
+                ),
+            ),
+        ]
+        for ogr_id, urls in kademe_test_senaryolari:
+            with app.test_client() as client:
+                with client.session_transaction() as sess:
+                    sess["aktif_ogrenci_giris_id"] = ogr_id
+                for url in urls:
+                    r = client.get(url)
+                    self.assertEqual(r.status_code, 200, f"{url} yüklenemedi")
+                    html = r.get_data(as_text=True)
+                    r.close()
+                    self.assertIn('data-anlik-cozum="1"', html, f"{url} eksik data-anlik-cozum")
+                    self.assertIn('data-dogru="', html, f"{url} eksik data-dogru")
+                    self.assertIn('data-aciklama="', html, f"{url} eksik data-aciklama")
+                    self.assertIn('anlik-sonuc-kutusu', html, f"{url} eksik anlik-sonuc-kutusu")
+                    self.assertIn('canli_anlik_ozet', html, f"{url} eksik canli_anlik_ozet")
+                    self.assertIn('static/js/anlik_soru_cozum.js', html, f"{url} eksik JS")
 
-            for url in (
-                "/ogrenci-konu-coz?sinav_turu=LGS&ders=Matematik&konu=%C3%87arpanlar%20ve%20Katlar&test_no=1",
-                "/ogrenci-deneme-coz/LGS/1",
-            ):
-                r = lgs_client.get(url)
-                self.assertEqual(r.status_code, 200)
-                html = r.get_data(as_text=True)
-                r.close()
-                self.assertIn('data-anlik-cozum="1"', html, f"{url} eksik data-anlik-cozum")
-                self.assertIn('data-dogru="', html, f"{url} eksik data-dogru")
-                self.assertIn('data-aciklama="', html, f"{url} eksik data-aciklama")
-                self.assertIn('anlik-sonuc-kutusu', html, f"{url} eksik anlik-sonuc-kutusu")
-                self.assertIn('canli_anlik_ozet', html, f"{url} eksik canli_anlik_ozet")
-                self.assertIn('static/js/anlik_soru_cozum.js', html, f"{url} eksik JS")
-
-        # YKS öğrencisi (id=3) TYT sınav/konu çözerken LGS anlık çözüm modu açılmamalı
-        with app.test_client() as yks_client:
-            with yks_client.session_transaction() as sess:
-                sess["aktif_ogrenci_giris_id"] = 3
-            for url in (
-                "/ogrenci-deneme-coz/TYT/1",
-                "/ogrenci-konu-coz?sinav_turu=TYT&ders=Matematik&konu=Fonksiyonlar&test_no=1",
-            ):
-                r = yks_client.get(url)
-                self.assertEqual(r.status_code, 200)
-                html = r.get_data(as_text=True)
-                r.close()
-                self.assertNotIn('data-anlik-cozum="1"', html)
-
-        # CSS ve JS dosyası bütünlüğü
+        # CSS ve JS dosyası bütünlüğü + yanlış cevap kilitleme mekanizması
         with open(os.path.join(PROJE_KOKU, "static", "css", "ogrenci_portali.css"), encoding="utf-8") as f:
             css = f.read()
         self.assertIn(".sik-label.sik-dogru", css)
         self.assertIn(".sik-label.sik-yanlis", css)
+        self.assertIn(".sik-label.sik-kilitli", css)
         self.assertEqual(css.count("{"), css.count("}"))
+
+        with open(os.path.join(PROJE_KOKU, "static", "css", "konu_calisma.css"), encoding="utf-8") as f:
+            konu_css = f.read()
+        self.assertIn(".sik-secenek.sik-kilitli", konu_css)
+        self.assertEqual(konu_css.count("{"), konu_css.count("}"))
 
         with open(os.path.join(PROJE_KOKU, "static", "js", "anlik_soru_cozum.js"), encoding="utf-8") as f:
             js = f.read()
         self.assertIn("Hatayı Nerede Yaptın / Çözüm:", js)
         self.assertIn("sik-dogru", js)
         self.assertIn("sik-yanlis", js)
+        self.assertIn("soruyuKilitle", js)
+        self.assertIn("data-kilitli-input", js)
+        self.assertIn("kilitliSecimiKoru", js)
+        self.assertIn("Yanlış olarak kilitlendi, değiştirilemez", js)
+
+        # Konu Çalışma sayfasında da yanlış cevabın kilitlenip düzeltilememesi kontrolü
+        with open(os.path.join(PROJE_KOKU, "templates", "konu_calisma.html"), encoding="utf-8") as f:
+            konu_html = f.read()
+        self.assertIn("konuSorusuDegerlendirVeKilitle", konu_html)
+        self.assertIn("konuSoruSecimiKoru", konu_html)
+        self.assertIn("Yanlış olarak kilitlendi, değiştirilemez", konu_html)
+
+    def test_eksik_giderme_ve_tum_testlerde_sunucu_yanlis_cevap_kilidi(self):
+        """Eksik giderme dahil tüm konu testleri ve denemelerde yanlış cevap sunucuda kilitlenip net yükseltmeyi engellemeli."""
+        import fonk
+        import ogrenci_soru_takip
+        import yanlis_tekrar_pdf
+        import soru_motoru
+
+        real_conn = get_db_connection()
+        if not real_conn:
+            self.skipTest("Oracle DB bağlantısı yok")
+
+        class _RollbackConnProxy:
+            def __init__(self, c):
+                self._c = c
+
+            def cursor(self):
+                return self._c.cursor()
+
+            def commit(self):
+                self._c.rollback()
+
+            def rollback(self):
+                self._c.rollback()
+
+            def close(self):
+                pass
+
+        def _rc():
+            return _RollbackConnProxy(real_conn)
+
+        try:
+            with patch.object(ogrenci_portali, "get_db_connection", side_effect=_rc), \
+                 patch.object(ogrenci_soru_takip, "get_db_connection", side_effect=_rc), \
+                 patch.object(soru_motoru, "get_db_connection", side_effect=_rc), \
+                 patch.object(fonk, "get_db_connection", side_effect=_rc), \
+                 patch.object(ogrenci_portali, "ogrenci_cozum_kaydet", return_value=88801), \
+                 patch.object(ogrenci_portali, "_konu_testi_sonucunu_rehber_konusuna_yansit"), \
+                 patch.object(ogrenci_portali, "yanlis_havuzuna_ekle"):
+                with app.test_client() as client:
+                    with client.session_transaction() as sess:
+                        sess["aktif_ogrenci_giris_id"] = 1
+
+                    # 1) Eksik Giderme Testi (mod=eksik)
+                    eksik_url = "/ogrenci-konu-coz?sinav_turu=LGS&ders=Matematik&konu=%C3%9Csl%C3%BC%20%C4%B0fadeler&test_no=3&mod=eksik"
+                    r1 = client.get(eksik_url)
+                    self.assertEqual(r1.status_code, 200)
+                    h1 = r1.get_data(as_text=True)
+                    r1.close()
+                    pk1 = re.search(r'name="paket_anahtar"\s+value="([^"]+)"', h1).group(1)
+                    sorular_eksik = ogrenci_portali._KONU_TEST_ONBELLEK[pk1]["sorular"]
+                    d1 = (sorular_eksik[0].get("dogru") or "A").upper()
+                    y1 = next(h for h in ("A", "B", "C", "D") if h != d1)
+
+                    # Yanlış cevap tıkla -> kilitlenmeli
+                    rk1 = client.post(
+                        "/api/ogrenci-soru-cevap-kilitle",
+                        json={"paket_anahtar": pk1, "soru_no": 1, "secim": y1},
+                    )
+                    self.assertEqual(rk1.status_code, 200)
+                    self.assertEqual(rk1.get_json(), {"ok": True, "kilitli_secim": y1, "zaten_kilitli": False})
+                    rk1.close()
+
+                    # Aynı soruyu doğru şıkla değiştirmeye çalış -> reddedilmeli ve ilk yanlış korunmalı
+                    rk2 = client.post(
+                        "/api/ogrenci-soru-cevap-kilitle",
+                        json={"paket_anahtar": pk1, "soru_no": 1, "secim": d1},
+                    )
+                    self.assertEqual(rk2.status_code, 200)
+                    self.assertEqual(rk2.get_json(), {"ok": True, "kilitli_secim": y1, "zaten_kilitli": True})
+                    rk2.close()
+
+                    # Sayfa yenilense bile (F5) aynı paket ve data-kilitli-secim geri gelmeli
+                    r_reload = client.get(eksik_url)
+                    self.assertEqual(r_reload.status_code, 200)
+                    h_reload = r_reload.get_data(as_text=True)
+                    r_reload.close()
+                    self.assertIn(f'value="{pk1}"', h_reload)
+                    self.assertIn(f'data-kilitli-secim="{y1}"', h_reload)
+
+                    # Form POST'ta Soru 1 doğru şık olarak manipüle edilse bile sunucu kilitli yanlışı saymalı (19D / 1Y -> net 18.67)
+                    post_eksik = {
+                        "paket_anahtar": pk1,
+                        "sinav_turu": "LGS",
+                        "ders": "Matematik",
+                        "konu": "Üslü İfadeler",
+                        "test_no": "3",
+                        "mod": "eksik",
+                    }
+                    for idx, s in enumerate(sorular_eksik, 1):
+                        post_eksik[f"cevap_{idx}"] = (s.get("dogru") or "A").upper()
+                    rp_eksik = client.post("/ogrenci-konu-coz", data=post_eksik)
+                    self.assertEqual(rp_eksik.status_code, 200)
+                    hp_eksik = rp_eksik.get_data(as_text=True)
+                    rp_eksik.close()
+                    self.assertIn("19D / 1Y", hp_eksik)
+                    self.assertIn("18.67", hp_eksik)
+
+                    # 2) İnteraktif Deneme (TYT / YKS kademesi)
+                    with client.session_transaction() as sess:
+                        sess["aktif_ogrenci_giris_id"] = 3
+                    rd1 = client.get("/ogrenci-deneme-coz/TYT/1")
+                    self.assertEqual(rd1.status_code, 200)
+                    hd1 = rd1.get_data(as_text=True)
+                    rd1.close()
+                    pk_d = re.search(r'name="paket_anahtar"\s+value="([^"]+)"', hd1).group(1)
+                    sorular_d = ogrenci_portali._DENEME_SERVIS_ONBELLEK[pk_d]
+                    d_den = (sorular_d[0].get("dogru") or "A").upper()
+                    y_den = next(h for h in ("A", "B", "C", "D", "E") if h != d_den)
+                    s_no_0 = sorular_d[0].get("soru_no") or 1
+
+                    rkd = client.post(
+                        "/api/ogrenci-soru-cevap-kilitle",
+                        json={"paket_anahtar": pk_d, "soru_no": s_no_0, "secim": y_den},
+                    )
+                    self.assertEqual(rkd.status_code, 200)
+                    self.assertFalse(rkd.get_json()["zaten_kilitli"])
+                    rkd.close()
+
+                    post_deneme = {"paket_anahtar": pk_d}
+                    for idx, s in enumerate(sorular_d, 1):
+                        post_deneme[f"cevap_{s.get('soru_no') or idx}"] = (s.get("dogru") or "A").upper()
+                    rpd = client.post("/ogrenci-deneme-coz/TYT/1", data=post_deneme)
+                    self.assertEqual(rpd.status_code, 200)
+                    hpd = rpd.get_data(as_text=True)
+                    rpd.close()
+                    self.assertIn(f"{len(sorular_d) - 1}D / 1Y", hpd)
+        finally:
+            soru_motoru._OTURUM_GORULEN_HASHLER.pop(1, None)
+            soru_motoru._OTURUM_GORULEN_HASHLER.pop(3, None)
+            real_conn.rollback()
+            real_conn.close()
 
     def test_tum_kademelerde_bireysel_gelisim_ust_sinir_potansiyel_ve_ders_programi(self):
         """LGS, ARA (SDS) ve YKS için bireysel ilerleme, beklenti, çaba, üst sınır puanı, potansiyel ve ders programı çalışmalı."""
@@ -1232,6 +1407,7 @@ class Test13OgrenciPortaliBigBangAlfaBeta(unittest.TestCase):
         3) Tümü doğru çözülüp arşivlendikten sonra tekrar açıldığında MEB havuzundan yeni sorular çekilmeli.
         """
         import ogrenci_soru_takip
+        import yanlis_tekrar_pdf
 
         real_conn = get_db_connection()
         if not real_conn:
@@ -1260,12 +1436,16 @@ class Test13OgrenciPortaliBigBangAlfaBeta(unittest.TestCase):
         try:
             with patch.object(ogrenci_soru_takip, "get_db_connection", return_value=shared_proxy), \
                  patch.object(soru_motoru, "get_db_connection", return_value=shared_proxy), \
+                 patch.object(yanlis_tekrar_pdf, "get_db_connection", return_value=shared_proxy), \
                  patch.object(ogrenci_portali, "ogrenci_cozum_kaydet", return_value=99101), \
                  patch.object(ogrenci_portali, "_konu_testi_sonucunu_rehber_konusuna_yansit", return_value=None):
 
                 # 0) Tablo mevcut olmalı ve temiz oturumla başlayalım
                 self.assertTrue(ogrenci_soru_takip.ogrenci_soru_takip_semasi_hazirla())
                 soru_motoru._OTURUM_GORULEN_HASHLER.pop(test_ogr_id, None)
+                onceki_arsiv = ogrenci_soru_takip.ogrenci_cozulmus_arsivi_getir(test_ogr_id)
+                baz_arsiv = int(onceki_arsiv.get("toplam_arsivlenen") or 0)
+                baz_bekleyen = int(onceki_arsiv.get("toplam_bekleyen_yanlis") or 0)
 
                 with app.test_client() as client:
                     with client.session_transaction() as sess:
@@ -1308,12 +1488,26 @@ class Test13OgrenciPortaliBigBangAlfaBeta(unittest.TestCase):
                     rp1.close()
                     self.assertIn("Çözüldü ✓ (Arşiv)", hp1)
                     self.assertIn("17 doğru soru arşivlendi", hp1)
+                    self.assertIn("soru havuzuna eklendi", hp1)
 
                     arsiv_1 = ogrenci_soru_takip.ogrenci_cozulmus_arsivi_getir(test_ogr_id)
-                    self.assertGreaterEqual(arsiv_1["toplam_arsivlenen"], 17)
-                    self.assertEqual(arsiv_1["toplam_bekleyen_yanlis"], 3)
+                    self.assertGreaterEqual(arsiv_1["toplam_arsivlenen"], baz_arsiv + 17)
+                    self.assertEqual(arsiv_1["toplam_bekleyen_yanlis"], baz_bekleyen + 3)
 
-                    # 3) Öğrenci aynı konuyu tekrar açtığında YALNIZCA yanlış çözdüğü 3 soru gelmeli
+                    # Yapılan 3 hatanın OGRENCI_YANLIS_HAVUZU soru havuzuna da kaydedildiğini doğrula
+                    cur_h = real_conn.cursor()
+                    cur_h.execute(
+                        'SELECT soru_hash FROM "C##CAREER_PLANNING_ASSISTANT".ogrenci_yanlis_havuzu WHERE ogrenci_id = :1',
+                        (test_ogr_id,),
+                    )
+                    havuz_hashler = {str(r[0]).strip() for r in cur_h.fetchall() if r and r[0]}
+                    cur_h.close()
+                    self.assertTrue(
+                        beklenen_yanlis_hashler.issubset(havuz_hashler),
+                        "Çözerken yapılan hatalar soru havuzuna eklenmedi!",
+                    )
+
+                    # 3) Öğrenci aynı konuyu tekrar açtığında yanlış çözdüğü 3 soru + MEB/havuzdan yeni sorularla en az 20 soruluk test gelmeli (1/3 soruluk test olmamalı)
                     r2 = client.get(konu_url)
                     self.assertEqual(r2.status_code, 200)
                     h2 = r2.get_data(as_text=True)
@@ -1323,8 +1517,8 @@ class Test13OgrenciPortaliBigBangAlfaBeta(unittest.TestCase):
                     self.assertIsNotNone(m_pk2)
                     pk2 = m_pk2.group(1)
                     sorular_2 = list(ogrenci_portali._KONU_TEST_ONBELLEK[pk2]["sorular"])
-                    self.assertEqual(len(sorular_2), 3)
-                    self.assertEqual({s["soru_hash"] for s in sorular_2}, beklenen_yanlis_hashler)
+                    self.assertGreaterEqual(len(sorular_2), 20)
+                    self.assertTrue(beklenen_yanlis_hashler.issubset({s["soru_hash"] for s in sorular_2}))
 
                     # 4) Panelde bekleyen yanlış varken ve henüz 10/10 test tamamlanmamışken
                     # konu Eksik Olduğun Konular içinde kalmalı, Çözülenler Arşivine geçmemeli;
@@ -1339,12 +1533,21 @@ class Test13OgrenciPortaliBigBangAlfaBeta(unittest.TestCase):
                     self.assertIn("Üslü İfadeler", eksik_blok_1.group(1))
                     self.assertIn("Yanlış/Boşları Çöz", eksik_blok_1.group(1))
 
-                    # 4b) Boş bırakılan sorular (BOS) arşive kaldırılmamalı ve tekrar gelmeli;
-                    # ayrıca sallayarak (%25 başarı) veya eksik/tek test çözerek konu Çözüldü işaretlenemez
+                    # 4b) Bir sonraki aynı konudaki eksik giderme testi (Test 2) açıldığında,
+                    # önceki 3 hata soru havuzundan çekilip yeni sorularla birlikte (20 soru) tekrar karşıya çıkmalı!
                     r_bos_get = client.get("/ogrenci-konu-coz?sinav_turu=LGS&ders=Matematik&konu=%C3%9Csl%C3%BC%20%C4%B0fadeler&test_no=2&mod=eksik")
                     h_bos_get = r_bos_get.get_data(as_text=True)
                     r_bos_get.close()
                     self.assertIn("eksik_zorunlu_cozum_uyari", h_bos_get)
+                    self.assertIn("eksik_yanlis_destekli_bilgi", h_bos_get)
+                    m_pk_t2 = re.search(r'name="paket_anahtar"\s+value="([^"]+)"', h_bos_get)
+                    self.assertIsNotNone(m_pk_t2)
+                    sorular_t2 = list(ogrenci_portali._KONU_TEST_ONBELLEK[m_pk_t2.group(1)]["sorular"])
+                    self.assertEqual(len(sorular_t2), 20)
+                    self.assertTrue(
+                        beklenen_yanlis_hashler.issubset({s["soru_hash"] for s in sorular_t2}),
+                        "Önceki testteki hatalar aynı konudaki bir sonraki eksik giderme testinde karşısına çıkmadı!",
+                    )
 
                     # 5) 3 yanlış sorunun tamamını şimdi DOĞRU çözelim -> tüm 20 soru arşivlenmeli
                     post_2 = {
@@ -1362,8 +1565,8 @@ class Test13OgrenciPortaliBigBangAlfaBeta(unittest.TestCase):
                     rp2.close()
 
                     arsiv_2 = ogrenci_soru_takip.ogrenci_cozulmus_arsivi_getir(test_ogr_id)
-                    self.assertGreaterEqual(arsiv_2["toplam_arsivlenen"], 20)
-                    self.assertEqual(arsiv_2["toplam_bekleyen_yanlis"], 0)
+                    self.assertGreaterEqual(arsiv_2["toplam_arsivlenen"], baz_arsiv + 20)
+                    self.assertEqual(arsiv_2["toplam_bekleyen_yanlis"], baz_bekleyen)
 
                     # 5b) Yalnızca 1/10 test çözülmüşken (10/10 bitmeden) konu HÂLÂ Eksik Olduğun Konular'da kalmalı!
                     r_pan_tek = client.get("/ogrenci-panel")
@@ -1502,11 +1705,50 @@ class Test13OgrenciPortaliBigBangAlfaBeta(unittest.TestCase):
 
         with app.test_request_context("/ogrenci-profili?ogrenci_id=1"):
             rehber_html = _rt("ogrenci_profili.html", ogrenci_id=1, analiz=analiz)
+        self.assertIn("profil_ozgun_deneme_grafigi", rehber_html)
+        self.assertIn("Özgün Denemeler Net Gelişim Eğrisi", rehber_html)
         self.assertIn('id="profil_ders_cozum_ozet_tablosu"', rehber_html)
         self.assertIn('id="profil_tamamlanan_eksik_konular_arsivi"', rehber_html)
         self.assertIn("Üslü İfadeler", rehber_html)
         self.assertIn("Çözüldü ✓", rehber_html)
         self.assertNotIn("cozulmus_sorular_arsivi", rehber_html)
+
+        analiz["aktif_eksik_plani"] = [
+            {
+                "konu": {"ders_adi": "Matematik", "konu_adi": "Çarpanlar ve Katlar"},
+                "sinav_turu": "LGS",
+                "cozulen_ilk10_sayisi": 4,
+                "ilerleme_yuzde": 40,
+                "son_basari": 70.0,
+                "ortalama_basari": 65.0,
+                "arsiv_soru_sayisi": 56,
+                "bekleyen_yanlis_sayisi": 24,
+                "bekleyen_bos_sayisi": 0,
+            },
+            {
+                "konu": {"ders_adi": "Fen Bilimleri", "konu_adi": "DNA ve Genetik Kod"},
+                "sinav_turu": "LGS",
+                "cozulen_ilk10_sayisi": 2,
+                "ilerleme_yuzde": 20,
+                "son_basari": 55.0,
+                "ortalama_basari": 52.0,
+                "arsiv_soru_sayisi": 22,
+                "bekleyen_yanlis_sayisi": 18,
+                "bekleyen_bos_sayisi": 0,
+            },
+        ]
+
+        import ogretmen_sistemi as _os
+        brans_filtre = _os.ogretmen_brans_analiz_filtrele("Matematik", analiz)
+        self.assertEqual(len(brans_filtre["interaktif_cozumler"]), 1)
+        self.assertEqual(brans_filtre["interaktif_cozumler"][0]["ders_adi"], "Matematik")
+        self.assertEqual(len(brans_filtre["aktif_eksik_plani"]), 1)
+        self.assertEqual(brans_filtre["aktif_eksik_plani"][0]["konu"]["konu_adi"], "Çarpanlar ve Katlar")
+        self.assertIsNotNone(brans_filtre["konu_tekrari_yorumu"])
+
+        fen_filtre = _os.ogretmen_brans_analiz_filtrele("Fen Bilimleri", analiz)
+        self.assertEqual(len(fen_filtre["aktif_eksik_plani"]), 1)
+        self.assertEqual(fen_filtre["aktif_eksik_plani"][0]["konu"]["konu_adi"], "DNA ve Genetik Kod")
 
         with app.test_request_context("/ogretmen-panel?ogrenci_id=1"):
             ogrt_html = _rt(
@@ -1519,15 +1761,36 @@ class Test13OgrenciPortaliBigBangAlfaBeta(unittest.TestCase):
                 brans_grafikler=[],
                 brans_trendler=[],
                 brans_kronik_konular=[],
+                brans_interaktif_grafik=brans_filtre["interaktif_grafik"],
+                brans_interaktif_cozumler=brans_filtre["interaktif_cozumler"],
+                brans_aktif_eksik_plani=brans_filtre["aktif_eksik_plani"],
+                brans_cozulen_testler=brans_filtre["cozulen_eksik_testler"],
+                brans_tamamlanan_konular=brans_filtre["tamamlanan_eksik_konular"],
+                brans_konu_tekrari_yorumu=brans_filtre["konu_tekrari_yorumu"],
                 odevler=[],
                 mesajlar=[],
                 branslar=["Matematik"],
             )
-        self.assertIn('id="ogretmen_interaktif_cozum_alani"', ogrt_html)
+        self.assertIn('id="ogretmen_eksik_konu_tekrari_alani"', ogrt_html)
+        self.assertIn('id="ogretmen_konu_tekrari_yorumu_kutusu"', ogrt_html)
+        eksik_bolum = ogrt_html.split('id="ogretmen_eksik_konu_tekrari_alani"')[1].split('id="ogretmen_interaktif_cozum_karti"')[0]
+        self.assertIn("Çarpanlar ve Katlar", eksik_bolum)
+        self.assertIn("4/10 Test (%40)", eksik_bolum)
+        self.assertIn("Üslü İfadeler", eksik_bolum)
+        self.assertNotIn("DNA ve Genetik Kod", eksik_bolum)
+        self.assertNotIn("Mevsimler", eksik_bolum)
+
+        self.assertIn('id="ogretmen_interaktif_cozum_karti"', ogrt_html)
+        self.assertIn('id="ogretmen_interaktif_cozum_kapak"', ogrt_html)
+        self.assertIn('class="hidden-block" id="ogretmen_interaktif_cozum_alani"', ogrt_html)
         self.assertIn('id="ogretmen_ders_cozum_ozet_tablosu"', ogrt_html)
         self.assertIn('id="ogretmen_tamamlanan_eksik_konular"', ogrt_html)
-        self.assertIn("Fen Bilimleri", ogrt_html)
-        self.assertIn("Çözüldü ✓", ogrt_html)
+        ig_bolum = ogrt_html.split('id="ogretmen_interaktif_cozum_alani"')[1].split("</section>")[0]
+        self.assertIn("Matematik Branşı İnteraktif Başarı Grafiği (%)", ig_bolum)
+        self.assertIn("Üslü İfadeler", ig_bolum)
+        self.assertIn("Çözüldü ✓", ig_bolum)
+        self.assertNotIn("Fen Bilimleri", ig_bolum)
+        self.assertNotIn("LGS Deneme", ig_bolum)
         self.assertNotIn("cozulmus_sorular_arsivi", ogrt_html)
 
         with app.test_request_context("/veli-panel"):
@@ -1538,12 +1801,1001 @@ class Test13OgrenciPortaliBigBangAlfaBeta(unittest.TestCase):
                 analiz=analiz,
                 odev_ozeti={"odevler": [], "toplam_sayisi": 0, "tamamlanan_sayisi": 0, "bekleyen_sayisi": 0, "tamamlanma_orani": 0},
             )
+        self.assertIn('id="veli_gelisim_grafigi"', veli_html)
+        self.assertIn('id="veli_ozgun_deneme_grafigi"', veli_html)
+        self.assertGreater(veli_html.find('id="veli_ozgun_deneme_grafigi"'), veli_html.find('id="veli_gelisim_grafigi"'))
+        self.assertIn('id="veli_interaktif_cozum_karti"', veli_html)
+        self.assertIn('id="veli_interaktif_cozum_kapak"', veli_html)
+        self.assertIn("veliInteraktifKartAcKapat(true)", veli_html)
         self.assertIn('id="veli_interaktif_cozum_alani"', veli_html)
         self.assertIn('id="veli_ders_cozum_ozet_tablosu"', veli_html)
         self.assertIn('id="veli_tamamlanan_eksik_konular"', veli_html)
         self.assertIn("Fen Bilimleri", veli_html)
         self.assertIn("Çözüldü ✓", veli_html)
         self.assertNotIn("cozulmus_sorular_arsivi", veli_html)
+
+    def test_tum_cozulen_testler_istisnasiz_atlamadan_isaretlenir(self):
+        """
+        Hızlı konu testleri, eksik tamamlama testleri, özgün denemeler, MEB denemeleri ve
+        rehber sistem denemelerinde çözülen her test başarı/boş durumuna bakılmaksızın
+        atlama olmadan Çözüldü ✓ olarak işaretlenmeli.
+        """
+        sahte_cozumler = [
+            # Konu testleri: 100%, 20%, 66.7% (boşlu), 50%, 100%, ve Test 14 (%40)
+            {"cozum_turu": "KONU", "sinav_turu": "LGS", "ders_adi": "Türkçe", "konu_adi": "Sözcükte Anlam", "test_no": 1, "toplam_soru": 20, "dogru": 20, "yanlis": 0, "bos": 0, "basari_yuzde": 100.0, "baslik": "Türkçe — Sözcükte Anlam (Test 1)"},
+            {"cozum_turu": "KONU", "sinav_turu": "LGS", "ders_adi": "Türkçe", "konu_adi": "Sözcükte Anlam", "test_no": 2, "toplam_soru": 20, "dogru": 4, "yanlis": 16, "bos": 0, "basari_yuzde": 20.0, "baslik": "Türkçe — Sözcükte Anlam (Test 2)"},
+            {"cozum_turu": "KONU", "sinav_turu": "LGS", "ders_adi": "Türkçe", "konu_adi": "Sözcükte Anlam", "test_no": 3, "toplam_soru": 6, "dogru": 4, "yanlis": 1, "bos": 1, "basari_yuzde": 66.7, "baslik": "Türkçe — Sözcükte Anlam (Test 3)"},
+            {"cozum_turu": "KONU", "sinav_turu": "LGS", "ders_adi": "Türkçe", "konu_adi": "Sözcükte Anlam", "test_no": None, "toplam_soru": 2, "dogru": 1, "yanlis": 1, "bos": 0, "basari_yuzde": 50.0, "baslik": "Türkçe — Sözcükte Anlam (Test 4)"},
+            {"cozum_turu": "KONU", "sinav_turu": "LGS", "ders_adi": "Türkçe", "konu_adi": "Sözcükte Anlam", "test_no": 5, "toplam_soru": 1, "dogru": 1, "yanlis": 0, "bos": 0, "basari_yuzde": 100.0, "baslik": "Türkçe — Sözcükte Anlam (Test 5)"},
+            {"cozum_turu": "KONU", "sinav_turu": "LGS", "ders_adi": "Türkçe", "konu_adi": "Sözcükte Anlam", "test_no": 14, "toplam_soru": 20, "dogru": 8, "yanlis": 10, "bos": 2, "basari_yuzde": 40.0, "baslik": "Türkçe — Sözcükte Anlam (Test 14)"},
+            # Deneme testleri
+            {"cozum_turu": "DENEME", "sinav_turu": "LGS", "baslik": "LGS Özgün Deneme #2", "test_no": 2, "toplam_soru": 90, "dogru": 54, "yanlis": 18, "bos": 18, "net": 48.0, "basari_yuzde": 60.0, "puan": 365.0, "tarih": "28.12.2026 10:00"},
+            {"cozum_turu": "DENEME", "sinav_turu": "LGS", "baslik": "LGS MEB Güncel Deneme", "test_no": 77, "toplam_soru": 90, "dogru": 40, "yanlis": 20, "bos": 30, "net": 33.33, "basari_yuzde": 44.4, "puan": 310.0, "tarih": "28.12.2026 10:05"},
+            {"cozum_turu": "DENEME", "sinav_turu": "LGS", "baslik": "Rehber Karma Deneme 1", "test_no": 12, "toplam_soru": 90, "dogru": 70, "yanlis": 10, "bos": 10, "net": 66.67, "basari_yuzde": 77.8, "puan": 420.0, "tarih": "28.12.2026 10:10"},
+        ]
+
+        ilerleme_harita = ogrenci_profili._konu_test_ilerleme_bilgisi(sahte_cozumler)
+        bilgi = ogrenci_profili._konu_ilerleme_bul(ilerleme_harita, "TÜRKÇE", "Sözcükte Anlam")
+        self.assertEqual(sorted(bilgi["cozulen_set"]), [1, 2, 3, 4, 5, 14])
+        self.assertEqual(sorted(bilgi["tamamlanan_set"]), [1, 5])
+
+        kronik, _, _ = ogrenci_profili.eksik_ve_tamamlanan_konulari_planla(
+            ogrenci_id=None,
+            ogrenci_turu="LGS",
+            analiz=None,
+            cozum_gecmisi=sahte_cozumler,
+            kaynak_konular_override=[
+                {"ders_adi": "Türkçe", "konu_adi": "Sözcükte Anlam", "oturum": "LGS", "tekrar_sayisi": 1, "toplam_yanlis": 2, "toplam_bos": 0}
+            ],
+        )
+        self.assertEqual(len(kronik), 1)
+        self.assertEqual(kronik[0]["cozulen_testler"], [1, 2, 3, 4, 5, 14])
+        self.assertEqual(kronik[0]["cozulen_ilk10_sayisi"], 5)
+        self.assertEqual(kronik[0]["siradaki_test_no"], 6)
+
+        hazir = [
+            {"sinav_turu": "LGS", "deneme_no": 1, "baslik": "LGS Özgün Deneme Sınavı #1", "soru_sayisi": 90, "sure_bilgi": "155 Dk"},
+            {"sinav_turu": "LGS", "deneme_no": 2, "baslik": "LGS Özgün Deneme Sınavı #2", "soru_sayisi": 90, "sure_bilgi": "155 Dk"},
+        ]
+        meb = [
+            {"sinav_id": 77, "sinav_turu": "LGS", "kademe": "LGS", "sinif_etiketi": "8. Sınıf (LGS)", "baslik": "LGS MEB Güncel Deneme", "soru_sayisi": 90, "sure_dk": 155},
+            {"sinav_id": 78, "sinav_turu": "LGS", "kademe": "LGS", "sinif_etiketi": "8. Sınıf (LGS)", "baslik": "LGS MEB Diğer Deneme", "soru_sayisi": 90, "sure_dk": 155},
+        ]
+        sistem = [
+            {"deneme_id": 12, "sinav_turu": "LGS", "deneme_adi": "Rehber Karma Deneme 1", "toplam_soru": 90},
+            {"deneme_id": 13, "sinav_turu": "LGS", "deneme_adi": "Rehber Karma Deneme 2", "toplam_soru": 90},
+        ]
+        ozet = ogrenci_profili.deneme_cozumlerini_esle_ve_isaretle(
+            cozum_gecmisi=sahte_cozumler,
+            hazir_denemeler=hazir,
+            meb_sinav_havuzu=meb,
+            sistem_denemeleri=sistem,
+        )
+        self.assertEqual(ozet, {"ozgun": 1, "meb": 1, "sistem": 1, "toplam": 3})
+        self.assertFalse(hazir[0]["cozuldu"])
+        self.assertTrue(hazir[1]["cozuldu"])
+        self.assertTrue(meb[0]["cozuldu"])
+        self.assertFalse(meb[1]["cozuldu"])
+        self.assertTrue(sistem[0]["cozuldu"])
+        self.assertFalse(sistem[1]["cozuldu"])
+
+        # HTTP uçlarında (panel, konu çöz, deneme çöz, MEB API) tüm çözülen testler işaretli gelmeli
+        sahte_analiz = ogrenci_profili.ogrenci_profil_analizi_olustur(
+            ogrenci_id=None,
+            denemeler_override=[
+                {"sinav_turu": "LGS", "deneme_adi": "Deneme 1", "ana_net": 50.0, "puan": 370.0, "yuzdelik_dilim": 12.0, "toplam_dogru": 55, "toplam_yanlis": 15, "toplam_bos": 20, "zayif_dersler": "Türkçe", "tarih": "28.12.2026", "sira": 1}
+            ],
+            ogrenci_turu_override="LGS",
+            ogrenci_cozumleri_override=sahte_cozumler,
+        )
+        sahte_analiz["kronik_konular"] = [
+            {"ders_adi": "Türkçe", "konu_adi": "Sözcükte Anlam", "oturum": "LGS", "tekrar_sayisi": 1, "toplam_yanlis": 3, "toplam_bos": 0}
+        ]
+
+        with patch.object(ogrenci_portali, "ogrenci_ozet_bilgisi_getir", return_value={"ogrenci_id": 1, "ad_soyad": "Test Öğrenci", "ogrenci_turu": "LGS"}), \
+             patch.object(ogrenci_portali, "ogrenci_turunu_getir", return_value="LGS"), \
+             patch.object(ogrenci_portali, "ogrenci_profil_analizi_olustur", return_value=sahte_analiz), \
+             patch.object(ogrenci_portali, "ogrenci_cozumlerini_getir", return_value=sahte_cozumler), \
+             patch.object(ogrenci_portali, "hazir_deneme_pdflerini_listele", return_value=list(hazir)), \
+             patch.object(ogrenci_portali, "deneme_tanimlarini_getir", return_value=list(sistem)), \
+             patch.object(ogrenci_portali, "meb_havuz_sinavlarini_listele", return_value=[dict(x) for x in meb]), \
+             patch.object(ogrenci_portali, "ogrenci_kitapciklarini_getir", return_value=[]), \
+             patch.object(ogrenci_portali, "ogrenci_cozulmus_deneme_kaynaklari_getir", return_value=[]), \
+             patch.object(ogrenci_profili, "ogrenci_cozulmus_arsivi_getir", return_value={"konu_durum_haritasi": {}}), \
+             patch.object(ogrenci_profili, "ogrenci_konu_cozum_durum_zamanlari", return_value={}):
+            with app.test_client() as client:
+                with client.session_transaction() as sess:
+                    sess["aktif_ogrenci_giris_id"] = 1
+
+                rp = client.get("/ogrenci-panel")
+                self.assertEqual(rp.status_code, 200)
+                hp = rp.get_data(as_text=True)
+                rp.close()
+                for t_i in (1, 2, 3, 4, 5, 14):
+                    self.assertIn(f">T{t_i} ✓<", hp)
+                self.assertIn("Çözülen Testler Arşivi", hp)
+                self.assertIn("Çözülen Eksik Giderme Testleri Arşivi", hp)
+                self.assertIn("Çözüldü ✓ • Arşivde", hp)
+                self.assertIn("✓ Çözüldü • LGS Özgün Deneme Sınavı #2", hp)
+                self.assertIn("LGS #2 ✓", hp)
+                self.assertIn("✓ Çözüldü • [8. Sınıf (LGS)] LGS MEB Güncel Deneme", hp)
+                self.assertIn("✓ Çözüldü • Rehber Karma Deneme 1", hp)
+
+                rk = client.get("/ogrenci-konu-coz?sinav_turu=LGS&ders=T%C3%BCrk%C3%A7e&konu=S%C3%B6zc%C3%BCkte%20Anlam&test_no=2&mod=eksik")
+                self.assertEqual(rk.status_code, 200)
+                hk = rk.get_data(as_text=True)
+                rk.close()
+                for t_i in (1, 2, 3, 4, 5, 14):
+                    self.assertIn(f">Test {t_i} ✓<", hk)
+                self.assertIn("Çözülen Testler Arşivi", hk)
+
+                rd = client.get("/ogrenci-deneme-coz/LGS/2")
+                self.assertEqual(rd.status_code, 200)
+                hd = rd.get_data(as_text=True)
+                rd.close()
+                self.assertIn('id="onceki_deneme_cozum_bilgi"', hd)
+                self.assertIn("✓ Çözüldü", hd)
+
+                rm = client.get("/api/meb-sinav-havuzu/liste")
+                self.assertEqual(rm.status_code, 200)
+                jm = rm.get_json()
+                rm.close()
+                self.assertTrue(jm["sinavlar"][0]["cozuldu"])
+                self.assertFalse(jm["sinavlar"][1]["cozuldu"])
+
+    def test_tarih_bazli_giderme_db_isaretleme_ve_kisir_dongu_engeli(self):
+        """
+        1) İlk denemelerde oluşan eksikler giderildiğinde DB'de (exam_score_topics + ogrenci_konu_giderilme)
+           'giderildi' (IYI / giderildi_mi=1) olarak işaretlenmeli.
+        2) Gelecekteki denemelerde aynı konu tekrar hatalı değilse veya başka dersten hata geldiyse
+           eski deneme kayıtları kısır döngüye sokulup tekrar eksik çıkarılmamalı.
+        3) Eğer giderilme tarihinden SONRAKİ yeni bir denemede aynı konudan tekrar hata yapılırsa
+           yalnızca yeni tarihli döngü (eksik_sayisi=1, 0/10 yeni seri) başlatılmalı.
+        """
+        import datetime as dt
+        import ogrenci_soru_takip
+
+        t1 = dt.datetime(2026, 12, 1, 10, 0)
+        t2 = dt.datetime(2026, 12, 5, 10, 0)
+        t_gid = dt.datetime(2026, 12, 10, 10, 0)
+        t3 = dt.datetime(2026, 12, 15, 10, 0)
+        t4 = dt.datetime(2026, 12, 22, 10, 0)
+
+        # 1) Tarih bazlı analiz: Deneme 1 ve Deneme 2'de Üslü İfadeler EKSIK, ardından t_gid tarihinde giderildi
+        konu_kayitlari_ilk = [
+            {"score_id": 2, "oturum": "LGS", "ders_adi": "Matematik", "konu_adi": "Üslü İfadeler", "dogru": 1, "yanlis": 2, "bos": 0, "eksik_durumu": "EKSIK", "deneme_tarihi": t2, "giderildi_mi": 0},
+            {"score_id": 1, "oturum": "LGS", "ders_adi": "Matematik", "konu_adi": "Üslü İfadeler", "dogru": 0, "yanlis": 3, "bos": 0, "eksik_durumu": "EKSIK", "deneme_tarihi": t1, "giderildi_mi": 0},
+        ]
+        ders_satirlari_ilk = [
+            {"score_id": 1, "oturum": "LGS", "ders_adi": "Matematik", "dogru": 14, "yanlis": 4, "bos": 2, "net": 12.67, "deneme_tarihi": t1},
+            {"score_id": 2, "oturum": "LGS", "ders_adi": "Matematik", "dogru": 15, "yanlis": 3, "bos": 2, "net": 14.0, "deneme_tarihi": t2},
+            {"score_id": 1, "oturum": "LGS", "ders_adi": "Fen Bilimleri", "dogru": 16, "yanlis": 4, "bos": 0, "net": 14.67, "deneme_tarihi": t1},
+            {"score_id": 2, "oturum": "LGS", "ders_adi": "Fen Bilimleri", "dogru": 20, "yanlis": 0, "bos": 0, "net": 20.0, "deneme_tarihi": t2},
+        ]
+        kronik_1, duzelen_1 = ogrenci_profili._kronik_konulari_analiz_et(
+            konu_kayitlari_ilk,
+            ders_satirlari=ders_satirlari_ilk,
+            ogrenci_turu="LGS",
+            giderilme_tarihleri={("matematik", "uslu ifadeler"): t_gid},
+        )
+        # Üslü İfadeler t_gid ile giderildiği için kroniklerde olmamalı; Fen son denemede 0Y/0B olduğu için tekrar türetilmemeli
+        self.assertFalse(any(x["konu_adi"] == "Üslü İfadeler" for x in kronik_1))
+        self.assertTrue(any(x["konu_adi"] == "Üslü İfadeler" for x in duzelen_1))
+        self.assertFalse(any(x["ders_adi"] == "Fen Bilimleri" for x in kronik_1))
+
+        # 1b) Tek bir yarım interaktif çözüm notu (giderildi_mi=0, soru_notu='Öğrenci interaktif çözümü: ...')
+        # yarım kalmış konuyu asla çözüldü kabul edip kroniklerden düşürmemeli!
+        konu_kayitlari_yarim = [
+            {"score_id": 2, "oturum": "LGS", "ders_adi": "Türkçe", "konu_adi": "Cümlede Anlam", "dogru": 1, "yanlis": 0, "bos": 0, "eksik_durumu": "IYI", "soru_notu": "Öğrenci interaktif çözümü: %100 başarı (1D/0Y/0B)", "deneme_tarihi": t2, "giderildi_mi": 0},
+            {"score_id": 1, "oturum": "LGS", "ders_adi": "Türkçe", "konu_adi": "Cümlede Anlam", "dogru": 1, "yanlis": 2, "bos": 0, "eksik_durumu": "EKSIK", "deneme_tarihi": t1, "giderildi_mi": 0},
+        ]
+        kronik_yarim, _ = ogrenci_profili._kronik_konulari_analiz_et(
+            konu_kayitlari_yarim,
+            ogrenci_turu="LGS",
+            giderilme_tarihleri={},
+        )
+        self.assertTrue(
+            any(x["konu_adi"] == "Cümlede Anlam" for x in kronik_yarim),
+            "Yarım kalan konu tek test notuyla çözüldü sayılmamalı!",
+        )
+
+        # 2) Gelecekteki Deneme 3 (t3 > t_gid): sadece başka bir konuda hata (Kareköklü İfadeler) var -> kısır döngü yok!
+        konu_kayitlari_d3 = [
+            {"score_id": 3, "oturum": "LGS", "ders_adi": "Matematik", "konu_adi": "Kareköklü İfadeler", "dogru": 1, "yanlis": 2, "bos": 0, "eksik_durumu": "EKSIK", "deneme_tarihi": t3, "giderildi_mi": 0},
+        ] + konu_kayitlari_ilk
+        kronik_d3, _ = ogrenci_profili._kronik_konulari_analiz_et(
+            konu_kayitlari_d3,
+            ders_satirlari=ders_satirlari_ilk + [
+                {"score_id": 3, "oturum": "LGS", "ders_adi": "Matematik", "dogru": 18, "yanlis": 2, "bos": 0, "net": 17.33, "deneme_tarihi": t3},
+            ],
+            ogrenci_turu="LGS",
+            giderilme_tarihleri={("matematik", "uslu ifadeler"): t_gid},
+        )
+        self.assertEqual([x["konu_adi"] for x in kronik_d3], ["Kareköklü İfadeler"])
+
+        # 3) Deneme 4 (t4 > t_gid): Üslü İfadeler yeniden yanlış çıktıysa yalnızca yeni tarihli döngü (eksik_sayisi=1) açılmalı
+        # ve eski döngüdeki (<= t_gid) 10 test yeni döngüyü tamamlanmış saymamalı!
+        konu_kayitlari_d4 = [
+            {"score_id": 4, "oturum": "LGS", "ders_adi": "Matematik", "konu_adi": "Üslü İfadeler", "dogru": 1, "yanlis": 1, "bos": 0, "eksik_durumu": "EKSIK", "deneme_tarihi": t4, "giderildi_mi": 0},
+        ] + konu_kayitlari_d3
+        kronik_d4, _ = ogrenci_profili._kronik_konulari_analiz_et(
+            konu_kayitlari_d4,
+            ogrenci_turu="LGS",
+            giderilme_tarihleri={("matematik", "uslu ifadeler"): t_gid},
+        )
+        uslu_kayit = next(x for x in kronik_d4 if x["konu_adi"] == "Üslü İfadeler")
+        self.assertEqual(uslu_kayit["eksik_sayisi"], 1)
+
+        eski_cozumler = [
+            {
+                "cozum_turu": "KONU",
+                "ders_adi": "Matematik",
+                "konu_adi": "Üslü İfadeler",
+                "test_no": t_no,
+                "basari_yuzde": 90.0,
+                "bos": 0,
+                "sinav_turu": "LGS",
+                "created_at": t_gid - dt.timedelta(minutes=10),
+            }
+            for t_no in range(1, 11)
+        ]
+        with patch.object(ogrenci_profili, "ogrenci_cozulmus_arsivi_getir", return_value={"konu_durum_haritasi": {}}), \
+             patch.object(ogrenci_profili, "ogrenci_konu_cozum_durum_zamanlari", return_value={
+                 "son_arsiv_tarihleri": {},
+                 "son_giderilme_tarihleri": {("matematik", "uslu ifadeler"): t_gid},
+                 "son_konu_test_tarihleri": {("matematik", "uslu ifadeler"): t_gid},
+                 "son_konu_hata_tarihleri": {("matematik", "uslu ifadeler"): t4},
+                 "son_ders_hata_tarihleri": {},
+                 "son_deneme_tarihi": t4,
+             }):
+            kronik_plan, tam_plan, _ = ogrenci_profili.eksik_ve_tamamlanan_konulari_planla(
+                ogrenci_id=1,
+                ogrenci_turu="LGS",
+                analiz={"kronik_konular": kronik_d4, "duzelen_konular": []},
+                cozum_gecmisi=eski_cozumler,
+            )
+            self.assertTrue(any(x["konu"]["konu_adi"] == "Üslü İfadeler" for x in kronik_plan))
+            uslu_plan = next(x for x in kronik_plan if x["konu"]["konu_adi"] == "Üslü İfadeler")
+            self.assertEqual(uslu_plan["cozulen_ilk10_sayisi"], 0)
+            self.assertEqual(uslu_plan["siradaki_test_no"], 1)
+            self.assertFalse(any(x["konu"]["konu_adi"] == "Üslü İfadeler" for x in tam_plan))
+
+        # 4) Gerçek Oracle rollback oturumunda ogrenci_konu_giderildi_isaretle + exam_score_kaydet DB entegrasyonu
+        real_conn = get_db_connection()
+        if not real_conn:
+            return
+
+        class _SharedRollbackProxy:
+            def __init__(self, conn):
+                self._c = conn
+
+            def cursor(self):
+                return self._c.cursor()
+
+            def commit(self):
+                return None
+
+            def rollback(self):
+                return None
+
+            def close(self):
+                return None
+
+        proxy = _SharedRollbackProxy(real_conn)
+        try:
+            with patch.object(fonk, "get_db_connection", return_value=proxy), \
+                 patch.object(ogrenci_soru_takip, "get_db_connection", return_value=proxy):
+                cur = real_conn.cursor()
+                fonk._exam_score_topics_tablosu_hazirla(cur)
+                ogrenci_soru_takip.ogrenci_soru_takip_semasi_hazirla(cur)
+                cur.close()
+
+                sid1 = fonk.exam_score_kaydet(
+                    ogrenci_id=1,
+                    sinav_turu="LGS",
+                    deneme_adi=f"Kısır Döngü Test 1 {int(time.time())}",
+                    lgs_net=60.0,
+                    ders_kayitlari=[("LGS", "Matematik", 14.0, 4.0)],
+                    konu_kayitlari=[
+                        {
+                            "oturum": "LGS",
+                            "ders_adi": "Matematik",
+                            "konu_adi": "Basit Olayların Olma Olasılığı",
+                            "dogru": 1.0,
+                            "yanlis": 2.0,
+                            "bos": 0.0,
+                            "eksik_durumu": "EKSIK",
+                        }
+                    ],
+                )
+                self.assertIsNotNone(sid1)
+                eksikler_once = [
+                    k for k in fonk.konu_eksiklerini_getir(1, sadece_eksik=True)
+                    if k["score_id"] == sid1
+                ]
+                self.assertEqual(len(eksikler_once), 1)
+
+                # Eksik giderildiğinde DB'de giderildi (IYI + giderildi_mi=1) olarak işaretlenmeli
+                self.assertTrue(
+                    ogrenci_soru_takip.ogrenci_konu_giderildi_isaretle(
+                        1, "Matematik", "Basit Olayların Olma Olasılığı", "Test Giderme"
+                    )
+                )
+                eksikler_sonra = [
+                    k for k in fonk.konu_eksiklerini_getir(1, sadece_eksik=True)
+                    if k["score_id"] == sid1
+                ]
+                self.assertEqual(len(eksikler_sonra), 0, "Giderilen konu DB'de hala eksik görünüyor!")
+                gid_map = ogrenci_soru_takip.ogrenci_konu_giderilme_tarihleri_getir(1)
+                self.assertIn(("matematik", "basit olaylarin olma olasiligi"), gid_map)
+        finally:
+            real_conn.rollback()
+            real_conn.close()
+
+    def test_sozcukte_anlam_meb_tekrarsiz_ve_konu_uyumlu_soru_cekim(self):
+        import internet_soru_havuzu
+        import meb_sinav_havuzu
+        import ogrenci_portali
+        import ogrenci_soru_takip
+
+        # 1) Konu sınıflandırması gerçek Sözcükte Anlam sorularını tanımalı, alakasız soruları yığmamalı
+        self.assertEqual(
+            meb_sinav_havuzu._konu_tahmin_et(
+                "LGS",
+                "Türkçe",
+                "Aşağıdakilerin hangisinde altı çizili sözcüğün cümlede kazandığı anlam yay ayraç içinde yanlış verilmiştir?",
+            ),
+            "Sözcükte Anlam",
+        )
+        self.assertNotEqual(
+            meb_sinav_havuzu._konu_tahmin_et(
+                "LGS",
+                "Türkçe",
+                "20 sorudan oluşan bir denemede doğru sayısı en az kaç olmalıdır?",
+            ),
+            "Sözcükte Anlam",
+        )
+
+        # 2) Öğrenci #1 için Sözcükte Anlam (eksik & hızlı) eski çözülmüşleri asla tekrarlamamalı
+        yasak = ogrenci_soru_takip.ogrenci_tum_yasakli_hashler_getir(1)
+        for mod in ("eksik", "hizli"):
+            _pkt, sorular = ogrenci_portali._testi_en_az_hedefe_tamamla(
+                baslangic_sorulari=[],
+                ders_adi="Türkçe",
+                konu_adi="Sözcükte Anlam",
+                sinav_turu="LGS",
+                test_no=1,
+                ogrenci_id=1,
+                havuz_modu=mod,
+                haric_hashler=set(yasak),
+                hedef_adet=20,
+            )
+            self.assertEqual(len(sorular), 20, f"Sözcükte Anlam ({mod}) 20 soru üretmeli")
+            gorulen_saf = set()
+            for q in sorular:
+                metin = q["soru"]
+                sh = internet_soru_havuzu.soru_hash_hesapla(metin)
+                ch = internet_soru_havuzu.soru_cekirdek_hash_hesapla(metin)
+                saf = ogrenci_soru_takip.soru_saf_govde_hashi(metin)
+                self.assertNotIn(sh, yasak, f"Eski soru_hash tekrarlandı ({mod}): {metin[:70]}")
+                self.assertNotIn(ch, yasak, f"Eski cekirdek_hash tekrarlandı ({mod}): {metin[:70]}")
+                self.assertNotIn(saf, yasak, f"Eski saf gövde tekrarlandı ({mod}): {metin[:70]}")
+                self.assertNotIn(saf, gorulen_saf, f"Aynı test içinde tekrar oluştu ({mod}): {metin[:70]}")
+                gorulen_saf.add(saf)
+                self.assertNotIn("noktalı virgül", metin.lower())
+                self.assertNotIn("birleşik sözcüklerin yazımında", metin.lower())
+                self.assertNotIn("doğru bilimsel yaklaşım hangisidir", metin.lower())
+
+    def test_rehber_tekrar_cozdur_butonu_ve_konu_geri_acma(self):
+        from flask import render_template
+        import ogrenci_profili
+        import ogrenci_soru_takip
+        from database import get_db_connection
+
+        real_conn = get_db_connection()
+        self.assertIsNotNone(real_conn)
+
+        class _TxNoCommitProxy:
+            def __init__(self, conn):
+                self._conn = conn
+
+            def cursor(self):
+                return self._conn.cursor()
+
+            def commit(self):
+                pass
+
+            def rollback(self):
+                self._c.rollback()
+
+            def close(self):
+                pass
+
+        proxy = _TxNoCommitProxy(real_conn)
+        try:
+            with patch("database.get_db_connection", return_value=proxy), \
+                 patch("ogrenci_profili.get_db_connection", return_value=proxy), \
+                 patch("ogrenci_soru_takip.get_db_connection", return_value=proxy), \
+                 patch("fonk.get_db_connection", return_value=proxy), \
+                 patch("ogrenci_coz.get_db_connection", return_value=proxy), \
+                 patch("rehber_yonetimi.get_db_connection", return_value=proxy):
+                cur = proxy.cursor()
+                # Öğrenci #1 için Mevsimler ve İklim üzerinde rehber tekrar çözdürme testi
+                # 1) Önce rehber oturumu olmadan (yetkisiz veya öğrenci oturumuyla) POST reddedilmeli
+                with app.test_client() as client_yetkisiz:
+                    r_yetkisiz = client_yetkisiz.post(
+                        "/rehber-tekrar-cozdur?ogrenci_id=1",
+                        json={"ders_adi": "Fen Bilimleri", "konu_adi": "Mevsimler ve İklim"},
+                        headers={"Accept": "application/json"},
+                    )
+                    self.assertIn(r_yetkisiz.status_code, (302, 401))
+                    r_yetkisiz.close()
+
+                # 2) Önce arşivlenmiş/tamamlanmış konu üzerinde rehber profili HTML'inde buton görünmeli
+                cur.execute("SELECT rehber_id FROM ogrenci_user_db WHERE ogrenci_id = 1")
+                row_r = cur.fetchone()
+                rehber_id = int(row_r[0]) if (row_r and row_r[0]) else (_ilk_ogrenci_ve_rehber() or {}).get("rehber_id", 1)
+
+                analiz_once = ogrenci_profili.ogrenci_profil_analizi_olustur(1)
+                with app.test_request_context("/ogrenci-profili?ogrenci_id=1"):
+                    html_once = render_template("ogrenci_profili.html", ogrenci_id=1, analiz=analiz_once)
+                self.assertIn("/rehber-tekrar-cozdur", html_once)
+                self.assertIn("Tekrar Çözdür", html_once)
+
+                # Eski çözülmüş soruların takip arşivinde kaldığını doğrulamak için bir örnek soru hash'i al
+                yasak_once = ogrenci_soru_takip.ogrenci_tum_yasakli_hashler_getir(1, cozum_modu="EKSIK_GIDERME")
+
+                # 3) Yetkili rehber 'Tekrar Çözdür' POST attığında konu aktif listeye geri gelmeli
+                with app.test_client() as client_rehber:
+                    with client_rehber.session_transaction() as sess:
+                        sess["aktif_rehber_id"] = rehber_id
+                        sess["aktif_ogrenci_id"] = 1
+                    r_ok = client_rehber.post(
+                        "/rehber-tekrar-cozdur?ogrenci_id=1",
+                        data={
+                            "ogrenci_id": "1",
+                            "ders_adi": "Fen Bilimleri",
+                            "konu_adi": "Mevsimler ve İklim",
+                        },
+                        follow_redirects=False,
+                    )
+                    self.assertEqual(r_ok.status_code, 302)
+                    r_ok.close()
+
+                analiz_sonra = ogrenci_profili.ogrenci_profil_analizi_olustur(1)
+                eksik_sonra, tamam_sonra, _ = ogrenci_profili.eksik_ve_tamamlanan_konulari_planla(
+                    1,
+                    analiz_sonra["ogrenci_turu"],
+                    analiz_sonra,
+                    analiz_sonra["ogrenci_cozumleri"],
+                )
+                self.assertTrue(
+                    any(x["konu"]["konu_adi"] == "Mevsimler ve İklim" for x in eksik_sonra),
+                    "Rehberin tekrar çözdürdüğü konu aktif çözülecek listesine geri dönmedi!",
+                )
+                self.assertFalse(
+                    any(x["konu"]["konu_adi"] == "Mevsimler ve İklim" for x in tamam_sonra),
+                    "Tekrar çözdürülen konu hala tamamlananlar listesinde kaldı!",
+                )
+                self.assertFalse(
+                    any(ct["konu_adi"] == "Mevsimler ve İklim" for ct in analiz_sonra["cozulen_eksik_testler"]),
+                    "Tekrar çözdürülen test hala Çözüldü arşivinde kaldı!",
+                )
+                # Eski çözülen soruların arşiv/yasak koruması bozulmamalı
+                yasak_sonra = ogrenci_soru_takip.ogrenci_tum_yasakli_hashler_getir(1, cozum_modu="EKSIK_GIDERME")
+                self.assertTrue(yasak_once.issubset(yasak_sonra))
+        finally:
+            real_conn.rollback()
+            real_conn.close()
+
+    def test_ogrenci_interaktif_telafi_ve_soru_cozme_analiz_section(self):
+        import ogrenci_profili
+
+        bilgi = _ilk_ogrenci_ve_rehber()
+        if not bilgi:
+            self.skipTest("DB bağlantısı yok")
+
+        # 1) Yardımcı hesaplama birimi boş ve dolu durumları doğru hesaplamalı
+        bos_ozet = ogrenci_profili.ogrenci_interaktif_analiz_ozeti_hazirla([])
+        self.assertFalse(bos_ozet["veri_var_mi"])
+        ornek_gecmis = [
+            {
+                "cozum_turu": "KONU",
+                "cozum_modu": "EKSIK_GIDERME",
+                "ders_adi": "Türkçe",
+                "konu_adi": "Sözcükte Anlam",
+                "baslik": "Türkçe — Sözcükte Anlam (Test 2)",
+                "toplam_soru": 20,
+                "dogru": 17,
+                "yanlis": 3,
+                "bos": 0,
+                "basari_yuzde": 85.0,
+                "net": 16.0,
+                "tarih": "28.12.2026",
+            },
+            {
+                "cozum_turu": "KONU",
+                "cozum_modu": "EKSIK_GIDERME",
+                "ders_adi": "Türkçe",
+                "konu_adi": "Sözcükte Anlam",
+                "baslik": "Türkçe — Sözcükte Anlam (Test 1)",
+                "toplam_soru": 20,
+                "dogru": 11,
+                "yanlis": 9,
+                "bos": 0,
+                "basari_yuzde": 55.0,
+                "net": 8.0,
+                "tarih": "27.12.2026",
+            },
+        ]
+        dolu_ozet = ogrenci_profili.ogrenci_interaktif_analiz_ozeti_hazirla(
+            cozum_gecmisi=ornek_gecmis,
+            soru_takip_arsiv={"toplam_cozulen": 40, "toplam_arsivlenen": 28, "toplam_bekleyen_yanlis": 3},
+        )
+        self.assertTrue(dolu_ozet["veri_var_mi"])
+        self.assertEqual(dolu_ozet["toplam_soru"], 40)
+        self.assertEqual(dolu_ozet["toplam_dogru"], 28)
+        self.assertEqual(dolu_ozet["egilim_renk"], "yukselis")
+        self.assertGreater(dolu_ozet["basari_farki"], 0)
+        self.assertIsNotNone(dolu_ozet["svg_grafik"])
+        self.assertEqual(len(dolu_ozet["svg_grafik"]["barlar"]), 1)
+        self.assertEqual(dolu_ozet["svg_grafik"]["barlar"][0]["ders_adi"], "Türkçe")
+        self.assertEqual(dolu_ozet["ders_ilerlemeleri"][0]["basari_yuzde"], 70.0)
+
+        # Azim & kritik yorum farkı: yüksek hacimli vs düşük hacimli/hatalı öğrenci aynı yorumu almamalı
+        yuksek_azim_gecmis = [
+            {
+                "cozum_turu": "KONU",
+                "cozum_modu": "EKSIK_GIDERME",
+                "ders_adi": "Matematik",
+                "konu_adi": "Üslü İfadeler",
+                "baslik": f"Matematik Test {i}",
+                "toplam_soru": 20,
+                "dogru": 18,
+                "yanlis": 2,
+                "bos": 0,
+                "basari_yuzde": 90.0 if i <= 4 else 95.0,
+                "net": 17.3,
+                "tarih": "28.12.2026",
+            }
+            for i in range(1, 22)
+        ]
+        dusuk_azim_gecmis = yuksek_azim_gecmis[:4]
+        ozet_yuksek = ogrenci_profili.ogrenci_interaktif_analiz_ozeti_hazirla(
+            cozum_gecmisi=yuksek_azim_gecmis,
+            soru_takip_arsiv={"toplam_cozulen": 420, "toplam_arsivlenen": 378, "toplam_bekleyen_yanlis": 0},
+        )
+        ozet_dusuk = ogrenci_profili.ogrenci_interaktif_analiz_ozeti_hazirla(
+            cozum_gecmisi=dusuk_azim_gecmis,
+            soru_takip_arsiv={"toplam_cozulen": 80, "toplam_arsivlenen": 68, "toplam_bekleyen_yanlis": 8},
+        )
+        self.assertEqual(ozet_yuksek["egilim_etiket"], "🛡️ Güçlü Telafi İstikrarı")
+        self.assertNotEqual(ozet_yuksek["egilim_ozet"], ozet_dusuk["egilim_ozet"])
+        self.assertIn("yanlış/boş", ozet_dusuk["egilim_ozet"])
+
+        # 2) Öğrenci paneli HTML'inde ders bazlı grafik görünmeli, alttaki tablo listesi olmamalı
+        with app.test_client() as client:
+            with client.session_transaction() as sess:
+                sess["aktif_ogrenci_giris_id"] = int(bilgi["ogrenci_id"])
+            resp = client.get("/ogrenci-panel")
+            self.assertEqual(resp.status_code, 200)
+            html = resp.get_data(as_text=True)
+            resp.close()
+        self.assertIn('id="panel_interaktif_telafi_analiz_karti"', html)
+        self.assertIn('id="panel_interaktif_analiz_kapak"', html)
+        self.assertIn('class="hidden-block" id="panel_interaktif_analiz_icerik"', html)
+        self.assertIn("panelKartAcKapat('interaktif_analiz', true)", html)
+        self.assertIn("panelKartAcKapat('interaktif_analiz', false)", html)
+        self.assertIn("İnteraktif Telafi &amp; Soru Çözme İlerleme Analizin", html)
+        self.assertIn("Ders Bazlı İnteraktif Çözüm Başarı Grafiği (%)", html)
+        self.assertIn('id="panel_gecmis_icerik"', html)
+        self.assertIn("panelGecmisBolumuToggle(this)", html)
+        self.assertIn("typeof acik === 'boolean'", html)
+        self.assertNotIn("typeof goster === 'boolean'", html)
+        self.assertIn('id="btn_hizli_paragraf_baslat"', html)
+        self.assertIn('id="panel_ozgun_deneme_grafik_karti"', html)
+        self.assertGreater(html.find('id="panel_ozgun_deneme_grafik_karti"'), html.find("Kurum / Karne Denemeleri Net Gelişim Grafiğin"))
+        self.assertNotIn('id="panel_cozum_gecmisi_karti"', html)
+        self.assertNotIn("Derslere Göre İnteraktif Çözüm Başarı Grafiği (%)", html)
+        self.assertNotIn("Ders Bazlı İnteraktif Başarı &amp; Telafi İlerlemesi", html)
+        self.assertNotIn("Konu Bazlı Telafi", html)
+
+    def test_paragraf_hizli_test_ve_otomatik_meb_cekim_tum_dersler(self):
+        """
+        1) Hızlı Konu Testi kataloğunda derslerden ayrı olarak Paragraf kategorisi ve
+           MEB Paragraf hızlı başlatma butonu yer almalı; Paragraf testleri gerçek
+           okuma-anlama soruları döndürmeli.
+        2) Bir soru cevaplandığı anda DB'de cozuldu_mu=1 işaretlenip tekrar çıkmamalı.
+        3) Herhangi bir derste çözülecek MEB sorusu kalmadığında sistem MEB'den
+           otomatik yeni sorular çekip tamamlamalı.
+        """
+        import database
+        import internet_soru_havuzu as ih
+        import ogrenci_portali as op
+        import ogrenci_soru_takip as ost
+        import turkce_sozel_havuz as ts
+
+        # 1) Paragraf kataloğu ve özgün MEB Paragraf üretimi
+        kat, _ds, _ks = op._tum_konu_katalogu_hazirla()
+        for kad in ("LGS", "TYT", "AYT"):
+            self.assertIn("Paragraf", kat[kad])
+            self.assertGreaterEqual(len(kat[kad]["Paragraf"]), 3)
+
+        par_havuz = ts.meb_paragraf_havuz_sorulari_uret(include_tyt=True, include_ayt=True)
+        self.assertGreaterEqual(len(par_havuz), 150)
+
+        # Responsive CSS 1200px altında 2 sütunlu kartları alt alta indirmeli
+        css_yol = os.path.join(
+            os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+            "static",
+            "css",
+            "ogrenci_portali.css",
+        )
+        with open(css_yol, encoding="utf-8") as css_f:
+            css_txt = css_f.read()
+        self.assertIn("@media (max-width: 1200px)", css_txt)
+        self.assertIn("min-width: 0;", css_txt)
+
+        real_conn = database.get_db_connection()
+        self.assertIsNotNone(real_conn)
+
+        class _TxNoCommitProxy:
+            def __init__(self, c):
+                self._c = c
+
+            def cursor(self):
+                return self._c.cursor()
+
+            def commit(self):
+                pass
+
+            def rollback(self):
+                self._c.rollback()
+
+            def close(self):
+                pass
+
+        proxy = _TxNoCommitProxy(real_conn)
+        try:
+            with patch("database.get_db_connection", return_value=proxy), \
+                 patch("internet_soru_havuzu.get_db_connection", return_value=proxy), \
+                 patch("ogrenci_soru_takip.get_db_connection", return_value=proxy), \
+                 patch("ogrenci_profili.get_db_connection", return_value=proxy):
+                ih.havuz_versiyonu_artir()
+                cur = proxy.cursor()
+                # Öğrenci 1 için Paragraf hızlı konu testi getir
+                with app.test_client() as client:
+                    with client.session_transaction() as sess:
+                        sess["aktif_ogrenci_giris_id"] = 1
+                    r_par = client.get("/ogrenci-konu-coz?ders=Paragraf&sinav_turu=LGS&mod=hizli")
+                    self.assertEqual(r_par.status_code, 200)
+                    html_par = r_par.get_data(as_text=True)
+                    r_par.close()
+                    m_pk = re.search(r'name="paket_anahtar"\s+value="([^"]+)"', html_par)
+                    self.assertIsNotNone(m_pk)
+                    pk = m_pk.group(1)
+
+                    with op._ONBELLEK_LOCK:
+                        pkt = op._KONU_TEST_ONBELLEK.get(pk)
+                    self.assertIsNotNone(pkt)
+                    self.assertEqual(len(pkt["sorular"]), 20)
+                    ilk_soru = pkt["sorular"][0]
+                    ilk_hash = ilk_soru.get("soru_hash") or ost.soru_imzasi_uret(ilk_soru["soru"])
+
+                    # Anlık cevap kilitlendiği anda DB'ye cozuldu_mu=1 kaydedilmeli ve yasaklıya eklenmeli
+                    r_kilit = client.post(
+                        "/api/ogrenci-soru-cevap-kilitle",
+                        json={"paket_anahtar": pk, "soru_no": "1", "secim": "A"},
+                    )
+                    self.assertEqual(r_kilit.status_code, 200)
+                    self.assertTrue((r_kilit.get_json() or {}).get("ok"))
+                    r_kilit.close()
+
+                    cur.execute(
+                        f"SELECT cozuldu_mu, son_cevap FROM {ost.SCHEMA}.ogrenci_soru_takip WHERE ogrenci_id = 1 AND soru_hash = :1",
+                        (ilk_hash,),
+                    )
+                    row_coz = cur.fetchone()
+                    self.assertIsNotNone(row_coz)
+                    self.assertEqual(int(row_coz[0] or 0), 1)
+                    self.assertEqual(str(row_coz[1] or ""), "A")
+                    yasakli = ost.ogrenci_tum_yasakli_hashler_getir(1, cozum_modu="HIZLI_KONU")
+                    self.assertIn(ilk_hash, yasakli)
+
+                # Tüm mevcut Paragraf ve Matematik soruları çözülmüş kabul edildiğinde
+                # mebden_eksik_ders_sorulari_tamamla her iki ders için de otomatik yeni soru çekmeli
+                ih._OTOMATIK_CEKIM_SON_TS = 0.0
+                tum_db_h = set()
+                cur.execute(f"SELECT soru_hash, cekirdek_hash, soru_metni FROM {ost.SCHEMA}.internet_soru_havuzu")
+                for sh_r, ch_r, sm_r in cur.fetchall():
+                    if sh_r:
+                        tum_db_h.add(str(sh_r))
+                    if ch_r:
+                        tum_db_h.add(str(ch_r))
+                    m_txt = sm_r.read() if hasattr(sm_r, "read") else str(sm_r or "")
+                    if m_txt:
+                        tum_db_h.add(ost.soru_saf_govde_hashi(m_txt))
+
+                son_par = ih.mebden_eksik_ders_sorulari_tamamla(
+                    sinav_turu="LGS",
+                    ders_adi="Paragraf",
+                    konu_adi="Paragraf (Ana Düşünce / Yardımcı Düşünce)",
+                    haric_hashler=tum_db_h,
+                    hedef_adet=20,
+                    havuz_modu="hizli",
+                    web_tara=False,
+                )
+                self.assertTrue(son_par["cekim_yapildi"])
+                self.assertGreaterEqual(son_par["eklenen"], 20)
+                self.assertGreaterEqual(son_par["kalan_cozulmemis"], 20)
+
+                son_mat = ih.mebden_eksik_ders_sorulari_tamamla(
+                    sinav_turu="LGS",
+                    ders_adi="Matematik",
+                    konu_adi="Üslü İfadeler",
+                    haric_hashler=tum_db_h,
+                    hedef_adet=20,
+                    havuz_modu="hizli",
+                    web_tara=False,
+                )
+                self.assertTrue(son_mat["cekim_yapildi"])
+                self.assertGreaterEqual(son_mat["eklenen"], 20)
+                self.assertGreaterEqual(son_mat["kalan_cozulmemis"], 20)
+        finally:
+            try:
+                real_conn.rollback()
+            except Exception:
+                pass
+            real_conn.close()
+            ih.havuz_versiyonu_artir()
+
+    def test_eksik_tamamlama_aninda_cozulmusler_ve_rehber_yanlis_havuzu_tekrar_testi(self):
+        """
+        1) Öğrenci eksik tamamlama testini (tekrar=1 dahil) çözdüğünde test ve çözülen sorular
+           anında Çözülmüşler listesine düşmeli, zaman damgası CURRENT_TIMESTAMP ile uyumlu olmalı.
+        2) Rehber tarafında (/ogrenci-profili, /exam_score, /yanlis-tekrar) yanlış çözülen
+           soruların havuzu ile tekrar test oluşturma düğmesi bulunmalı ve öğrenciye tekrar testi
+           oluşturup gönderebilmeli; öğrenci çözdüğünde havuz soruları çözüldü işaretlenmeli.
+        """
+        import database
+        import ogrenci_portali as op
+        import ogrenci_profili as opr
+        import ogrenci_soru_takip as ost
+        import yanlis_tekrar_pdf as ytp
+
+        real_conn = database.get_db_connection()
+        if not real_conn:
+            self.skipTest("Oracle DB bağlantısı yok")
+
+        class _TxNoCommitProxy:
+            def __init__(self, c):
+                self._c = c
+
+            def cursor(self):
+                return self._c.cursor()
+
+            def commit(self):
+                pass
+
+            def rollback(self):
+                self._c.rollback()
+
+            def close(self):
+                pass
+
+        proxy = _TxNoCommitProxy(real_conn)
+        try:
+            with patch("database.get_db_connection", return_value=proxy), \
+                 patch("ogrenci_portali.get_db_connection", return_value=proxy), \
+                 patch("ogrenci_profili.get_db_connection", return_value=proxy), \
+                 patch("ogrenci_soru_takip.get_db_connection", return_value=proxy), \
+                 patch("yanlis_tekrar_pdf.get_db_connection", return_value=proxy), \
+                 patch("fonk.get_db_connection", return_value=proxy), \
+                 patch("ogrenci_coz.get_db_connection", return_value=proxy), \
+                 patch("rehber_yonetimi.get_db_connection", return_value=proxy):
+                cur = proxy.cursor()
+                cur.execute('SELECT rehber_id FROM "C##CAREER_PLANNING_ASSISTANT".ogrenci_user_db WHERE ogrenci_id = 1')
+                r_row = cur.fetchone()
+                rehber_id = int(r_row[0]) if (r_row and r_row[0]) else 1
+
+                # 1) Öğrenci tekrar=1 parametresiyle Eksik Tamamlama Test 3'ü çözsün (16D, 4Y)
+                with app.test_client() as client:
+                    with client.session_transaction() as sess:
+                        sess["aktif_ogrenci_giris_id"] = 1
+
+                    r_get = client.get("/ogrenci-konu-coz?sinav_turu=LGS&ders=Matematik&konu=%C3%9Csl%C3%BC%20%C4%B0fadeler&test_no=3&mod=eksik&tekrar=1")
+                    self.assertEqual(r_get.status_code, 200)
+                    h_get = r_get.get_data(as_text=True)
+                    r_get.close()
+                    m_pk = re.search(r'name="paket_anahtar"\s+value="([^"]+)"', h_get)
+                    self.assertIsNotNone(m_pk)
+                    pk = m_pk.group(1)
+                    sorular = list(op._KONU_TEST_ONBELLEK[pk]["sorular"])
+                    self.assertEqual(len(sorular), 20)
+
+                    post_data = {
+                        "paket_anahtar": pk,
+                        "sinav_turu": "LGS",
+                        "ders": "Matematik",
+                        "konu": "Üslü İfadeler",
+                        "test_no": "3",
+                        "mod": "eksik",
+                        "tekrar": "1",
+                    }
+                    yanlis_hashler = set()
+                    for idx, s in enumerate(sorular, 1):
+                        d_h = (s.get("dogru") or "A").upper()
+                        if idx <= 16:
+                            post_data[f"cevap_{idx}"] = d_h
+                        else:
+                            y_h = next(h for h in ("A", "B", "C", "D") if h != d_h)
+                            post_data[f"cevap_{idx}"] = y_h
+                            yanlis_hashler.add(s.get("soru_hash") or ost.soru_imzasi_uret(s.get("soru", "")))
+
+                    r_post = client.post("/ogrenci-konu-coz", data=post_data)
+                    self.assertEqual(r_post.status_code, 200)
+                    h_post = r_post.get_data(as_text=True)
+                    r_post.close()
+                    self.assertIn("Test 3 Çözüldü ✓", h_post)
+                    self.assertIn("Çözüldü ✓ (Arşiv)", h_post)
+
+                    # Öğrenci panelinde İnteraktif Telafi & Soru Çözme İlerleme Analizi içinde anında çözülmüş testler görünmeli
+                    r_pan = client.get("/ogrenci-panel")
+                    self.assertEqual(r_pan.status_code, 200)
+                    h_pan = r_pan.get_data(as_text=True)
+                    r_pan.close()
+                    self.assertNotIn('id="panel_cozulen_eksik_listesi_karti"', h_pan)
+                    self.assertIn('id="tamamlanan_eksik_konular_arsivi_testler_icerik"', h_pan)
+                    self.assertIn('id="panel_gecmis_icerik" style="display:block;', h_pan)
+                    self.assertIn(">T3 ✓<", h_pan)
+                    self.assertIn("Test 3", h_pan)
+                    self.assertIn("Çözüldü ✓ • Arşivde", h_pan)
+                    self.assertIn("Yanlış &amp; Boşları Çöz (4)", h_pan)
+                    self.assertNotIn("cozulmus_sorular_arsivi", h_pan)
+
+                    # Çözülen testi tekrar açtığında test ve önceki çözüm durumları çözüldü olarak görünmeli
+                    r_reopen = client.get(
+                        "/ogrenci-konu-coz?sinav_turu=LGS&ders=Matematik&konu=%C3%9Csl%C3%BC%20%C4%B0fadeler&test_no=3&mod=eksik"
+                    )
+                    self.assertEqual(r_reopen.status_code, 200)
+                    h_reopen = r_reopen.get_data(as_text=True)
+                    r_reopen.close()
+                    self.assertIn('id="onceki_konu_cozum_bilgi"', h_reopen)
+                    self.assertIn("Bu Test Çözüldü ✓", h_reopen)
+                    self.assertIn("Önceki Yanlış", h_reopen)
+                    self.assertIn('id="btn_test_yanlis_bos_coz"', h_reopen)
+                    self.assertIn("T3 Yanlış &amp; Boşları Çöz (4)", h_reopen)
+                    self.assertIn("sadece_yanlis=1", h_reopen)
+
+                    # "Yanlış & Boşları Çöz" butonuna basınca sadece yanlış/boş 4 soru gelmeli (20'ye tamamlanmamalı)
+                    r_sy = client.get(
+                        "/ogrenci-konu-coz?sinav_turu=LGS&ders=Matematik&konu=%C3%9Csl%C3%BC%20%C4%B0fadeler&test_no=3&mod=eksik&tekrar=1&sadece_yanlis=1"
+                    )
+                    self.assertEqual(r_sy.status_code, 200)
+                    h_sy = r_sy.get_data(as_text=True)
+                    r_sy.close()
+                    self.assertIn('id="eksik_sadece_yanlis_bilgi"', h_sy)
+                    self.assertIn("Sadece Yanlış &amp; Boş Sorular (4 Soru)", h_sy)
+                    m_pk_sy = re.search(r'name="paket_anahtar"\s+value="([^"]+)"', h_sy)
+                    self.assertIsNotNone(m_pk_sy)
+                    sorular_sy = list(op._KONU_TEST_ONBELLEK[m_pk_sy.group(1)]["sorular"])
+                    self.assertEqual(len(sorular_sy), 4)
+                    self.assertEqual(
+                        {s.get("soru_hash") or ost.soru_imzasi_uret(s.get("soru", "")) for s in sorular_sy},
+                        yanlis_hashler,
+                    )
+
+                # 2) Rehber tarafında düğme görünürlüğü ve yanlış havuzundan tekrar test oluşturma
+                with app.test_client() as r_client:
+                    # Yetkisiz (rehber oturumu yok) reddedilmeli
+                    r_unauth = r_client.post(
+                        "/api/yanlis-havuzu-tekrar-test-olustur?ogrenci_id=1",
+                        json={"hedef_soru": 4},
+                    )
+                    self.assertIn(r_unauth.status_code, (302, 401))
+                    r_unauth.close()
+
+                    with r_client.session_transaction() as sess:
+                        sess["aktif_rehber_id"] = rehber_id
+                        sess["aktif_ogrenci_id"] = 1
+
+                    for path in ("/ogrenci-profili?ogrenci_id=1", "/exam_score?ogrenci_id=1", "/yanlis-tekrar?ogrenci_id=1"):
+                        rg = r_client.get(path)
+                        self.assertEqual(rg.status_code, 200, path)
+                        hg = rg.get_data(as_text=True)
+                        rg.close()
+                        self.assertIn("Yanlış Havuzu ile", hg, path)
+                        self.assertIn("Tekrar Test Oluştur", hg, path)
+                        self.assertIn("Öğrenciye Gönder", hg, path)
+                        if path.startswith("/ogrenci-profili"):
+                            self.assertNotIn('<input type="hidden" name="hemen_gonder" value="0"', hg)
+
+                    # Rehber "Tekrar Çözdür" ile konuyu geri açtığında da öğrenci panelinde görünmeli
+                    r_tk = r_client.post(
+                        "/rehber-tekrar-cozdur",
+                        json={"ogrenci_id": 1, "ders_adi": "Matematik", "konu_adi": "Üslü İfadeler", "test_no": 3},
+                    )
+                    self.assertEqual(r_tk.status_code, 200)
+                    self.assertTrue(r_tk.get_json()["ok"])
+                    r_tk.close()
+
+                    # Önce hemen_gonder=False ile oluştur -> HAZIRLANDI (öğrenciye henüz düşmez)
+                    rp_taslak = r_client.post(
+                        "/api/yanlis-havuzu-tekrar-test-olustur?ogrenci_id=1",
+                        json={"ders_filtre": "Matematik", "hedef_soru": 10, "hemen_gonder": False},
+                    )
+                    self.assertEqual(rp_taslak.status_code, 200)
+                    j_taslak = rp_taslak.get_json()
+                    rp_taslak.close()
+                    self.assertTrue(j_taslak["ok"])
+                    self.assertEqual(j_taslak["durum"], "HAZIRLANDI")
+                    self.assertGreaterEqual(j_taslak["havuzdan_gelen"], 4)
+                    kitapcik_id = int(j_taslak["kitapcik_id"])
+
+                # Öğrenciye henüz gönderilmediği için öğrenci panelinde görünmemeli
+                with app.test_client() as s_pre:
+                    with s_pre.session_transaction() as sess:
+                        sess["aktif_ogrenci_giris_id"] = 1
+                    r_pre = s_pre.get("/ogrenci-panel")
+                    h_pre = r_pre.get_data(as_text=True)
+                    r_pre.close()
+                    self.assertNotIn(f"/ogrenci-kitapcik-coz/{kitapcik_id}", h_pre)
+
+                # Rehber "Öğrenciye Gönder" butonuna bastığında öğrenci portalına düşmeli
+                with app.test_client() as r_client2:
+                    with r_client2.session_transaction() as sess:
+                        sess["aktif_rehber_id"] = rehber_id
+                        sess["aktif_ogrenci_id"] = 1
+                    r_send = r_client2.post(
+                        f"/api/kitapcik-ogrenciye-gonder/{kitapcik_id}?ogrenci_id=1",
+                        json={"ogrenci_id": 1},
+                        headers={"Accept": "application/json"},
+                    )
+                    self.assertEqual(r_send.status_code, 200)
+                    j_send = r_send.get_json()
+                    r_send.close()
+                    self.assertTrue(j_send["ok"])
+                    self.assertEqual(j_send["durum"], "GONDERILDI")
+
+                # 3) Öğrenci panelinde gönderilen tekrar testi görünmeli ve çözebilmeli
+                with app.test_client() as s_client:
+                    with s_client.session_transaction() as sess:
+                        sess["aktif_ogrenci_giris_id"] = 1
+
+                    r_pan2 = s_client.get("/ogrenci-panel")
+                    h_pan2 = r_pan2.get_data(as_text=True)
+                    r_pan2.close()
+                    self.assertIn('id="rehber_tekrar_test_bildirimi"', h_pan2)
+                    self.assertIn(f"/ogrenci-kitapcik-coz/{kitapcik_id}", h_pan2)
+                    self.assertIn("Rehber Tekrar Görevi", h_pan2)
+                    self.assertIn("Üslü İfadeler (Test 3)", h_pan2)
+
+                    r_kc_get = s_client.get(f"/ogrenci-kitapcik-coz/{kitapcik_id}")
+                    self.assertEqual(r_kc_get.status_code, 200)
+                    h_kc = r_kc_get.get_data(as_text=True)
+                    r_kc_get.close()
+                    m_kpk = re.search(r'name="paket_anahtar"\s+value="([^"]+)"', h_kc)
+                    self.assertIsNotNone(m_kpk)
+                    kpk = m_kpk.group(1)
+
+                    kt_detay = ytp.kitapcik_detay_getir(kitapcik_id)
+                    self.assertIsNotNone(kt_detay)
+                    kc_post = {"paket_anahtar": kpk}
+                    for idx, s in enumerate(kt_detay["sorular"], 1):
+                        kc_post[f"cevap_{idx}"] = (s.get("dogru") or "A").upper()
+
+                    r_kc_post = s_client.post(f"/ogrenci-kitapcik-coz/{kitapcik_id}", data=kc_post)
+                    self.assertEqual(r_kc_post.status_code, 200)
+                    r_kc_post.close()
+
+                    kt_sonra = ytp.kitapcik_detay_getir(kitapcik_id)
+                    self.assertEqual(kt_sonra["durum"], "COZULDU")
+        finally:
+            try:
+                real_conn.rollback()
+            except Exception:
+                pass
+            real_conn.close()
 
 
 if __name__ == "__main__":

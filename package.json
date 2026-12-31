@@ -1,0 +1,28 @@
+{
+  "name": "career_planning_assistant",
+  "version": "1.0.0",
+  "description": "12. Sınıf YKS adayları ve kariyerini şekillendirmek isteyen öğrenciler için geliştirilmiş, statik listeler yerine tamamen dinamik bir koçluk mantığıyla çalışan **Yapay Zekâ ve Test Destekli Kariyer Planlama Platformu**.",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "build:css": "sass static/scss:static/css --no-source-map",
+    "watch:css": "sass --watch static/scss:static/css --no-source-map",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/marfusha1986/Career_Planning_Assistant.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/marfusha1986/Career_Planning_Assistant/issues"
+  },
+  "homepage": "https://github.com/marfusha1986/Career_Planning_Assistant#readme",
+  "devDependencies": {
+    "sass": "^2.3.0"
+  }
+}

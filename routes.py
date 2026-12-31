@@ -59,8 +59,10 @@ from ogrenci_coz import ogrencileri_getir, ogrenci_turunu_getir, ogrenci_ozet_bi
 from yanlis_tekrar_pdf import (
     kitapcik_120_uret_ve_gonder,
     kitapcik_detay_getir,
+    kitapcik_ogrenciye_gonder,
     ogrenci_yanlis_havuz_ozeti,
     ogrenci_yanlis_sorularini_topla,
+    yanlis_havuzu_tekrar_testi_olustur,
     yanlis_sorular_pdf_bytes_uret,
     yanlis_tekrar_gecmisine_kaydet,
     yanlis_tekrar_gecmisini_temizle,
@@ -1247,7 +1249,7 @@ def _konu_calisma_verisi_hazirla(
     ders=None,
     konu=None,
     sinav_turu=None,
-    hedef_soru_sayisi=3,
+    hedef_soru_sayisi=20,
     test_no=1,
     gecmisi_kaydet=False,
     tekrarsiz=True,
@@ -1529,7 +1531,7 @@ def konu_calisma_pdf():
     raw_mod = (request.args.get("mod") or "eksik").strip().lower()
     havuz_modu = "hizli" if raw_mod == "hizli" else "eksik"
     raw_soru_say = request.args.get("soru_sayisi")
-    hedef_soru_pdf = max(10, min(50, int(raw_soru_say))) if (raw_soru_say and str(raw_soru_say).isdigit()) else 50
+    hedef_soru_pdf = max(20, min(50, int(raw_soru_say))) if (raw_soru_say and str(raw_soru_say).isdigit()) else 50
 
     # Kişiye özel tekrarsız + eksiğe göre uyarlı PDF istendiyse canlı üret ve çözülenleri geçmişe kaydet
     if kisisel and ders and konu:
@@ -1854,21 +1856,38 @@ def api_yanlis_kitapcik_gonder():
     if not ogrenci_id:
         return jsonify({"ok": False, "hata": "Geçersiz öğrenci."}), 403
 
-    raw_soru = request.form.get("hedef_soru") or (request.json.get("hedef_soru") if request.is_json else None) or 120
-    try:
-        hedef_soru = int(raw_soru)
-    except (TypeError, ValueError):
-        hedef_soru = 120
-    baslik = (request.form.get("baslik") or (request.json.get("baslik") if request.is_json else "") or "").strip() or None
+    veri = (request.get_json(silent=True) or {}) if request.is_json else request.form
+    raw_soru = veri.get("hedef_soru")
+    if raw_soru is None or str(raw_soru).strip() == "":
+        hedef_soru = None
+    else:
+        try:
+            hedef_soru = int(raw_soru)
+        except (TypeError, ValueError):
+            hedef_soru = 120
+    baslik = (veri.get("baslik") or "").strip() or None
+    ders_filtre = (veri.get("ders_filtre") or "").strip() or None
+    sadece_havuz = str(veri.get("sadece_havuz") or "").strip().lower() in ("1", "true", "evet")
 
-    sonuc = kitapcik_120_uret_ve_gonder(
-        ogrenci_id=ogrenci_id,
-        rehber_id=rehber["user_id"],
-        hedef_soru=hedef_soru,
-        baslik=baslik,
-    )
+    if sadece_havuz:
+        sonuc = yanlis_havuzu_tekrar_testi_olustur(
+            ogrenci_id=ogrenci_id,
+            rehber_id=rehber["user_id"],
+            hedef_soru=hedef_soru,
+            baslik=baslik,
+            ders_filtre=ders_filtre,
+        )
+    else:
+        sonuc = kitapcik_120_uret_ve_gonder(
+            ogrenci_id=ogrenci_id,
+            rehber_id=rehber["user_id"],
+            hedef_soru=hedef_soru if hedef_soru is not None else 120,
+            baslik=baslik,
+            ders_filtre=ders_filtre,
+        )
     if not sonuc.get("ok"):
         return jsonify(sonuc), 400
+    etiket = "yanlış havuzu tekrar testi" if sadece_havuz else "hata ağırlıklı karışık kitapçık"
     return jsonify(
         {
             "ok": True,
@@ -1878,9 +1897,126 @@ def api_yanlis_kitapcik_gonder():
             "havuzdan_gelen": sonuc["havuzdan_gelen"],
             "ders_dagilimi": sonuc["ders_dagilimi"],
             "pdf_url": f"/kitapcik-pdf/{sonuc['kitapcik_id']}?ogrenci_id={ogrenci_id}",
-            "mesaj": f"✅ {sonuc['toplam_soru']} soruluk hata ağırlıklı karışık kitapçık öğrenciye gönderildi!",
+            "mesaj": f"✅ {sonuc['toplam_soru']} soruluk {etiket} öğrenciye oluşturuldu ve gönderildi!",
         }
     )
+
+
+@routes_bp.route("/api/yanlis-havuzu-tekrar-test-olustur", methods=["POST"])
+def api_yanlis_havuzu_tekrar_test_olustur():
+    rehber = getattr(g, "aktif_rehber", None)
+    istek_json = request.is_json or ("application/json" in (request.headers.get("Accept") or ""))
+    if not rehber:
+        if istek_json:
+            return jsonify({"ok": False, "hata": "Oturum bulunamadı."}), 401
+        return redirect(url_for("main_routes.rehber_giris_sayfasi"))
+
+    ogrenci_id = _cozulmus_ogrenci_id()
+    if not ogrenci_id:
+        if istek_json:
+            return jsonify({"ok": False, "hata": "Geçersiz öğrenci."}), 403
+        return _ogrenci_secim_yonlendirmesi()
+
+    veri = (request.get_json(silent=True) or {}) if request.is_json else request.form
+    raw_soru = veri.get("hedef_soru")
+    if raw_soru is None or str(raw_soru).strip() == "":
+        hedef_soru = None
+    else:
+        try:
+            hedef_soru = int(raw_soru)
+        except (TypeError, ValueError):
+            hedef_soru = None
+    baslik = (veri.get("baslik") or "").strip() or None
+    ders_filtre = (veri.get("ders_filtre") or "").strip() or None
+    raw_hg = veri.get("hemen_gonder")
+    hemen_gonder = True if raw_hg is None else str(raw_hg).strip().lower() not in ("0", "false", "hayir")
+
+    sonuc = yanlis_havuzu_tekrar_testi_olustur(
+        ogrenci_id=ogrenci_id,
+        rehber_id=rehber["user_id"],
+        hedef_soru=hedef_soru,
+        baslik=baslik,
+        ders_filtre=ders_filtre,
+        hemen_gonder=hemen_gonder,
+    )
+    if istek_json:
+        if not sonuc.get("ok"):
+            return jsonify(sonuc), 400
+        mesaj_v = (
+            f"✅ Yanlış havuzundan {sonuc['toplam_soru']} soruluk tekrar testi oluşturulup öğrenciye gönderildi!"
+            if hemen_gonder
+            else f"✅ Yanlış havuzundan {sonuc['toplam_soru']} soruluk tekrar testi / kitapçığı oluşturuldu! 'Öğrenciye Gönder' ile öğrenciye iletebilirsiniz."
+        )
+        return jsonify(
+            {
+                "ok": True,
+                "kitapcik_id": sonuc["kitapcik_id"],
+                "baslik": sonuc["baslik"],
+                "toplam_soru": sonuc["toplam_soru"],
+                "havuzdan_gelen": sonuc["havuzdan_gelen"],
+                "ders_dagilimi": sonuc["ders_dagilimi"],
+                "durum": sonuc.get("durum") or ("GONDERILDI" if hemen_gonder else "HAZIRLANDI"),
+                "pdf_url": f"/kitapcik-pdf/{sonuc['kitapcik_id']}?ogrenci_id={ogrenci_id}",
+                "send_url": f"/api/kitapcik-ogrenciye-gonder/{sonuc['kitapcik_id']}?ogrenci_id={ogrenci_id}",
+                "mesaj": mesaj_v,
+            }
+        )
+
+    if sonuc.get("ok"):
+        if hemen_gonder:
+            flash(
+                f"✅ '{sonuc['baslik']}' ({sonuc['toplam_soru']} soru) yanlış havuzundan oluşturuldu ve öğrenci portalına gönderildi.",
+                "success",
+            )
+        else:
+            flash(
+                f"✅ '{sonuc['baslik']}' ({sonuc['toplam_soru']} soru) oluşturuldu. Aşağıdaki 'Öğrenciye Gönder' butonuyla öğrenciye iletebilirsiniz.",
+                "success",
+            )
+    else:
+        flash(f"⚠️ Tekrar testi oluşturulamadı: {sonuc.get('hata') or 'Bilinmeyen hata'}", "error")
+    hedef_donus = (veri.get("donus_url") or "").strip()
+    if hedef_donus.startswith("/"):
+        return redirect(hedef_donus)
+    return redirect(url_for("ogrenci_profili_bp.ogrenci_profili_sayfasi", ogrenci_id=ogrenci_id))
+
+
+@routes_bp.route("/api/kitapcik-ogrenciye-gonder/<int:kitapcik_id>", methods=["POST"])
+def api_kitapcik_ogrenciye_gonder(kitapcik_id):
+    rehber = getattr(g, "aktif_rehber", None)
+    istek_json = request.is_json or ("application/json" in (request.headers.get("Accept") or ""))
+    if not rehber:
+        if istek_json:
+            return jsonify({"ok": False, "hata": "Oturum bulunamadı."}), 401
+        return redirect(url_for("main_routes.rehber_giris_sayfasi"))
+
+    ogrenci_id = _cozulmus_ogrenci_id()
+    if not ogrenci_id:
+        if istek_json:
+            return jsonify({"ok": False, "hata": "Geçersiz öğrenci."}), 403
+        return _ogrenci_secim_yonlendirmesi()
+
+    sonuc = kitapcik_ogrenciye_gonder(kitapcik_id=kitapcik_id, ogrenci_id=ogrenci_id)
+    if istek_json:
+        if not sonuc.get("ok"):
+            return jsonify(sonuc), 400
+        return jsonify(
+            {
+                **sonuc,
+                "pdf_url": f"/kitapcik-pdf/{kitapcik_id}?ogrenci_id={ogrenci_id}",
+                "mesaj": f"📤 '{sonuc['baslik']}' ({sonuc['toplam_soru']} soru) öğrenci portalına gönderildi!",
+            }
+        )
+
+    if sonuc.get("ok"):
+        flash(f"📤 '{sonuc['baslik']}' ({sonuc['toplam_soru']} soru) öğrenci portalına gönderildi!", "success")
+    else:
+        flash(f"⚠️ Gönderilemedi: {sonuc.get('hata') or 'Bilinmeyen hata'}", "error")
+    veri = request.form or {}
+    hedef_donus = (veri.get("donus_url") or "").strip()
+    if hedef_donus.startswith("/"):
+        return redirect(hedef_donus)
+    return redirect(url_for("ogrenci_profili_bp.ogrenci_profili_sayfasi", ogrenci_id=ogrenci_id))
 
 
 @routes_bp.route("/kitapcik-pdf/<int:kitapcik_id>")

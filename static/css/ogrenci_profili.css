@@ -2,7 +2,11 @@
   box-sizing: border-box;
 }
 
+html,
 body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
   background-color: #f4f6fb;
@@ -94,6 +98,8 @@ body {
   padding: 22px 24px;
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
   border: 1px solid #e2e8f0;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .panel-card h3 {
@@ -206,10 +212,21 @@ body {
   transition: width 0.3s ease;
 }
 
-.skor-bar-ic.yukselis { background: #10b981; }
-.skor-bar-ic.uyari { background: #f59e0b; }
-.skor-bar-ic.dusus { background: #ef4444; }
-.skor-bar-ic.notr { background: #64748b; }
+.skor-bar-ic.yukselis {
+  background: #10b981;
+}
+
+.skor-bar-ic.uyari {
+  background: #f59e0b;
+}
+
+.skor-bar-ic.dusus {
+  background: #ef4444;
+}
+
+.skor-bar-ic.notr {
+  background: #64748b;
+}
 
 .neden-liste {
   margin: 10px 0 12px;
@@ -286,10 +303,25 @@ tbody td {
   font-weight: 700;
 }
 
-.rozet.yukselis { background: #dcfce7; color: #166534; }
-.rozet.dusus { background: #fee2e2; color: #991b1b; }
-.rozet.durgun, .rozet.uyari { background: #fef3c7; color: #92400e; }
-.rozet.notr { background: #e2e8f0; color: #334155; }
+.rozet.yukselis {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.rozet.dusus {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.rozet.durgun, .rozet.uyari {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.rozet.notr {
+  background: #e2e8f0;
+  color: #334155;
+}
 
 .nav-actions {
   display: flex;
@@ -344,63 +376,52 @@ tbody td {
   .grid-4 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
   .grid-2 {
     grid-template-columns: 1fr;
   }
-
   .test-header {
     padding: 14px 18px;
     flex-wrap: wrap;
   }
-
   .page-wrap {
     margin: 18px auto;
     padding: 0 14px;
   }
 }
-
 @media (max-width: 640px) {
   .test-header {
     flex-direction: column;
     align-items: flex-start;
     padding: 14px 16px;
   }
-
   .back-link {
     width: 100%;
     text-align: center;
   }
-
   .grid-4,
   .grid-2 {
     grid-template-columns: 1fr;
   }
-
   .panel-card,
   .hero-box,
   .teshis-kutu {
     padding: 15px;
   }
-
   .nav-actions {
     flex-direction: column;
     align-items: stretch;
   }
-
   .nav-actions a {
     width: 100%;
     min-height: 44px;
     text-align: center;
   }
-
   thead th,
   tbody td {
     padding: 8px 9px;
     font-size: 0.82rem;
   }
 }
-
 .hidden-block {
   display: none !important;
 }
@@ -494,12 +515,10 @@ tbody td {
     grid-template-columns: 1fr;
     gap: 12px;
   }
-
   .ders-kapak-img {
     height: 160px;
   }
 }
-
 .sonuc-grafik-kart {
   background: #f8fbff;
   border: 1px solid #cbd5e1;
@@ -582,4 +601,26 @@ tbody td {
   border-radius: 999px;
   font-size: 0.74rem;
   font-weight: 700;
+}
+
+@media (orientation: landscape) and (min-width: 768px) {
+  .page-wrap {
+    width: 100%;
+    max-width: none;
+    padding: 0 24px;
+  }
+  .grid-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ders-kapak-duzen {
+    grid-template-columns: minmax(210px, 290px) 1fr;
+    gap: 18px;
+  }
+  .grid-2 .ders-kapak-duzen {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
 }

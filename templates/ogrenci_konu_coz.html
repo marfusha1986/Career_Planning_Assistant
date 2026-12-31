@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{{ ders_adi }} — {{ konu_adi }} (Test {{ test_no }})</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/ogrenci_portali.css', v='20261225_1') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/ogrenci_portali.css', v='20261231_2') }}" />
 </head>
 <body class="ogrenci-sayfa">
   {% set aktif_mod = havuz_modu if havuz_modu is defined else 'hizli' %}
@@ -55,7 +55,7 @@
       <div class="konu-kart-icerik hidden-block" id="hizli_konu_secim_panel">
         <div class="konu-secim-ust">
           <div>
-            <h3 style="margin-bottom: 4px;">
+            <h3 class="sx-387">
               <span>Tüm Sınıflar — Ders ve Konu Seçimi (LGS • TYT • AYT)</span>
               <span class="tur-etiket">{{ toplam_ders_sayisi }} Ders • {{ toplam_konu_sayisi }} Konu</span>
             </h3>
@@ -91,14 +91,15 @@
           </div>
           <div class="alan-kutu">
             <label for="sec-konu">Konu Seç</label>
-            <select id="sec-konu" name="konu"></select>
+            <select id="sec-konu" name="konu" onchange="konuTestSecenekleriniGuncelle()"></select>
           </div>
           <div class="alan-kutu">
             <label for="sec-test-no">Test No (Kolaydan Zora 1–20)</label>
             <select id="sec-test-no" name="test_no">
               {% for t_i in range(1, 21) %}
+                {% set opt_cozuldu = cozulen_test_nolar and (t_i in cozulen_test_nolar) %}
                 <option value="{{ t_i }}" {{ 'selected' if test_no == t_i else '' }}>
-                  {{ test_seviyeleri.get(t_i, 'Test ' ~ t_i) if test_seviyeleri else 'Test ' ~ t_i }}
+                  {{ test_seviyeleri.get(t_i, 'Test ' ~ t_i) if test_seviyeleri else 'Test ' ~ t_i }}{% if opt_cozuldu %} — ✓ Çözüldü{% if konu_ilerleme and t_i in konu_ilerleme.test_basari %} (%{{ konu_ilerleme.test_basari[t_i] }}){% endif %}{% endif %}
                 </option>
               {% endfor %}
             </select>
@@ -114,43 +115,102 @@
       </div>
     </section>
 
-    <section class="panel-kart" style="margin-bottom: 16px;">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+    <section class="panel-kart sx-371">
+      <div class="sx-388">
         <strong>{{ '🎯' if aktif_mod == 'eksik' else '⚡' }} {{ ders_adi }} — {{ konu_adi }} {{ 'Eksik Konu Test Serisi' if aktif_mod == 'eksik' else 'Hızlı Konu Test Serisi' }} (En Az 10 Test × 20 Soru • Kolay → Zor)</strong>
         {% if internet_havuz_ozet %}
           <span class="tur-etiket">🌐 MEB / İnternet Havuzu: {{ internet_havuz_ozet.toplam_soru }} Soru • Otomatik Güncel</span>
         {% endif %}
       </div>
-      <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
-        {% for t_i in range(1, 11) %}
-          {% set cozuldu = cozulen_test_nolar and (t_i in cozulen_test_nolar) %}
-          <a
-            href="{{ url_for('ogrenci_portali_bp.ogrenci_konu_coz_sayfasi', sinav_turu=sinav_turu, ders=ders_adi, konu=konu_adi, test_no=t_i, mod=aktif_mod) }}"
-            class="btn-portal {{ 'btn-ana' if t_i == test_no else ('btn-yesil' if cozuldu else 'btn-acik') }}"
-            style="padding:5px 10px; font-size:0.8rem;"
-            title="{{ test_seviyeleri.get(t_i, 'Test ' ~ t_i) if test_seviyeleri else 'Test ' ~ t_i }}"
-          >Test {{ t_i }}{% if cozuldu %} ✓{% endif %}</a>
-        {% endfor %}
-        <details style="display:inline-block;">
-          <summary style="cursor:pointer; font-size:0.8rem; font-weight:700; color:#1d4ed8;">+ Test 11–20 (Zor)</summary>
-          <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:6px;">
-            {% for t_i in range(11, 21) %}
-              {% set cozuldu = cozulen_test_nolar and (t_i in cozulen_test_nolar) %}
+      <div class="sx-389">
+        {% if aktif_mod == 'eksik' %}
+          {% if cozulen_test_nolar and (test_no in cozulen_test_nolar) %}
+            <span class="tur-etiket sx-008">✓ Test {{ test_no }} Çözüldü (Arşivde)</span>
+          {% endif %}
+          {% for t_i in range(1, 11) %}
+            {% if not (cozulen_test_nolar and (t_i in cozulen_test_nolar)) %}
               <a
                 href="{{ url_for('ogrenci_portali_bp.ogrenci_konu_coz_sayfasi', sinav_turu=sinav_turu, ders=ders_adi, konu=konu_adi, test_no=t_i, mod=aktif_mod) }}"
-                class="btn-portal {{ 'btn-ana' if t_i == test_no else ('btn-yesil' if cozuldu else 'btn-acik') }}"
-                style="padding:5px 10px; font-size:0.8rem;"
+                class="btn-portal {{ 'btn-ana' if t_i == test_no else 'btn-acik' }} sx-390"
+               
                 title="{{ test_seviyeleri.get(t_i, 'Test ' ~ t_i) if test_seviyeleri else 'Test ' ~ t_i }}"
-              >Test {{ t_i }}{% if cozuldu %} ✓{% endif %}</a>
+              >Test {{ t_i }}</a>
+            {% endif %}
+          {% endfor %}
+          {% set coz_11_20 = cozulen_test_nolar|select('ge', 11)|list|length if cozulen_test_nolar else 0 %}
+          <details {{ 'open' if test_no >= 11 else '' }} class="sx-391">
+            <summary class="sx-392">+ Test 11–20 (Zor){% if coz_11_20 %} • {{ coz_11_20 }} Arşivde{% endif %}</summary>
+            <div class="sx-393">
+              {% for t_i in range(11, 21) %}
+                {% if not (cozulen_test_nolar and (t_i in cozulen_test_nolar)) %}
+                  <a
+                    href="{{ url_for('ogrenci_portali_bp.ogrenci_konu_coz_sayfasi', sinav_turu=sinav_turu, ders=ders_adi, konu=konu_adi, test_no=t_i, mod=aktif_mod) }}"
+                    class="btn-portal {{ 'btn-ana' if t_i == test_no else 'btn-acik' }} sx-390"
+                   
+                    title="{{ test_seviyeleri.get(t_i, 'Test ' ~ t_i) if test_seviyeleri else 'Test ' ~ t_i }}"
+                  >Test {{ t_i }}</a>
+                {% endif %}
+              {% endfor %}
+            </div>
+          </details>
+        {% else %}
+          {% for t_i in range(1, 11) %}
+            {% set cozuldu = cozulen_test_nolar and (t_i in cozulen_test_nolar) %}
+            <a
+              href="{{ url_for('ogrenci_portali_bp.ogrenci_konu_coz_sayfasi', sinav_turu=sinav_turu, ders=ders_adi, konu=konu_adi, test_no=t_i, mod=aktif_mod) }}"
+              class="btn-portal {{ 'btn-ana' if t_i == test_no else ('btn-yesil' if cozuldu else 'btn-acik') }} sx-390"
+             
+              title="{{ test_seviyeleri.get(t_i, 'Test ' ~ t_i) if test_seviyeleri else 'Test ' ~ t_i }}"
+            >Test {{ t_i }}{% if cozuldu %} ✓{% endif %}</a>
+          {% endfor %}
+          {% set coz_11_20 = cozulen_test_nolar|select('ge', 11)|list|length if cozulen_test_nolar else 0 %}
+          <details {{ 'open' if test_no >= 11 else '' }} class="sx-391">
+            <summary class="sx-392">+ Test 11–20 (Zor){% if coz_11_20 %} • {{ coz_11_20 }} Çözüldü ✓{% endif %}</summary>
+            <div class="sx-393">
+              {% for t_i in range(11, 21) %}
+                {% set cozuldu = cozulen_test_nolar and (t_i in cozulen_test_nolar) %}
+                <a
+                  href="{{ url_for('ogrenci_portali_bp.ogrenci_konu_coz_sayfasi', sinav_turu=sinav_turu, ders=ders_adi, konu=konu_adi, test_no=t_i, mod=aktif_mod) }}"
+                  class="btn-portal {{ 'btn-ana' if t_i == test_no else ('btn-yesil' if cozuldu else 'btn-acik') }} sx-390"
+                 
+                  title="{{ test_seviyeleri.get(t_i, 'Test ' ~ t_i) if test_seviyeleri else 'Test ' ~ t_i }}"
+                >Test {{ t_i }}{% if cozuldu %} ✓{% endif %}</a>
+              {% endfor %}
+            </div>
+          </details>
+        {% endif %}
+      </div>
+      {% if aktif_mod == 'eksik' and cozulen_test_nolar %}
+        <details open class="sx-394">
+          <summary class="sx-395">
+            🗄️ Çözülen Testler Arşivi ({{ cozulen_test_nolar|length }} Test • Çözüldü ✓) ▾
+          </summary>
+          <div class="sx-396">
+            {% for t_i in cozulen_test_nolar %}
+              {% set t_hata = cozulen_test_hatalari.get(t_i, 0) if cozulen_test_hatalari is defined and cozulen_test_hatalari else 0 %}
+              <a
+                href="{{ url_for('ogrenci_portali_bp.ogrenci_konu_coz_sayfasi', sinav_turu=sinav_turu, ders=ders_adi, konu=konu_adi, test_no=t_i, mod='eksik') }}"
+                class="btn-portal {{ 'btn-ana' if t_i == test_no else 'btn-yesil' }} sx-397"
+               
+                title="{{ test_seviyeleri.get(t_i, 'Test ' ~ t_i) if test_seviyeleri else 'Test ' ~ t_i }} • Çözüldü ✓ (Arşivde)"
+              >Test {{ t_i }} ✓</a>
+              {% if t_hata > 0 %}
+                <a
+                  href="{{ url_for('ogrenci_portali_bp.ogrenci_konu_coz_sayfasi', sinav_turu=sinav_turu, ders=ders_adi, konu=konu_adi, test_no=t_i, mod='eksik', tekrar=1, sadece_yanlis=1) }}"
+                  class="btn-portal btn-acik sx-398"
+                 
+                  title="Test {{ t_i }} içindeki yanlış ve boş soruları çöz"
+                >🔁 T{{ t_i }} Yanlış &amp; Boşları Çöz ({{ t_hata }})</a>
+              {% endif %}
             {% endfor %}
           </div>
         </details>
-      </div>
+      {% endif %}
     </section>
 
     <details class="konu-ozet-detay" {{ 'open' if not sonuc else '' }}>
       <summary>📘 Konu Özeti, Şema, Çözümlü Örnek ve Sınav İpuçları (Aç / Kapat)</summary>
-      <div style="margin-top: 12px;">
+      <div class="sx-399">
         <h4>{{ paket.baslik }}</h4>
         {% if paket.ozet_maddeleri %}
           <ul>
@@ -161,33 +221,33 @@
         {% endif %}
 
         {% if paket.sema and paket.sema.tip %}
-          <div style="margin: 12px 0; padding: 12px; border-radius: 10px; background: #ffffff; border: 1px solid #cbd5e1;">
+          <div class="sx-400">
             <strong>Konu Şeması — {{ paket.sema.baslik }}</strong>
             {% if paket.sema.tip == 'akis' %}
-              <ul style="margin: 8px 0 0;">
+              <ul class="sx-401">
                 {% for ad in paket.sema.adimlar %}
                   <li><strong>{{ ad.adim }} — {{ ad.baslik }}:</strong> {{ ad.detay }}</li>
                 {% endfor %}
               </ul>
             {% elif paket.sema.tip == 'hiyerarsi' %}
-              <p style="margin: 6px 0;"><strong>{{ paket.sema.kok }}</strong></p>
+              <p class="sx-402"><strong>{{ paket.sema.kok }}</strong></p>
               <div class="liste-grid">
                 {% for dal in paket.sema.dallar %}
                   <div class="oge-kart">
                     <div class="oge-baslik">{{ dal.baslik }}{% if dal.etiket %} ({{ dal.etiket }}){% endif %}</div>
-                    <ul style="margin: 4px 0 0; padding-left: 18px; font-size: 0.85rem;">
+                    <ul class="sx-403">
                       {% for item in dal.maddeler %}<li>{{ item }}</li>{% endfor %}
                     </ul>
                   </div>
                 {% endfor %}
               </div>
             {% elif paket.sema.tip == 'karsilastirma' %}
-              <div style="overflow-x: auto; margin-top: 8px;">
-                <table style="width: 100%; border-collapse: collapse; font-size: 0.86rem;">
+              <div class="sx-404">
+                <table class="sx-405">
                   <thead>
                     <tr>
                       {% for s in paket.sema.sutunlar %}
-                        <th style="border: 1px solid #cbd5e1; padding: 6px 8px; background: #f1f5f9;">{{ s }}</th>
+                        <th class="sx-406">{{ s }}</th>
                       {% endfor %}
                     </tr>
                   </thead>
@@ -195,7 +255,7 @@
                     {% for satir in paket.sema.satirlar %}
                       <tr>
                         {% for h in satir %}
-                          <td style="border: 1px solid #cbd5e1; padding: 6px 8px;">{{ h }}</td>
+                          <td class="sx-407">{{ h }}</td>
                         {% endfor %}
                       </tr>
                     {% endfor %}
@@ -203,7 +263,7 @@
                 </table>
               </div>
             {% elif paket.sema.tip == 'formul' %}
-              <div class="liste-grid" style="margin-top: 8px;">
+              <div class="liste-grid sx-408">
                 {% for kart in paket.sema.kartlar %}
                   <div class="oge-kart">
                     <div class="oge-baslik">{{ kart.baslik }}</div>
@@ -217,31 +277,31 @@
         {% endif %}
 
         {% if paket.ornek_soru %}
-          <div style="margin: 10px 0; padding: 12px; border-radius: 10px; background: #fffbeb; border: 1px solid #fde68a;">
+          <div class="sx-409">
             <strong>Çözümlü Örnek:</strong> {{ paket.ornek_soru }}
             {% if paket.ornek_adimlari %}
-              <ul style="margin: 6px 0 0;">
+              <ul class="sx-410">
                 {% for adim in paket.ornek_adimlari %}
                   <li>{{ adim }}</li>
                 {% endfor %}
               </ul>
             {% elif paket.ornek_cozum %}
-              <div style="margin-top: 6px;"><strong>Çözüm:</strong> {{ paket.ornek_cozum }}</div>
+              <div class="sx-411"><strong>Çözüm:</strong> {{ paket.ornek_cozum }}</div>
             {% endif %}
           </div>
         {% endif %}
 
         {% if paket.puf_noktalar or paket.hizli_cozum_taktikleri or paket.ipucu %}
-          <div style="margin-top: 10px; padding: 12px; border-radius: 10px; background: #ecfdf5; border: 1px solid #a7f3d0;">
+          <div class="sx-412">
             <strong>Sınav İpucu &amp; Hızlı Çözüm Taktikleri</strong>
-            {% if paket.ipucu %}<p style="margin: 6px 0;">{{ paket.ipucu }}</p>{% endif %}
+            {% if paket.ipucu %}<p class="sx-402">{{ paket.ipucu }}</p>{% endif %}
             {% if paket.puf_noktalar %}
-              <ul style="margin: 4px 0;">
+              <ul class="sx-413">
                 {% for p in paket.puf_noktalar %}<li>{{ p }}</li>{% endfor %}
               </ul>
             {% endif %}
             {% if paket.hizli_cozum_taktikleri %}
-              <ul style="margin: 4px 0;">
+              <ul class="sx-413">
                 {% for h in paket.hizli_cozum_taktikleri %}<li>{{ h }}</li>{% endfor %}
               </ul>
             {% endif %}
@@ -280,7 +340,7 @@
         </div>
 
         {% if sonuc.grafik %}
-          <div class="sonuc-grafik-kart" style="margin-bottom: 16px;">
+          <div class="sonuc-grafik-kart sx-371">
             <h4>Konu Testi Doğru / Yanlış / Boş Grafiği</h4>
             <div class="donut-duzen">
               <svg class="donut-svg" viewBox="0 0 180 180" role="img" aria-label="Konu Testi Dağılım Halkası">
@@ -307,29 +367,32 @@
                 <text x="90" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="#486581">{{ sonuc.net }} Net</text>
               </svg>
               <div class="lejant-liste">
-                <div class="lejant-oge"><span class="lejant-nokta" style="background:#0f9d58;"></span><strong>Doğru:</strong> {{ sonuc.dogru }} (%{{ sonuc.grafik.donut.d_yuzde }})</div>
-                <div class="lejant-oge"><span class="lejant-nokta" style="background:#dc2626;"></span><strong>Yanlış:</strong> {{ sonuc.yanlis }} (%{{ sonuc.grafik.donut.y_yuzde }})</div>
-                <div class="lejant-oge"><span class="lejant-nokta" style="background:#94a3b8;"></span><strong>Boş:</strong> {{ sonuc.bos }} (%{{ sonuc.grafik.donut.b_yuzde }})</div>
+                <div class="lejant-oge"><span class="lejant-nokta sx-367"></span><strong>Doğru:</strong> {{ sonuc.dogru }} (%{{ sonuc.grafik.donut.d_yuzde }})</div>
+                <div class="lejant-oge"><span class="lejant-nokta sx-368"></span><strong>Yanlış:</strong> {{ sonuc.yanlis }} (%{{ sonuc.grafik.donut.y_yuzde }})</div>
+                <div class="lejant-oge"><span class="lejant-nokta sx-369"></span><strong>Boş:</strong> {{ sonuc.bos }} (%{{ sonuc.grafik.donut.b_yuzde }})</div>
               </div>
             </div>
           </div>
         {% endif %}
 
-        <div class="buton-grup" style="margin-bottom: 16px;">
+        <div class="buton-grup sx-371">
           <a href="{{ url_for('ogrenci_portali_bp.ogrenci_panel_sayfasi') }}" class="btn-portal btn-yesil">← Öğrenci Paneline Dön</a>
           {% if aktif_mod == 'eksik' and sonuc.takip_ozet and sonuc.takip_ozet.yanlis_bekleyen > 0 %}
-            <a href="{{ url_for('ogrenci_portali_bp.ogrenci_konu_coz_sayfasi', sinav_turu=sinav_turu, ders=ders_adi, konu=konu_adi, test_no=test_no, mod='eksik') }}" class="btn-portal btn-ana">🔁 Yanlış Yaptığın {{ sonuc.takip_ozet.yanlis_bekleyen }} Soruyu Tekrar Çöz →</a>
+            <a href="{{ url_for('ogrenci_portali_bp.ogrenci_konu_coz_sayfasi', sinav_turu=sinav_turu, ders=ders_adi, konu=konu_adi, test_no=test_no, mod='eksik', tekrar=1, sadece_yanlis=1) }}" class="btn-portal btn-ana">🔁 Yanlış Yaptığın {{ sonuc.takip_ozet.yanlis_bekleyen }} Soruyu Tekrar Çöz →</a>
+            <a href="{{ url_for('ogrenci_portali_bp.ogrenci_konu_coz_sayfasi', sinav_turu=sinav_turu, ders=ders_adi, konu=konu_adi, test_no=(test_no % 20) + 1, mod='eksik') }}" class="btn-portal btn-acik">Sonraki Eksik Giderme Testi (Test {{ (test_no % 20) + 1 }} • Hatalar Dahil) →</a>
           {% else %}
             <a href="{{ url_for('ogrenci_portali_bp.ogrenci_konu_coz_sayfasi', sinav_turu=sinav_turu, ders=ders_adi, konu=konu_adi, test_no=(test_no % 20) + 1, mod=aktif_mod) }}" class="btn-portal btn-ana">Sonraki Testi Çöz (Test {{ (test_no % 20) + 1 }}) →</a>
           {% endif %}
         </div>
 
         {% if sonuc.takip_ozet %}
-          <div class="anlik-bilgi-serit" style="margin-bottom: 14px;">
+          <div class="anlik-bilgi-serit sx-002">
             {% if aktif_mod == 'eksik' %}
-              🗄️ <strong>Soru Takip &amp; Arşiv:</strong> {{ sonuc.takip_ozet.arsivlenen }} doğru soru arşivlendi.
-              {% if sonuc.bos > 0 or sonuc.takip_ozet.yanlis_bekleyen > 0 or sonuc.basari_yuzde < 75 %}
-                ⚠️ Tüm sorular boşsuz çözülüp %75 başarı sağlanmadan bu test/konu <strong>Çözüldü ✓</strong> olarak tamamlanmaz ({{ sonuc.takip_ozet.yanlis_bekleyen }} soru tekrar bekliyor).
+              🗄️ <strong>Soru Takip &amp; Arşiv:</strong> {{ sonuc.takip_ozet.arsivlenen }} doğru soru arşivlendi • <strong>Test {{ test_no }} Çözüldü ✓</strong> olarak işaretlenip arşive kaldırıldı.
+              {% if sonuc.takip_ozet.konu_giderildi %}
+                <strong>✅ Tebrikler! Bu konudaki tüm eksikler veritabanında Giderildi ✓ olarak işaretlendi.</strong>
+              {% elif sonuc.bos > 0 or sonuc.takip_ozet.yanlis_bekleyen > 0 or sonuc.basari_yuzde < 75 %}
+                (Çözüm sırasında yapılan {{ sonuc.takip_ozet.yanlis_bekleyen }} hata kaydedilip soru havuzuna eklendi; aynı konudaki bir sonraki eksik giderme testinde tekrar karşına çıkacak.)
               {% else %}
                 ✓ Bu test tüm sorularıyla başarıyla tamamlandı!
               {% endif %}
@@ -342,7 +405,7 @@
         {% for d in sonuc.detaylar %}
           <div class="soru-kart {{ 'sonuc-dogru' if d.durum == 'DOGRU' else ('sonuc-yanlis' if d.durum == 'YANLIS' else 'sonuc-bos') }}">
             <div class="soru-ust">
-              <span class="soru-no-rozet">Soru {{ d.soru_no }} • {{ d.durum }}{% if aktif_mod == 'eksik' and d.durum == 'DOGRU' %} • Çözüldü ✓ (Arşiv){% elif aktif_mod == 'eksik' and d.durum == 'YANLIS' %} • Tekrar Bekliyor{% endif %}</span>
+              <span class="soru-no-rozet">Soru {{ d.soru_no }} • {{ d.durum }}{% if aktif_mod == 'eksik' and d.durum == 'DOGRU' %} • Çözüldü ✓ (Arşiv){% elif aktif_mod == 'eksik' and d.durum == 'YANLIS' %} • Çözüldü (Yanlış • Tekrar Bekliyor){% endif %}</span>
               {% if d.zorluk_etiket %}<span class="soru-konu-rozet">{{ d.zorluk_etiket }}</span>{% endif %}
             </div>
             <div class="soru-metni">{{ d.soru }}</div>
@@ -359,26 +422,56 @@
         {% endfor %}
       </section>
     {% else %}
-      {% if eksik_mod_durum == 'YANLIS_TEKRARI' %}
-        <div class="anlik-bilgi-serit" id="eksik_yanlis_tekrar_bilgi" style="background:#fff7ed; border-color:#fdba74; color:#9a3412;">
-          🔁 <strong>Yanlış Tekrar Modu:</strong> Önceki eksik giderme testinde yalnızca yanlış çözdüğün <strong>{{ paket.sorular|length }} soru</strong> karşına getirildi. Doğru çözdüğün sorular <strong>Çözüldü ✓</strong> olarak Çözülmüşler Arşivine kaldırılacak.
+      {% if eksik_mod_durum == 'SADECE_YANLIS' %}
+        <div class="anlik-bilgi-serit sx-414" id="eksik_sadece_yanlis_bilgi">
+          🔁 <strong>Sadece Yanlış &amp; Boş Sorular ({{ paket.sorular|length }} Soru):</strong> Burada yalnızca yanlış veya boş bıraktığın sorular gösterilmektedir; ekstra soru eklenmedi. Doğru çözdüğün her soru <strong>Çözüldü ✓</strong> olarak işaretlenir.
+        </div>
+      {% elif eksik_mod_durum == 'SADECE_YANLIS_BOS' %}
+        <div class="anlik-bilgi-serit sx-415" id="eksik_sadece_yanlis_bos_bilgi">
+          ✅ <strong>Tebrikler!</strong> Bu test/konuda çözülmemiş yanlış veya boş sorun kalmadı.
+          <a href="{{ url_for('ogrenci_portali_bp.ogrenci_panel_sayfasi') }}" class="btn-portal btn-yesil sx-416">← Öğrenci Paneline Dön</a>
+        </div>
+      {% elif eksik_mod_durum == 'YANLIS_TEKRARI' %}
+        <div class="anlik-bilgi-serit sx-414" id="eksik_yanlis_tekrar_bilgi">
+          🔁 <strong>Yanlış Tekrar Modu ({{ paket.sorular|length }} Soru):</strong> Önceki eksik giderme testinde yanlış/boş bıraktığın sorular, MEB/güncel havuzdan çekilen görülmemiş yeni sorularla en az <strong>20 soruya</strong> tamamlanarak karşına getirildi. Doğru çözdüklerin <strong>Çözüldü ✓</strong> olarak Çözülmüşler Arşivine kaldırılacak.
+        </div>
+      {% elif eksik_mod_durum == 'YANLIS_DESTEKLI' %}
+        <div class="anlik-bilgi-serit sx-414" id="eksik_yanlis_destekli_bilgi">
+          🔁 <strong>Önceki Hatalar Tekrar Karşında ({{ paket.sorular|length }} Soru):</strong> Bu konudaki önceki eksik giderme testlerinde yanlış/boş bıraktığın sorular soru havuzundan çekilerek bu teste eklendi; kalan sorular MEB/güncel havuzdan en az <strong>20 soruya</strong> tamamlandı.
         </div>
       {% elif eksik_mod_durum == 'MEB_YENI' %}
         <div class="anlik-bilgi-serit" id="eksik_meb_yeni_bilgi">
           🌐 <strong>Yeni MEB Soruları Çekildi:</strong> Bu konudaki önceki soruların doğru çözülüp Çözülmüşler Arşivine kaldırıldığı için MEB / güncel havuzdan görülmemiş yeni sorular getirildi.
         </div>
       {% endif %}
+      {% if onceki_test_cozum %}
+        {% set onceki_hata_top = (onceki_test_cozum.yanlis or 0) + (onceki_test_cozum.bos or 0) %}
+        <div class="anlik-bilgi-serit sx-417" id="onceki_konu_cozum_bilgi">
+          <span>✅ <strong>Bu Test Çözüldü ✓</strong> (Test {{ test_no }} • {{ onceki_test_cozum.dogru }}D / {{ onceki_test_cozum.yanlis }}Y / {{ onceki_test_cozum.bos }}B • %{{ onceki_test_cozum.basari_yuzde }}{% if onceki_test_cozum.tarih %} • {{ onceki_test_cozum.tarih }}{% endif %}). Aşağıda daha önce çözdüğün sorular işaretlidir.</span>
+          {% if onceki_hata_top > 0 %}
+            <a
+              href="{{ url_for('ogrenci_portali_bp.ogrenci_konu_coz_sayfasi', sinav_turu=sinav_turu, ders=ders_adi, konu=konu_adi, test_no=test_no, mod=aktif_mod, tekrar=1, sadece_yanlis=1) }}"
+              class="btn-portal btn-yesil sx-418"
+              id="btn_test_yanlis_bos_coz"
+             
+            >
+              🔁 Yanlış &amp; Boşları Çöz ({{ onceki_hata_top }}) →
+            </a>
+          {% endif %}
+        </div>
+      {% endif %}
       {% if aktif_mod == 'eksik' %}
-        <div class="anlik-bilgi-serit" id="eksik_zorunlu_cozum_uyari" style="background:#fffbeb; border-color:#fcd34d; color:#92400e;">
+        <div class="anlik-bilgi-serit sx-419" id="eksik_zorunlu_cozum_uyari">
           📌 <strong>Eksik Giderme Kuralı:</strong> Bu konunun "Çözüldü ✓" olarak arşive alınabilmesi için testteki <strong>tüm soruları boş bırakmadan çözmen</strong> ve konudaki 10 testlik seriyi en az %75 başarıyla tamamlaman gerekir. Boş veya yanlış sorular tekrar karşına çıkar.
         </div>
       {% endif %}
-      {% set anlik_aktif = anlik_cozum_aktif if anlik_cozum_aktif is defined else (sinav_turu == 'LGS') %}
+      {% set anlik_aktif = anlik_cozum_aktif if anlik_cozum_aktif is defined else true %}
       {% if anlik_aktif %}
         <div class="anlik-bilgi-serit" id="anlik_cozum_bilgi">
-          ⚡ Anlık Çözüm Modu Açık (LGS): Her soruda şıkka tıkladığın anda <strong>yeşil (doğru)</strong> / <strong>kırmızı (yanlış)</strong> yanar ve altında sorunun çözümü görünür.
+          ⚡ Anlık Çözüm Modu Açık ({{ sinav_turu }}): Her soruda şıkka tıkladığın anda <strong>yeşil (doğru)</strong> / <strong>kırmızı (yanlış)</strong> yanar ve altında çözümü görünür. <strong>Hatalı işaretlenen cevap sonradan değiştirilemez (yanlış olarak kilitlenir).</strong>
         </div>
       {% endif %}
+      {% if paket.sorular %}
       <form method="POST" action="{{ url_for('ogrenci_portali_bp.ogrenci_konu_coz_sayfasi') }}" id="konuTestForm">
         <input type="hidden" name="paket_anahtar" value="{{ paket_anahtar }}" />
         <input type="hidden" name="sinav_turu" value="{{ sinav_turu }}" />
@@ -386,31 +479,42 @@
         <input type="hidden" name="konu" value="{{ konu_adi }}" />
         <input type="hidden" name="test_no" value="{{ test_no }}" />
         <input type="hidden" name="mod" value="{{ aktif_mod }}" />
+        <input type="hidden" name="tekrar" value="{{ '1' if (eksik_mod_durum == 'YANLIS_TEKRARI' or sadece_yanlis_mi) else '0' }}" />
+        <input type="hidden" name="sadece_yanlis" value="{{ '1' if sadece_yanlis_mi else '0' }}" />
 
         {% for s in paket.sorular %}
           {% set soru_idx = loop.index %}
+          {% set kilitli_secim = (kilitli_cevaplar.get(soru_idx|string, '') if kilitli_cevaplar is defined and kilitli_cevaplar else '') %}
           <article class="soru-kart"
             {% if anlik_aktif %}
               data-anlik-cozum="1"
               data-soru-no="{{ soru_idx }}"
               data-dogru="{{ (s.dogru or 'A')|upper }}"
               data-aciklama="{{ s.aciklama or '' }}"
+              {% if kilitli_secim %}data-kilitli-secim="{{ kilitli_secim }}"{% endif %}
             {% endif %}
           >
             <div class="soru-ust">
               <span class="soru-no-rozet">Soru {{ soru_idx }}</span>
-              <span class="soru-konu-rozet">{{ s.zorluk_etiket or 'Konu Sorusu' }}{% if s.kaynak_etiket %} • {{ s.kaynak_etiket }}{% endif %}</span>
+              <div class="sx-420">
+                {% if s.onceki_durum == 'DOGRU' %}
+                  <span class="tur-etiket soru-cozuldu-rozet sx-008">✅ Çözüldü</span>
+                {% elif s.onceki_durum == 'YANLIS' %}
+                  <span class="tur-etiket sx-421">🔁 Önceki Yanlış</span>
+                {% endif %}
+                <span class="soru-konu-rozet">{{ s.zorluk_etiket or 'Konu Sorusu' }}{% if s.kaynak_etiket %} • {{ s.kaynak_etiket }}{% endif %}</span>
+              </div>
             </div>
             <div class="soru-metni">{{ s.soru }}</div>
             <div class="siklar-grid">
               {% for harf, metin in s.siklar.items() %}
                 <label class="sik-label">
-                  <input type="radio" name="cevap_{{ soru_idx }}" value="{{ harf }}" />
+                  <input type="radio" name="cevap_{{ soru_idx }}" value="{{ harf }}" {{ 'checked' if kilitli_secim == harf else '' }} />
                   <span><strong>{{ harf }})</strong> {{ metin }}</span>
                 </label>
               {% endfor %}
               <label class="sik-label">
-                <input type="radio" name="cevap_{{ soru_idx }}" value="BOS" checked />
+                <input type="radio" name="cevap_{{ soru_idx }}" value="BOS" {{ 'checked' if not kilitli_secim else '' }} />
                 <span><strong>Boş Bırak</strong></span>
               </label>
             </div>
@@ -423,21 +527,21 @@
           </article>
         {% endfor %}
 
-        <div class="gonder-cubugu" style="gap: 12px; flex-wrap: wrap;">
+        <div class="gonder-cubugu sx-376">
           <span><strong>{{ paket.sorular|length }} soru</strong> • Cevapların rehber sistemindeki konu durumuna işlenir.</span>
-          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-left:auto;">
+          <div class="sx-422">
             {% if anlik_aktif %}
               <span class="anlik-sayac-pill" id="canli_anlik_ozet">Anlık: 0D • 0Y</span>
             {% endif %}
-            <div class="mini-ilerleme-kutu" style="display:inline-flex; align-items:center; gap:8px; padding:5px 10px; border-radius:10px; background:#f8fafc; border:1px solid #cbd5e1;" title="Test ve Konu İlerleme Grafiği">
+            <div class="mini-ilerleme-kutu sx-423" title="Test ve Konu İlerleme Grafiği">
               <svg width="40" height="40" viewBox="0 0 40 40" role="img" aria-label="Anlık Soru İlerleme Halkası" id="canli_konu_halka_svg">
                 <circle cx="20" cy="20" r="15" fill="none" stroke="#e2e8f0" stroke-width="4" />
                 <circle id="canli_konu_halka_dolgu" cx="20" cy="20" r="15" fill="none" stroke="#0f9d58" stroke-width="4"
                   stroke-dasharray="0 94.25" transform="rotate(-90 20 20)" />
                 <text id="canli_konu_halka_yazi" x="20" y="23" text-anchor="middle" font-size="9.5" font-weight="800" fill="#093258">0/{{ paket.sorular|length }}</text>
               </svg>
-              <div style="display:flex; flex-direction:column; gap:2px;">
-                <span style="font-size:0.74rem; font-weight:700; color:#334155;">
+              <div class="sx-424">
+                <span class="sx-425">
                   Seri İlerlemesi: {{ konu_ilerleme.cozulen_ilk10 if konu_ilerleme else 0 }}/10 Test (%{{ konu_ilerleme.ilerleme_yuzde if konu_ilerleme else 0 }})
                 </span>
                 <svg width="96" height="20" viewBox="0 0 96 20" role="img" aria-label="10 Test İlerleme Çubuğu">
@@ -455,18 +559,18 @@
                   {% endfor %}
                 </svg>
               </div>
-              <div style="width:1px; height:32px; background:#cbd5e1;"></div>
-              <div style="display:flex; flex-direction:column; gap:2px;">
+              <div class="sx-426"></div>
+              <div class="sx-424">
                 {% if konu_ilerleme and konu_ilerleme.cozulen_toplam_deneme >= 2 %}
                   <span style="font-size:0.73rem; font-weight:800; color:{{ '#059669' if konu_ilerleme.yukselis_puani > 0 else ('#dc2626' if konu_ilerleme.yukselis_puani < 0 else '#334155') }};">
                     Başarı Yükselişi: {{ '+' if konu_ilerleme.yukselis_puani > 0 else '' }}{{ konu_ilerleme.yukselis_puani }}% (%{{ konu_ilerleme.ilk_basari|int }}→%{{ konu_ilerleme.son_basari|int }})
                   </span>
                 {% elif konu_ilerleme and konu_ilerleme.cozulen_toplam_deneme == 1 %}
-                  <span style="font-size:0.73rem; font-weight:800; color:#2563eb;">
+                  <span class="sx-427">
                     Öğrenme Başarısı: %{{ konu_ilerleme.son_basari }}
                   </span>
                 {% else %}
-                  <span style="font-size:0.73rem; font-weight:700; color:#64748b;">
+                  <span class="sx-428">
                     Başarı Yükselişi: İlk test bekleniyor
                   </span>
                 {% endif %}
@@ -484,6 +588,7 @@
           </div>
         </div>
       </form>
+      {% endif %}
     {% endif %}
   </main>
 
@@ -493,6 +598,39 @@
     var AKTIF_TUR = {{ sinav_turu | tojson }};
     var AKTIF_DERS = {{ ders_adi | tojson }};
     var AKTIF_KONU = {{ konu_adi | tojson }};
+    var KONU_COZULEN_HARITA = {{ (konu_cozulen_harita or {}) | tojson }};
+    var KONU_TEST_SEVIYELERI = {{ (test_seviyeleri or {}) | tojson }};
+
+    function konuNormTr(metin) {
+      var s = String(metin || '').trim().toLowerCase().replace(/\s+/g, ' ');
+      var trMap = { 'ç': 'c', 'ğ': 'g', 'ı': 'i', 'İ': 'i', 'ö': 'o', 'ş': 's', 'ü': 'u', 'â': 'a', 'î': 'i', 'û': 'u' };
+      return s.replace(/[çğıİöşüâîû]/g, function (ch) { return trMap[ch] || ch; }).replace(/\u0307/g, '');
+    }
+
+    function konuTestSecenekleriniGuncelle() {
+      var bilgi = seciliDersVeTur();
+      var konu = document.getElementById('sec-konu')?.value || AKTIF_KONU;
+      var tEl = document.getElementById('sec-test-no');
+      if (!tEl) return;
+      var anahtar = konuNormTr(bilgi.ders) + '|' + konuNormTr(konu);
+      var cozMap = KONU_COZULEN_HARITA[anahtar] || {};
+      var seciliVal = tEl.value || String({{ test_no }});
+      tEl.innerHTML = '';
+      for (var t = 1; t <= 20; t++) {
+        var tStr = String(t);
+        var opt = document.createElement('option');
+        opt.value = tStr;
+        var sev = KONU_TEST_SEVIYELERI[t] || KONU_TEST_SEVIYELERI[tStr] || ('Test ' + t);
+        if (Object.prototype.hasOwnProperty.call(cozMap, tStr)) {
+          var pct = cozMap[tStr];
+          opt.textContent = sev + ' — ✓ Çözüldü' + (pct !== null && pct !== undefined ? (' (%' + pct + ')') : '');
+        } else {
+          opt.textContent = sev;
+        }
+        if (tStr === seciliVal) opt.selected = true;
+        tEl.appendChild(opt);
+      }
+    }
 
     function seciliDersVeTur() {
       var val = document.getElementById('sec-ders').value || '';
@@ -544,6 +682,7 @@
       });
       turInput.value = bilgi.tur;
       dersInput.value = bilgi.ders;
+      konuTestSecenekleriniGuncelle();
     }
 
     document.getElementById('konuSecimForm').addEventListener('submit', function () {
@@ -640,8 +779,8 @@
     canliKonuIlerlemeGuncelle();
     dersleriGuncelle(true);
   </script>
-  {% if not sonuc and (anlik_cozum_aktif if anlik_cozum_aktif is defined else (sinav_turu == 'LGS')) %}
-    <script src="{{ url_for('static', filename='js/anlik_soru_cozum.js', v='20261225_1') }}"></script>
+  {% if not sonuc and (anlik_cozum_aktif if anlik_cozum_aktif is defined else true) %}
+    <script src="{{ url_for('static', filename='js/anlik_soru_cozum.js', v='20261228_2') }}"></script>
   {% endif %}
 </body>
 </html>

@@ -44,6 +44,7 @@ from meb_sinav_havuzu import meb_sinav_havuzu_semasi_hazirla
 from ogrenci_soru_takip import ogrenci_soru_takip_semasi_hazirla
 
 app = Flask(__name__)
+app.config["SEND_FILE_MAX_AGE_DEFAULT"] = 0
 app.secret_key = os.environ.get("FLASK_SECRET_KEY", "career-planning-assistant-secret-2026")
 app.register_blueprint(routes_bp)
 
@@ -100,6 +101,7 @@ _OGRENCI_IZINLI_ROTA_ONEKLERI = (
     "/ogretmen-mesaj-gorsel",
     "/api/ogrenci-mental-sorular",
     "/api/ogrenci-fetih-sorular",
+    "/api/ogrenci-soru-cevap-kilitle",
     "/deneme-arsivi/pdf",
     "/konu-calisma/pdf",
     "/tercih-listesi",
@@ -112,7 +114,8 @@ _OGRENCI_IZINLI_ROTA_ONEKLERI = (
 )
 
 _PWA_HEAD_ETIKETLERI = (
-    '<link rel="manifest" href="/manifest.json" />'
+    '<link rel="stylesheet" href="/static/css/extracted.css?v=20261231_4" />'
+    '<link rel="manifest" href="/manifest.json?v=20261231_3" />'
     '<meta name="theme-color" content="#4338ca" />'
     '<meta name="mobile-web-app-capable" content="yes" />'
     '<meta name="apple-mobile-web-app-capable" content="yes" />'
@@ -123,18 +126,21 @@ _PWA_HEAD_ETIKETLERI = (
 
 _PWA_SW_SCRIPT = (
     "<script>if('serviceWorker'in navigator){"
-    "window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));"
+    "window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js?v=20261231_3').catch(()=>{}));"
     "}</script>"
 )
 
 
 @app.route("/manifest.json")
 def pwa_manifest():
-    return send_from_directory(
+    resp = send_from_directory(
         os.path.join(app.root_path, "static"),
         "manifest.json",
         mimetype="application/manifest+json",
+        max_age=0,
     )
+    resp.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
+    return resp
 
 
 @app.route("/sw.js")
@@ -143,8 +149,10 @@ def pwa_service_worker():
         os.path.join(app.root_path, "static"),
         "sw.js",
         mimetype="application/javascript",
+        max_age=0,
     )
     resp.headers["Service-Worker-Allowed"] = "/"
+    resp.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
     return resp
 
 

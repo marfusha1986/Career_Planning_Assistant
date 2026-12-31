@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LGS 1–10 Lise Tercih Sıralama Sistemi</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/tercih_listesi.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/tercih_listesi.css', v='20261231_2') }}" />
 </head>
 <body>
   <header class="test-header">
@@ -12,7 +12,7 @@
       <h1>LGS 1–10 Lise Tercih Sistemi</h1>
       {% include '_ogrenci_header_badge.html' %}
     </div>
-    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+    <div class="sx-363">
       <a href="/exam_score?ogrenci_id={{ ogrenci_id }}" class="back-link">← Denemelere Dön</a>
       <a href="/lise-secimi?ogrenci_id={{ ogrenci_id }}" class="back-link">Nitelikli Liseler</a>
       <a href="/obp-liseler?ogrenci_id={{ ogrenci_id }}" class="back-link">OBP Liseleri</a>
@@ -84,7 +84,7 @@
             </select>
           </div>
         </div>
-        <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end;">
+        <div class="sx-735">
           <a href="/tercih-listesi?ogrenci_id={{ ogrenci_id }}" class="btn-nav-secondary">Son Kayıtlı Sonuca Sıfırla</a>
           <button type="submit" class="btn-submit">1–10 Tercih Listesini Oluştur</button>
         </div>

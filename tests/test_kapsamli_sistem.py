@@ -677,7 +677,12 @@ class Test01Fonksiyonel(unittest.TestCase):
             self.assertEqual(r_panel.status_code, 200)
             html_t = r_panel.get_data(as_text=True)
             self.assertIn("Kitap &amp; Sayfa Ödevlendirmesi Gönder", html_t)
+            self.assertIn('id="ogretmen_odev_karti"', html_t)
+            self.assertIn('id="ogretmen_odev_kapak"', html_t)
+            self.assertIn('class="hidden-block" id="ogretmen_odev_icerik"', html_t)
             self.assertIn("Öğrenci Soru–Cevap &amp; Direkt Mesajlaşma", html_t)
+            self.assertIn('id="ogretmen_mesajlasma_kapak"', html_t)
+            self.assertIn('class="hidden-block" id="ogretmen_mesajlasma_icerik"', html_t)
             self.assertIn("ogretmen_gelisim_grafigi", html_t)
             self.assertIn("Denemeler Boyunca Net Gelişim Eğrisi (Kronolojik)", html_t)
             self.assertIn("ogretmen_ders_ilerleme_karti", html_t)
@@ -762,6 +767,88 @@ class Test01Fonksiyonel(unittest.TestCase):
             self.assertIn('id="panel_ogretmen_icerik"', html_op)
             self.assertIn("/ogrenci-ogretmen-mesaj-gonder", html_op)
             r_op.close()
+
+            # Öğrenci HTTP POST ile başlık boş bırakılsa dahi öğretmenine soru gönderebilmeli ve öğretmen panelinde görünmeli
+            real_conn2 = get_db_connection()
+            if real_conn2:
+                class _NoCommitProxy2:
+                    def __init__(self, c): self._c = c
+                    def cursor(self): return self._c.cursor()
+                    def commit(self): pass
+                    def rollback(self): self._c.rollback()
+                    def close(self): pass
+
+                p2 = _NoCommitProxy2(real_conn2)
+                try:
+                    with patch("database.get_db_connection", return_value=p2), \
+                         patch("ogretmen_sistemi.get_db_connection", return_value=p2), \
+                         patch("ogrenci_portali.get_db_connection", return_value=p2), \
+                         patch("ogrenci_coz.get_db_connection", return_value=p2):
+                        r_send_msg = o_client.post(
+                            "/ogrenci-ogretmen-mesaj-gonder",
+                            data={
+                                "ogretmen_id": str(ogretmen["ogretmen_id"]),
+                                "baslik": "",
+                                "mesaj_metni": "Hocam anlamadığım yeni soru metni",
+                            },
+                            follow_redirects=True,
+                        )
+                        self.assertEqual(r_send_msg.status_code, 200)
+                        h_send_msg = r_send_msg.get_data(as_text=True)
+                        r_send_msg.close()
+                        self.assertIn("panosuna iletildi", h_send_msg)
+                        self.assertIn("Hocam anlamadığım yeni soru metni", h_send_msg)
+
+                        with app.test_client() as t_chk:
+                            with t_chk.session_transaction() as tsess:
+                                tsess["aktif_ogretmen_id"] = ogretmen["ogretmen_id"]
+                            r_tchk = t_chk.get("/ogretmen-panel")
+                            self.assertEqual(r_tchk.status_code, 200)
+                            h_tchk = r_tchk.get_data(as_text=True)
+                            r_tchk.close()
+                            self.assertIn('id="ogretmen_gelen_sorular_karti"', h_tchk)
+                            self.assertIn('id="ogretmen_gelen_sorular_kapak"', h_tchk)
+                            self.assertIn('class="hidden-block" id="ogretmen_gelen_sorular_icerik"', h_tchk)
+                            self.assertIn('id="ogretmen_gelen_sorular_kutusu"', h_tchk)
+                            self.assertIn('id="ogretmen_mesajlasma_karti"', h_tchk)
+                            self.assertIn("#ogretmen_mesajlasma_karti", h_tchk)
+                            self.assertIn("Hocam anlamadığım yeni soru metni", h_tchk)
+
+                            # Öğretmen gelen kutusundaki "Soruyu Aç & Yanıtla" linki doğrudan yanıt formuna odaklanmalı
+                            m_ym = re.search(r'yanit_mesaj_id=(\d+)', h_tchk)
+                            self.assertIsNotNone(m_ym)
+                            r_yanit = t_chk.get(f"/ogretmen-panel?ogrenci_id={lgs_oid}&yanit_mesaj_id={m_ym.group(1)}")
+                            self.assertEqual(r_yanit.status_code, 200)
+                            h_yanit = r_yanit.get_data(as_text=True)
+                            r_yanit.close()
+                            self.assertIn('id="ogretmen_yanitlanan_soru_bilgi"', h_yanit)
+                            self.assertIn('class="hidden-block" id="ogretmen_mesajlasma_kapak"', h_yanit)
+                            self.assertIn('class="" id="ogretmen_mesajlasma_icerik"', h_yanit)
+                            self.assertIn("Yanıt: Anlamadığım Soru", h_yanit)
+                            self.assertIn(f'value="{m_ym.group(1)}"', h_yanit)
+
+                            # Soruyu açıp cevapladıktan sonra soru "Öğrencilerden Gelen Sorular" kutusundan kaldırılmalı
+                            r_cevap = t_chk.post(
+                                "/ogretmen-mesaj-gonder",
+                                data={
+                                    "ogrenci_id": str(lgs_oid),
+                                    "yanit_mesaj_id": m_ym.group(1),
+                                    "ders_adi": "Matematik",
+                                    "baslik": "Yanıt: Anlamadığım Soru",
+                                    "mesaj_metni": "Sorunu inceledim, adım adım çözüm eklendi.",
+                                },
+                                follow_redirects=True,
+                            )
+                            self.assertEqual(r_cevap.status_code, 200)
+                            h_cevap = r_cevap.get_data(as_text=True)
+                            r_cevap.close()
+                            gelen_bolum = h_cevap.split('id="ogretmen_gelen_sorular_kutusu"')[1].split("</section>")[0]
+                            self.assertNotIn("Hocam anlamadığım yeni soru metni", gelen_bolum)
+                            self.assertIn("Yanıt bekleyen öğrenci sorusu bulunmuyor.", gelen_bolum)
+                            self.assertIn("Sorunu inceledim, adım adım çözüm eklendi.", h_cevap)
+                finally:
+                    real_conn2.rollback()
+                    real_conn2.close()
 
         # 4) Öğretmen mesajları ARA ve YKS öğrencilerinde de doğrudan görünmeli
         for tur in ("ARA", "YKS"):
@@ -1140,6 +1227,63 @@ class Test04KullanabilirlikVeArayuz(unittest.TestCase):
             self.assertEqual(txt.count("{"), txt.count("}"), f"Parantez hatası: {ad}")
             if ad not in ("konu_calisma_yazdir.css", "rehber_giris.css"):
                 self.assertIn("@media", txt, f"@media kırılımı eksik: {ad}")
+
+    def test_tablet_yatay_ekran_genislemesi_ve_manifest_orientation(self):
+        import json as _json
+
+        manifest_yolu = os.path.join(PROJE_KOKU, "static", "manifest.json")
+        with open(manifest_yolu, encoding="utf-8") as f:
+            manifest = _json.load(f)
+        self.assertEqual(manifest.get("orientation"), "any")
+
+        tam_genislik_css = (
+            "ana_sayfa.css",
+            "exam_score.css",
+            "lise_secimi.css",
+            "obp_liseler.css",
+            "ogrenci_kayit.css",
+            "ogrenci_portali.css",
+            "ogrenci_profili.css",
+            "skill_gaps.css",
+            "style.css",
+            "tercih_listesi.css",
+        )
+        for css_ad in tam_genislik_css:
+            yol = os.path.join(PROJE_KOKU, "static", "css", css_ad)
+            with open(yol, encoding="utf-8") as f:
+                txt = f.read()
+            self.assertIn("max-width: none;", txt, f"Tam genişlik ayarı eksik: {css_ad}")
+            self.assertIn("orientation: landscape", txt, f"Yatay yön @media eksik: {css_ad}")
+
+        for sablon_yol in sorted(glob.glob(os.path.join(PROJE_KOKU, "templates", "*.html"))):
+            ad = os.path.basename(sablon_yol)
+            with open(sablon_yol, encoding="utf-8") as f:
+                html = f.read()
+            self.assertNotIn("<style", html.lower(), f"Şablonda inline <style> olmamalı: {ad}")
+            self.assertNotIn("@media", html, f"Şablonda @media olmamalı: {ad}")
+            self.assertNotRegex(
+                html,
+                r'<main\b[^>]*class="(?:portal-wrap|page-wrap|test-container)"[^>]*style="[^"]*max-width:',
+                f"Şablonda daraltıcı inline max-width olmamalı: {ad}",
+            )
+            html_no_script = re.sub(r"<script\b.*?</script>", "", html, flags=re.S | re.I)
+            for m_st in re.finditer(r'\bstyle="([^"]*)"', html_no_script):
+                st_val = m_st.group(1)
+                if "{{" in st_val or "{%" in st_val:
+                    continue
+                self.assertEqual(st_val, "display:block;", f"Statik inline style kalmamalı ({ad}): {st_val}")
+
+        scss_klasor = os.path.join(PROJE_KOKU, "static", "scss")
+        self.assertTrue(os.path.isdir(scss_klasor))
+        self.assertTrue(os.path.exists(os.path.join(scss_klasor, "_tokens.scss")))
+        self.assertTrue(os.path.exists(os.path.join(scss_klasor, "_mixins.scss")))
+        self.assertTrue(os.path.exists(os.path.join(scss_klasor, "_extracted_rules.scss")))
+        for css_yol in sorted(glob.glob(os.path.join(PROJE_KOKU, "static", "css", "*.css"))):
+            css_taban = os.path.splitext(os.path.basename(css_yol))[0]
+            self.assertTrue(
+                os.path.exists(os.path.join(scss_klasor, f"{css_taban}.scss")),
+                f"SCSS kaynağı eksik: {css_taban}.scss",
+            )
 
 
 class Test05BirlikteCalisabilirlik(unittest.TestCase):
@@ -1654,7 +1798,8 @@ class Test14OgrenciPortaliVeRehberEntegrasyonu(unittest.TestCase):
                 self.assertIn("<svg", post_html)
                 r_deneme_post.close()
                 m_deneme_cozum.assert_called_once()
-                self.assertIsNotNone(m_deneme_cozum.call_args.kwargs.get("score_id"))
+                self.assertEqual(m_deneme_cozum.call_args.kwargs.get("cozum_modu"), "OZGUN_DENEME")
+                self.assertIsNone(m_deneme_cozum.call_args.kwargs.get("score_id"))
 
             with patch.object(ogrenci_portali, "ogrenci_cozumlerini_getir", return_value=[
                 {
@@ -1707,8 +1852,9 @@ class Test14OgrenciPortaliVeRehberEntegrasyonu(unittest.TestCase):
                 self.assertEqual(r_prof.status_code, 200)
                 prof_html = r_prof.get_data(as_text=True)
                 self.assertIn("Öğrencinin Çözdüğü İnteraktif Deneme ve Konu Testleri", prof_html)
-                self.assertIn("Öğrenci İnteraktif Çözüm Başarı Grafiği", prof_html)
-                self.assertIn("LGS Özgün Deneme #1", prof_html)
+                self.assertIn("Derslere Göre İnteraktif Çözüm Başarı Grafiği (%)", prof_html)
+                self.assertIn("LGS Deneme", prof_html)
+                self.assertIn("%77.8", prof_html)
                 r_prof.close()
 
     def test_ogrenci_dogrulama_ilk_giris_ve_hashli_sifre(self):

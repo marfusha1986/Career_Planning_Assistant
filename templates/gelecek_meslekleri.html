@@ -5,49 +5,49 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Geleceğin Meslekleri - Kariyer Asistani</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v='20261231_2') }}">
 </head>
 
 <body class="test-body">
 
     <header class="test-header">
         <div class="header-content">
-            <span class="badge-pill" style="background: #EEF2FF; color: #4F46E5;">🚀 Vizyon Modülü</span>
+            <span class="badge-pill sx-225">🚀 Vizyon Modülü</span>
             <h1>Geleceğin Meslek Trendleri</h1>
             {% include '_ogrenci_header_badge.html' %}
         </div>
         <a href="/sonuclar?ogrenci_id={{ ogrenci_id or 1 }}" class="back-link">← Sonuçlara Dön</a>
     </header>
 
-    <main class="test-container" style="max-width: 55rem;">
+    <main class="test-container">
 
-        <div class="quiz-card" style="padding: 2.5rem 2rem;">
+        <div class="quiz-card sx-057">
 
-            <div style="text-align: center; margin-bottom: 2.5rem;">
-                <span style="color: #64748B; font-size: 0.9rem;">Test Sonucuna Göre Odaklandığın Alan:</span>
-                <h2 style="color: #4F46E5; font-size: 1.75rem; margin-top: 0.25rem;">{{ alan }}</h2>
-                <p style="color: #475569; margin-top: 0.5rem; font-size: 0.95rem;">
+            <div class="sx-226">
+                <span class="sx-059">Test Sonucuna Göre Odaklandığın Alan:</span>
+                <h2 class="sx-227">{{ alan }}</h2>
+                <p class="sx-228">
                     Yapay zekâ ve küresel dönüşüm trendleri göz önüne alınarak senin alanın için gelecekte en çok parlayacak meslekler listelendi.
                 </p>
             </div>
 
             <!-- Dinamik Meslek Kartları -->
-            <div style="display: grid; gap: 1.25rem; margin-bottom: 2.5rem;">
+            <div class="sx-229">
                 {% for item in meslekler %}
-                <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 0.75rem; padding: 1.5rem; display: flex; flex-direction: column; gap: 0.5rem;">
-                    <div style="display: flex; align-items: center; gap: 0.5rem;">
-                        <span style="font-size: 1.25rem;">🌟</span>
-                        <h3 style="color: #1E293B; font-size: 1.15rem; margin: 0;">{{ item.meslek }}</h3>
+                <div class="sx-230">
+                    <div class="sx-231">
+                        <span class="sx-232">🌟</span>
+                        <h3 class="sx-233">{{ item.meslek }}</h3>
                     </div>
-                    <p style="color: #475569; margin: 0; line-height: 1.5; font-size: 0.95rem; padding-left: 1.75rem;">
+                    <p class="sx-234">
                         {{ item.aciklama }}
                     </p>
                 </div>
                 {% endfor %}
             </div>
 
-            <div style="text-align: center;">
-                <a href="/karsilastirma?ogrenci_id={{ ogrenci_id or 1 }}&alan={{ alan }}" style="background: #10B981; color: white; padding: 0.75rem 1.5rem; border-radius: 0.5rem; text-decoration: none; font-weight: 600;">Kişisel Matris ve Getiri Analizi</a>
+            <div class="sx-235">
+                <a href="/karsilastirma?ogrenci_id={{ ogrenci_id or 1 }}&alan={{ alan }}" class="sx-236">Kişisel Matris ve Getiri Analizi</a>
             </div>
 
         </div>

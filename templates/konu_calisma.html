@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Konu Tekrarı, Konu Testi &amp; Öğretmen PDF Çıktısı</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/exam_score.css') }}" />
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/konu_calisma.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/exam_score.css', v='20261231_2') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/konu_calisma.css', v='20261231_2') }}" />
 </head>
 <body>
   <header class="test-header">
@@ -30,23 +30,23 @@
 
     <section class="pdf-toolbar">
       <div>
-        <div style="font-weight:800; color:#1E293B; font-size:1rem;">
+        <div class="sx-241">
           🖨️ Öğretmen Çıktısı / PDF Alternatifleri
         </div>
-        <div style="color:#475569; font-size:0.85rem; margin-top:0.2rem;">
+        <div class="sx-242">
           Öğrenciye çıktı alıp verebilmek için konu tekrarı + test + cevap anahtarını PDF olarak indirebilir veya yazdırabilirsiniz.
         </div>
-        <label style="display:inline-flex; align-items:center; gap:0.4rem; margin-top:0.55rem; font-size:0.84rem; color:#312E81; font-weight:600; cursor:pointer;">
+        <label class="sx-243">
           <input type="checkbox" id="chk_cevap_pdf" checked onchange="pdfLinkleriniGuncelle()" />
           PDF / Yazdırma çıktısının son sayfasına Öğretmen Cevap Anahtarını ekle
         </label>
       </div>
-      <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
+      <div class="sx-038">
         <a id="link_pdf_indir" href="/konu-calisma/pdf?{{ pdf_query }}&cevap_anahtari=1" class="btn-pdf">
           ⬇ PDF İndir (.pdf)
         </a>
         {% if secili_ders and secili_konu %}
-        <a href="/konu-calisma/pdf?{{ pdf_query }}&cevap_anahtari=1&kisisel=1" class="btn-nav-primary" style="background:#059669;">
+        <a href="/konu-calisma/pdf?{{ pdf_query }}&cevap_anahtari=1&kisisel=1" class="btn-nav-primary sx-224">
           ✨ Tekrarsız Kişisel PDF
         </a>
         {% endif %}
@@ -57,18 +57,18 @@
     </section>
 
     <section class="panel-card harman-kutu">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.65rem; margin-bottom:0.8rem;">
+      <div class="sx-244">
         <div>
-          <h3 style="margin:0; color:#1E3A8A;">🔀 Test Harmanlama &amp; Tekrarsız Kişisel PDF Üretici</h3>
-          <p style="font-size:0.84rem; color:#475569; margin-top:0.2rem;">
+          <h3 class="sx-245">🔀 Test Harmanlama &amp; Tekrarsız Kişisel PDF Üretici</h3>
+          <p class="sx-246">
             Örn. <strong>Test 1 + Test 4</strong>'ü veya öğrencinin birden fazla eksik konusunu harmanlayarak <strong>kolaydan zora sıralı</strong> ve <strong>daha önce çözülmemiş sorulardan</strong> yeni PDF üretin.
           </p>
         </div>
-        <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+        <div class="sx-247">
           <span class="gecmis-rozet" id="gorulen_sayac_rozet">
             🛡️ Tekrar Koruması: {{ gorulen_soru_sayisi or 0 }} soru kayıtlı
           </span>
-          <button type="button" onclick="gecmisiSifirla()" class="btn-nav-secondary" style="padding:0.35rem 0.7rem; font-size:0.78rem; cursor:pointer;">
+          <button type="button" onclick="gecmisiSifirla()" class="btn-nav-secondary sx-248">
             Geçmişi Sıfırla
           </button>
         </div>
@@ -93,17 +93,17 @@
 
           <div class="harman-alt-kart">
             <strong>2. Soru Sayısı &amp; Tekrar Ayarı</strong>
-            <div style="display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center; margin-top:0.45rem;">
-              <select name="toplam_soru" style="padding:0.4rem 0.65rem; border-radius:0.5rem; border:1px solid #CBD5E1;">
+            <div class="sx-249">
+              <select name="toplam_soru" class="sx-250">
                 <option value="20">20 Soru (Hızlı Tekrar)</option>
                 <option value="30">30 Soru</option>
                 <option value="40">40 Soru</option>
                 <option value="50" selected>50 Soru (Tam Test)</option>
               </select>
-              <label style="font-size:0.83rem; font-weight:600; color:#065F46; cursor:pointer;">
+              <label class="sx-251">
                 <input type="checkbox" name="tekrarsiz" value="1" checked /> Önceki soruları bir daha kullanma
               </label>
-              <label style="font-size:0.83rem; font-weight:600; color:#312E81; cursor:pointer;">
+              <label class="sx-252">
                 <input type="checkbox" name="cevap_anahtari" value="1" checked /> Cevap Anahtarlı
               </label>
             </div>
@@ -111,9 +111,9 @@
         </div>
 
         {% if db_konular %}
-        <div class="harman-alt-kart" style="margin-top:0.75rem;">
+        <div class="harman-alt-kart sx-160">
           <strong>3. Öğrencinin Eksik Konularından Seç (Boş bırakılırsa aktif konu veya tüm eksikler harmanlanır)</strong>
-          <div class="harman-check-row" style="margin-top:0.45rem;">
+          <div class="harman-check-row sx-146">
             {% for k in db_konular[:10] %}
               <label class="konu-chip-check">
                 <input type="checkbox" name="konu_secim" value="{{ k.oturum or aktif_tur }}|||{{ k.ders_adi }}|||{{ k.konu_adi }}|||{{ k.dogru or 0 }}|||{{ k.yanlis or 1 }}|||{{ k.bos or 0 }}" />
@@ -124,11 +124,11 @@
         </div>
         {% endif %}
 
-        <div style="margin-top:0.85rem; display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center;">
-          <button type="submit" class="btn-nav-primary" style="border:none; cursor:pointer;">
+        <div class="sx-253">
+          <button type="submit" class="btn-nav-primary sx-039">
             🔀 Seçilen Testleri / Konuları Harmanla &amp; Yeni PDF İndir
           </button>
-          <span style="font-size:0.8rem; color:#64748B;">
+          <span class="sx-254">
             Tüm harmanlanan sorular Kolay → Orta → Yeni Nesil Yorum → Zor sırasıyla dizilir.
           </span>
         </div>
@@ -139,7 +139,7 @@
       <h3>Konu Seç / Yeni Konu Tekrarı &amp; Test Üret</h3>
       <form method="POST" action="/konu-calisma?ogrenci_id={{ ogrenci_id }}{% if score_id %}&score_id={{ score_id }}{% endif %}">
         <div class="grid-3">
-          <div class="field-group" style="margin-top:0;">
+          <div class="field-group sx-157">
             <label for="oturum_sec">Oturum / Sınav</label>
             <select id="oturum_sec" name="oturum" onchange="hizliDersleriDoldur()">
               {% if ogrenci_turu == 'LGS' or not ogrenci_turu %}
@@ -151,18 +151,18 @@
               {% endif %}
             </select>
           </div>
-          <div class="field-group" style="margin-top:0;">
+          <div class="field-group sx-157">
             <label for="ders_sec">Ders</label>
             <select id="ders_sec" name="ders_adi" onchange="hizliKonulariDoldur()"></select>
           </div>
-          <div class="field-group" style="margin-top:0;">
+          <div class="field-group sx-157">
             <label for="konu_gir">Konu (Listeden seç veya yaz)</label>
             <input id="konu_gir" name="konu_adi" type="text" list="hizli_konu_list" placeholder="Örn: Genotip" required />
             <datalist id="hizli_konu_list"></datalist>
           </div>
         </div>
 
-        <div class="grid-3" style="margin-top:0.85rem; align-items:end;">
+        <div class="grid-3 sx-170">
           <div class="dy-row">
             <div class="dy-field">
               <label for="dogru_sayisi">Doğru</label>
@@ -173,16 +173,16 @@
               <input id="yanlis_sayisi" name="yanlis_sayisi" type="number" min="0" value="1" />
             </div>
           </div>
-          <div class="field-group" style="margin-top:0;">
+          <div class="field-group sx-157">
             <label for="soru_notu">Soru No / Not (Opsiyonel)</label>
             <input id="soru_notu" name="soru_notu" type="text" placeholder="Örn: Soru 7, 14" />
           </div>
-          <div class="field-group" style="margin-top:0;">
-            <label style="display:flex; align-items:center; gap:0.45rem; font-size:0.85rem; cursor:pointer; margin-bottom:0.5rem;">
+          <div class="field-group sx-157">
+            <label class="sx-255">
               <input type="checkbox" name="db_kaydet" value="1" checked />
               Veritabanına (son denemeye) de kaydet
             </label>
-            <button type="submit" class="btn-nav-primary" style="width:100%; border:none; cursor:pointer;">
+            <button type="submit" class="btn-nav-primary sx-256">
               Konu Tekrarı &amp; Test Üret
             </button>
           </div>
@@ -190,14 +190,14 @@
       </form>
 
       {% if denemeler %}
-      <div style="margin-top:1.15rem; padding-top:1rem; border-top:1px solid #E2E8F0; display:flex; flex-wrap:wrap; align-items:center; gap:0.5rem;">
-        <span style="font-size:0.84rem; font-weight:700; color:#475569;">Denemeye Göre Filtrele:</span>
-        <a href="/konu-calisma?ogrenci_id={{ ogrenci_id }}" class="btn-nav-secondary" style="padding:0.35rem 0.75rem; font-size:0.8rem;">Tümü</a>
+      <div class="sx-257">
+        <span class="sx-258">Denemeye Göre Filtrele:</span>
+        <a href="/konu-calisma?ogrenci_id={{ ogrenci_id }}" class="btn-nav-secondary sx-259">Tümü</a>
         {% for d in denemeler %}
           {% if d|length > 9 and d[9] %}
             <a href="/konu-calisma?ogrenci_id={{ ogrenci_id }}&score_id={{ d[9] }}"
-               class="{{ 'btn-nav-primary' if score_id == d[9] else 'btn-nav-secondary' }}"
-               style="padding:0.35rem 0.75rem; font-size:0.8rem;">
+               class="{{ 'btn-nav-primary' if score_id == d[9] else 'btn-nav-secondary' }} sx-259"
+              >
               {{ d[1] }} ({{ d[0] }})
             </a>
           {% endif %}
@@ -205,13 +205,13 @@
       </div>
       {% endif %}
 
-      <details style="margin-top:1rem; padding-top:0.85rem; border-top:1px dashed #CBD5E1;">
-        <summary style="cursor:pointer; font-size:0.88rem; font-weight:700; color:#312E81;">
+      <details class="sx-260">
+        <summary class="sx-261">
           📤 Konu Test PDF Arşivine Hazır PDF Yükle (Sorular HTML'de gömülü tutulmadan PDF olarak sunulur)
         </summary>
-        <div style="margin-top:0.75rem; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:0.85rem; padding:1rem;">
+        <div class="sx-262">
           <div class="grid-3">
-            <div class="field-group" style="margin-top:0;">
+            <div class="field-group sx-157">
               <label for="arsiv_oturum">Sınav Türü</label>
               <select id="arsiv_oturum" onchange="arsivDersDoldur()">
                 {% if ogrenci_turu == 'LGS' or not ogrenci_turu %}
@@ -223,18 +223,18 @@
                 {% endif %}
               </select>
             </div>
-            <div class="field-group" style="margin-top:0;">
+            <div class="field-group sx-157">
               <label for="arsiv_ders">Ders</label>
               <select id="arsiv_ders" onchange="arsivKonuDoldur()"></select>
             </div>
-            <div class="field-group" style="margin-top:0;">
+            <div class="field-group sx-157">
               <label for="arsiv_konu">Konu</label>
               <input id="arsiv_konu" type="text" list="arsiv_konu_list" placeholder="Örn: Genotip ve Fenotip (Kalıtım)" />
               <datalist id="arsiv_konu_list"></datalist>
             </div>
           </div>
-          <div class="grid-3" style="margin-top:0.75rem; align-items:end;">
-            <div class="field-group" style="margin-top:0;">
+          <div class="grid-3 sx-263">
+            <div class="field-group sx-157">
               <label for="arsiv_test_no">Test No</label>
               <select id="arsiv_test_no">
                 {% for t_i in range(1, 21) %}
@@ -242,30 +242,30 @@
                 {% endfor %}
               </select>
             </div>
-            <div class="field-group" style="margin-top:0;">
+            <div class="field-group sx-157">
               <label for="arsiv_pdf_dosya">Hazır Konu Test PDF Dosyası (.pdf)</label>
               <input id="arsiv_pdf_dosya" type="file" accept=".pdf,application/pdf" />
             </div>
-            <div style="display:flex; align-items:center; gap:0.75rem;">
-              <button type="button" id="btn_arsiv_pdf_yukle" class="btn-nav-primary" style="border:none; cursor:pointer; padding:0.6rem 1.1rem;">
+            <div class="sx-264">
+              <button type="button" id="btn_arsiv_pdf_yukle" class="btn-nav-primary sx-265">
                 PDF'i Arşive Kaydet
               </button>
-              <span id="arsiv_pdf_durum" style="font-size:0.84rem; font-weight:600;"></span>
+              <span id="arsiv_pdf_durum" class="sx-266"></span>
             </div>
           </div>
         </div>
       </details>
 
-      <details style="margin-top:0.85rem; padding-top:0.85rem; border-top:1px dashed #CBD5E1;">
-        <summary style="cursor:pointer; font-size:0.88rem; font-weight:700; color:#065F46;">
+      <details class="sx-267">
+        <summary class="sx-268">
           📚 Yasal Yayınevi PDF Arşivi Yükle &amp; Birleştir (Fenomen, 3D, Bilgi Sarmalı, Sinan Kuzucu vb. kendi PDF'leriniz)
         </summary>
-        <div style="margin-top:0.75rem; background:#F0FDF4; border:1px solid #BBF7D0; border-radius:0.85rem; padding:1rem;">
-          <p style="font-size:0.81rem; color:#166534; margin-bottom:0.65rem;">
+        <div class="sx-269">
+          <p class="sx-270">
             Elinizdeki yasal/lisanslı yayınevi test veya deneme PDF'lerini kaynak etiketiyle yükleyip öğrencilere sunabilir veya birden fazla yüklediğiniz PDF'i tek PDF olarak birleştirebilirsiniz.
           </p>
           <div class="grid-3">
-            <div class="field-group" style="margin-top:0;">
+            <div class="field-group sx-157">
               <label for="yayinevi_oturum">Sınav Türü</label>
               <select id="yayinevi_oturum">
                 <option value="LGS">LGS</option>
@@ -273,7 +273,7 @@
                 <option value="AYT">AYT</option>
               </select>
             </div>
-            <div class="field-group" style="margin-top:0;">
+            <div class="field-group sx-157">
               <label for="yayinevi_adi">Kaynak / Yayınevi</label>
               <select id="yayinevi_adi">
                 <option value="Fenomen">Fenomen</option>
@@ -291,41 +291,41 @@
                 <option value="Diğer Kaynak">Diğer Kaynak</option>
               </select>
             </div>
-            <div class="field-group" style="margin-top:0;">
+            <div class="field-group sx-157">
               <label for="yayinevi_ders">Ders</label>
               <input id="yayinevi_ders" type="text" placeholder="Örn: Matematik / Genel Deneme" />
             </div>
           </div>
-          <div class="grid-3" style="margin-top:0.65rem; align-items:end;">
-            <div class="field-group" style="margin-top:0;">
+          <div class="grid-3 sx-271">
+            <div class="field-group sx-157">
               <label for="yayinevi_konu">Konu / Başlık</label>
               <input id="yayinevi_konu" type="text" placeholder="Örn: Üslü İfadeler / Deneme 1" />
             </div>
-            <div class="field-group" style="margin-top:0;">
+            <div class="field-group sx-157">
               <label for="yayinevi_pdf_dosya">PDF Dosyası (.pdf)</label>
               <input id="yayinevi_pdf_dosya" type="file" accept=".pdf,application/pdf" />
             </div>
-            <div style="display:flex; align-items:center; gap:0.65rem;">
-              <button type="button" id="btn_yayinevi_pdf_yukle" class="btn-nav-primary" style="border:none; cursor:pointer; background:#059669; padding:0.6rem 1.05rem;">
+            <div class="sx-272">
+              <button type="button" id="btn_yayinevi_pdf_yukle" class="btn-nav-primary sx-273">
                 Yayınevi PDF'ini Kaydet
               </button>
-              <span id="yayinevi_pdf_durum" style="font-size:0.82rem; font-weight:600;"></span>
+              <span id="yayinevi_pdf_durum" class="sx-274"></span>
             </div>
           </div>
 
           {% if yayinevi_pdfleri %}
-          <form method="POST" action="/konu-calisma/harmanla-pdf?ogrenci_id={{ ogrenci_id }}" target="_blank" style="margin-top:0.9rem; padding-top:0.75rem; border-top:1px dashed #86EFAC;">
-            <strong style="font-size:0.85rem; color:#14532D;">Yüklü Yayınevi PDF'lerini Birleştir / İndir:</strong>
-            <div class="harman-check-row" style="margin-top:0.45rem;">
+          <form method="POST" action="/konu-calisma/harmanla-pdf?ogrenci_id={{ ogrenci_id }}" target="_blank" class="sx-275">
+            <strong class="sx-276">Yüklü Yayınevi PDF'lerini Birleştir / İndir:</strong>
+            <div class="harman-check-row sx-146">
               {% for yp in yayinevi_pdfleri %}
-                <label class="konu-chip-check" style="background:#FFFFFF;">
+                <label class="konu-chip-check sx-277">
                   <input type="checkbox" name="yayinevi_pdf_id" value="{{ yp.id }}" />
                   <strong>{{ yp.yayinevi }}</strong> • {{ yp.sinav_turu }} • {{ yp.ders_adi }} ({{ yp.konu_adi }})
-                  <a href="/yayinevi-pdf/indir/{{ yp.id }}" style="margin-left:0.35rem; color:#2563EB;">[İndir]</a>
+                  <a href="/yayinevi-pdf/indir/{{ yp.id }}" class="sx-278">[İndir]</a>
                 </label>
               {% endfor %}
             </div>
-            <button type="submit" class="btn-nav-secondary" style="margin-top:0.6rem; cursor:pointer; padding:0.45rem 0.9rem; font-size:0.82rem;">
+            <button type="submit" class="btn-nav-secondary sx-279">
               📑 Seçili Yayınevi PDF'lerini Harmanla / Birleştir (.pdf)
             </button>
           </form>
@@ -341,15 +341,15 @@
         <div class="konu-ust">
           <div>
             <span class="konu-etiket">{{ paket.ders_adi }} • {{ paket.sinav_turu }}</span>
-            <h3 style="font-size:1.25rem; color:#0F172A; margin:0;">{{ paket.konu_adi }}</h3>
-            <p style="font-size:0.84rem; color:#64748B; margin-top:0.25rem;">
+            <h3 class="sx-280">{{ paket.konu_adi }}</h3>
+            <p class="sx-281">
               Kaynak: <strong>{{ paket.kaynak or 'Deneme Analizi' }}</strong>
               {% if paket.yanlis is defined %} • D: {{ paket.dogru | int }} / Y: {{ paket.yanlis | int }} / B: {{ paket.bos | int }}{% endif %}
               {% if paket.soru_notu %} • Not: {{ paket.soru_notu }}{% endif %}
             </p>
           </div>
           <a href="/konu-calisma/pdf?ogrenci_id={{ ogrenci_id }}&ders={{ paket.ders_adi | urlencode }}&konu={{ paket.konu_adi | urlencode }}&sinav_turu={{ paket.sinav_turu }}"
-             class="btn-nav-secondary" style="padding:0.5rem 0.9rem; font-size:0.82rem;">
+             class="btn-nav-secondary sx-282">
             📄 Sadece Bu Konunun PDF'i
           </a>
         </div>
@@ -502,27 +502,27 @@
               </div>
             {% endif %}
           {% else %}
-            <div style="margin-top:0.35rem;">{{ paket.ipucu }}</div>
+            <div class="sx-096">{{ paket.ipucu }}</div>
           {% endif %}
         </div>
 
-        <div style="margin-top:1rem;">
+        <div class="sx-217">
           {% set ui_sorular = paket.sorular[:6] %}
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.85rem;">
-            <h4 style="color:#1E293B; font-size:1.05rem;">
+          <div class="sx-089">
+            <h4 class="sx-283">
               📝 Örnek Pekiştirme Soruları (Kolaydan Zora • Ekranda {{ ui_sorular | length }} Çeşit • Tamamı PDF'te)
             </h4>
-            <div style="display:flex; gap:0.5rem;">
-              <button type="button" onclick="testiKontrolEt({{ paket_idx }})" class="btn-nav-primary" style="border:none; cursor:pointer; padding:0.45rem 0.95rem; font-size:0.84rem;">
+            <div class="sx-158">
+              <button type="button" onclick="testiKontrolEt({{ paket_idx }})" class="btn-nav-primary sx-284">
                 Cevapları Kontrol Et
               </button>
-              <button type="button" onclick="cevaplariAcKapat({{ paket_idx }})" class="btn-nav-secondary" style="cursor:pointer; padding:0.45rem 0.95rem; font-size:0.84rem;">
+              <button type="button" onclick="cevaplariAcKapat({{ paket_idx }})" class="btn-nav-secondary sx-285">
                 Cevap Anahtarını Göster
               </button>
             </div>
           </div>
 
-          <div id="test_sonuc_{{ paket_idx }}" style="display:none; margin-bottom:0.85rem; padding:0.7rem 1rem; border-radius:0.7rem; font-weight:700; font-size:0.9rem;"></div>
+          <div id="test_sonuc_{{ paket_idx }}" class="sx-286"></div>
 
           {% for s in ui_sorular %}
           {% set soru_idx = loop.index %}
@@ -550,22 +550,22 @@
           </div>
           {% endfor %}
 
-          <div style="margin-top:0.85rem; padding:0.85rem 1rem; background:#EEF2FF; border:1px solid #C7D2FE; border-radius:0.75rem; display:flex; flex-direction:column; gap:0.65rem;">
-            <div style="font-size:0.86rem; color:#312E81; font-weight:600;">
+          <div class="sx-287">
+            <div class="sx-288">
               📁 Bu konu için <code>pdf/</code> klasöründe <strong>4 farklı 50 soruluk (Kolay → Zor) test PDF'i</strong> hazırdır (Ekranda ilk {{ ui_sorular | length }} örnek gösterilir):
             </div>
-            <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+            <div class="sx-117">
               <a href="/konu-calisma/pdf?ogrenci_id={{ ogrenci_id }}&ders={{ paket.ders_adi | urlencode }}&konu={{ paket.konu_adi | urlencode }}&sinav_turu={{ paket.sinav_turu }}&kisisel=1"
-                 class="btn-nav-primary" style="padding:0.45rem 0.9rem; font-size:0.82rem; background:#059669;">
+                 class="btn-nav-primary sx-289">
                 ✨ Kişiye Özel Tekrarsız PDF (50 Soru)
               </a>
               <a href="/konu-calisma/harmanla-pdf?ogrenci_id={{ ogrenci_id }}&ders={{ paket.ders_adi | urlencode }}&konu={{ paket.konu_adi | urlencode }}&sinav_turu={{ paket.sinav_turu }}&test_no=1&test_no=4&toplam_soru=50"
-                 class="btn-nav-primary" style="padding:0.45rem 0.9rem; font-size:0.82rem; background:#D97706;">
+                 class="btn-nav-primary sx-290">
                 🔀 Test 1 + Test 4 Harmanla (Yeni PDF)
               </a>
               {% for t in (paket.hazir_testler or []) %}
                 <a href="/konu-calisma/pdf?ogrenci_id={{ ogrenci_id }}&ders={{ paket.ders_adi | urlencode }}&konu={{ paket.konu_adi | urlencode }}&sinav_turu={{ paket.sinav_turu }}&test_no={{ t.test_no }}"
-                   class="btn-nav-secondary" style="padding:0.45rem 0.9rem; font-size:0.82rem;">
+                   class="btn-nav-secondary sx-291">
                   ⬇ {{ t.etiket }} (50 Soru PDF)
                 </a>
               {% endfor %}
@@ -575,8 +575,8 @@
       </article>
       {% endfor %}
     {% else %}
-      <section class="panel-card" style="text-align:center;">
-        <p style="color:#475569; margin-bottom:1rem;">
+      <section class="panel-card sx-235">
+        <p class="sx-292">
           Bu öğrenci için henüz veritabanında ders/konu eksikliği kaydı bulunamadı.
           {% if zayif_dersler_metni %}
             (Son denemede kayıtlı zayıf dersler: <strong>{{ zayif_dersler_metni }}</strong>)
@@ -598,15 +598,14 @@
     {% if hazir_deneme_pdfleri %}
     <section class="panel-card">
       <details>
-        <summary style="cursor:pointer; font-weight:800; color:#1E293B; font-size:0.98rem;">
+        <summary class="sx-293">
           📚 Kademeye Göre Hazır Özgün Deneme Sınavı PDF'leri (10'ar Adet • Cevap Anahtarlı)
         </summary>
-        <div style="margin-top:0.85rem; display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap:0.6rem;">
+        <div class="sx-294">
           {% for dp in hazir_deneme_pdfleri %}
-            <a href="/deneme-arsivi/pdf/{{ dp.sinav_turu }}/{{ dp.deneme_no }}"
-               style="display:flex; flex-direction:column; gap:0.15rem; padding:0.65rem 0.8rem; background:#F8FAFC; border:1px solid #CBD5E1; border-radius:0.7rem; text-decoration:none; color:#0F172A;">
-              <strong style="font-size:0.86rem; color:#312E81;">⬇ {{ dp.baslik }}</strong>
-              <span style="font-size:0.76rem; color:#64748B;">{{ dp.soru_sayisi }} Soru • Kolay → Zor</span>
+            <a href="/deneme-arsivi/pdf/{{ dp.sinav_turu }}/{{ dp.deneme_no }}" class="sx-295">
+              <strong class="sx-296">⬇ {{ dp.baslik }}</strong>
+              <span class="sx-297">{{ dp.soru_sayisi }} Soru • Kolay → Zor</span>
             </a>
           {% endfor %}
         </div>
@@ -670,6 +669,70 @@
       if (yazdirLink) yazdirLink.href = `/konu-calisma/yazdir?${BASE_QUERY}&cevap_anahtari=${cevapParam}`;
     }
 
+    function konuSoruSecimiKoru(soruKart) {
+      const kilitliDeger = (soruKart.dataset.kilitliCevap || '').trim().toUpperCase();
+      soruKart.querySelectorAll('input[type="radio"]').forEach(inp => {
+        if (kilitliDeger) {
+          inp.checked = (inp.value || '').trim().toUpperCase() === kilitliDeger;
+        }
+        inp.disabled = true;
+      });
+    }
+
+    function konuSorusuDegerlendirVeKilitle(soruKart, seciliInput) {
+      if (!soruKart) return;
+      if (soruKart.dataset.kilitli === '1') {
+        konuSoruSecimiKoru(soruKart);
+        return;
+      }
+      const dogruHarf = (soruKart.dataset.dogru || 'A').trim().toUpperCase();
+      const labels = soruKart.querySelectorAll('.sik-secenek');
+      labels.forEach(l => l.classList.remove('dogru-secenek', 'yanlis-secenek'));
+
+      const secim = seciliInput ? (seciliInput.value || '').trim().toUpperCase() : '';
+      const dogruMu = Boolean(secim && secim === dogruHarf);
+
+      labels.forEach(l => {
+        const inp = l.querySelector('input[type="radio"]');
+        const harf = inp ? (inp.value || '').trim().toUpperCase() : '';
+        if (harf === dogruHarf) {
+          l.classList.add('dogru-secenek');
+        }
+        if (seciliInput && inp === seciliInput && !dogruMu) {
+          l.classList.add('yanlis-secenek');
+        }
+        l.classList.add('sik-kilitli');
+      });
+
+      const cozum = soruKart.querySelector('.cozum-not');
+      if (cozum) {
+        let durumSpan = cozum.querySelector('.konu-anlik-durum');
+        if (!durumSpan) {
+          durumSpan = document.createElement('div');
+          durumSpan.className = 'konu-anlik-durum';
+          durumSpan.style.fontWeight = '800';
+          durumSpan.style.marginBottom = '4px';
+          cozum.insertBefore(durumSpan, cozum.firstChild);
+        }
+        if (!secim) {
+          durumSpan.style.color = '#92400e';
+          durumSpan.textContent = 'Boş bırakıldı • Doğru cevap: ' + dogruHarf;
+        } else if (dogruMu) {
+          durumSpan.style.color = '#065f46';
+          durumSpan.textContent = '✓ Doğru! Seçtiğin ' + secim + ' şıkkı doğru.';
+        } else {
+          durumSpan.style.color = '#991b1b';
+          durumSpan.textContent = '✕ Yanlış! Senin cevabın: ' + secim + ' • Doğru cevap: ' + dogruHarf + ' (Yanlış olarak kilitlendi, değiştirilemez)';
+        }
+        cozum.style.display = 'block';
+      }
+
+      soruKart.dataset.kilitli = '1';
+      soruKart.dataset.kilitliCevap = secim;
+      soruKart.classList.add('soru-kilitli');
+      konuSoruSecimiKoru(soruKart);
+    }
+
     function testiKontrolEt(paketIdx) {
       const kart = document.querySelector(`.konu-kart[data-paket-idx="${paketIdx}"]`);
       if (!kart) return;
@@ -678,25 +741,19 @@
       let toplam = sorular.length;
 
       sorular.forEach(s => {
-        const dogruHarf = s.dataset.dogru;
+        const dogruHarf = (s.dataset.dogru || 'A').trim().toUpperCase();
+        if (s.dataset.kilitli === '1') {
+          konuSoruSecimiKoru(s);
+          if ((s.dataset.kilitliCevap || '').trim().toUpperCase() === dogruHarf) {
+            dogruSayisi += 1;
+          }
+          return;
+        }
         const secili = s.querySelector('input[type="radio"]:checked');
-        const labels = s.querySelectorAll('.sik-secenek');
-        labels.forEach(l => l.classList.remove('dogru-secenek', 'yanlis-secenek'));
-
-        labels.forEach(l => {
-          const inp = l.querySelector('input');
-          if (inp && inp.value === dogruHarf) {
-            l.classList.add('dogru-secenek');
-          }
-          if (secili && inp === secili && inp.value !== dogruHarf) {
-            l.classList.add('yanlis-secenek');
-          }
-        });
-        if (secili && secili.value === dogruHarf) {
+        konuSorusuDegerlendirVeKilitle(s, secili);
+        if (secili && (secili.value || '').trim().toUpperCase() === dogruHarf) {
           dogruSayisi += 1;
         }
-        const cozum = s.querySelector('.cozum-not');
-        if (cozum) cozum.style.display = 'block';
       });
 
       const sonucKutu = document.getElementById(`test_sonuc_${paketIdx}`);
@@ -740,6 +797,30 @@
       hizliDersleriDoldur();
       arsivDersDoldur();
       pdfLinkleriniGuncelle();
+
+      document.querySelectorAll('.soru-kart input[type="radio"]').forEach(r => {
+        r.addEventListener('click', (e) => {
+          const soruKart = r.closest('.soru-kart');
+          if (soruKart && soruKart.dataset.kilitli === '1') {
+            e.preventDefault();
+            e.stopPropagation();
+            konuSoruSecimiKoru(soruKart);
+          }
+        }, true);
+        r.addEventListener('change', (e) => {
+          const soruKart = r.closest('.soru-kart');
+          if (!soruKart) return;
+          if (soruKart.dataset.kilitli === '1') {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            konuSoruSecimiKoru(soruKart);
+            return;
+          }
+          if (r.checked) {
+            konuSorusuDegerlendirVeKilitle(soruKart, r);
+          }
+        }, true);
+      });
 
       const btnYukle = document.getElementById('btn_arsiv_pdf_yukle');
       if (btnYukle) {

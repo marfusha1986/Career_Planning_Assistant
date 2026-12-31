@@ -5,28 +5,28 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Meslek Bazlı Detaylı Matris - Kariyer Asistani</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v='20261231_2') }}">
 </head>
 
 <body class="test-body">
 
     <header class="test-header">
         <div class="header-content">
-            <span class="badge-pill" style="background: #EEF2FF; color: #4F46E5;">🎯 Detaylı Meslek Analizi</span>
+            <span class="badge-pill sx-225">🎯 Detaylı Meslek Analizi</span>
             <h1>Sonucunuza Özel Meslek Kıyaslama Matrisi</h1>
             {% include '_ogrenci_header_badge.html' %}
         </div>
         <a href="/sonuclar?ogrenci_id={{ ogrenci_id or 1 }}&alan={{ alan }}" class="back-link">← Sonuçlara Dön</a>
     </header>
 
-    <main class="test-container" style="max-width: 60rem;">
+    <main class="test-container">
 
-        <div class="quiz-card" style="padding: 2.5rem 2rem;">
+        <div class="quiz-card sx-057">
 
-            <div style="text-align: center; margin-bottom: 2rem;">
-                <span style="color: #64748B; font-size: 0.9rem;">Test Sonucunuza Göre İncelenen Alan:</span>
-                <h2 style="color: #1E293B; font-size: 1.75rem; margin: 0.25rem 0;">{{ alan }}</h2>
-                <p style="color: #64748B; font-size: 0.95rem; margin-top: 0.5rem;">
+            <div class="sx-058">
+                <span class="sx-059">Test Sonucunuza Göre İncelenen Alan:</span>
+                <h2 class="sx-237">{{ alan }}</h2>
+                <p class="sx-238">
                     Bu alandaki en gözde meslekler, ne iş yaptıkları, avantajları ve dezavantajlarıyla aşağıda ayrı ayrı listelenmiştir.
                 </p>
             </div>
@@ -46,7 +46,7 @@
             {% for meslek in veri.meslekler %}
             <div class="job-card">
                 <h3 class="job-title"><span>🌟</span>
-                    <a href="/yol-haritasi?ogrenci_id={{ ogrenci_id or 1 }}&meslek={{ meslek.ad }}&alan={{ alan }}" style="color: #1E293B; text-decoration: none;" onmouseover="this.style.color='#4F46E5'" onmouseout="this.style.color='#1E293B'">
+                    <a href="/yol-haritasi?ogrenci_id={{ ogrenci_id or 1 }}&meslek={{ meslek.ad }}&alan={{ alan }}" onmouseover="this.style.color='#4F46E5'" onmouseout="this.style.color='#1E293B'" class="sx-239">
                     {{ meslek.ad }} ➔
                     </a>
                 </h3>
@@ -86,11 +86,11 @@
             {% endfor %}
 
             <!-- Alt Butonlar -->
-            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 2rem;">
-                <a href="/rol-simulasyonu?ogrenci_id={{ ogrenci_id or 1 }}&alan={{ alan }}" style="background: #10B981; color: white; padding: 0.75rem 1.5rem; border-radius: 0.5rem; text-decoration: none; font-weight: 600;">
+            <div class="sx-113">
+                <a href="/rol-simulasyonu?ogrenci_id={{ ogrenci_id or 1 }}&alan={{ alan }}" class="sx-236">
                     ⏳ Günüm Nasıl Geçer? Simülasyonu ➔
                 </a>
-                <a href="/sonuclar?ogrenci_id={{ ogrenci_id or 1 }}&alan={{ alan }}" style="background: #4F46E5; color: white; padding: 0.75rem 1.5rem; border-radius: 0.5rem; text-decoration: none; font-weight: 600;">
+                <a href="/sonuclar?ogrenci_id={{ ogrenci_id or 1 }}&alan={{ alan }}" class="sx-240">
                     Sonuç Ekranına Dön
                 </a>
             </div>
